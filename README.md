@@ -1,6 +1,6 @@
 # Ghost Hunter Academy
 
-Ein SWT Projekt von Anhelina Nazarchuk, Belmin Mulahusic, Nils Polek, Ramon Biehl, Thorben Winter und Tom Graf
+Ein SWT Projekt von Anhelina Nazarchuk, Belmin Mulahusic, Nils Polek, Ramon Biehl, Thorben Winkler und Tom Graf
 
 
 ## Installation
