@@ -1,7 +1,7 @@
-[gd_scene load_steps=36 format=3 uid="uid://dlqr7wnjlgcli"]
+[gd_scene load_steps=36 format=3 uid="uid://bkoie10trcogq"]
 
-[ext_resource type="Texture2D" uid="uid://c0bbrli0wvo7n" path="res://ghosts/Assets/ghost_sprite.png" id="1_gusmv"]
-[ext_resource type="Script" path="res://ghosts/ghost.gd" id="1_m1l15"]
+[ext_resource type="Script" path="res://ghosts/ghost_main.gd" id="1_ciw55"]
+[ext_resource type="Texture2D" uid="uid://c0bbrli0wvo7n" path="res://ghosts/Assets/ghost_sprite.png" id="2_t01o7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wjyju"]
 size = Vector2(24, 16)
@@ -322,11 +322,11 @@ graph_offset = Vector2(-300, 0)
 
 [node name="Ghost" type="CharacterBody2D"]
 position = Vector2(1, 0)
-script = ExtResource("1_m1l15")
+script = ExtResource("1_ciw55")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture_filter = 1
-texture = ExtResource("1_gusmv")
+texture = ExtResource("2_t01o7")
 hframes = 24
 vframes = 3
 
