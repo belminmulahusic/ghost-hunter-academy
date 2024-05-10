@@ -28,6 +28,7 @@ gdscript/warnings/return_value_discarded=1
 [display]
 
 window/stretch/mode="canvas_items"
+window/stretch/aspect="keep_height"
 
 [dotnet]
 

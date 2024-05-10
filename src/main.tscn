@@ -1,15 +1,6 @@
-[gd_scene load_steps=3 format=3 uid="uid://ce1inw273ysj6"]
+[gd_scene load_steps=2 format=3 uid="uid://ce1inw273ysj6"]
 
 [ext_resource type="Script" path="res://main.gd" id="1_du2ix"]
-[ext_resource type="PackedScene" uid="uid://bt3lxsk7o7jsm" path="res://player/player.tscn" id="2_v2heq"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_du2ix")
-
-[node name="Player" parent="." instance=ExtResource("2_v2heq")]
-
-[node name="ColorRect" type="ColorRect" parent="."]
-offset_left = -136.0
-offset_top = 61.0
-offset_right = 150.0
-offset_bottom = 101.0
