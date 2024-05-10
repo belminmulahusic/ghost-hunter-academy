@@ -1,6 +1,10 @@
-[gd_scene load_steps=2 format=3 uid="uid://ce1inw273ysj6"]
+[gd_scene load_steps=3 format=3 uid="uid://ce1inw273ysj6"]
 
 [ext_resource type="Script" path="res://main.gd" id="1_du2ix"]
+[ext_resource type="PackedScene" uid="uid://b0ly6gnbk12v8" path="res://level/map/map_2.tscn" id="2_1omdc"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_du2ix")
+
+[node name="Map2" parent="." instance=ExtResource("2_1omdc")]
+position = Vector2(-39, -45)
