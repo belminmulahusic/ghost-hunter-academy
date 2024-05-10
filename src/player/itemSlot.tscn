@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3 uid="uid://ck7nvnqimreli"]
+
+[ext_resource type="Texture2D" uid="uid://blva82sqljcdo" path="res://assets/itemSlot.png" id="1_qd10p"]
+
+[node name="hotbar" type="Node2D"]
+
+[node name="item_slot1" type="Sprite2D" parent="."]
+texture = ExtResource("1_qd10p")
+
+[node name="item_slot2" type="Sprite2D" parent="."]
+position = Vector2(-28, 0)
+texture = ExtResource("1_qd10p")
+
+[node name="item_slot3" type="Sprite2D" parent="."]
+position = Vector2(-14, 0)
+texture = ExtResource("1_qd10p")
+
+[node name="item_slot4" type="Sprite2D" parent="."]
+position = Vector2(14, 0)
+texture = ExtResource("1_qd10p")
