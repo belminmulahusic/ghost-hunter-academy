@@ -73,71 +73,6 @@ tracks/4/keys = {
 "values": [56]
 }
 
-[sub_resource type="Animation" id="Animation_8xlxy"]
-resource_name = "idle_right"
-loop_mode = 1
-step = 0.166
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Skeleton/Body:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.166, 0.332, 0.498, 0.664, 0.83),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [56, 57, 58, 59, 60, 61]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Skeleton/Eyes:frame")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.166, 0.332, 0.498, 0.664, 0.83),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [56, 57, 58, 59, 60, 61]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Skeleton/Outfit:frame")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.166, 0.332, 0.498, 0.664, 0.83),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [56, 57, 58, 59, 60, 61]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Skeleton/Hairstyle:frame")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.166, 0.332, 0.498, 0.664, 0.83),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [56, 57, 58, 59, 60, 61]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Skeleton/Accessories:frame")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.166, 0.332, 0.498, 0.664, 0.83),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [56, 57, 58, 59, 60, 61]
-}
-
 [sub_resource type="Animation" id="Animation_5n5ge"]
 resource_name = "idle_back"
 loop_mode = 1
@@ -201,71 +136,6 @@ tracks/4/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [62, 63, 64, 65, 66, 67]
-}
-
-[sub_resource type="Animation" id="Animation_8086e"]
-resource_name = "idle_left"
-loop_mode = 1
-step = 0.166
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Skeleton/Body:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.166, 0.332, 0.498, 0.664, 0.83),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [68, 69, 70, 71, 72, 73]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Skeleton/Eyes:frame")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.166, 0.332, 0.498, 0.664, 0.83),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [68, 69, 70, 71, 72, 73]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Skeleton/Outfit:frame")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.166, 0.332, 0.498, 0.664, 0.83),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [68, 69, 70, 71, 72, 73]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Skeleton/Hairstyle:frame")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.166, 0.332, 0.498, 0.664, 0.83),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [68, 69, 70, 71, 72, 73]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Skeleton/Accessories:frame")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.166, 0.332, 0.498, 0.664, 0.83),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [68, 69, 70, 71, 72, 73]
 }
 
 [sub_resource type="Animation" id="Animation_p4oca"]
@@ -333,8 +203,8 @@ tracks/4/keys = {
 "values": [74, 75, 76, 77, 78, 79]
 }
 
-[sub_resource type="Animation" id="Animation_2bb2b"]
-resource_name = "run_right"
+[sub_resource type="Animation" id="Animation_8086e"]
+resource_name = "idle_left"
 loop_mode = 1
 step = 0.166
 tracks/0/type = "value"
@@ -347,7 +217,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.166, 0.332, 0.498, 0.664, 0.83),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [112, 113, 114, 115, 116, 117]
+"values": [68, 69, 70, 71, 72, 73]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -359,7 +229,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.166, 0.332, 0.498, 0.664, 0.83),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [112, 113, 114, 115, 116, 117]
+"values": [68, 69, 70, 71, 72, 73]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -371,7 +241,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.166, 0.332, 0.498, 0.664, 0.83),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [112, 113, 114, 115, 116, 117]
+"values": [68, 69, 70, 71, 72, 73]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -383,7 +253,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0, 0.166, 0.332, 0.498, 0.664, 0.83),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [112, 113, 114, 115, 116, 117]
+"values": [68, 69, 70, 71, 72, 73]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -395,7 +265,72 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0, 0.166, 0.332, 0.498, 0.664, 0.83),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [112, 113, 114, 115, 116, 117]
+"values": [68, 69, 70, 71, 72, 73]
+}
+
+[sub_resource type="Animation" id="Animation_8xlxy"]
+resource_name = "idle_right"
+loop_mode = 1
+step = 0.166
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Skeleton/Body:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.166, 0.332, 0.498, 0.664, 0.83),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [56, 57, 58, 59, 60, 61]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Skeleton/Eyes:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.166, 0.332, 0.498, 0.664, 0.83),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [56, 57, 58, 59, 60, 61]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Skeleton/Outfit:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.166, 0.332, 0.498, 0.664, 0.83),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [56, 57, 58, 59, 60, 61]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Skeleton/Hairstyle:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.166, 0.332, 0.498, 0.664, 0.83),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [56, 57, 58, 59, 60, 61]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Skeleton/Accessories:frame")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.166, 0.332, 0.498, 0.664, 0.83),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [56, 57, 58, 59, 60, 61]
 }
 
 [sub_resource type="Animation" id="Animation_vn8n1"]
@@ -463,6 +398,71 @@ tracks/4/keys = {
 "values": [118, 119, 120, 121, 122, 123]
 }
 
+[sub_resource type="Animation" id="Animation_yyukv"]
+resource_name = "run_front"
+loop_mode = 1
+step = 0.166
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Skeleton/Body:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.166, 0.332, 0.498, 0.664, 0.83),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [130, 131, 132, 133, 134, 135]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Skeleton/Eyes:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.166, 0.332, 0.498, 0.664, 0.83),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [130, 131, 132, 133, 134, 135]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Skeleton/Outfit:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.166, 0.332, 0.498, 0.664, 0.83),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [130, 131, 132, 133, 134, 135]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Skeleton/Hairstyle:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.166, 0.332, 0.498, 0.664, 0.83),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [130, 131, 132, 133, 134, 135]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Skeleton/Accessories:frame")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.166, 0.332, 0.498, 0.664, 0.83),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [130, 131, 132, 133, 134, 135]
+}
+
 [sub_resource type="Animation" id="Animation_7puhh"]
 resource_name = "run_left"
 loop_mode = 1
@@ -528,8 +528,8 @@ tracks/4/keys = {
 "values": [124, 125, 126, 127, 128, 129]
 }
 
-[sub_resource type="Animation" id="Animation_yyukv"]
-resource_name = "run_front"
+[sub_resource type="Animation" id="Animation_2bb2b"]
+resource_name = "run_right"
 loop_mode = 1
 step = 0.166
 tracks/0/type = "value"
@@ -542,7 +542,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.166, 0.332, 0.498, 0.664, 0.83),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [130, 131, 132, 133, 134, 135]
+"values": [112, 113, 114, 115, 116, 117]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -554,7 +554,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.166, 0.332, 0.498, 0.664, 0.83),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [130, 131, 132, 133, 134, 135]
+"values": [112, 113, 114, 115, 116, 117]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -566,7 +566,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.166, 0.332, 0.498, 0.664, 0.83),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [130, 131, 132, 133, 134, 135]
+"values": [112, 113, 114, 115, 116, 117]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -578,7 +578,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0, 0.166, 0.332, 0.498, 0.664, 0.83),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [130, 131, 132, 133, 134, 135]
+"values": [112, 113, 114, 115, 116, 117]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -590,7 +590,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0, 0.166, 0.332, 0.498, 0.664, 0.83),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [130, 131, 132, 133, 134, 135]
+"values": [112, 113, 114, 115, 116, 117]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_bfe7k"]

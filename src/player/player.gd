@@ -14,9 +14,6 @@ func _physics_process(delta: float) -> void:
 	direction.x = Input.get_axis("move_left", "move_right")
 	direction.y = Input.get_axis("move_up", "move_down")
 	
-	$VBoxContainer/UpDownAxis.text = "U/D: %s" % str(last_direction.x)
-	$VBoxContainer/LeftRightAxis.text = "L/R: %s" % str(last_direction.y)
-	
 	if direction:
 		velocity = direction * SPEED
 		if direction.x < 0:
