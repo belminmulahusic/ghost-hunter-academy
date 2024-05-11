@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://twnlbe4n1iuh"]
 
-[ext_resource type="PackedScene" uid="uid://ck7nvnqimreli" path="res://player/itemSlot.tscn" id="1_l6262"]
+[ext_resource type="PackedScene" uid="uid://ck7nvnqimreli" path="res://ui/hotbar/itemSlot.tscn" id="1_l6262"]
 
 [node name="hotbar" type="Node2D"]
 
