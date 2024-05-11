@@ -2,3 +2,4 @@
 .godot/
 build
 override.cfg
+.DS_store
