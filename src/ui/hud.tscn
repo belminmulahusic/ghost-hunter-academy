@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://dulsm6qm72hv2"]
+[gd_scene load_steps=3 format=3 uid="uid://dulsm6qm72hv2"]
 
 [ext_resource type="PackedScene" uid="uid://cqt1i4en1ib6h" path="res://ui/joystick/virtual_joystick.tscn" id="1_edw65"]
+[ext_resource type="PackedScene" uid="uid://twnlbe4n1iuh" path="res://ui/hotbar/hotbar.tscn" id="2_wjrss"]
 
 [node name="Hud" type="CanvasLayer"]
 
@@ -15,3 +16,7 @@ offset_top = 553.0
 offset_right = 1457.0
 offset_bottom = 873.0
 scale = Vector2(0.5, 0.5)
+
+[node name="hotbar" parent="." instance=ExtResource("2_wjrss")]
+position = Vector2(433, 656)
+scale = Vector2(10, 10)

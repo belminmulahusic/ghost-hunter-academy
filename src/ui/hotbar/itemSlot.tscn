@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://ck7nvnqimreli"]
+
+[ext_resource type="Texture2D" uid="uid://blva82sqljcdo" path="res://ui/hotbar/assets/itemSlot.png" id="1_qd10p"]
+
+[node name="item_slot" type="Node2D"]
+
+[node name="item_slot_sprite" type="Sprite2D" parent="."]
+texture = ExtResource("1_qd10p")
