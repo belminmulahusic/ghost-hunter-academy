@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3 uid="uid://twnlbe4n1iuh"]
+
+[ext_resource type="PackedScene" uid="uid://ck7nvnqimreli" path="res://ui/hotbar/itemSlot.tscn" id="1_l6262"]
+
+[node name="hotbar" type="Node2D"]
+scale = Vector2(0.8, 0.8)
+
+[node name="item_slot1" parent="." instance=ExtResource("1_l6262")]
+
+[node name="item_slot2" parent="." instance=ExtResource("1_l6262")]
+position = Vector2(13, 0)
+
+[node name="item_slot3" parent="." instance=ExtResource("1_l6262")]
+position = Vector2(39, 0)
+
+[node name="item_slot4" parent="." instance=ExtResource("1_l6262")]
+position = Vector2(26, 0)

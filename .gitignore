@@ -1,4 +1,10 @@
 # Godot 4+ specific ignores
 .godot/
 build
+<<<<<<< HEAD
 override.cfg
+=======
+.DS_Store
+override.cfg
+.DS_store
+>>>>>>> dev
