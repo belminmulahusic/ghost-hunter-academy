@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cr3iumlegfdr1"
-path="res://.godot/imported/backup-1714418864-Room_Builder_Arched_Entryways_32x32.png-36cd4f9fb064f3e131ec29534142dd6c.ctex"
+uid="uid://csskhciesiiqn"
+path="res://.godot/imported/12_Kitchen_Black_Shadow_32x32.png-1d3d5216ab1dd045513dd986adb7a902.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://level/map/backup-1714418864-Room_Builder_Arched_Entryways_32x32.png"
-dest_files=["res://.godot/imported/backup-1714418864-Room_Builder_Arched_Entryways_32x32.png-36cd4f9fb064f3e131ec29534142dd6c.ctex"]
+source_file="res://level/map/Assets/Möbel/12_Kitchen_Black_Shadow_32x32.png"
+dest_files=["res://.godot/imported/12_Kitchen_Black_Shadow_32x32.png-1d3d5216ab1dd045513dd986adb7a902.ctex"]
 
 [params]
 

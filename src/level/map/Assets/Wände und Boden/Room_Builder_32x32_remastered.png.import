@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://f4omhclfmqg4"
-path="res://.godot/imported/Room_Builder_Floors_32x32.png-520389e6caee0afd8c5cc000390d0db6.ctex"
+uid="uid://ds05bpytv7b8a"
+path="res://.godot/imported/Room_Builder_32x32_remastered.png-f21f12f41d314700b275895ecf3a4710.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://level/map/Room_Builder_Floors_32x32.png"
-dest_files=["res://.godot/imported/Room_Builder_Floors_32x32.png-520389e6caee0afd8c5cc000390d0db6.ctex"]
+source_file="res://level/map/Assets/Wände und Boden/Room_Builder_32x32_remastered.png"
+dest_files=["res://.godot/imported/Room_Builder_32x32_remastered.png-f21f12f41d314700b275895ecf3a4710.ctex"]
 
 [params]
 
