@@ -38,10 +38,12 @@ func check_connected_devices() -> bool:
 	return false
 
 func _on_joy_connection_changed(device: int, connected: bool) -> void:
-	if !connected && Input.is_joy_known(device):
+	if !connected && !Input.is_joy_known(device):
 		show()
+		set_process_input(true)
 	if check_connected_devices():
 		hide()
+		set_process_input(false)
 
 func _init() -> void:
 	Input.connect("joy_connection_changed", _on_joy_connection_changed)
@@ -49,8 +51,10 @@ func _init() -> void:
 func _ready() -> void:
 	if not DisplayServer.is_touchscreen_available():
 		hide()
+		set_process_input(false)
 	if check_connected_devices():
 		hide()
+		set_process_input(false)
 
 
 func _input(event: InputEvent) -> void:
