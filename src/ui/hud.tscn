@@ -50,3 +50,4 @@ color = Color(0, 0, 0, 0.615686)
 [node name="IngameMenu" parent="." instance=ExtResource("3_p7f4c")]
 
 [connection signal="game_paused" from="IngameMenu" to="." method="_on_ingame_menu_game_paused"]
+
