@@ -1,17 +1,20 @@
-[gd_scene load_steps=2 format=3 uid="uid://twnlbe4n1iuh"]
+[gd_scene load_steps=3 format=3 uid="uid://cj1k57fdwwykf"]
 
-[ext_resource type="PackedScene" uid="uid://ck7nvnqimreli" path="res://ui/hotbar/itemSlot.tscn" id="1_l6262"]
+[ext_resource type="PackedScene" uid="uid://ck7nvnqimreli" path="res://ui/hotbar/itemSlot.tscn" id="1_3y5rn"]
+[ext_resource type="Script" path="res://ui/hotbar/hotbar.gd" id="1_7xt2y"]
 
-[node name="hotbar" type="Node2D"]
-scale = Vector2(0.8, 0.8)
+[node name="hotbar" type="HBoxContainer"]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_7xt2y")
 
-[node name="item_slot1" parent="." instance=ExtResource("1_l6262")]
+[node name="item_slot_1" parent="." instance=ExtResource("1_3y5rn")]
 
-[node name="item_slot2" parent="." instance=ExtResource("1_l6262")]
-position = Vector2(13, 0)
+[node name="item_slot_2" parent="." instance=ExtResource("1_3y5rn")]
+position = Vector2(13, 2.08165e-12)
 
-[node name="item_slot3" parent="." instance=ExtResource("1_l6262")]
-position = Vector2(39, 0)
+[node name="item_slot_3" parent="." instance=ExtResource("1_3y5rn")]
+position = Vector2(26, 2.08165e-12)
 
-[node name="item_slot4" parent="." instance=ExtResource("1_l6262")]
-position = Vector2(26, 0)
+[node name="item_slot_4" parent="." instance=ExtResource("1_3y5rn")]
+position = Vector2(39, 2.08165e-12)

@@ -1,8 +1,12 @@
-[gd_scene load_steps=2 format=3 uid="uid://ck7nvnqimreli"]
+[gd_scene load_steps=3 format=3 uid="uid://ck7nvnqimreli"]
 
 [ext_resource type="Texture2D" uid="uid://blva82sqljcdo" path="res://ui/hotbar/assets/itemSlot.png" id="1_qd10p"]
+[ext_resource type="Script" path="res://ui/hotbar/TextureButton.gd" id="3_hwmev"]
 
 [node name="item_slot" type="Node2D"]
 
-[node name="item_slot_sprite" type="Sprite2D" parent="."]
-texture = ExtResource("1_qd10p")
+[node name="TextureButton" type="TextureButton" parent="."]
+offset_right = 12.0
+offset_bottom = 12.0
+texture_normal = ExtResource("1_qd10p")
+script = ExtResource("3_hwmev")

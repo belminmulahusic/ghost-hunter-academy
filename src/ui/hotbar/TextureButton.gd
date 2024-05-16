@@ -1,0 +1,31 @@
+class_name ItemSlot extends TextureButton
+
+static var texture: Texture2D
+static var textureActive: Texture2D
+var item_slot_number: int
+
+static var current_item_slot: int = 0
+# a list that can be used from every instance of item_slot
+static var all_item_slots: Array = []
+
+func _ready() -> void:
+	item_slot_number = all_item_slots.size()
+	# appends every item_slot that is created to a list
+	all_item_slots.append(self)
+	# preloades assets for better performance
+	textureActive = preload("res://ui/hotbar/assets/itemSlotActive.png")
+	texture = preload("res://ui/hotbar/assets/itemSlot.png")
+	self.pressed.connect(self._button_pressed)
+
+func _button_pressed() -> void:
+	setActive(item_slot_number)
+
+static func setActive(number: int) -> void:
+	# Resets active items_slot to default state
+	all_item_slots[current_item_slot].texture_normal = texture
+	current_item_slot = number
+	# Sets currently clicked item_slot to active
+	all_item_slots[current_item_slot].texture_normal = textureActive
+
+func _process(delta: float) -> void:
+	pass
