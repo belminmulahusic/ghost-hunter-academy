@@ -11,9 +11,16 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
+func _input(event: InputEvent) -> void:
+	if %MenuContainer.visible && event.is_action_pressed("ui_menu_close"):
+		%MenuBtn.emit_signal("toggled", false)
+	elif !%MenuContainer.visible && event.is_action_pressed("ui_menu_open"):
+		%MenuBtn.emit_signal("toggled", true)
+
 func _on_menu_btn_toggled(toggled_on: bool) -> void:
 	if toggled_on && !%MenuContainer.visible:
 		%MenuContainer.show()
+		%MenuBtn.grab_focus()
 		get_tree().paused = true
 		game_paused.emit(true)
 	else:

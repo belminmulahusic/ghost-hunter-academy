@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://pge8vay46ldo" path="res://ui/menu/assets/quit_pressed.png" id="8_0asu8"]
 
 [node name="IngameMenu" type="MarginContainer"]
+process_mode = 3
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
