@@ -2,6 +2,7 @@ class_name VirtualJoystick
 
 extends Control
 
+
 ## Based on: https://github.com/MarcoFazioRandom/Virtual-Joystick-Godot
 
 @export var pressed_color := Color.GRAY
@@ -28,9 +29,33 @@ var _touch_index : int = -1
 
 # FUNCTIONS
 
+# joypad detection
+func check_connected_devices() -> bool:
+	var joy_connected: bool = false
+	for joy in Input.get_connected_joypads():
+		if Input.is_joy_known(joy):
+			return true
+	return false
+
+func _on_joy_connection_changed(device: int, connected: bool) -> void:
+	if !connected && !Input.is_joy_known(device):
+		show()
+		set_process_input(true)
+	if check_connected_devices():
+		hide()
+		set_process_input(false)
+
+func _init() -> void:
+	Input.connect("joy_connection_changed", _on_joy_connection_changed)
+
 func _ready() -> void:
 	if not DisplayServer.is_touchscreen_available():
 		hide()
+		set_process_input(false)
+	if check_connected_devices():
+		hide()
+		set_process_input(false)
+
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:		
