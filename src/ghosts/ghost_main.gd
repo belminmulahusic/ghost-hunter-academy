@@ -2,8 +2,8 @@ extends CharacterBody2D
 
 enum GhostStates {IDLE, ROAMING, HUNTING}
 
-@export var idle_time: int = 4
-@export var walking_time: int = 2
+@export var idle_time: int = 2
+@export var walking_time: int = 4
 
 
 @onready var animation_tree := $AnimationTree
@@ -11,23 +11,31 @@ enum GhostStates {IDLE, ROAMING, HUNTING}
 @onready var timer := $State_Timer
 
 
+
 var walking_speed := 50
 var direction := Vector2.ZERO
 var current_state := GhostStates.IDLE
 var current_direction := direction
+var ghost_object : Ghost
+
 
 
 func _ready() -> void:
 	pick_random_state()
 	var script := load("res://ghosts/ghost_creator.gd")
 	var instance:  GhostCreator = script.new()
-	#var ghost_object : Ghost = instance.get_random_ghost()
+	ghost_object = instance.get_random_ghost()
 
 	
 func _physics_process(delta: float) -> void:
 	if (current_state == GhostStates.ROAMING):
 		velocity = direction * walking_speed
-		move_and_slide()
+		
+		if (move_and_slide()):
+			current_direction = direction
+			while(direction.x == current_direction.x || direction.y == current_direction.y):
+				change_direction()
+			update_animation()
 		
 
 func change_direction() -> void:
@@ -35,9 +43,6 @@ func change_direction() -> void:
 	
 
 func pick_random_state() -> void:
-	current_direction = direction
-	change_direction()
-	update_state()
 	if (current_state == GhostStates.ROAMING):
 		update_state_machine("Walk", walking_time)
 	elif (current_state == GhostStates.IDLE):
@@ -45,7 +50,7 @@ func pick_random_state() -> void:
 		direction = current_direction
 	update_animation()
 
-# This function had to be isolated to simply testing
+# This function had to be isolated to simplify testing
 func update_state() -> void:
 	if (current_state == GhostStates.IDLE && direction != Vector2.ZERO):
 		current_state = GhostStates.ROAMING
@@ -65,4 +70,11 @@ func update_animation() -> void:
 		
 	
 func _on_timer_timeout() -> void:
+	current_direction = direction
+	change_direction()
+	update_state()
 	pick_random_state()
+
+# Hier muss ich irgendwie auf Rooms in der map Szene zugreifen
+func change_room() -> void:
+	pass
