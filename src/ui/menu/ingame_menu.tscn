@@ -1,0 +1,98 @@
+[gd_scene load_steps=11 format=3 uid="uid://b2xfvp0lwkg35"]
+
+[ext_resource type="Texture2D" uid="uid://ct0m57wfhxnlb" path="res://ui/menu/assets/menu.png" id="1_4dt2b"]
+[ext_resource type="Script" path="res://ui/menu/ingame_menu.gd" id="1_vq5fl"]
+[ext_resource type="Texture2D" uid="uid://ds7ktiks3tqgy" path="res://ui/menu/assets/menu_pressed.png" id="2_1cdxm"]
+[ext_resource type="Texture2D" uid="uid://1v3gyyo5kdl" path="res://ui/menu/assets/restart.png" id="3_8ujds"]
+[ext_resource type="Texture2D" uid="uid://di13kjpfm6mqm" path="res://ui/menu/assets/restart_pressed.png" id="4_u15x7"]
+[ext_resource type="Texture2D" uid="uid://8x8fsn4qkf00" path="res://ui/menu/assets/focus.png" id="4_ydwig"]
+[ext_resource type="Texture2D" uid="uid://bd1e3oy5ca18i" path="res://ui/menu/assets/settings.png" id="5_t2ah2"]
+[ext_resource type="Texture2D" uid="uid://d2474drq0akwl" path="res://ui/menu/assets/settings_pressed.png" id="6_v3c3i"]
+[ext_resource type="Texture2D" uid="uid://cyosq4piabruw" path="res://ui/menu/assets/quit.png" id="7_vss5i"]
+[ext_resource type="Texture2D" uid="uid://pge8vay46ldo" path="res://ui/menu/assets/quit_pressed.png" id="8_0asu8"]
+
+[node name="IngameMenu" type="MarginContainer"]
+process_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -104.0
+offset_right = -78.0
+offset_bottom = 86.0
+grow_horizontal = 0
+scale = Vector2(4, 4)
+size_flags_horizontal = 0
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+script = ExtResource("1_vq5fl")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="MenuBtn" type="TextureButton" parent="VBoxContainer"]
+unique_name_in_owner = true
+process_mode = 3
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_neighbor_top = NodePath("../MenuContainer/QuitBtn")
+focus_neighbor_bottom = NodePath("../MenuContainer/RestartBtn")
+focus_next = NodePath("../MenuContainer/RestartBtn")
+focus_previous = NodePath("../MenuContainer/QuitBtn")
+toggle_mode = true
+texture_normal = ExtResource("1_4dt2b")
+texture_pressed = ExtResource("2_1cdxm")
+texture_hover = ExtResource("1_4dt2b")
+texture_focused = ExtResource("4_ydwig")
+
+[node name="MenuContainer" type="VBoxContainer" parent="VBoxContainer"]
+unique_name_in_owner = true
+process_mode = 2
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+
+[node name="RestartBtn" type="TextureButton" parent="VBoxContainer/MenuContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_neighbor_top = NodePath("../../MenuBtn")
+focus_neighbor_bottom = NodePath("../SettingsBtn")
+focus_next = NodePath("../SettingsBtn")
+focus_previous = NodePath("../../MenuBtn")
+texture_normal = ExtResource("3_8ujds")
+texture_pressed = ExtResource("4_u15x7")
+texture_hover = ExtResource("3_8ujds")
+texture_focused = ExtResource("4_ydwig")
+
+[node name="SettingsBtn" type="TextureButton" parent="VBoxContainer/MenuContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_neighbor_top = NodePath("../RestartBtn")
+focus_neighbor_bottom = NodePath("../QuitBtn")
+focus_next = NodePath("../QuitBtn")
+focus_previous = NodePath("../RestartBtn")
+texture_normal = ExtResource("5_t2ah2")
+texture_pressed = ExtResource("6_v3c3i")
+texture_hover = ExtResource("5_t2ah2")
+texture_focused = ExtResource("4_ydwig")
+
+[node name="QuitBtn" type="TextureButton" parent="VBoxContainer/MenuContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_neighbor_top = NodePath("../SettingsBtn")
+focus_neighbor_bottom = NodePath("../../MenuBtn")
+focus_next = NodePath("../../MenuBtn")
+focus_previous = NodePath("../SettingsBtn")
+texture_normal = ExtResource("7_vss5i")
+texture_pressed = ExtResource("8_0asu8")
+texture_hover = ExtResource("7_vss5i")
+texture_focused = ExtResource("4_ydwig")
+
+[connection signal="toggled" from="VBoxContainer/MenuBtn" to="." method="_on_menu_btn_toggled"]
+[connection signal="pressed" from="VBoxContainer/MenuContainer/RestartBtn" to="." method="_on_restart_btn_pressed"]
+[connection signal="pressed" from="VBoxContainer/MenuContainer/SettingsBtn" to="." method="_on_settings_btn_pressed"]
+[connection signal="pressed" from="VBoxContainer/MenuContainer/QuitBtn" to="." method="_on_quit_btn_pressed"]
