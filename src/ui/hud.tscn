@@ -34,7 +34,15 @@ color = Color(0, 0, 0, 0.615686)
 [node name="IngameMenu" parent="." instance=ExtResource("3_p7f4c")]
 
 [node name="hotbar" parent="." instance=ExtResource("2_wjrss")]
-position = Vector2(365, 570)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 0
 scale = Vector2(10, 10)
 
 [connection signal="game_paused" from="IngameMenu" to="." method="_on_ingame_menu_game_paused"]

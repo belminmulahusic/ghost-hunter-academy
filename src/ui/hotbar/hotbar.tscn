@@ -4,17 +4,22 @@
 [ext_resource type="Script" path="res://ui/hotbar/hotbar.gd" id="1_7xt2y"]
 
 [node name="hotbar" type="HBoxContainer"]
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = -1
+anchor_right = 0.021
+anchor_bottom = 0.016
+offset_right = -26.88
+offset_bottom = -11.52
+alignment = 1
 script = ExtResource("1_7xt2y")
 
 [node name="item_slot_1" parent="." instance=ExtResource("1_3y5rn")]
+position = Vector2(-25, -13)
 
 [node name="item_slot_2" parent="." instance=ExtResource("1_3y5rn")]
-position = Vector2(13, 2.08165e-12)
+position = Vector2(-12, -13)
 
 [node name="item_slot_3" parent="." instance=ExtResource("1_3y5rn")]
-position = Vector2(26, 2.08165e-12)
+position = Vector2(1, -13)
 
 [node name="item_slot_4" parent="." instance=ExtResource("1_3y5rn")]
-position = Vector2(39, 2.08165e-12)
+position = Vector2(14, -13)
