@@ -10,3 +10,7 @@ offset_right = 12.0
 offset_bottom = 12.0
 texture_normal = ExtResource("1_qd10p")
 script = ExtResource("3_hwmev")
+
+[node name="item" type="Sprite2D" parent="."]
+position = Vector2(6, 6)
+scale = Vector2(0.333333, 0.333333)

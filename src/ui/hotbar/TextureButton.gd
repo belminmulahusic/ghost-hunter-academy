@@ -17,6 +17,10 @@ func _ready() -> void:
 	texture = preload("res://ui/hotbar/assets/itemSlot.png")
 	self.pressed.connect(self._button_pressed)
 
+# Set item
+func set_item(texture: Texture2D) -> void:
+	$"../item".texture = texture
+	
 func _button_pressed() -> void:
 	setActive(item_slot_number)
 

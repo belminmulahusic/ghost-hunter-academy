@@ -1,4 +1,4 @@
-[gd_scene load_steps=3 format=3 uid="uid://cj1k57fdwwykf"]
+[gd_scene load_steps=3 format=3 uid="uid://twnlbe4n1iuh"]
 
 [ext_resource type="PackedScene" uid="uid://ck7nvnqimreli" path="res://ui/hotbar/itemSlot.tscn" id="1_3y5rn"]
 [ext_resource type="Script" path="res://ui/hotbar/hotbar.gd" id="1_7xt2y"]
