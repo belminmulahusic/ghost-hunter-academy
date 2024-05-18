@@ -87,7 +87,7 @@ func change_room() -> void:
 	var old_position : Vector2
 	var random_index : int
 	
-	while ghost_current_room != old_position:
+	while ghost_current_room == old_position:
 		random_index  = randi_range(0, Global.ghost_spawnpoints.size()-1)
 		ghost_current_room = Global.ghost_spawnpoints[random_index]
 	self.position = ghost_current_room
