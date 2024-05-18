@@ -9,7 +9,7 @@ const __source = 'res://ghosts/ghost_main.gd'
 
 
 func test_update_state_is_correct_after_changed_direction() -> void:
-	var main_scene : CharacterBody2D = auto_free(load(__source).new())
+	var main_scene : GhostMain = auto_free(load(__source).new())
 	
 	main_scene.current_state = main_scene.GhostStates.IDLE
 	main_scene.direction = Vector2(0, 0)
@@ -25,4 +25,14 @@ func test_update_state_is_correct_after_changed_direction() -> void:
 	main_scene.direction = Vector2(0, 0)
 	main_scene.update_state()
 	assert_that(main_scene.current_state).is_equal(main_scene.GhostStates.IDLE)
+	
+
+
+func test_change_room() -> void:
+	var main_scene : GhostMain = auto_free(load(__source).new())
+	main_scene.old_position = Vector2(10, 20)
+	var room_list : Array = [Vector2(10,20), Vector2(90,22), Vector2(23, 48), Vector2(89, 10)]
+	main_scene.change_room(room_list)
+	assert_object(main_scene.ghost_current_room).is_not_equal(Vector2(10, 20))
+	
 	

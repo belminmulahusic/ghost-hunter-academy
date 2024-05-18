@@ -33,6 +33,8 @@ func _ready() -> void:
 	var storage_room : Room = Room.new(20.1, $Rooms/Storage_room/spawnpoint.position)
 	add_room_ghost_spawns(storage_room)
 	
+	Global.ghost.change_room(Global.ghost_spawnpoints)
+	Global.ghost.show()
 	
 
 func add_room_ghost_spawns(room : Room) -> void:
