@@ -5,3 +5,4 @@ var player: Node2D
 var ghost: Node2D
 
 var current_level: Node2D
+var ghost_spawnpoints : Array
