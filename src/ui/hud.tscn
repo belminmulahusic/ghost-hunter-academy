@@ -1,23 +1,48 @@
-[gd_scene load_steps=3 format=3 uid="uid://dulsm6qm72hv2"]
+[gd_scene load_steps=5 format=3 uid="uid://dulsm6qm72hv2"]
 
+[ext_resource type="Script" path="res://ui/hud.gd" id="1_8b1dv"]
 [ext_resource type="PackedScene" uid="uid://cqt1i4en1ib6h" path="res://ui/joystick/virtual_joystick.tscn" id="1_edw65"]
 [ext_resource type="PackedScene" uid="uid://twnlbe4n1iuh" path="res://ui/hotbar/hotbar.tscn" id="2_wjrss"]
+[ext_resource type="PackedScene" uid="uid://b2xfvp0lwkg35" path="res://ui/menu/ingame_menu.tscn" id="3_p7f4c"]
 
 [node name="Hud" type="CanvasLayer"]
+script = ExtResource("1_8b1dv")
 
 [node name="VirtualJoystick" parent="." instance=ExtResource("1_edw65")]
-anchors_preset = 0
-anchor_left = 0.0
-anchor_top = 0.0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_left = 1082.0
-offset_top = 553.0
-offset_right = 1457.0
-offset_bottom = 873.0
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -249.0
+offset_top = -211.0
+offset_right = 126.0
+offset_bottom = 109.0
+grow_horizontal = 0
+grow_vertical = 0
 scale = Vector2(0.5, 0.5)
 
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.615686)
+
+[node name="IngameMenu" parent="." instance=ExtResource("3_p7f4c")]
+
 [node name="hotbar" parent="." instance=ExtResource("2_wjrss")]
-position = Vector2(433, 656)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 0
 scale = Vector2(10, 10)
 
+[connection signal="game_paused" from="IngameMenu" to="." method="_on_ingame_menu_game_paused"]

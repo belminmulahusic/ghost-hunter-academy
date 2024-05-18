@@ -1,12 +1,19 @@
-[gd_scene load_steps=4 format=3 uid="uid://ce1inw273ysj6"]
+[gd_scene load_steps=5 format=3 uid="uid://ce1inw273ysj6"]
 
 [ext_resource type="Script" path="res://main.gd" id="1_du2ix"]
-[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="2_6aq0n"]
+[ext_resource type="PackedScene" uid="uid://dulsm6qm72hv2" path="res://ui/hud.tscn" id="2_6aq0n"]
 [ext_resource type="PackedScene" uid="uid://bt3lxsk7o7jsm" path="res://player/player.tscn" id="3_uw7wu"]
+[ext_resource type="PackedScene" uid="uid://bkoie10trcogq" path="res://ghosts/ghost_main.tscn" id="4_7ccmw"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_du2ix")
 
 [node name="Hud" parent="." instance=ExtResource("2_6aq0n")]
 
+[node name="Map" type="Node2D" parent="."]
+
 [node name="Player" parent="." instance=ExtResource("3_uw7wu")]
+visible = false
+
+[node name="Ghost" parent="." instance=ExtResource("4_7ccmw")]
+visible = false
