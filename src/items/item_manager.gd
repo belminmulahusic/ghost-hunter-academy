@@ -1,0 +1,35 @@
+extends Node
+
+
+var inventory: Array[Item]
+var inventory_size := 4
+var active_slot_index := 0
+
+signal inventory_updated
+
+func _ready() -> void:
+	var _size := inventory.resize(inventory_size)
+	inventory_updated.emit()
+
+func add_item(item: Item) -> void:
+	add_item_to_slot(item, active_slot_index)
+
+func add_item_to_slot(item: Item, slot: int) -> void:
+	if slot < 0 or slot > inventory_size:
+		return
+	if inventory[slot] != null:
+		return
+	
+	inventory[slot] = item
+	inventory_updated.emit()
+	return
+
+func remove_item() -> void:
+	if active_slot_index < 0 or active_slot_index > inventory_size:
+		return
+	if inventory[active_slot_index] == null:
+		return
+		
+	inventory[active_slot_index] = null
+	inventory_updated.emit()
+	return
