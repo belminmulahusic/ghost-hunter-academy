@@ -12,8 +12,10 @@ script = ExtResource("1_du2ix")
 
 [node name="Map" type="Node2D" parent="."]
 
-[node name="Player" parent="." instance=ExtResource("3_uw7wu")]
-visible = false
-
 [node name="Ghost" parent="." instance=ExtResource("4_7ccmw")]
-visible = false
+position = Vector2(57, 7)
+scale = Vector2(0.66, 0.66)
+
+[node name="Player" parent="." instance=ExtResource("3_uw7wu")]
+position = Vector2(84, 23)
+scale = Vector2(1.3, 1.3)
