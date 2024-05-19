@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://twnlbe4n1iuh"]
+[gd_scene load_steps=3 format=3 uid="uid://twnlbe4n1iuh"]
 
 [ext_resource type="Script" path="res://ui/hotbar/hotbar.gd" id="1_7xt2y"]
+[ext_resource type="Texture2D" uid="uid://bd1e3oy5ca18i" path="res://ui/menu/assets/settings.png" id="2_qsn2k"]
 
 [node name="Hotbar" type="Control"]
 layout_mode = 3
@@ -12,18 +13,34 @@ grow_horizontal = 2
 grow_vertical = 0
 script = ExtResource("1_7xt2y")
 
-[node name="ItemSlotContainer" type="HBoxContainer" parent="."]
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
+anchors_preset = 12
 anchor_top = 1.0
-anchor_right = 0.5
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -31.5
-offset_top = -15.0
-offset_right = 31.5
-offset_bottom = -3.0
 grow_horizontal = 2
 grow_vertical = 0
+
+[node name="PlaceButton" type="TextureButton" parent="HBoxContainer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 2
+texture_normal = ExtResource("2_qsn2k")
+stretch_mode = 3
+
+[node name="UseButton" type="TextureButton" parent="HBoxContainer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 2
+texture_normal = ExtResource("2_qsn2k")
+stretch_mode = 3
+
+[node name="ItemSlotContainer" type="HBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 10
 theme_override_constants/separation = 5
 alignment = 1
+
+[connection signal="pressed" from="HBoxContainer/PlaceButton" to="." method="_on_place_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/UseButton" to="." method="_on_use_button_pressed"]

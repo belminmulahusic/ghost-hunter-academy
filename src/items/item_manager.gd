@@ -5,6 +5,8 @@ var inventory: Array[Item]
 var inventory_size := 4
 var active_slot_index := 0
 
+enum ItemType {USEABLE, PLACEABLE, NOTHING }
+
 signal inventory_updated
 
 func _ready() -> void:
@@ -33,3 +35,4 @@ func remove_item() -> void:
 	inventory[active_slot_index] = null
 	inventory_updated.emit()
 	return
+

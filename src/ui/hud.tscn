@@ -39,4 +39,10 @@ anchor_left = 0.5
 anchor_right = 0.5
 scale = Vector2(10, 10)
 
+[node name="ActiveItemHud" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
 [connection signal="game_paused" from="IngameMenu" to="." method="_on_ingame_menu_game_paused"]
