@@ -4590,6 +4590,7 @@ _data = {
 }
 
 [node name="Player" type="CharacterBody2D"]
+collision_layer = 4
 script = ExtResource("1_1g58h")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
