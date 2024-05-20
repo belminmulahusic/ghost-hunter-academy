@@ -10,7 +10,9 @@ func _ready() -> void:
 	Global.ghost = $Ghost
 	Global.hud = $Hud
 	Global.item_container = $Items
+	ItemManager.active_slot_index = 0
 	item_loadout()
+	ItemManager.inventory_updated.emit()
 	load_level("map_2")
 	
 	

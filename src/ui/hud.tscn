@@ -8,6 +8,12 @@
 [node name="Hud" type="CanvasLayer"]
 script = ExtResource("1_8b1dv")
 
+[node name="ActiveItemHud" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
 [node name="VirtualJoystick" parent="." instance=ExtResource("1_edw65")]
 anchors_preset = 3
 anchor_left = 1.0
@@ -22,6 +28,11 @@ grow_horizontal = 0
 grow_vertical = 0
 scale = Vector2(0.5, 0.5)
 
+[node name="hotbar" parent="." instance=ExtResource("2_wjrss")]
+offset_right = -1153.0
+scale = Vector2(10, 10)
+size_flags_horizontal = 3
+
 [node name="ColorRect" type="ColorRect" parent="."]
 visible = false
 anchors_preset = 15
@@ -32,16 +43,5 @@ grow_vertical = 2
 color = Color(0, 0, 0, 0.615686)
 
 [node name="IngameMenu" parent="." instance=ExtResource("3_p7f4c")]
-
-[node name="hotbar" parent="." instance=ExtResource("2_wjrss")]
-offset_right = -1153.0
-scale = Vector2(10, 10)
-size_flags_horizontal = 3
-
-[node name="ActiveItemHud" type="Control" parent="."]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
 
 [connection signal="game_paused" from="IngameMenu" to="." method="_on_ingame_menu_game_paused"]
