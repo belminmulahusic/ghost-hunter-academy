@@ -60,6 +60,8 @@ func update_temperature_on_exit(room : Room, ghost : GhostMain) -> void:
 
 
 func _on_livingroom_body_entered(body: Node2D) -> void:
+	if body is Player:
+		Global.current_room = living_room
 	if body is GhostMain:
 		update_temperature_on_entry(living_room, body)
 	
@@ -70,6 +72,8 @@ func _on_livingroom_body_exited(body: Node2D) -> void:
 
 
 func _on_kitchen_body_entered(body: Node2D) -> void:
+	if body is Player:
+		Global.current_room = kitchen
 	if body is GhostMain:
 		update_temperature_on_entry(kitchen, body)
 
@@ -80,6 +84,8 @@ func _on_kitchen_body_exited(body: Node2D) -> void:
 
 
 func _on_hallway_body_entered(body: Node2D) -> void:
+	if body is Player:
+		Global.current_room = hallway
 	if body is GhostMain:
 		update_temperature_on_entry(hallway, body)
 
@@ -90,6 +96,8 @@ func _on_hallway_body_exited(body: Node2D) -> void:
 
 
 func _on_garage_body_entered(body: Node2D) -> void:
+	if body is Player:
+		Global.current_room = garage
 	if body is GhostMain:
 		update_temperature_on_entry(garage, body)
 
@@ -100,6 +108,8 @@ func _on_garage_body_exited(body: Node2D) -> void:
 
 
 func _on_masterbedroom_body_entered(body: Node2D) -> void:
+	if body is Player:
+		Global.current_room = master_bedroom
 	if body is GhostMain:
 		update_temperature_on_entry(master_bedroom, body)
 
@@ -110,6 +120,8 @@ func _on_masterbedroom_body_exited(body: Node2D) -> void:
 
 
 func _on_bathroom_body_entered(body: Node2D) -> void:
+	if body is Player:
+		Global.current_room = bathroom
 	if body is GhostMain:
 		update_temperature_on_entry(bathroom, body)
 
@@ -120,6 +132,8 @@ func _on_bathroom_body_exited(body: Node2D) -> void:
 
 
 func _on_kids_room_body_entered(body: Node2D) -> void:
+	if body is Player:
+		Global.current_room = kids_room
 	if body is GhostMain:
 		update_temperature_on_entry(kids_room, body)
 
@@ -130,6 +144,8 @@ func _on_kids_room_body_exited(body: Node2D) -> void:
 
 
 func _on_storage_room_body_entered(body: Node2D) -> void:
+	if body is Player:
+		Global.current_room = storage_room
 	if body is GhostMain:
 		update_temperature_on_entry(storage_room, body)
 
