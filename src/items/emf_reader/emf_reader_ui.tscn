@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://c4lmo2xp27ks2"]
 
-[ext_resource type="Texture2D" uid="uid://cmqwgto7p11e3" path="res://items/assets/emf.png" id="1_8a8rn"]
+[ext_resource type="Texture2D" uid="uid://bw22x406do2vg" path="res://items/assets/emf.png" id="1_8a8rn"]
 [ext_resource type="Script" path="res://items/emf_reader/emf_reader_ui.gd" id="1_t5qop"]
 
 [node name="EmfreaderUi" type="Control"]
