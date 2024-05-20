@@ -77578,7 +77578,7 @@ layer_9/tile_data = PackedInt32Array(-393212, 14, 4, -327676, 14, 5, -262140, 14
 script = ExtResource("15_gsj5h")
 
 [node name="Livingroom" type="Area2D" parent="Rooms"]
-collision_mask = 7
+collision_mask = 11
 
 [node name="area" type="CollisionPolygon2D" parent="Rooms/Livingroom"]
 position = Vector2(-340, 448)
@@ -77588,7 +77588,7 @@ polygon = PackedVector2Array(0, 0, 328, 0, 328, -112, 340, -112, 340, -192, 0, -
 position = Vector2(-156, 117)
 
 [node name="Kitchen" type="Area2D" parent="Rooms"]
-collision_mask = 7
+collision_mask = 11
 
 [node name="Kitchen_borders" type="CollisionPolygon2D" parent="Rooms/Kitchen"]
 position = Vector2(-352, 192)
@@ -77598,7 +77598,7 @@ polygon = PackedVector2Array(12, 0, 224, 0, 224, 55, 288, 55, 288, 0, 352, 0, 35
 position = Vector2(-207, 339)
 
 [node name="Hallway" type="Area2D" parent="Rooms"]
-collision_mask = 7
+collision_mask = 11
 
 [node name="Hallway_borders" type="CollisionPolygon2D" parent="Rooms/Hallway"]
 position = Vector2(0, 282)
@@ -77608,7 +77608,7 @@ polygon = PackedVector2Array(180, 54, 180, -266, 324, -266, 324, -506, 192, -506
 position = Vector2(258, -148)
 
 [node name="Garage" type="Area2D" parent="Rooms"]
-collision_mask = 7
+collision_mask = 11
 
 [node name="Garage_borders" type="CollisionShape2D" parent="Rooms/Garage"]
 position = Vector2(354, 288)
@@ -77618,7 +77618,7 @@ shape = SubResource("RectangleShape2D_i8x33")
 position = Vector2(355, 287)
 
 [node name="Masterbedroom" type="Area2D" parent="Rooms"]
-collision_mask = 7
+collision_mask = 11
 
 [node name="Masterbedroom_borders" type="CollisionPolygon2D" parent="Rooms/Masterbedroom"]
 position = Vector2(336, 64)
@@ -77628,7 +77628,7 @@ polygon = PackedVector2Array(0, 0, 0, 16, -144, 16, -144, 112, 180, 112, 180, 0)
 position = Vector2(352, 132)
 
 [node name="Bathroom" type="Area2D" parent="Rooms"]
-collision_mask = 7
+collision_mask = 11
 
 [node name="Bathroom_borders" type="CollisionShape2D" parent="Rooms/Bathroom"]
 position = Vector2(426, -40)
@@ -77638,7 +77638,7 @@ shape = SubResource("RectangleShape2D_q051v")
 position = Vector2(422, -41)
 
 [node name="Kids_room" type="Area2D" parent="Rooms"]
-collision_mask = 7
+collision_mask = 11
 
 [node name="Kids_room_borders" type="CollisionShape2D" parent="Rooms/Kids_room"]
 position = Vector2(426, -184)
@@ -77648,7 +77648,7 @@ shape = SubResource("RectangleShape2D_llvts")
 position = Vector2(422, -41)
 
 [node name="Storage_room" type="Area2D" parent="Rooms"]
-collision_mask = 7
+collision_mask = 11
 
 [node name="Storage_room_borders" type="CollisionPolygon2D" parent="Rooms/Storage_room"]
 position = Vector2(-52, -96)
@@ -77697,7 +77697,6 @@ shape = SubResource("RectangleShape2D_hq72g")
 position = Vector2(98, 179)
 
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
-visible = false
 color = Color(0.00784314, 0.0117647, 0.0705882, 1)
 
 [connection signal="body_entered" from="Rooms/Livingroom" to="." method="_on_livingroom_body_entered"]
