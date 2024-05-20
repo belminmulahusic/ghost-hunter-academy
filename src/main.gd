@@ -46,6 +46,6 @@ func item_loadout() -> void:
 	
 	# Flashlight
 	# Die Textur ist oversized, falls jemand nen Fix findet bitte hier auch xd
-	var flashlight_texture : Texture = preload("res://ui/menu/assets/flashlight.png")
-	var flashlight : Item = Item.new("Flashlight", preload("res://ui/menu/assets/quit.png"), LightEffect.new(), ItemManager.ItemType.USEABLE)
+	var flashlight_texture : Texture = preload("res://items/flashlight/flashlight_32.png")
+	var flashlight : Item = Item.new("Flashlight", flashlight_texture, LightEffect.new(), ItemManager.ItemType.USEABLE)
 	ItemManager.add_item_to_slot(flashlight, 1)
