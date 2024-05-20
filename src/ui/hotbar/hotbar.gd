@@ -3,8 +3,10 @@ extends Control
 @onready var container := $ItemSlotContainer
 @onready var use_button: TextureButton = $UseButton
 
-var use_texture := preload("res://ui/menu/assets/quit.png")
-var place_texture := preload("res://ui/menu/assets/restart.png")
+var use_texture := preload("res://ui/hotbar/assets/buttons/use_button.png")
+var use_texture_pressed := preload("res://ui/hotbar/assets/buttons/use_button_pressed.png")
+var place_texture := preload("res://ui/hotbar/assets/buttons/place_button.png")
+var place_texture_pressed := preload("res://ui/hotbar/assets/buttons/place_button_pressed.png")
 
 var last_slot := 0
 
@@ -44,9 +46,11 @@ func _update_hotbar() -> void:
 				item.setup()
 				if item.type == ItemManager.ItemType.USEABLE:
 					use_button.texture_normal = use_texture
+					use_button.texture_pressed = use_texture_pressed
 					use_button.show()
 				if item.type == ItemManager.ItemType.PLACEABLE:
 					use_button.texture_normal = place_texture
+					use_button.texture_pressed = place_texture_pressed
 					use_button.show()
 		
 func _clear_hotbar() -> void:
