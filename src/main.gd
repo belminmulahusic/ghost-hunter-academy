@@ -8,6 +8,11 @@ func _ready() -> void:
 	Global.main_scene = self
 	Global.player = $Player
 	Global.ghost = $Ghost
+	Global.hud = $Hud
+	Global.item_container = $Items
+	ItemManager.active_slot_index = 0
+	item_loadout()
+	ItemManager.inventory_updated.emit()
 	load_level("map_2")
 	
 	
@@ -24,3 +29,17 @@ func load_level(level_name: String) -> void:
 		Global.current_level = resource.instantiate()
 		map.add_child(Global.current_level)
 				
+func item_loadout() -> void:
+	# EMF
+	var emf: Item = Item.new("EMF", preload("res://ui/menu/assets/restart.png"), null, ItemManager.ItemType.UIONLY)
+	emf.set_ui_scene(preload("res://items/emf_reader/emf_reader_ui.tscn"))
+	ItemManager.add_item_to_slot(emf, 0)
+	
+	# Book
+	var book: Item = Item.new("Buch", preload("res://ui/menu/assets/menu.png"), BookEffect.new(), ItemManager.ItemType.PLACEABLE)
+	book.set_place_texture(preload("res://ui/menu/assets/menu.png"))
+	ItemManager.add_item_to_slot(book, 2)
+	
+	# Thermometer
+	var thermo: Item = Item.new("Thermometer", preload("res://ui/menu/assets/quit.png"), null, ItemManager.ItemType.UIONLY)
+	ItemManager.add_item_to_slot(thermo, 3)
