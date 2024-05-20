@@ -51,104 +51,104 @@ func add_room_ghost_spawns(room : Room) -> void:
 	var spawnpoint := room.ghost_spawnpoint
 	Global.ghost_spawnpoints.append(spawnpoint)
 
-func update_temperature_on_entry(room : Room, ghost : GhostMain) -> void:
-	room.current_temperature = randf_range(ghost.ghost_object.temperature.x, ghost.ghost_object.temperature.y)
+func update_temperature_on_entry(room : Room) -> void:
+	room.current_temperature = randf_range(Global.ghost.ghost_object.temperature.x, Global.ghost.ghost_object.temperature.y)
 
 
-func update_temperature_on_exit(room : Room, ghost : GhostMain) -> void:
+func update_temperature_on_exit(room : Room) -> void:
 	room.current_temperature = room.base_temperature
 
-func _on_livingroom_body_entered(body: Node2D) -> void:
+func _on_livingroom_body_entered(body: Area2D) -> void:
 	if body.is_in_group("PlayerRoomShape"):
 		Global.current_room = living_room
 	if body.is_in_group("GhostRoomShape"):
-		update_temperature_on_entry(living_room, body)
+		update_temperature_on_entry(living_room)
 
 
-func _on_livingroom_body_exited(body: Node2D) -> void:
+func _on_livingroom_body_exited(body: Area2D) -> void:
 	if body.is_in_group("GhostRoomShape"):
-		update_temperature_on_exit(living_room, body)
+		update_temperature_on_exit(living_room)
 
 
-func _on_kitchen_body_entered(body: Node2D) -> void:
+func _on_kitchen_body_entered(body: Area2D) -> void:
 	if body.is_in_group("PlayerRoomShape"):
 		Global.current_room = kitchen
 	if body.is_in_group("GhostRoomShape"):
-		update_temperature_on_entry(kitchen, body)
+		update_temperature_on_entry(kitchen)
 
 
-func _on_kitchen_body_exited(body: Node2D) -> void:
+func _on_kitchen_body_exited(body: Area2D) -> void:
 	if body.is_in_group("GhostRoomShape"):
-		update_temperature_on_exit(kitchen, body)
+		update_temperature_on_exit(kitchen)
 
 
-func _on_hallway_body_entered(body: Node2D) -> void:
+func _on_hallway_body_entered(body: Area2D) -> void:
 	if body.is_in_group("PlayerRoomShape"):
 		Global.current_room = hallway
 	if body.is_in_group("GhostRoomShape"):
-		update_temperature_on_entry(hallway, body)
+		update_temperature_on_entry(hallway)
 
 
-func _on_hallway_body_exited(body: Node2D) -> void:
+func _on_hallway_body_exited(body: Area2D) -> void:
 	if body.is_in_group("GhostRoomShape"):
-		update_temperature_on_exit(hallway, body)
+		update_temperature_on_exit(hallway)
 
 
-func _on_garage_body_entered(body: Node2D) -> void:
+func _on_garage_body_entered(body: Area2D) -> void:
 	if body.is_in_group("PlayerRoomShape"):
 		Global.current_room = garage
 	if body.is_in_group("GhostRoomShape"):
-		update_temperature_on_entry(garage, body)
+		update_temperature_on_entry(garage)
 
 
-func _on_garage_body_exited(body: Node2D) -> void:
+func _on_garage_body_exited(body: Area2D) -> void:
 	if body.is_in_group("GhostRoomShape"):
-		update_temperature_on_exit(garage, body)
+		update_temperature_on_exit(garage)
 
 
-func _on_masterbedroom_body_entered(body: Node2D) -> void:
+func _on_masterbedroom_body_entered(body: Area2D) -> void:
 	if body.is_in_group("PlayerRoomShape"):
 		Global.current_room = master_bedroom
 	if body.is_in_group("GhostRoomShape"):
-		update_temperature_on_entry(master_bedroom, body)
+		update_temperature_on_entry(master_bedroom)
 
 
-func _on_masterbedroom_body_exited(body: Node2D) -> void:
+func _on_masterbedroom_body_exited(body: Area2D) -> void:
 	if body.is_in_group("GhostRoomShape"):
-		update_temperature_on_exit(master_bedroom, body)
+		update_temperature_on_exit(master_bedroom)
 
 
-func _on_bathroom_body_entered(body: Node2D) -> void:
+func _on_bathroom_body_entered(body: Area2D) -> void:
 	if body.is_in_group("PlayerRoomShape"):
 		Global.current_room = bathroom
 	if body.is_in_group("GhostRoomShape"):
-		update_temperature_on_entry(bathroom, body)
+		update_temperature_on_entry(bathroom)
 
 
-func _on_bathroom_body_exited(body: Node2D) -> void:
+func _on_bathroom_body_exited(body: Area2D) -> void:
 	if body.is_in_group("GhostRoomShape"):
-		update_temperature_on_exit(bathroom, body)
+		update_temperature_on_exit(bathroom)
 
 
-func _on_kids_room_body_entered(body: Node2D) -> void:
+func _on_kids_room_body_entered(body: Area2D) -> void:
 	if body.is_in_group("PlayerRoomShape"):
 		Global.current_room = kids_room
 	if body.is_in_group("GhostRoomShape"):
-		update_temperature_on_entry(kids_room, body)
+		update_temperature_on_entry(kids_room)
 
 
-func _on_kids_room_body_exited(body: Node2D) -> void:
+func _on_kids_room_body_exited(body: Area2D) -> void:
 	if body.is_in_group("GhostRoomShape"):
-		update_temperature_on_exit(kids_room, body)
+		update_temperature_on_exit(kids_room)
 
 
-func _on_storage_room_body_entered(body: Node2D) -> void:
+func _on_storage_room_body_entered(body: Area2D) -> void:
 	if body.is_in_group("PlayerRoomShape"):
 		Global.current_room = storage_room
 	if body.is_in_group("GhostRoomShape"):
-		update_temperature_on_entry(storage_room, body)
+		update_temperature_on_entry(storage_room)
 
 
-func _on_storage_room_body_exited(body: Node2D) -> void:
+func _on_storage_room_body_exited(body: Area2D) -> void:
 	if body.is_in_group("GhostRoomShape"):
-		update_temperature_on_exit(storage_room, body)
+		update_temperature_on_exit(storage_room)
