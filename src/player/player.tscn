@@ -4595,11 +4595,12 @@ collision_layer = 4
 script = ExtResource("1_1g58h")
 
 [node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(0, -10)
 color = Color(0.733333, 0.733333, 0.733333, 1)
 range_z_min = -5
 range_z_max = 15
 texture = ExtResource("2_fqe32")
-texture_scale = 0.5
+texture_scale = 0.2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -7)

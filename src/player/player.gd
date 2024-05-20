@@ -5,6 +5,7 @@ var direction: Vector2 = Vector2.ZERO
 
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var animation_mode: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/playback")
+@onready var flashlight : PointLight2D = $PointLight2D
 
 func _physics_process(_delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
@@ -18,7 +19,14 @@ func _physics_process(_delta: float) -> void:
 	else:
 		animation_mode.travel("Idle")
 		velocity = velocity.move_toward(Vector2.ZERO, SPEED)
+		
+	if Global.is_flashlight_on:
+		flashlight.texture_scale = 0.5
+	else:
+		flashlight.texture_scale = 0.2
+		
 
 	#returns true when colliding
 	@warning_ignore("return_value_discarded") move_and_slide()
 
+	

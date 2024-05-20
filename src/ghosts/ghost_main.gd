@@ -27,6 +27,7 @@ var old_position : Vector2
 
 
 
+
 func _ready() -> void:
 	pick_random_state()
 	var script := load("res://ghosts/ghost_creator.gd")

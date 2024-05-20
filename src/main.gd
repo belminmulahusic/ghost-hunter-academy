@@ -43,3 +43,9 @@ func item_loadout() -> void:
 	# Thermometer
 	var thermo: Item = Item.new("Thermometer", preload("res://ui/menu/assets/quit.png"), null, ItemManager.ItemType.UIONLY)
 	ItemManager.add_item_to_slot(thermo, 3)
+	
+	# Flashlight
+	# Die Textur ist oversized, falls jemand nen Fix findet bitte hier auch xd
+	var flashlight_texture : Texture = preload("res://ui/menu/assets/flashlight.png")
+	var flashlight : Item = Item.new("Flashlight", preload("res://ui/menu/assets/quit.png"), LightEffect.new(), ItemManager.ItemType.USEABLE)
+	ItemManager.add_item_to_slot(flashlight, 1)
