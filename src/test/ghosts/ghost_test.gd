@@ -9,5 +9,5 @@ const __source = 'res://ghosts/Scripts/ghost.gd'
 
 
 func test_ghost_creation() -> void:
-	var ghost1 := Ghost.new("Timmy", 1, 0.8)
+	var ghost1 := Ghost.new("Timmy", 1, 0.8, Vector2(0,9))
 	assert_str(ghost1.name).is_not_null()
