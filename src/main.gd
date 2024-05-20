@@ -32,10 +32,15 @@ func load_level(level_name: String) -> void:
 func item_loadout() -> void:
 	ItemManager.clear_inventory()
 	
-	# EMF
-	var emf: Item = Item.new("EMF", preload("res://items/assets/EMF_32px.png"), null, ItemManager.ItemType.UIONLY)
-	emf.set_ui_scene(preload("res://items/emf_reader/emf_reader_ui.tscn"))
-	ItemManager.add_item_to_slot(emf, 0)
+	## EMF
+	#var emf: Item = Item.new("EMF", preload("res://items/assets/EMF_32px.png"), null, ItemManager.ItemType.UIONLY)
+	#emf.set_ui_scene(preload("res://items/emf_reader/emf_reader_ui.tscn"))
+	#ItemManager.add_item_to_slot(emf, 0)
+	
+	# Thermometer
+	var thermometer: Item = Item.new("Thermometer", preload("res://items/thermometer/assets/thermometer_32.png"), null, ItemManager.ItemType.UIONLY)
+	thermometer.set_ui_scene(preload("res://items/thermometer/thermometer.tscn"))
+	ItemManager.add_item_to_slot(thermometer, 0)
 	
 	# Book
 	var book: Item = Item.new("Buch", preload("res://items/assets/icon_book.tres"), BookEffect.new(), ItemManager.ItemType.PLACEABLE)

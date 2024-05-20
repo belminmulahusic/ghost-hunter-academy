@@ -1,4 +1,4 @@
-[gd_scene load_steps=92 format=3 uid="uid://bt3lxsk7o7jsm"]
+[gd_scene load_steps=93 format=3 uid="uid://bt3lxsk7o7jsm"]
 
 [ext_resource type="Script" path="res://player/player.gd" id="1_1g58h"]
 [ext_resource type="Texture2D" uid="uid://ctk03qbsfd12r" path="res://player/assets/Light/circle_light.png" id="2_fqe32"]
@@ -8,6 +8,9 @@
 [ext_resource type="Texture2D" uid="uid://xx8sdkbnmyg3" path="res://player/assets/Hairstyles/Hairstyle_01_06.png" id="5_lxk3n"]
 [ext_resource type="Texture2D" uid="uid://bgyht2v0xrgtd" path="res://player/assets/Accessories/Accessory_19_Party_Cone_01.png" id="6_p6fa3"]
 [ext_resource type="Texture2D" uid="uid://cvdufgdrw658y" path="res://player/assets/Bodies/body_knife.png" id="7_q5uy6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5ai4o"]
+radius = 0.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lpemq"]
 radius = 7.0
@@ -4593,6 +4596,11 @@ _data = {
 [node name="Player" type="CharacterBody2D" groups=["Player"]]
 collision_layer = 4
 script = ExtResource("1_1g58h")
+
+[node name="Area2D" type="Area2D" parent="." groups=["PlayerRoomShape"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_5ai4o")
 
 [node name="PointLight2D" type="PointLight2D" parent="."]
 position = Vector2(0, -10)
