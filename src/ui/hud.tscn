@@ -1,8 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://dulsm6qm72hv2"]
+[gd_scene load_steps=4 format=3 uid="uid://dulsm6qm72hv2"]
 
 [ext_resource type="Script" path="res://ui/hud.gd" id="1_8b1dv"]
 [ext_resource type="PackedScene" uid="uid://cqt1i4en1ib6h" path="res://ui/joystick/virtual_joystick.tscn" id="1_edw65"]
-[ext_resource type="PackedScene" uid="uid://twnlbe4n1iuh" path="res://ui/hotbar/hotbar.tscn" id="2_wjrss"]
 [ext_resource type="PackedScene" uid="uid://b2xfvp0lwkg35" path="res://ui/menu/ingame_menu.tscn" id="3_p7f4c"]
 
 [node name="Hud" type="CanvasLayer"]
@@ -28,10 +27,39 @@ grow_horizontal = 0
 grow_vertical = 0
 scale = Vector2(0.5, 0.5)
 
-[node name="hotbar" parent="." instance=ExtResource("2_wjrss")]
-offset_right = -1153.0
+[node name="UseButton" type="TextureButton" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = -150.0
+offset_right = 831.0
+grow_vertical = 0
+
+[node name="Hotbar" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
 scale = Vector2(10, 10)
-size_flags_horizontal = 3
+
+[node name="ItemSlotContainer" type="HBoxContainer" parent="Hotbar"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 10
+theme_override_constants/separation = 3
+alignment = 1
 
 [node name="ColorRect" type="ColorRect" parent="."]
 visible = false
@@ -44,4 +72,5 @@ color = Color(0, 0, 0, 0.615686)
 
 [node name="IngameMenu" parent="." instance=ExtResource("3_p7f4c")]
 
+[connection signal="pressed" from="UseButton" to="." method="_on_use_button_pressed"]
 [connection signal="game_paused" from="IngameMenu" to="." method="_on_ingame_menu_game_paused"]
