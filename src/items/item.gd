@@ -14,7 +14,8 @@ func _init(n: String, t: Texture, e: ItemEffect, it: ItemManager.ItemType) -> vo
 	texture = t
 	effect = e
 	type = it
-	
+
+
 func set_place_texture(t: Texture) -> void:
 	place_item_texture = t
 
@@ -24,7 +25,7 @@ func set_ui_scene(ui: PackedScene) -> void:
 
 # called when the item is selected in hotbar	
 func setup() -> void:
-	if ui_scene:
+	if ui_scene && is_instance_valid(Global.item_hud):
 		Global.item_hud.add_child(ui_scene)
 
 # called when the item button is clicked
@@ -33,12 +34,20 @@ func activate() -> void:
 		effect.execute()
 	if type == ItemManager.ItemType.PLACEABLE:
 		ItemManager.remove_item()
-		var place_item: PlaceItem = place_item_scene.instantiate() as PlaceItem
-		place_item.position = Global.player.position
-		Global.item_container.add_child(place_item)
-		place_item.set_item(self)
+		placeable_place(Global.player.position)
+
+
+func placeable_place(position: Vector2) -> void:
+	var place_item: PlaceItem = place_item_scene.instantiate() as PlaceItem
+	place_item.position = position
+	Global.item_container.add_child(place_item)
+	place_item.set_item(self)
+	if effect:
+		effect.item_room = Global.player_room
+		effect.placed_item = place_item
+
 
 # called when the item is unselected in hotbar
 func teardown() -> void:
-	if ui_scene:
+	if ui_scene && is_instance_valid(Global.item_hud):
 		Global.item_hud.remove_child(ui_scene)

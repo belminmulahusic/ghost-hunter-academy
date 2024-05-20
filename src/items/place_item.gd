@@ -8,10 +8,15 @@ var is_player_in_range := false # is player inside area2d
 
 func _process(_delta: float) -> void:
 	if is_player_in_range and ItemManager.is_slot_free() and Input.is_action_just_pressed("add_item"):
+		var test := Global.item_container.get_children()
 		pickup()
 	
 	if item.effect:
-		item.effect.execute()
+		if item.effect.execute():
+			
+			self.visible = false
+			Global.item_container.remove_child(self)
+			self.queue_free()
 
 # add item to hotbar and remove it from the map
 func pickup() -> void:

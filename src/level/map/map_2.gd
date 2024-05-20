@@ -62,6 +62,9 @@ func update_temperature_on_exit(room : Room, ghost : GhostMain) -> void:
 func _on_livingroom_body_entered(body: Node2D) -> void:
 	if body is GhostMain:
 		update_temperature_on_entry(living_room, body)
+		Global.ghost_room = living_room
+	if body is PlayerCharacter:
+		Global.player_room = living_room
 	
 
 func _on_livingroom_body_exited(body: Node2D) -> void:
@@ -72,6 +75,9 @@ func _on_livingroom_body_exited(body: Node2D) -> void:
 func _on_kitchen_body_entered(body: Node2D) -> void:
 	if body is GhostMain:
 		update_temperature_on_entry(kitchen, body)
+		Global.ghost_room = kitchen
+	if body is PlayerCharacter:
+		Global.player_room = kitchen
 
 
 func _on_kitchen_body_exited(body: Node2D) -> void:
@@ -82,6 +88,9 @@ func _on_kitchen_body_exited(body: Node2D) -> void:
 func _on_hallway_body_entered(body: Node2D) -> void:
 	if body is GhostMain:
 		update_temperature_on_entry(hallway, body)
+		Global.ghost_room = hallway
+	if body is PlayerCharacter:
+		Global.player_room = hallway
 
 
 func _on_hallway_body_exited(body: Node2D) -> void:
@@ -92,6 +101,9 @@ func _on_hallway_body_exited(body: Node2D) -> void:
 func _on_garage_body_entered(body: Node2D) -> void:
 	if body is GhostMain:
 		update_temperature_on_entry(garage, body)
+		Global.ghost_room = garage
+	if body is PlayerCharacter:
+		Global.player_room = garage
 
 
 func _on_garage_body_exited(body: Node2D) -> void:
@@ -102,6 +114,9 @@ func _on_garage_body_exited(body: Node2D) -> void:
 func _on_masterbedroom_body_entered(body: Node2D) -> void:
 	if body is GhostMain:
 		update_temperature_on_entry(master_bedroom, body)
+		Global.ghost_room = master_bedroom
+	if body is PlayerCharacter:
+		Global.player_room = master_bedroom
 
 
 func _on_masterbedroom_body_exited(body: Node2D) -> void:
@@ -112,6 +127,9 @@ func _on_masterbedroom_body_exited(body: Node2D) -> void:
 func _on_bathroom_body_entered(body: Node2D) -> void:
 	if body is GhostMain:
 		update_temperature_on_entry(bathroom, body)
+		Global.ghost_room = bathroom
+	if body is PlayerCharacter:
+		Global.player_room = bathroom
 
 
 func _on_bathroom_body_exited(body: Node2D) -> void:
@@ -122,6 +140,9 @@ func _on_bathroom_body_exited(body: Node2D) -> void:
 func _on_kids_room_body_entered(body: Node2D) -> void:
 	if body is GhostMain:
 		update_temperature_on_entry(kids_room, body)
+		Global.ghost_room = kids_room
+	if body is PlayerCharacter:
+		Global.player_room = kids_room
 
 
 func _on_kids_room_body_exited(body: Node2D) -> void:
@@ -132,6 +153,9 @@ func _on_kids_room_body_exited(body: Node2D) -> void:
 func _on_storage_room_body_entered(body: Node2D) -> void:
 	if body is GhostMain:
 		update_temperature_on_entry(storage_room, body)
+		Global.ghost_room = storage_room
+	if body is PlayerCharacter:
+		Global.player_room = storage_room
 
 
 func _on_storage_room_body_exited(body: Node2D) -> void:

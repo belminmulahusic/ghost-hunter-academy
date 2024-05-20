@@ -10,7 +10,6 @@ func _ready() -> void:
 	Global.ghost = $Ghost
 	Global.hud = $Hud
 	Global.item_container = $Items
-	ItemManager.active_slot_index = 0
 	item_loadout()
 	ItemManager.inventory_updated.emit()
 	load_level("map_2")
@@ -24,20 +23,23 @@ func unload_level() -> void:
 func load_level(level_name: String) -> void:
 	unload_level()
 	var path := "res://level/map/%s.tscn" % level_name
-	var resource: PackedScene = ResourceLoader.load(path)
-	if (resource):
-		Global.current_level = resource.instantiate()
+	if !Global.current_scene || Global.current_scene.resource_path != path:
+		Global.current_scene = ResourceLoader.load(path)
+	if (Global.current_scene):
+		Global.current_level = Global.current_scene.instantiate()
 		map.add_child(Global.current_level)
 				
 func item_loadout() -> void:
+	ItemManager.clear_inventory()
+	
 	# EMF
 	var emf: Item = Item.new("EMF", preload("res://ui/menu/assets/restart.png"), null, ItemManager.ItemType.UIONLY)
 	emf.set_ui_scene(preload("res://items/emf_reader/emf_reader_ui.tscn"))
 	ItemManager.add_item_to_slot(emf, 0)
 	
 	# Book
-	var book: Item = Item.new("Buch", preload("res://ui/menu/assets/menu.png"), BookEffect.new(), ItemManager.ItemType.PLACEABLE)
-	book.set_place_texture(preload("res://ui/menu/assets/menu.png"))
+	var book: Item = Item.new("Buch", preload("res://items/assets/icon_book.tres"), BookEffect.new(), ItemManager.ItemType.PLACEABLE)
+	book.set_place_texture(preload("res://items/assets/place_book.tres"))
 	ItemManager.add_item_to_slot(book, 2)
 	
 	# Thermometer
