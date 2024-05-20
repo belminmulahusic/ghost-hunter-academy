@@ -36,7 +36,7 @@ func _ready() -> void:
 	var instance:  GhostCreator = script.new()
 	ghost_object = instance.get_random_ghost()
 	room_change_timer.start(randi_range(90, 180))
-	aggro_timer.start(10)
+	aggro_timer.start(1)
 
 
 func _physics_process(delta: float) -> void:
@@ -105,10 +105,10 @@ func _on_timer_timeout() -> void:
 func _on_aggro_timer_timeout() -> void:
 	new_aggro = ghost_aggro + ghost_object.base_aggro * ghost_object.aggro_multiplier
 	if(new_aggro < 100):
-		ghost_aggro += new_aggro
+		ghost_aggro = new_aggro
 	
 func interaction() -> bool:
-	if(ghost_aggro < randi_range(1,100)):
+	if(ghost_aggro >= randi_range(1,100)):
 		return true
 	else:
 		return false
