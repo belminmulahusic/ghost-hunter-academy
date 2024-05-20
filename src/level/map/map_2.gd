@@ -3,34 +3,44 @@ class_name Level
 
 @onready var spawn: Marker2D = $Player_spawn
 
+#Rooms
+var living_room : Room
+var kitchen : Room
+var hallway : Room
+var garage : Room
+var master_bedroom : Room
+var bathroom : Room
+var kids_room : Room
+var storage_room : Room
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Global.player.position = spawn.position
 	Global.player.show()
 	
 	
-	var living_room : Room = Room.new(20.5, $Rooms/Livingroom/spawnpoint.position)
+	living_room = Room.new(20.5, $Rooms/Livingroom/spawnpoint.position, $Rooms/Livingroom)
 	add_room_ghost_spawns(living_room)
 	
-	var kitchen : Room = Room.new(18.2, $Rooms/Kitchen/spawnpoint.position)
+	kitchen = Room.new(18.2, $Rooms/Kitchen/spawnpoint.position, $Rooms/Kitchen)
 	add_room_ghost_spawns(kitchen)
 	
-	var hallway : Room = Room.new(17.9, $Rooms/Hallway/spawnpoint.position)
+	hallway = Room.new(17.9, $Rooms/Hallway/spawnpoint.position, $Rooms/Hallway)
 	add_room_ghost_spawns(hallway)
 	
-	var garage : Room = Room.new(15, $Rooms/Garage/spawnpoint.position)
+	garage = Room.new(15, $Rooms/Garage/spawnpoint.position, $Rooms/Garage)
 	add_room_ghost_spawns(garage)
 		
-	var master_bedroom : Room = Room.new(21.8, $Rooms/Masterbedroom/spawnpoint.position)
+	master_bedroom = Room.new(21.8, $Rooms/Masterbedroom/spawnpoint.position, $Rooms/Masterbedroom)
 	add_room_ghost_spawns(master_bedroom)
 	
-	var bathroom : Room = Room.new(19, $Rooms/Bathroom/spawnpoint.position)
+	bathroom = Room.new(19, $Rooms/Bathroom/spawnpoint.position, $Rooms/Bathroom)
 	add_room_ghost_spawns(bathroom)
 	
-	var kids_room : Room = Room.new(22, $Rooms/Kids_room/spawnpoint.position)
+	kids_room = Room.new(22, $Rooms/Kids_room/spawnpoint.position, $Rooms/Kids_room)
 	add_room_ghost_spawns(hallway)
 	
-	var storage_room : Room = Room.new(20.1, $Rooms/Storage_room/spawnpoint.position)
+	storage_room = Room.new(20.1, $Rooms/Storage_room/spawnpoint.position, $Rooms/Storage_room)
 	add_room_ghost_spawns(storage_room)
 	
 	Global.ghost.change_room(Global.ghost_spawnpoints)
@@ -40,3 +50,90 @@ func _ready() -> void:
 func add_room_ghost_spawns(room : Room) -> void:
 	var spawnpoint := room.ghost_spawnpoint
 	Global.ghost_spawnpoints.append(spawnpoint)
+
+func update_temperature_on_entry(room : Room, ghost : GhostMain) -> void:
+	room.current_temperature = randf_range(ghost.ghost_object.temperature.x, ghost.ghost_object.temperature.y)
+	
+
+func update_temperature_on_exit(room : Room, ghost : GhostMain) -> void:
+	room.current_temperature = room.base_temperature
+
+
+func _on_livingroom_body_entered(body: Node2D) -> void:
+	if body is GhostMain:
+		update_temperature_on_entry(living_room, body)
+	
+
+func _on_livingroom_body_exited(body: Node2D) -> void:
+	if body is GhostMain:
+		update_temperature_on_exit(living_room, body)
+
+
+func _on_kitchen_body_entered(body: Node2D) -> void:
+	if body is GhostMain:
+		update_temperature_on_entry(kitchen, body)
+
+
+func _on_kitchen_body_exited(body: Node2D) -> void:
+	if body is GhostMain:
+		update_temperature_on_exit(kitchen, body)
+
+
+func _on_hallway_body_entered(body: Node2D) -> void:
+	if body is GhostMain:
+		update_temperature_on_entry(hallway, body)
+
+
+func _on_hallway_body_exited(body: Node2D) -> void:
+	if body is GhostMain:
+		update_temperature_on_exit(hallway, body)
+
+
+func _on_garage_body_entered(body: Node2D) -> void:
+	if body is GhostMain:
+		update_temperature_on_entry(garage, body)
+
+
+func _on_garage_body_exited(body: Node2D) -> void:
+	if body is GhostMain:
+		update_temperature_on_exit(garage, body)
+
+
+func _on_masterbedroom_body_entered(body: Node2D) -> void:
+	if body is GhostMain:
+		update_temperature_on_entry(master_bedroom, body)
+
+
+func _on_masterbedroom_body_exited(body: Node2D) -> void:
+	if body is GhostMain:
+		update_temperature_on_exit(master_bedroom, body)
+
+
+func _on_bathroom_body_entered(body: Node2D) -> void:
+	if body is GhostMain:
+		update_temperature_on_entry(bathroom, body)
+
+
+func _on_bathroom_body_exited(body: Node2D) -> void:
+	if body is GhostMain:
+		update_temperature_on_exit(bathroom, body)
+
+
+func _on_kids_room_body_entered(body: Node2D) -> void:
+	if body is GhostMain:
+		update_temperature_on_entry(kids_room, body)
+
+
+func _on_kids_room_body_exited(body: Node2D) -> void:
+	if body is GhostMain:
+		update_temperature_on_exit(kids_room, body)
+
+
+func _on_storage_room_body_entered(body: Node2D) -> void:
+	if body is GhostMain:
+		update_temperature_on_entry(storage_room, body)
+
+
+func _on_storage_room_body_exited(body: Node2D) -> void:
+	if body is GhostMain:
+		update_temperature_on_exit(storage_room, body)
