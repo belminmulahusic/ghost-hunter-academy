@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cr3iumlegfdr1"
-path="res://.godot/imported/backup-1714418864-Room_Builder_Arched_Entryways_32x32.png-4ea5e1cafdb7d9f298d55e6113417842.ctex"
+uid="uid://cj33l8xs0uj2u"
+path="res://.godot/imported/Walls and Arches fix.png-8b01c71b0621780aa799a40d444bbb01.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://level/map/Assets/Wände und Boden/backup-1714418864-Room_Builder_Arched_Entryways_32x32.png"
-dest_files=["res://.godot/imported/backup-1714418864-Room_Builder_Arched_Entryways_32x32.png-4ea5e1cafdb7d9f298d55e6113417842.ctex"]
+source_file="res://level/map/Assets/Wände und Boden/Walls and Arches fix.png"
+dest_files=["res://.godot/imported/Walls and Arches fix.png-8b01c71b0621780aa799a40d444bbb01.ctex"]
 
 [params]
 
