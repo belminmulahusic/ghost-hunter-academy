@@ -28,14 +28,15 @@ grow_vertical = 0
 scale = Vector2(0.5, 0.5)
 
 [node name="UseButton" type="TextureButton" parent="."]
-visible = false
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 50.0
-offset_top = -150.0
-offset_right = 831.0
+offset_left = 70.0
+offset_top = -200.0
+offset_right = 851.0
+offset_bottom = -50.0
 grow_vertical = 0
+scale = Vector2(1.5, 1.5)
 
 [node name="Hotbar" type="Control" parent="."]
 layout_mode = 3
@@ -72,6 +73,9 @@ grow_vertical = 2
 color = Color(0, 0, 0, 0.615686)
 
 [node name="IngameMenu" parent="." instance=ExtResource("3_p7f4c")]
+offset_left = -130.0
+offset_right = -104.0
+scale = Vector2(5, 5)
 
 [connection signal="pressed" from="UseButton" to="." method="_on_use_button_pressed"]
 [connection signal="game_paused" from="IngameMenu" to="." method="_on_ingame_menu_game_paused"]

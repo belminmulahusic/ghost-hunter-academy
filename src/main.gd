@@ -33,14 +33,15 @@ func item_loadout() -> void:
 	ItemManager.clear_inventory()
 	
 	## EMF
-	#var emf: Item = Item.new("EMF", preload("res://items/assets/EMF_32px.png"), null, ItemManager.ItemType.UIONLY)
-	#emf.set_ui_scene(preload("res://items/emf_reader/emf_reader_ui.tscn"))
-	#ItemManager.add_item_to_slot(emf, 0)
+	var emf: Item = Item.new("EMF", preload("res://items/assets/EMF_32px.png"), null, ItemManager.ItemType.UIONLY)
+	emf.set_ui_scene(preload("res://items/emf_reader/emf_reader_ui.tscn"))
+	ItemManager.add_item_to_slot(emf, 0)
 	
-	# Thermometer
-	var thermometer: Item = Item.new("Thermometer", preload("res://items/thermometer/assets/thermometer_32.png"), null, ItemManager.ItemType.UIONLY)
-	thermometer.set_ui_scene(preload("res://items/thermometer/thermometer.tscn"))
-	ItemManager.add_item_to_slot(thermometer, 0)
+	# Flashlight
+	# Die Textur ist oversized, falls jemand nen Fix findet bitte hier auch xd
+	var flashlight_texture : Texture = preload("res://items/flashlight/flashlight_32.png")
+	var flashlight : Item = Item.new("Flashlight", flashlight_texture, LightEffect.new(), ItemManager.ItemType.USEABLE)
+	ItemManager.add_item_to_slot(flashlight, 1)
 	
 	# Book
 	var book: Item = Item.new("Buch", preload("res://items/assets/icon_book.tres"), BookEffect.new(), ItemManager.ItemType.PLACEABLE)
@@ -48,11 +49,6 @@ func item_loadout() -> void:
 	ItemManager.add_item_to_slot(book, 2)
 	
 	# Thermometer
-	var thermo: Item = Item.new("Thermometer", preload("res://ui/menu/assets/quit.png"), null, ItemManager.ItemType.UIONLY)
-	ItemManager.add_item_to_slot(thermo, 3)
-	
-	# Flashlight
-	# Die Textur ist oversized, falls jemand nen Fix findet bitte hier auch xd
-	var flashlight_texture : Texture = preload("res://items/flashlight/flashlight_32.png")
-	var flashlight : Item = Item.new("Flashlight", flashlight_texture, LightEffect.new(), ItemManager.ItemType.USEABLE)
-	ItemManager.add_item_to_slot(flashlight, 1)
+	var thermometer: Item = Item.new("Thermometer", preload("res://items/thermometer/assets/thermometer_32.png"), null, ItemManager.ItemType.UIONLY)
+	thermometer.set_ui_scene(preload("res://items/thermometer/thermometer.tscn"))
+	ItemManager.add_item_to_slot(thermometer, 3)

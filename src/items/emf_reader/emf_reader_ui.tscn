@@ -5,15 +5,18 @@
 
 [node name="EmfreaderUi" type="Control"]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+anchors_preset = 0
 script = ExtResource("1_t5qop")
 
 [node name="EmfValue" type="Sprite2D" parent="."]
 unique_name_in_owner = true
-position = Vector2(64, 64)
+position = Vector2(144, 96)
+scale = Vector2(1.5, 1.5)
 texture = ExtResource("1_8a8rn")
 vframes = 6
+
+[node name="EmfReaderCooldown" type="Timer" parent="."]
+wait_time = 0.5
+autostart = true
+
+[connection signal="timeout" from="EmfReaderCooldown" to="." method="_on_emf_reader_cooldown_timeout"]
