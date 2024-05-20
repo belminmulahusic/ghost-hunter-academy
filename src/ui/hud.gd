@@ -37,7 +37,7 @@ func _update_hotbar() -> void:
 	
 	# remove all item slots
 	_clear_hotbar()
-	
+	ItemManager.inventory_button_updated.emit()
 	# add item slots
 	for i in range(ItemManager.inventory_size):
 		var slot: ItemSlot = Global.item_slot.instantiate()

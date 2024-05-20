@@ -28,6 +28,7 @@ grow_vertical = 0
 scale = Vector2(0.5, 0.5)
 
 [node name="UseButton" type="TextureButton" parent="."]
+visible = false
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
