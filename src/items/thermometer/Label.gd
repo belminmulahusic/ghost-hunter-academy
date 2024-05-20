@@ -8,4 +8,4 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	self.text = str(Global.current_room.current_temperature) + "C"
+	self.text = str(round(Global.current_room.current_temperature * 10)/10) + "°C"
