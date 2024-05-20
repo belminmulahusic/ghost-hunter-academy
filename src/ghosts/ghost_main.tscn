@@ -342,6 +342,9 @@ libraries = {
 }
 
 [node name="AnimationTree" type="AnimationTree" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_ciddo")
+}
 tree_root = SubResource("AnimationNodeStateMachine_wpvae")
 anim_player = NodePath("../AnimationPlayer")
 parameters/Idle/blend_position = Vector2(-0.00211638, 0.916274)
@@ -352,5 +355,8 @@ parameters/Walk/blend_position = Vector2(-1.01376, -0.0180328)
 
 [node name="Room_change_timer" type="Timer" parent="."]
 
+[node name="Aggro_Timer" type="Timer" parent="."]
+
 [connection signal="timeout" from="State_Timer" to="." method="_on_timer_timeout"]
 [connection signal="timeout" from="Room_change_timer" to="." method="_on_room_change_timer_timeout"]
+[connection signal="timeout" from="Aggro_Timer" to="." method="_on_aggro_timer_timeout"]
