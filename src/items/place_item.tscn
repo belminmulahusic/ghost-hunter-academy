@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" path="res://items/place_item.gd" id="1_davcx"]
 [ext_resource type="Texture2D" uid="uid://by6k6mrs3hun0" path="res://icon.svg" id="2_b6ycs"]
-[ext_resource type="Texture2D" uid="uid://b2y6gk6ihjpja" path="res://ui/hotbar/assets/buttons/use_button.png" id="3_mchju"]
-[ext_resource type="Texture2D" uid="uid://deumnablqs1fx" path="res://ui/hotbar/assets/buttons/use_button_pressed.png" id="4_q7a4t"]
+[ext_resource type="Texture2D" uid="uid://xrj0bp4lnbld" path="res://ui/hotbar/assets/buttons/pickup_button.png" id="3_yxeu2"]
+[ext_resource type="Texture2D" uid="uid://j6ac0ra8j1l8" path="res://ui/hotbar/assets/buttons/pickup_button_pressed.png" id="4_h2ssj"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2uco7"]
 radius = 15.0333
@@ -35,8 +35,8 @@ offset_bottom = -22.0
 grow_vertical = 0
 size_flags_horizontal = 0
 size_flags_vertical = 8
-texture_normal = ExtResource("3_mchju")
-texture_pressed = ExtResource("4_q7a4t")
+texture_normal = ExtResource("3_yxeu2")
+texture_pressed = ExtResource("4_h2ssj")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
