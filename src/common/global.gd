@@ -11,3 +11,4 @@ var current_level: Node2D
 
 var ghost: GhostMain
 var ghost_spawnpoints : Array
+var is_flashlight_on : bool
