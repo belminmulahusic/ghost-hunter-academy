@@ -1,4 +1,4 @@
-[gd_scene load_steps=36 format=3 uid="uid://bkoie10trcogq"]
+[gd_scene load_steps=37 format=3 uid="uid://bkoie10trcogq"]
 
 [ext_resource type="Script" path="res://ghosts/ghost_main.gd" id="1_ciw55"]
 [ext_resource type="Texture2D" uid="uid://c0bbrli0wvo7n" path="res://ghosts/Assets/ghost_sprite.png" id="2_t01o7"]
@@ -320,6 +320,9 @@ states/Walk/position = Vector2(518, 100)
 transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_jjx55"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_ysfoj"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_w7rbj")]
 graph_offset = Vector2(-300, 0)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_07ojn"]
+radius = 0.0
+
 [node name="Ghost" type="CharacterBody2D"]
 position = Vector2(1, 0)
 collision_layer = 2
@@ -342,9 +345,6 @@ libraries = {
 }
 
 [node name="AnimationTree" type="AnimationTree" parent="."]
-libraries = {
-"": SubResource("AnimationLibrary_ciddo")
-}
 tree_root = SubResource("AnimationNodeStateMachine_wpvae")
 anim_player = NodePath("../AnimationPlayer")
 parameters/Idle/blend_position = Vector2(-0.00211638, 0.916274)
@@ -356,6 +356,12 @@ parameters/Walk/blend_position = Vector2(-1.01376, -0.0180328)
 [node name="Room_change_timer" type="Timer" parent="."]
 
 [node name="Aggro_Timer" type="Timer" parent="."]
+
+[node name="Area2D" type="Area2D" parent="." groups=["GhostRoomShape"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-1, 26)
+shape = SubResource("CircleShape2D_07ojn")
 
 [connection signal="timeout" from="State_Timer" to="." method="_on_timer_timeout"]
 [connection signal="timeout" from="Room_change_timer" to="." method="_on_room_change_timer_timeout"]
