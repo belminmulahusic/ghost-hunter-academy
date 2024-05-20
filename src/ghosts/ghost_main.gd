@@ -13,6 +13,7 @@ enum GhostStates {IDLE, ROAMING, HUNTING}
 @onready var state_machine: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/playback")
 @onready var timer := $State_Timer
 @onready var room_change_timer := $Room_change_timer
+@onready var aggro_timer := $Aggro_Timer
 
 
 
@@ -24,6 +25,8 @@ var ghost_object : Ghost
 var ghost_spawned := false
 var ghost_current_room : Vector2
 var old_position : Vector2
+var ghost_aggro := 1
+var new_aggro : float
 
 
 
@@ -33,8 +36,9 @@ func _ready() -> void:
 	var instance:  GhostCreator = script.new()
 	ghost_object = instance.get_random_ghost()
 	room_change_timer.start(randi_range(90, 180))
+	aggro_timer.start(1)
 
-	
+
 func _physics_process(delta: float) -> void:
 	if (current_state == GhostStates.ROAMING):
 		velocity = direction * walking_speed
@@ -97,3 +101,17 @@ func _on_timer_timeout() -> void:
 	change_direction()
 	update_state()
 	pick_random_state()
+	
+func _on_aggro_timer_timeout() -> void:
+	new_aggro = ghost_aggro + ghost_object.base_aggro * ghost_object.aggro_multiplier
+	if(new_aggro < 100):
+		ghost_aggro = new_aggro
+	
+func interaction() -> bool:
+	if(ghost_aggro >= randi_range(1,100)):
+		return true
+	else:
+		return false
+		
+	
+
