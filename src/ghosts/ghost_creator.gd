@@ -4,17 +4,17 @@ var ghosts : Array
 
 # Creates all the ghosts
 func _init() -> void:
-	var demon := Ghost.new("Demon", 2, 1.3)
+	var demon := Ghost.new("Demon", 2, 1.3, Vector2(-8,-1))
 	demon.is_emf5 = true
 	demon.is_freezing = true
 	demon.is_writing = true
 	
-	var bloody_mary := Ghost.new("Bloody Mary", 0.8, 1)
+	var bloody_mary := Ghost.new("Bloody Mary", 0.8, 1, Vector2(2, 8))
 	bloody_mary.is_emf5 = false
 	bloody_mary.is_freezing = false
 	bloody_mary.is_writing = false
 	
-	var poltergeist := Ghost.new("Poltergeist", 3, 1)
+	var poltergeist := Ghost.new("Poltergeist", 3, 1, Vector2(0.5, 11))
 	poltergeist.is_emf5 = false
 	poltergeist.is_freezing = false
 	poltergeist.is_writing = false
