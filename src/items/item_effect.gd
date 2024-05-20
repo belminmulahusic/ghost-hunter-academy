@@ -1,8 +1,9 @@
 extends Node
 class_name ItemEffect
 
-var item_room: Room
+
 var placed_item: PlaceItem
+var item: Item
 
 func execute() -> bool:
 	return false

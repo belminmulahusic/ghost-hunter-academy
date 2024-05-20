@@ -6,6 +6,7 @@ var ui_scene: Control # ui element, displayed when selecting the item; can be nu
 var effect: ItemEffect # effect executed when using item button; can be null
 var type: ItemManager.ItemType # UIONLY, Place or Use Item
 var place_item_texture: Texture # displayed when placed; can be null
+var item_room: Room
 
 var place_item_scene := preload("res://items/place_item.tscn")
 
@@ -14,6 +15,8 @@ func _init(n: String, t: Texture, e: ItemEffect, it: ItemManager.ItemType) -> vo
 	texture = t
 	effect = e
 	type = it
+	if effect:
+		effect.item = self
 
 
 func set_place_texture(t: Texture) -> void:
@@ -22,6 +25,7 @@ func set_place_texture(t: Texture) -> void:
 func set_ui_scene(ui: PackedScene) -> void:
 	if ui:
 		ui_scene = ui.instantiate()
+		ui_scene.item = self
 
 # called when the item is selected in hotbar	
 func setup() -> void:
@@ -42,8 +46,8 @@ func placeable_place(position: Vector2) -> void:
 	place_item.position = position
 	Global.item_container.add_child(place_item)
 	place_item.set_item(self)
+	item_room = Global.player_room
 	if effect:
-		effect.item_room = Global.player_room
 		effect.placed_item = place_item
 
 
