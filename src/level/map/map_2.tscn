@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=3 uid="uid://b0ly6gnbk12v8"]
+[gd_scene load_steps=41 format=3 uid="uid://b0ly6gnbk12v8"]
 
 [ext_resource type="Texture2D" uid="uid://cqpgyxhmearl2" path="res://level/map/Assets/Wände und Boden/Room_Builder_3d_walls_32x32.png" id="1_bsajo"]
 [ext_resource type="Script" path="res://level/map/map_2.gd" id="1_uruy2"]
@@ -39450,16 +39450,19 @@ texture = ExtResource("5_3hk84")
 28:48/0 = 0
 28:48/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 28:48/0/physics_layer_0/angular_velocity = 0.0
-28:48/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+28:48/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 4.06893, -2.06954, 3.99877, -2.06954, 5.96308, 8, 5.89293, 8, 8, -8, 8)
 29:48/0 = 0
 29:48/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 29:48/0/physics_layer_0/angular_velocity = 0.0
+29:48/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 5.90588, 8, 5.89293, 8, 8, -8, 8)
 30:48/0 = 0
 30:48/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 30:48/0/physics_layer_0/angular_velocity = 0.0
+30:48/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 5.90588, 8, 5.89293, 8, 8, -8, 8)
 31:48/0 = 0
 31:48/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 31:48/0/physics_layer_0/angular_velocity = 0.0
+31:48/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 4.06893, 2.06954, 3.99877, 2.06954, 5.96308, -8, 5.89293, -8, 8, 8, 8)
 0:49/0 = 0
 0:49/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 0:49/0/physics_layer_0/angular_velocity = 0.0
@@ -77510,11 +77513,29 @@ size = Vector2(180, 80)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_llvts"]
 size = Vector2(180, 80)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_1xukg"]
-size = Vector2(5, 49.375)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e1gsr"]
+size = Vector2(11, 64.5)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_8ctbp"]
-size = Vector2(7.75, 67)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s4b6n"]
+size = Vector2(64, 9)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ld52h"]
+size = Vector2(12, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vth83"]
+size = Vector2(40, 7.1875)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0klf8"]
+size = Vector2(12, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bqs1h"]
+size = Vector2(12, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q7ycy"]
+size = Vector2(12, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hq72g"]
+size = Vector2(12, 48)
 
 [node name="Map2" type="Node2D"]
 script = ExtResource("1_uruy2")
@@ -77554,7 +77575,6 @@ layer_9/z_index = 10
 layer_9/tile_data = PackedInt32Array(-393212, 14, 4, -327676, 14, 5, -262140, 14, 6, -393211, 65550, 4, -327675, 65550, 5, -262139, 65550, 6, -393210, 131086, 4, -327674, 131086, 5, -262138, 131086, 6, -393209, 196622, 4, -327673, 196622, 5, -262137, 196622, 6, 1900543, 393230, 268435468, 1966079, 393230, 268435469, 2031615, 393230, 268435470, 2097151, 393230, 268435471, 1900522, 393230, 12, 1966058, 393230, 13, 2031594, 393230, 14, 2097130, 393230, 15, -327684, 393230, 12, -262148, 393230, 13, -196612, 393230, 14, -131076, 393230, 15, 1376288, 393230, 268435468, 1441824, 393230, 268435469, 1507360, 393230, 268435470, 1572896, 393230, 268435471, 1376261, 458752, 38, 1376262, 524288, 38, 1376263, 524288, 38, 1376260, 393216, 38)
 
 [node name="Rooms" type="Node2D" parent="."]
-visible = false
 script = ExtResource("15_gsj5h")
 
 [node name="Livingroom" type="Area2D" parent="Rooms"]
@@ -77572,7 +77592,7 @@ collision_mask = 7
 
 [node name="Kitchen_borders" type="CollisionPolygon2D" parent="Rooms/Kitchen"]
 position = Vector2(-352, 192)
-polygon = PackedVector2Array(12, 0, 224, 0, 224, 64, 288, 64, 288, 0, 352, 0, 352, -128, 12, -128)
+polygon = PackedVector2Array(12, 0, 224, 0, 224, 55, 288, 55, 288, 0, 352, 0, 352, -128, 12, -128)
 
 [node name="spawnpoint" type="Node2D" parent="Rooms/Kitchen"]
 position = Vector2(-207, 339)
@@ -77582,7 +77602,7 @@ collision_mask = 7
 
 [node name="Hallway_borders" type="CollisionPolygon2D" parent="Rooms/Hallway"]
 position = Vector2(0, 282)
-polygon = PackedVector2Array(0, 0, 0, 54, 180, 54, 180, 6.00001, 192, 6, 192, -16, 180, -16, 180, -106, 192, -106, 192, -148, 180, -148, 180, -266, 324, -266, 324, -298, 336, -298, 336, -324, 324, -324, 324, -426, 336, -426, 336, -452, 324, -452, 324, -506, 192, -506, 192, -314, 12, -314, 12, -196, 0, -196, 0, -154, 12, -154, 12, 0)
+polygon = PackedVector2Array(180, 54, 180, -266, 324, -266, 324, -506, 192, -506, 192, -314, 12, -314, 12, 54)
 
 [node name="spawnpoint" type="Node2D" parent="Rooms/Hallway"]
 position = Vector2(258, -148)
@@ -77632,7 +77652,7 @@ collision_mask = 7
 
 [node name="Storage_room_borders" type="CollisionPolygon2D" parent="Rooms/Storage_room"]
 position = Vector2(-52, -96)
-polygon = PackedVector2Array(0, 0, 128, 0, 128, 64, 168, 64, 168, 0, 232, 0, 232, -180, 0, -180)
+polygon = PackedVector2Array(0, 0, 128, 0, 128, 57, 168, 57, 168, 0, 232, 0, 232, -180, 0, -180)
 
 [node name="spawnpoint" type="Node2D" parent="Rooms/Storage_room"]
 position = Vector2(63, -155)
@@ -77641,44 +77661,43 @@ position = Vector2(63, -155)
 collision_layer = 2
 collision_mask = 2
 
-[node name="storage_room" type="CollisionShape2D" parent="Rooms/Ghost_barriers"]
-position = Vector2(96, -34)
-rotation = 1.5708
-shape = SubResource("RectangleShape2D_1xukg")
-
-[node name="kids_room" type="CollisionShape2D" parent="Rooms/Ghost_barriers"]
-position = Vector2(333, -158)
-shape = SubResource("RectangleShape2D_1xukg")
-
-[node name="bathroom" type="CollisionShape2D" parent="Rooms/Ghost_barriers"]
-position = Vector2(333, -30)
-shape = SubResource("RectangleShape2D_1xukg")
-
-[node name="masterbedroom" type="CollisionShape2D" parent="Rooms/Ghost_barriers"]
-position = Vector2(189, 154)
-shape = SubResource("RectangleShape2D_1xukg")
-
-[node name="garage" type="CollisionShape2D" parent="Rooms/Ghost_barriers"]
-position = Vector2(189, 277)
-shape = SubResource("RectangleShape2D_1xukg")
-
-[node name="kitchen-livingroom" type="CollisionShape2D" parent="Rooms/Ghost_barriers"]
-position = Vector2(-96.5, 252.125)
-rotation = 1.5708
-shape = SubResource("RectangleShape2D_8ctbp")
+[node name="livingroom" type="CollisionShape2D" parent="Rooms/Ghost_barriers"]
+position = Vector2(6, 304)
+shape = SubResource("RectangleShape2D_e1gsr")
 
 [node name="kitchen" type="CollisionShape2D" parent="Rooms/Ghost_barriers"]
-position = Vector2(4, 105)
-shape = SubResource("RectangleShape2D_8ctbp")
+position = Vector2(-96, 251.5)
+shape = SubResource("RectangleShape2D_s4b6n")
 
-[node name="livingroom" type="CollisionShape2D" parent="Rooms/Ghost_barriers"]
-position = Vector2(4, 309)
-shape = SubResource("RectangleShape2D_8ctbp")
+[node name="hallway" type="CollisionShape2D" parent="Rooms/Ghost_barriers"]
+position = Vector2(6, 104)
+shape = SubResource("RectangleShape2D_ld52h")
+
+[node name="storageroom" type="CollisionShape2D" parent="Rooms/Ghost_barriers"]
+position = Vector2(96, -35.4063)
+shape = SubResource("RectangleShape2D_vth83")
+
+[node name="kidsroom" type="CollisionShape2D" parent="Rooms/Ghost_barriers"]
+position = Vector2(330, -168)
+shape = SubResource("RectangleShape2D_0klf8")
+
+[node name="bathroom" type="CollisionShape2D" parent="Rooms/Ghost_barriers"]
+position = Vector2(330, -32)
+shape = SubResource("RectangleShape2D_bqs1h")
+
+[node name="bedroom" type="CollisionShape2D" parent="Rooms/Ghost_barriers"]
+position = Vector2(186, 152)
+shape = SubResource("RectangleShape2D_q7ycy")
+
+[node name="garage" type="CollisionShape2D" parent="Rooms/Ghost_barriers"]
+position = Vector2(186, 296)
+shape = SubResource("RectangleShape2D_hq72g")
 
 [node name="Player_spawn" type="Marker2D" parent="."]
 position = Vector2(98, 179)
 
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
+visible = false
 color = Color(0.00784314, 0.0117647, 0.0705882, 1)
 
 [connection signal="body_entered" from="Rooms/Livingroom" to="." method="_on_livingroom_body_entered"]
