@@ -5,13 +5,16 @@ var inventory: Array[Item]
 var inventory_size := 4
 var active_slot_index := 0
 
-enum ItemType {USEABLE, PLACEABLE, NOTHING }
+enum ItemType {USEABLE, PLACEABLE, UIONLY}
 
-signal inventory_updated
+signal inventory_updated # emit when inventory is changed
 
 func _ready() -> void:
 	var _size := inventory.resize(inventory_size)
 	inventory_updated.emit()
+
+func is_slot_free() -> bool:
+	return inventory[active_slot_index] == null
 
 func add_item(item: Item) -> void:
 	add_item_to_slot(item, active_slot_index)

@@ -2,7 +2,7 @@ extends CanvasLayer
 
 
 func _ready() -> void:
-	Global.hud = $ActiveItemHud
+	Global.item_hud = $ActiveItemHud
 
 
 

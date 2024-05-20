@@ -34,10 +34,9 @@ color = Color(0, 0, 0, 0.615686)
 [node name="IngameMenu" parent="." instance=ExtResource("3_p7f4c")]
 
 [node name="hotbar" parent="." instance=ExtResource("2_wjrss")]
-anchors_preset = 7
-anchor_left = 0.5
-anchor_right = 0.5
+offset_right = -1153.0
 scale = Vector2(10, 10)
+size_flags_horizontal = 3
 
 [node name="ActiveItemHud" type="Control" parent="."]
 layout_mode = 3

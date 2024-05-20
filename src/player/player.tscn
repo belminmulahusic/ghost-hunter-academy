@@ -4589,7 +4589,7 @@ _data = {
 "throw_right": SubResource("Animation_362w7")
 }
 
-[node name="Player" type="CharacterBody2D"]
+[node name="Player" type="CharacterBody2D" groups=["Player"]]
 collision_layer = 4
 script = ExtResource("1_1g58h")
 
