@@ -29,7 +29,7 @@ func load_level(level_name: String) -> void:
 				
 func item_loadout() -> void:
 	# EMF
-	var emf: Item = Item.new("EMF", preload("res://ui/menu/assets/restart.png"), EmfEffect.new(), ItemManager.ItemType.UIONLY)
+	var emf: Item = Item.new("EMF", preload("res://ui/menu/assets/restart.png"), null, ItemManager.ItemType.UIONLY)
 	emf.set_ui_scene(preload("res://items/emf_reader/emf_reader_ui.tscn"))
 	ItemManager.add_item_to_slot(emf, 0)
 	
