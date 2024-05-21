@@ -7,7 +7,7 @@ var item: Item
 func _on_emf_reader_cooldown_timeout() -> void:
 	if Global.ghost_room == Global.player_room:
 		if Global.ghost.ghost_object.is_emf5:
-			sprite.frame = 5
+			sprite.frame = randi_range(3,5)
 		else:
 			sprite.frame = randi_range(1,4)
 	else:
