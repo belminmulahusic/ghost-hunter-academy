@@ -25,7 +25,6 @@ func set_place_texture(t: Texture) -> void:
 func set_ui_scene(ui: PackedScene) -> void:
 	if ui:
 		ui_scene = ui.instantiate()
-		ui_scene.item = self
 
 # called when the item is selected in hotbar	
 func setup() -> void:
