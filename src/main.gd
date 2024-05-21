@@ -10,6 +10,7 @@ func _ready() -> void:
 	Global.ghost = $Ghost
 	Global.hud = $Hud
 	Global.item_container = $Items
+	Global.is_flashlight_on = false
 	item_loadout()
 	ItemManager.inventory_updated.emit()
 	load_level("map_2")
