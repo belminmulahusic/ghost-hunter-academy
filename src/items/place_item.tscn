@@ -28,16 +28,21 @@ texture = ExtResource("2_b6ycs")
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 50.0
-offset_top = -150.0
-offset_right = 186.0
-offset_bottom = -22.0
+offset_left = 60.0
+offset_top = -170.0
+offset_right = 196.0
+offset_bottom = -42.0
 grow_vertical = 0
+scale = Vector2(1.3, 1.3)
 size_flags_horizontal = 0
 size_flags_vertical = 8
 texture_normal = ExtResource("3_yxeu2")
 texture_pressed = ExtResource("4_h2ssj")
 
+[node name="InteractionCooldown" type="Timer" parent="."]
+autostart = true
+
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
 [connection signal="pressed" from="GUI/pickup_button" to="." method="_on_pickup_button_pressed"]
+[connection signal="timeout" from="InteractionCooldown" to="." method="_on_interaction_cooldown_timeout"]

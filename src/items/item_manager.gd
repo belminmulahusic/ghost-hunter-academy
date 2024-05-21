@@ -40,3 +40,9 @@ func remove_item() -> void:
 	inventory_updated.emit()
 	return
 
+func clear_inventory() -> void:
+	for i in inventory_size:
+		active_slot_index = i
+		remove_item()
+	active_slot_index = 0
+

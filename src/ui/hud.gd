@@ -12,6 +12,7 @@ var last_slot := 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	ItemManager.clear_inventory()
 	Global.item_hud = $ActiveItemHud
 	var _x := ItemManager.inventory_updated.connect(_update_hotbar)
 	_update_hotbar()

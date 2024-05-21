@@ -108,11 +108,10 @@ func _on_aggro_timer_timeout() -> void:
 	if(new_aggro < 100):
 		ghost_aggro = new_aggro
 	
-func interaction() -> bool:
-	if(ghost_aggro >= randi_range(1,100)):
-		return true
-	else:
-		return false
-		
-	
+func interaction(is_book: bool) -> bool:
+	if(ghost_aggro >= randi_range(1,100) && 2 > randi_range(0,9)):
+		if is_book && ghost_object.is_writing:
+			return true
+	return false
+
 

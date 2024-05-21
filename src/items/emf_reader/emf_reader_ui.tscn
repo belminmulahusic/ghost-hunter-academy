@@ -1,24 +1,22 @@
-[gd_scene format=3 uid="uid://c4lmo2xp27ks2"]
+[gd_scene load_steps=3 format=3 uid="uid://c4lmo2xp27ks2"]
+
+[ext_resource type="Texture2D" uid="uid://bw22x406do2vg" path="res://items/assets/emf.png" id="1_8a8rn"]
+[ext_resource type="Script" path="res://items/emf_reader/emf_reader_ui.gd" id="1_t5qop"]
 
 [node name="EmfreaderUi" type="Control"]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+anchors_preset = 0
+script = ExtResource("1_t5qop")
 
-[node name="Placeholder" type="Panel" parent="."]
-layout_mode = 0
-offset_left = 17.0
-offset_top = 38.0
-offset_right = 160.0
-offset_bottom = 95.0
+[node name="EmfValue" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(144, 96)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("1_8a8rn")
+vframes = 6
 
-[node name="Placeholder" type="Label" parent="Placeholder"]
-layout_mode = 0
-offset_left = 19.0
-offset_top = 11.0
-offset_right = 111.0
-offset_bottom = 34.0
-text = "Placeholder"
+[node name="EmfReaderCooldown" type="Timer" parent="."]
+wait_time = 0.5
+autostart = true
+
+[connection signal="timeout" from="EmfReaderCooldown" to="." method="_on_emf_reader_cooldown_timeout"]

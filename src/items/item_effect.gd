@@ -2,6 +2,9 @@ extends Node
 class_name ItemEffect
 
 
-func execute() -> void:
-	pass
+var placed_item: PlaceItem
+var item: Item
+
+func execute() -> bool:
+	return false
 
