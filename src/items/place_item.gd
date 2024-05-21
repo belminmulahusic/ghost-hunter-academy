@@ -12,7 +12,6 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if is_player_in_range and ItemManager.is_slot_free() and Input.is_action_just_pressed("add_item"):
-		var test := Global.item_container.get_children()
 		pickup()
 
 # add item to hotbar and remove it from the map
@@ -52,9 +51,7 @@ func _on_pickup_button_pressed() -> void:
 
 
 func _on_interaction_cooldown_timeout() -> void:
-	if item.effect:
-		if item.effect.execute():
-			
-			self.visible = false
-			Global.item_container.remove_child(self)
-			self.queue_free()
+	if item.effect && item.effect.execute():
+		self.visible = false
+		Global.item_container.remove_child(self)
+		self.queue_free()
