@@ -51,7 +51,7 @@ func _on_pickup_button_pressed() -> void:
 		pickup()
 
 
-func _on_book_interaction_cooldown_timeout() -> void:
+func _on_interaction_cooldown_timeout() -> void:
 	if item.effect:
 		if item.effect.execute():
 			

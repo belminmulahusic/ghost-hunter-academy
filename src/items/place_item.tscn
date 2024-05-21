@@ -39,10 +39,10 @@ size_flags_vertical = 8
 texture_normal = ExtResource("3_yxeu2")
 texture_pressed = ExtResource("4_h2ssj")
 
-[node name="BookInteractionCooldown" type="Timer" parent="."]
+[node name="InteractionCooldown" type="Timer" parent="."]
 autostart = true
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
 [connection signal="pressed" from="GUI/pickup_button" to="." method="_on_pickup_button_pressed"]
-[connection signal="timeout" from="BookInteractionCooldown" to="." method="_on_book_interaction_cooldown_timeout"]
+[connection signal="timeout" from="InteractionCooldown" to="." method="_on_interaction_cooldown_timeout"]
