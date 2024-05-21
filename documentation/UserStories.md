@@ -15,9 +15,9 @@
 
 ### Items
 - UST01 Thermometer: Als Spieler möchte ich ein Thermometer haben, um die Temperatur in den Räumen zu messen.
-- UST02 Taschenlampe: Als Spieler möchte ich eine Taschenlampe verwenden können, um zu im Dunkeln sehen zu können
+- UST02 Taschenlampe: Als Spieler möchte ich eine Taschenlampe verwenden können, um im Dunkeln sehen zu können
 - UST52 Geister Buch: Als Spieler möchte ich ein Geister Buch platzieren, um eine Nachricht von einem Geist erhalten zu können.
-- UST49 EMF: Als Spieler möchte ich ein EMF Meter nutzen können, um zu Geisteraktivität in Räumen aufspüren zu können
+- UST49 EMF: Als Spieler möchte ich ein EMF Meter nutzen können, um Geisteraktivität in Räumen aufspüren zu können
 
 ### Charakter
 - UST59 Einfacher animierter Charakter: Als Spieler möchte ich einen Spieler-Charakter haben, der Eingabeabhängig bestimmte Animationen abspielt.
