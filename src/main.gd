@@ -30,7 +30,6 @@ func load_level(level_name: String) -> void:
 		map.add_child(Global.current_level)
 				
 func item_loadout() -> void:
-	ItemManager.clear_inventory()
 	
 	## EMF
 	var emf: Item = Item.new("EMF", preload("res://items/assets/EMF_32px.png"), null, ItemManager.ItemType.UIONLY)
