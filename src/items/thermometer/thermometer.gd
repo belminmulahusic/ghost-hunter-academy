@@ -1,6 +1,5 @@
 extends Control
 
-var item: Item
 @onready var label := $TextureRect/Label
 
 func _process(_delta: float) -> void:
