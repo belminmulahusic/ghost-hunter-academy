@@ -13,13 +13,14 @@ extends Control
 @export var action_right := "move_right"
 @export var action_up := "move_up"
 @export var action_down := "move_down"
+@export var action_run := "move_run"
 
 
 var is_pressed := false
 var output := Vector2.ZERO
 var _touch_index : int = -1
 
-@onready var _base := $Ring as Control
+@onready var _base := $RunRing as Control
 @onready var _tip := $Tip as Control
 	
 @onready var _base_default_position : Vector2 = _base.position
@@ -99,10 +100,24 @@ func _update_joystick(touch_position: Vector2) -> void:
 	else:
 		is_pressed = false
 		output = Vector2.ZERO
+		Input.action_release(action_run)
+	
+	#if should run
+	if output.length() >= 0.90:
+		var event: InputEventAction = InputEventAction.new()
+		event.action = action_run
+		event.pressed = true
+		Input.parse_input_event(event)
+	else:
+		var event: InputEventAction = InputEventAction.new()
+		event.action = action_run
+		event.pressed = false
+		Input.parse_input_event(event)
 		
 	if output.x > 0:
 		Input.action_release(action_left)
 		Input.action_press(action_right, output.x)
+		
 	else:
 		Input.action_release(action_right)
 		Input.action_press(action_left, -output.x)

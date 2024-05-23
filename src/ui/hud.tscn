@@ -1,8 +1,17 @@
-[gd_scene load_steps=4 format=3 uid="uid://dulsm6qm72hv2"]
+[gd_scene load_steps=6 format=3 uid="uid://dulsm6qm72hv2"]
 
 [ext_resource type="Script" path="res://ui/hud.gd" id="1_8b1dv"]
 [ext_resource type="PackedScene" uid="uid://cqt1i4en1ib6h" path="res://ui/joystick/virtual_joystick.tscn" id="1_edw65"]
 [ext_resource type="PackedScene" uid="uid://b2xfvp0lwkg35" path="res://ui/menu/ingame_menu.tscn" id="3_p7f4c"]
+
+[sub_resource type="Gradient" id="Gradient_1ok7a"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 0, 1, 1, 1, 0.501961, 1, 1, 1, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qmcm6"]
+gradient = SubResource("Gradient_1ok7a")
+width = 500
+height = 5
 
 [node name="Hud" type="CanvasLayer"]
 script = ExtResource("1_8b1dv")
@@ -77,6 +86,22 @@ color = Color(0, 0, 0, 0.615686)
 offset_left = -130.0
 offset_right = -104.0
 scale = Vector2(5, 5)
+
+[node name="EnduranceStatus" type="TextureProgressBar" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -170.0
+offset_right = 250.0
+offset_bottom = -165.0
+grow_horizontal = 2
+grow_vertical = 0
+value = 100.0
+fill_mode = 6
+texture_progress = SubResource("GradientTexture2D_qmcm6")
 
 [connection signal="pressed" from="UseButton" to="." method="_on_use_button_pressed"]
 [connection signal="game_paused" from="IngameMenu" to="." method="_on_ingame_menu_game_paused"]

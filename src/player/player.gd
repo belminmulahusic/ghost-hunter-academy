@@ -1,25 +1,83 @@
 class_name PlayerCharacter
 extends CharacterBody2D
 
-const SPEED = 60.0
+const SPEED: float = 60.0
+const ACCELERATION: float = 20.0
+const RUNNING_MULTIPLIER: float = 1.5
+const ENDURANCE_MAX: int = 100
+const ENDURANCE_PER_DECAY: int = 2
+const ENDURANCE_DECAY_DELAY: float = 0.25
+const ENDURANCE_REFILL_DELAY: float = 5.0
+var current_speed: float = SPEED
 var direction: Vector2 = Vector2.ZERO
+var moving_allowed: bool = true
+var is_running: bool = false
+var wants_running: bool = false
+var refill_endurance: bool = true
+var endurance_refill_delay: float = ENDURANCE_REFILL_DELAY
+var untill_endurance_refill: float = ENDURANCE_DECAY_DELAY
+var untill_endurance_decay: float = ENDURANCE_DECAY_DELAY
 
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var animation_mode: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/playback")
 @onready var flashlight : PointLight2D = $PointLight2D
 
+func _ready() -> void:
+	Global.endurance_status.min_value = 0
+	Global.endurance_status.max_value = ENDURANCE_MAX
+	Global.endurance_status.step = ENDURANCE_PER_DECAY
+	Global.endurance_status.value = ENDURANCE_MAX
+
+func _process(delta: float) -> void:
+	if wants_running && Global.endurance_status.value != 0 && direction:
+		is_running = true
+		#line below could be used to fix endurance refill if player has no endurance but wants to run
+		#endurance_refill_delay = ENDURANCE_REFILL_DELAY
+	else:
+		is_running = false
+	
+	if is_running:
+		current_speed = SPEED * RUNNING_MULTIPLIER
+		refill_endurance = false
+		if untill_endurance_decay > 0.0:
+			untill_endurance_decay -= delta
+		elif untill_endurance_decay <= 0.0:
+			Global.endurance_status.value -= ENDURANCE_PER_DECAY
+			untill_endurance_decay = ENDURANCE_DECAY_DELAY
+			#has to be removed for fix mentioned some lines above
+			endurance_refill_delay = ENDURANCE_REFILL_DELAY
+	else:
+		current_speed = SPEED
+		if endurance_refill_delay > 0.0 && Global.endurance_status.value != ENDURANCE_MAX:
+			endurance_refill_delay -= delta
+		elif endurance_refill_delay <= 0.0:
+			refill_endurance = true
+	
+	if refill_endurance:
+		if untill_endurance_decay > 0.0:
+			untill_endurance_decay -= delta
+		elif untill_endurance_decay <= 0.0:
+			Global.endurance_status.value += ENDURANCE_PER_DECAY
+			untill_endurance_decay = ENDURANCE_DECAY_DELAY
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("move_run"):
+		wants_running = true
+	elif event.is_action_released("move_run"):
+		wants_running = false
+
 func _physics_process(_delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 	direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	
-	if direction:
-		animation_tree.set("parameters/Run/blend_position", direction.normalized())
-		animation_tree.set("parameters/Idle/blend_position", direction.normalized())
+	if direction && moving_allowed:
+		velocity = velocity.move_toward(direction * current_speed, ACCELERATION)
+		animation_tree.set("parameters/Run/blend_position", direction)
+		animation_tree.set("parameters/Idle/blend_position", direction)
 		animation_mode.travel("Run")
-		velocity = direction * SPEED
 	else:
 		animation_mode.travel("Idle")
-		velocity = velocity.move_toward(Vector2.ZERO, SPEED)
+		velocity = velocity.move_toward(Vector2.ZERO, ACCELERATION)
 		
 	if Global.is_flashlight_on:
 		flashlight.texture_scale = 0.5

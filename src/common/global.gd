@@ -8,6 +8,7 @@ var item_container: Node
 var player: Node2D
 var player_room: Room
 var is_flashlight_on : bool
+var endurance_status: TextureProgressBar
 
 var current_scene: PackedScene
 var current_level: Node2D
