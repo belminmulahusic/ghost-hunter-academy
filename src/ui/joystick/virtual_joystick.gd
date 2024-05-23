@@ -7,7 +7,8 @@ extends Control
 
 @export var pressed_color := Color.GRAY
 @export_range(0, 200, 1) var deadzone_size : float = 10
-@export_range(0, 500, 1) var clampzone_size : float = 75
+@export_range(0, 500, 1) var clampzone_size : float = 95
+@export_range(0, 500, 1) var walk_clamp : float = 75
 
 @export var action_left := "move_left"
 @export var action_right := "move_right"
@@ -92,27 +93,29 @@ func _update_joystick(touch_position: Vector2) -> void:
 	var center : Vector2 = _base.global_position + base_radius
 	var vector : Vector2 = touch_position - center
 	vector = vector.limit_length(clampzone_size)
+	var move_vector: Vector2 = vector.limit_length(walk_clamp)
 	_move_tip(center + vector)
 	
-	if vector.length_squared() > deadzone_size * deadzone_size:
+	if move_vector.length_squared() > deadzone_size * deadzone_size:
 		is_pressed = true
-		output = (vector - (vector.normalized() * deadzone_size)) / (clampzone_size - deadzone_size)
+		output = (move_vector - (move_vector.normalized() * deadzone_size)) / (walk_clamp - deadzone_size)
 	else:
 		is_pressed = false
 		output = Vector2.ZERO
-		Input.action_release(action_run)
 	
 	#if should run
-	if output.length() >= 0.90:
+	if output.length() >= 0.99:
 		var event: InputEventAction = InputEventAction.new()
 		event.action = action_run
 		event.pressed = true
 		Input.parse_input_event(event)
+		Input.action_press(action_run)
 	else:
 		var event: InputEventAction = InputEventAction.new()
 		event.action = action_run
 		event.pressed = false
 		Input.parse_input_event(event)
+		Input.action_release(action_run)
 		
 	if output.x > 0:
 		Input.action_release(action_left)

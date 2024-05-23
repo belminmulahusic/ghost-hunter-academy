@@ -68,9 +68,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _physics_process(_delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
-	direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	direction = Input.get_vector("move_left", "move_right", "move_up", "move_down", 0.1)
 	
-	if direction && moving_allowed:
+	if direction.length() > 0 && moving_allowed:
 		velocity = velocity.move_toward(direction * current_speed, ACCELERATION)
 		animation_tree.set("parameters/Run/blend_position", direction)
 		animation_tree.set("parameters/Idle/blend_position", direction)
