@@ -104,7 +104,7 @@ func _update_joystick(touch_position: Vector2) -> void:
 		output = Vector2.ZERO
 	
 	#if should run
-	if output.length() >= 0.99:
+	if output.length() > 0.99:
 		var event: InputEventAction = InputEventAction.new()
 		event.action = action_run
 		event.pressed = true
@@ -120,7 +120,6 @@ func _update_joystick(touch_position: Vector2) -> void:
 	if output.x > 0:
 		Input.action_release(action_left)
 		Input.action_press(action_right, output.x)
-		
 	else:
 		Input.action_release(action_right)
 		Input.action_press(action_left, -output.x)

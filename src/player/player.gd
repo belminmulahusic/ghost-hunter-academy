@@ -22,6 +22,9 @@ var untill_endurance_decay: float = ENDURANCE_DECAY_DELAY
 @onready var animation_mode: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/playback")
 @onready var flashlight : PointLight2D = $PointLight2D
 
+#Regarding weird error messages on project startup
+# https://github.com/godotengine/godot/issues/85456
+
 func _ready() -> void:
 	Global.endurance_status.min_value = 0
 	Global.endurance_status.max_value = ENDURANCE_MAX
@@ -72,7 +75,8 @@ func _physics_process(_delta: float) -> void:
 	
 	if direction.length() > 0 && moving_allowed:
 		velocity = velocity.move_toward(direction * current_speed, ACCELERATION)
-		animation_tree.set("parameters/Run/blend_position", direction)
+		animation_tree.set("parameters/Run/BlendSpaceRun/blend_position", direction)
+		animation_tree.set("parameters/Run/TimeScale/scale", 0.5 + ((direction.length() * current_speed) / SPEED) * 0.7)
 		animation_tree.set("parameters/Idle/blend_position", direction)
 		animation_mode.travel("Run")
 	else:
