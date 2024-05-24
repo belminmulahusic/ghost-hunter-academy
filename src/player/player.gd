@@ -5,7 +5,7 @@ const SPEED: float = 60.0
 const ACCELERATION: float = 20.0
 const RUNNING_MULTIPLIER: float = 1.5
 const ENDURANCE_MAX: int = 100
-const ENDURANCE_PER_DECAY: int = 2
+const ENDURANCE_PER_DECAY: int = 4
 const ENDURANCE_DECAY_DELAY: float = 0.25
 const ENDURANCE_REFILL_DELAY: float = 5.0
 var current_speed: float = SPEED
@@ -60,7 +60,7 @@ func _process(delta: float) -> void:
 		if untill_endurance_decay > 0.0:
 			untill_endurance_decay -= delta
 		elif untill_endurance_decay <= 0.0:
-			Global.endurance_status.value += ENDURANCE_PER_DECAY
+			Global.endurance_status.value += 1
 			untill_endurance_decay = ENDURANCE_DECAY_DELAY
 
 func _unhandled_input(event: InputEvent) -> void:

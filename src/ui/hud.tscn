@@ -73,20 +73,6 @@ size_flags_horizontal = 10
 theme_override_constants/separation = 3
 alignment = 1
 
-[node name="ColorRect" type="ColorRect" parent="."]
-visible = false
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 0.615686)
-
-[node name="IngameMenu" parent="." instance=ExtResource("3_p7f4c")]
-offset_left = -130.0
-offset_right = -104.0
-scale = Vector2(5, 5)
-
 [node name="EnduranceStatus" type="TextureProgressBar" parent="."]
 anchors_preset = 7
 anchor_left = 0.5
@@ -102,6 +88,20 @@ grow_vertical = 0
 value = 100.0
 fill_mode = 6
 texture_progress = SubResource("GradientTexture2D_qmcm6")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.615686)
+
+[node name="IngameMenu" parent="." instance=ExtResource("3_p7f4c")]
+offset_left = -130.0
+offset_right = -104.0
+scale = Vector2(5, 5)
 
 [connection signal="pressed" from="UseButton" to="." method="_on_use_button_pressed"]
 [connection signal="game_paused" from="IngameMenu" to="." method="_on_ingame_menu_game_paused"]
