@@ -33,7 +33,7 @@ func _ready() -> void:
 	Global.endurance_status.value = ENDURANCE_MAX
 
 func _process(delta: float) -> void:
-	if wants_running && Global.endurance_status.value >= 0 && direction:
+	if wants_running && Global.endurance_status.value > 0 && direction:
 		is_running = true
 		#line below could be used to fix endurance refill if player has no endurance but wants to run
 		#endurance_refill_cooldown = ENDURANCE_REFILL_DELAY
