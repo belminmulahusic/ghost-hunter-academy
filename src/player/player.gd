@@ -7,15 +7,16 @@ const RUNNING_MULTIPLIER: float = 1.5
 const ENDURANCE_MAX: int = 100
 const ENDURANCE_PER_DECAY: int = 4
 const ENDURANCE_DECAY_DELAY: float = 0.25
-const ENDURANCE_REFILL_DELAY: float = 5.0
+const ENDURANCE_REFILL_DELAY: float = 1.0
+const ENDURANCE_REFILL_COOLDOWN: float = 3.0
 var current_speed: float = SPEED
 var direction: Vector2 = Vector2.ZERO
 var moving_allowed: bool = true
 var is_running: bool = false
 var wants_running: bool = false
-var refill_endurance: bool = true
-var endurance_refill_delay: float = ENDURANCE_REFILL_DELAY
-var untill_endurance_refill: float = ENDURANCE_DECAY_DELAY
+var refill_endurance: bool = false
+var endurance_refill_cooldown: float = ENDURANCE_REFILL_COOLDOWN
+var untill_endurance_refill: float = ENDURANCE_REFILL_DELAY
 var untill_endurance_decay: float = ENDURANCE_DECAY_DELAY
 
 @onready var animation_tree: AnimationTree = $AnimationTree
@@ -32,10 +33,10 @@ func _ready() -> void:
 	Global.endurance_status.value = ENDURANCE_MAX
 
 func _process(delta: float) -> void:
-	if wants_running && Global.endurance_status.value != 0 && direction:
+	if wants_running && Global.endurance_status.value >= 0 && direction:
 		is_running = true
 		#line below could be used to fix endurance refill if player has no endurance but wants to run
-		#endurance_refill_delay = ENDURANCE_REFILL_DELAY
+		#endurance_refill_cooldown = ENDURANCE_REFILL_DELAY
 	else:
 		is_running = false
 	
@@ -48,20 +49,21 @@ func _process(delta: float) -> void:
 			Global.endurance_status.value -= ENDURANCE_PER_DECAY
 			untill_endurance_decay = ENDURANCE_DECAY_DELAY
 			#has to be removed for fix mentioned some lines above
-			endurance_refill_delay = ENDURANCE_REFILL_DELAY
+			endurance_refill_cooldown = ENDURANCE_REFILL_DELAY
 	else:
 		current_speed = SPEED
-		if endurance_refill_delay > 0.0 && Global.endurance_status.value != ENDURANCE_MAX:
-			endurance_refill_delay -= delta
-		elif endurance_refill_delay <= 0.0:
+		if endurance_refill_cooldown > 0.0 && Global.endurance_status.value != ENDURANCE_MAX:
+			endurance_refill_cooldown -= delta
+		elif endurance_refill_cooldown <= 0.0:
 			refill_endurance = true
 	
 	if refill_endurance:
-		if untill_endurance_decay > 0.0:
-			untill_endurance_decay -= delta
-		elif untill_endurance_decay <= 0.0:
-			Global.endurance_status.value += 1
-			untill_endurance_decay = ENDURANCE_DECAY_DELAY
+		if untill_endurance_refill > 0.0:
+			untill_endurance_refill -= delta
+		elif untill_endurance_refill <= 0.0:
+			var test := Global.endurance_status.value
+			Global.endurance_status.value += ENDURANCE_PER_DECAY
+			untill_endurance_refill = ENDURANCE_REFILL_DELAY
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("move_run"):
