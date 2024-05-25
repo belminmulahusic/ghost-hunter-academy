@@ -35,6 +35,9 @@ func _input(event: InputEvent) -> void:
 		var item := ItemManager.inventory[ItemManager.active_slot_index]
 		if item:
 			item.activate()
+		elif !pickup_item.is_empty():
+			if pickup_item.front()._on_pickup_button_pressed():
+				pickup_item.pop_front()
 
 # empty and rebuild hotbar
 func _update_hotbar() -> void:

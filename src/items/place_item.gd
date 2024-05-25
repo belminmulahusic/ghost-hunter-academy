@@ -28,8 +28,7 @@ func set_item(original: Item) -> void:
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
-		if ItemManager.is_slot_free():
-			Global.player_could_pickup.emit(true, self)
+		Global.player_could_pickup.emit(true, self)
 		is_player_in_range = true
 
 func _on_area_2d_body_exited(body: Node2D) -> void:
