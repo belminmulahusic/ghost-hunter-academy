@@ -33,19 +33,19 @@ func load_level(level_name: String) -> void:
 func item_loadout() -> void:
 	
 	## EMF
-	var emf: Item = Item.new("EMF", preload("res://items/assets/EMF_32px.png"), null, ItemManager.ItemType.UIONLY)
+	var emf: Item = Item.new("EMF", preload("res://items/emf_reader/assets/EMF_32px.png"), null, ItemManager.ItemType.UIONLY)
 	emf.set_ui_scene(preload("res://items/emf_reader/emf_reader_ui.tscn"))
 	ItemManager.add_item_to_slot(emf, 0)
 	
 	# Flashlight
 	# Die Textur ist oversized, falls jemand nen Fix findet bitte hier auch xd
-	var flashlight_texture : Texture = preload("res://items/flashlight/flashlight_32.png")
+	var flashlight_texture : Texture = preload("res://items/flashlight/assets/flashlight_32.png")
 	var flashlight : Item = Item.new("Flashlight", flashlight_texture, LightEffect.new(), ItemManager.ItemType.USEABLE)
 	ItemManager.add_item_to_slot(flashlight, 1)
 	
 	# Book
-	var book: Item = Item.new("Buch", preload("res://items/assets/icon_book.tres"), BookEffect.new(), ItemManager.ItemType.PLACEABLE)
-	book.set_place_texture(preload("res://items/assets/place_book.tres"))
+	var book: Item = Item.new("Buch", preload("res://items/book/assets/icon_book.tres"), BookEffect.new(), ItemManager.ItemType.PLACEABLE)
+	book.set_place_texture(preload("res://items/book/assets/place_book.tres"))
 	ItemManager.add_item_to_slot(book, 2)
 	
 	# Thermometer
