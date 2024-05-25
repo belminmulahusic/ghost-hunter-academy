@@ -7,12 +7,13 @@ extends Control
 
 @export var pressed_color := Color.GRAY
 @export_range(0, 200, 1) var deadzone_size : float = 10
-@export_range(0, 500, 1) var clampzone_size : float = 75
+@export_range(0, 500, 1) var clampzone_size : float = 95
 
 @export var action_left := "move_left"
 @export var action_right := "move_right"
 @export var action_up := "move_up"
 @export var action_down := "move_down"
+@export var action_run := "move_run"
 
 
 var is_pressed := false

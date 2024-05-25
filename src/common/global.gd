@@ -1,5 +1,7 @@
 extends Node
 
+signal player_could_pickup(can_pickup: bool, placed_item: PlaceItem)
+
 var main_scene: Node
 var item_slot := preload("res://ui/hotbar/item_slot.tscn")
 var hud: CanvasLayer
@@ -8,6 +10,7 @@ var item_container: Node
 var player: Node2D
 var player_room: Room
 var is_flashlight_on : bool
+var endurance_status: TextureProgressBar
 
 var current_scene: PackedScene
 var current_level: Node2D
