@@ -8,7 +8,7 @@ func execute() -> bool:
 	if Global.player.is_ghost_in_range() and Global.ghost_room == Global.player_room and item.name == Global.ghost.ghost_object.exorcism_item:
 		if Global.ghost.damage():
 			print("Win!")
-
-	return true
+		return true
+	return false
 	
 	
