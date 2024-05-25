@@ -28,20 +28,13 @@ func set_item(original: Item) -> void:
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
-		if ItemManager.is_slot_free():
-			Global.player_could_pickup.emit(true, self)
+		Global.player_could_pickup.emit(true, self)
 		is_player_in_range = true
 
 func _on_area_2d_body_exited(body: Node2D) -> void:
 	if body.is_in_group("Player"):
 		Global.player_could_pickup.emit(false, self)
 		is_player_in_range = false
-
-func _on_button_updated() -> void:
-	if is_player_in_range and ItemManager.is_slot_free():
-		Global.player_could_pickup.emit(true, self)
-	else:
-		Global.player_could_pickup.emit(false, self)
 
 
 func _on_pickup_button_pressed() -> bool:
