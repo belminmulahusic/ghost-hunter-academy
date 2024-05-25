@@ -53,9 +53,7 @@ scale = Vector2(1.25, 1.25)
 
 [node name="UseButton" type="TouchScreenButton" parent="Control"]
 position = Vector2(0, -80)
-scale = Vector2(1, 1)
 script = ExtResource("5_ocm5j")
-action_mode = 1
 
 [node name="RunButton" type="TouchScreenButton" parent="Control"]
 texture_normal = ExtResource("3_uf70v")
