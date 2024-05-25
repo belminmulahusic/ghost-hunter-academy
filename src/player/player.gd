@@ -1,6 +1,8 @@
 class_name PlayerCharacter
 extends CharacterBody2D
 
+signal running_ended
+
 const SPEED: float = 60.0
 const ACCELERATION: float = 20.0
 const RUNNING_MULTIPLIER: float = 1.5
@@ -29,16 +31,18 @@ var untill_endurance_decay: float = ENDURANCE_DECAY_DELAY
 func _ready() -> void:
 	Global.endurance_status.min_value = 0
 	Global.endurance_status.max_value = ENDURANCE_MAX
-	Global.endurance_status.step = ENDURANCE_PER_DECAY
+	Global.endurance_status.step = 1
 	Global.endurance_status.value = ENDURANCE_MAX
 
 func _process(delta: float) -> void:
-	if wants_running && Global.endurance_status.value > 0 && direction:
+	if wants_running && Global.endurance_status.value > 0 && direction.length() > 0.99:
 		is_running = true
 		#line below could be used to fix endurance refill if player has no endurance but wants to run
 		#endurance_refill_cooldown = ENDURANCE_REFILL_DELAY
 	else:
 		is_running = false
+	if Global.endurance_status.value <= 0:
+		running_ended.emit()
 	
 	if is_running:
 		current_speed = SPEED * RUNNING_MULTIPLIER
@@ -49,7 +53,7 @@ func _process(delta: float) -> void:
 			Global.endurance_status.value -= ENDURANCE_PER_DECAY
 			untill_endurance_decay = ENDURANCE_DECAY_DELAY
 			#has to be removed for fix mentioned some lines above
-			endurance_refill_cooldown = ENDURANCE_REFILL_DELAY
+			endurance_refill_cooldown = ENDURANCE_REFILL_COOLDOWN
 	else:
 		current_speed = SPEED
 		if endurance_refill_cooldown > 0.0 && Global.endurance_status.value != ENDURANCE_MAX:
@@ -61,7 +65,6 @@ func _process(delta: float) -> void:
 		if untill_endurance_refill > 0.0:
 			untill_endurance_refill -= delta
 		elif untill_endurance_refill <= 0.0:
-			var test := Global.endurance_status.value
 			Global.endurance_status.value += ENDURANCE_PER_DECAY
 			untill_endurance_refill = ENDURANCE_REFILL_DELAY
 

@@ -14,4 +14,4 @@ Außerdem kann man den rechten Trigger zum Sprinten verwenden.
 ## Touch
 Läuft das Spiel auf einem Gerät mit Touchscreen, erscheint ein virtueller Joystick, welcher verwendet werden kann, um den Spieler-Charakter zu bewegen.
 
-Außerdem kann man ab einem bestimmten Radius sprinten. 
+Außerdem kann man bei mit dem Run-Knopf sprinten, der Knopf ist ein Schalter also muss man ihn nicht gedrückt halten.

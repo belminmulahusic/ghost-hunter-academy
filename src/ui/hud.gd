@@ -1,18 +1,24 @@
 extends CanvasLayer
 
 @onready var container := $Hotbar/ItemSlotContainer
-@onready var use_button: TextureButton = $UseButton
+@onready var use_button: BetterButton = $Control/UseButton
+@onready var run_button: BetterButton = $Control/RunButton
 
 var use_texture := preload("res://ui/hotbar/assets/buttons/use_button.png")
 var use_texture_pressed := preload("res://ui/hotbar/assets/buttons/use_button_pressed.png")
 var place_texture := preload("res://ui/hotbar/assets/buttons/place_button.png")
 var place_texture_pressed := preload("res://ui/hotbar/assets/buttons/place_button_pressed.png")
+var pickup_texture := preload("res://ui/hotbar/assets/buttons/pickup_button.png")
+var pickup_texture_pressed := preload("res://ui/hotbar/assets/buttons/pickup_button_pressed.png")
 
 var last_slot := 0
+
+var pickup_item: Array[PlaceItem] = []
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	ItemManager.clear_inventory()
+	Global.player_could_pickup.connect(_on_player_could_pickup)
 	Global.endurance_status = $EnduranceStatus
 	Global.item_hud = $ActiveItemHud
 	var _x := ItemManager.inventory_updated.connect(_update_hotbar)
@@ -39,7 +45,6 @@ func _update_hotbar() -> void:
 	
 	# remove all item slots
 	_clear_hotbar()
-	ItemManager.inventory_button_updated.emit()
 	# add item slots
 	for i in range(ItemManager.inventory_size):
 		var slot: ItemSlot = Global.item_slot.instantiate()
@@ -55,10 +60,17 @@ func _update_hotbar() -> void:
 					use_button.texture_normal = use_texture
 					use_button.texture_pressed = use_texture_pressed
 					use_button.show()
-				if item.type == ItemManager.ItemType.PLACEABLE:
+				elif item.type == ItemManager.ItemType.PLACEABLE:
 					use_button.texture_normal = place_texture
 					use_button.texture_pressed = place_texture_pressed
 					use_button.show()
+			else:
+				if !pickup_item.is_empty():
+					use_button.texture_normal = pickup_texture
+					use_button.texture_pressed = pickup_texture_pressed
+					use_button.show()
+				else:
+					use_button.hide()
 		
 func _clear_hotbar() -> void:
 	use_button.hide()
@@ -72,6 +84,9 @@ func _on_use_button_pressed() -> void:
 	var item := ItemManager.inventory[ItemManager.active_slot_index]
 	if item:
 		item.activate()
+	elif !pickup_item.is_empty():
+		if pickup_item.front()._on_pickup_button_pressed():
+			pickup_item.pop_front()
 
 
 func _on_ingame_menu_game_paused(paused: bool) -> void:
@@ -79,3 +94,23 @@ func _on_ingame_menu_game_paused(paused: bool) -> void:
 		$ColorRect.show()
 	else:
 		$ColorRect.hide()
+
+
+func _on_run_button_toggled(is_toggled: bool) -> void:
+	var event := InputEventAction.new()
+	event.action = "move_run"
+	event.pressed = is_toggled
+	Input.parse_input_event(event)
+
+
+func _on_player_could_pickup(can_pickup: bool, placed_item: PlaceItem) -> void:
+	if can_pickup:
+		pickup_item.push_back(placed_item)
+	else:
+		pickup_item.remove_at(pickup_item.find(placed_item))
+	_update_hotbar()
+
+
+func _on_player_running_ended() -> void:
+	if run_button.button_pressed:
+		run_button.emit_action()
