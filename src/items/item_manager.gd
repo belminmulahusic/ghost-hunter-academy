@@ -8,7 +8,6 @@ var active_slot_index := 0
 enum ItemType {USEABLE, PLACEABLE, UIONLY}
 
 signal inventory_updated # emit when inventory is changed
-signal inventory_button_updated # emit when inventory is changed
 
 func _ready() -> void:
 	var _size := inventory.resize(inventory_size)
