@@ -3,12 +3,11 @@ class_name PlaceItem
 
 var item: Item # item which placed this place_item
 @onready var sprite: Sprite2D = $Sprite2D
-@onready var button: TextureButton = $GUI/pickup_button
 
 var is_player_in_range := false # is player inside area2d
 
 func _ready() -> void:
-	ItemManager.inventory_button_updated.connect(_on_button_updated)
+	pass
 
 func _process(_delta: float) -> void:
 	if is_player_in_range and ItemManager.is_slot_free() and Input.is_action_just_pressed("add_item"):
@@ -29,25 +28,20 @@ func set_item(original: Item) -> void:
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
-		if ItemManager.is_slot_free():
-			button.show()
+		Global.player_could_pickup.emit(true, self)
 		is_player_in_range = true
 
 func _on_area_2d_body_exited(body: Node2D) -> void:
 	if body.is_in_group("Player"):
-		button.hide()
+		Global.player_could_pickup.emit(false, self)
 		is_player_in_range = false
 
-func _on_button_updated() -> void:
-	if is_player_in_range and ItemManager.is_slot_free():
-		button.show()
-	else:
-		button.hide()
 
-
-func _on_pickup_button_pressed() -> void:
+func _on_pickup_button_pressed() -> bool:
 	if is_player_in_range and ItemManager.is_slot_free():
 		pickup()
+		return true
+	return false
 
 
 func _on_interaction_cooldown_timeout() -> void:

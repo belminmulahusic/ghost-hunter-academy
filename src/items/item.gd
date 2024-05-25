@@ -40,7 +40,7 @@ func activate() -> void:
 		placeable_place(Global.player.position)
 
 
-func placeable_place(position: Vector2) -> PlaceItem:
+func placeable_place(position: Vector2) -> void:
 	var place_item: PlaceItem = place_item_scene.instantiate() as PlaceItem
 	place_item.position = position
 	Global.item_container.add_child(place_item)
@@ -48,7 +48,6 @@ func placeable_place(position: Vector2) -> PlaceItem:
 	item_room = Global.player_room
 	if effect:
 		effect.placed_item = place_item
-	return place_item
 
 
 # called when the item is unselected in hotbar
