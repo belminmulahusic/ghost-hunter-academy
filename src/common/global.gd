@@ -5,7 +5,7 @@ var item_slot := preload("res://ui/hotbar/item_slot.tscn")
 var hud: CanvasLayer
 var item_hud: Control
 var item_container: Node
-var player: Node2D
+var player: PlayerCharacter
 var player_room: Room
 var is_flashlight_on : bool
 

@@ -3,6 +3,7 @@ extends CharacterBody2D
 
 const SPEED = 60.0
 var direction: Vector2 = Vector2.ZERO
+var ghost_is_in_range := false
 
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var animation_mode: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/playback")
@@ -30,4 +31,16 @@ func _physics_process(_delta: float) -> void:
 	#returns true when colliding
 	@warning_ignore("return_value_discarded") move_and_slide()
 
-	
+func is_ghost_in_range() -> bool:
+	return ghost_is_in_range
+
+
+func _on_exorcism_range_body_entered(body: Node2D) -> void:
+	if body.is_in_group("Ghost"):
+		ghost_is_in_range = true
+		
+
+
+func _on_exorcism_range_body_exited(body: Node2D) -> void:
+	if body.is_in_group("Ghost"):
+		ghost_is_in_range = false

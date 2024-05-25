@@ -51,4 +51,10 @@ func item_loadout() -> void:
 	# Thermometer
 	var thermometer: Item = Item.new("Thermometer", preload("res://items/thermometer/assets/thermometer_32.png"), null, ItemManager.ItemType.UIONLY)
 	thermometer.set_ui_scene(preload("res://items/thermometer/thermometer.tscn"))
-	ItemManager.add_item_to_slot(thermometer, 3)
+	# ItemManager.add_item_to_slot(thermometer, 3)
+	
+	# Exorcism Items
+	var holy_water: Item = Item.new("Weihwasser", preload("res://items/exorcism_items/assets/holy_water_32.png"), ExorcismEffect.new(), ItemManager.ItemType.USEABLE)
+	var holy_cross: Item = Item.new("Heiliges Kreuz", preload("res://items/exorcism_items/assets/holy_cross_32.png"), ExorcismEffect.new(), ItemManager.ItemType.USEABLE)
+	var silver_bullet: Item = Item.new("Silber Kugel", preload("res://items/exorcism_items/assets/silver_bullet_32.png"), ExorcismEffect.new(), ItemManager.ItemType.USEABLE)
+	ItemManager.add_item_to_slot(holy_water, 3)
