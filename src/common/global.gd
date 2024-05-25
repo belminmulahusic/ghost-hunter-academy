@@ -1,6 +1,6 @@
 extends Node
 
-var main_scene: Node
+var main_scene: MainScene
 var item_slot := preload("res://ui/hotbar/item_slot.tscn")
 var hud: CanvasLayer
 var item_hud: Control
@@ -9,7 +9,7 @@ var player: PlayerCharacter
 var player_room: Room
 var is_flashlight_on : bool
 
-var current_scene: PackedScene
+var current_scene: Node
 var current_level: Node2D
 
 var ghost: GhostMain

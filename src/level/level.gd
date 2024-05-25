@@ -1,0 +1,49 @@
+extends Node2D
+
+@onready var map: Node2D = $Map
+
+func _ready() -> void:
+	Global.player = $Player
+	Global.ghost = $Ghost
+	Global.hud = $Hud
+	Global.item_container = $Items
+	Global.is_flashlight_on = false
+	item_loadout()
+	ItemManager.inventory_updated.emit()
+	load_level()
+	
+func load_level() -> void:
+	var path := "res://level/map/map_2.tscn" # later a random map can here be chosen instead
+	var map_scene := ResourceLoader.load(path)
+	if (map_scene):
+		Global.current_level = map_scene.instantiate()
+		map.add_child(Global.current_level)
+				
+func item_loadout() -> void:
+	## EMF
+	var _emf: Item = Item.new("EMF", preload("res://items/emf_reader/assets/EMF_32px.png"), null, ItemManager.ItemType.UIONLY)
+	_emf.set_ui_scene(preload("res://items/emf_reader/emf_reader_ui.tscn"))
+	ItemManager.add_item_to_slot(_emf, 0)
+	
+	# Flashlight
+	# Die Textur ist oversized, falls jemand nen Fix findet bitte hier auch xd
+	var _flashlight_texture : Texture = preload("res://items/flashlight/assets/flashlight_32.png")
+	var _flashlight : Item = Item.new("Flashlight", _flashlight_texture, LightEffect.new(), ItemManager.ItemType.USEABLE)
+	ItemManager.add_item_to_slot(_flashlight, 1)
+	
+	# Book
+	var _book: Item = Item.new("Buch", preload("res://items/book/assets/icon_book.tres"), BookEffect.new(), ItemManager.ItemType.PLACEABLE)
+	_book.set_place_texture(preload("res://items/book/assets/place_book.tres"))
+	ItemManager.add_item_to_slot(_book, 2)
+	
+	# Thermometer
+	var _thermometer: Item = Item.new("Thermometer", preload("res://items/thermometer/assets/thermometer_32.png"), null, ItemManager.ItemType.UIONLY)
+	_thermometer.set_ui_scene(preload("res://items/thermometer/thermometer.tscn"))
+	# ItemManager.add_item_to_slot(_thermometer, 3)
+	
+	# Exorcism Items
+	var _holy_water: Item = Item.new("Weihwasser", preload("res://items/exorcism_items/assets/holy_water_32.png"), ExorcismEffect.new(), ItemManager.ItemType.USEABLE)
+	var _holy_cross: Item = Item.new("Heiliges Kreuz", preload("res://items/exorcism_items/assets/holy_cross_32.png"), ExorcismEffect.new(), ItemManager.ItemType.USEABLE)
+	var _silver_bullet: Item = Item.new("Silber Kugel", preload("res://items/exorcism_items/assets/silver_bullet_32.png"), ExorcismEffect.new(), ItemManager.ItemType.USEABLE)
+	ItemManager.add_item_to_slot(_holy_water, 3)
+
