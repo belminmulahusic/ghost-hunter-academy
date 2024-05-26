@@ -1,4 +1,4 @@
-extends "res://items/item_effect.gd"
+extends ItemEffect
 class_name ExorcismEffect
 
 func execute() -> bool:

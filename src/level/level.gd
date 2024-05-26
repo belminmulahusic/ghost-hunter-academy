@@ -14,7 +14,7 @@ func _ready() -> void:
 	
 func load_level() -> void:
 	var path := "res://level/map/map_2.tscn" # later a random map can here be chosen instead
-	var map_scene := ResourceLoader.load(path)
+	var map_scene : PackedScene = ResourceLoader.load(path)
 	if (map_scene):
 		Global.current_level = map_scene.instantiate()
 		map.add_child(Global.current_level)
@@ -42,8 +42,8 @@ func item_loadout() -> void:
 	# ItemManager.add_item_to_slot(_thermometer, 3)
 	
 	# Exorcism Items
-	var _holy_water: Item = Item.new("Weihwasser", preload("res://items/exorcism_items/assets/holy_water_32.png"), ExorcismEffect.new(), ItemManager.ItemType.USEABLE)
-	var _holy_cross: Item = Item.new("Heiliges Kreuz", preload("res://items/exorcism_items/assets/holy_cross_32.png"), ExorcismEffect.new(), ItemManager.ItemType.USEABLE)
-	var _silver_bullet: Item = Item.new("Silber Kugel", preload("res://items/exorcism_items/assets/silver_bullet_32.png"), ExorcismEffect.new(), ItemManager.ItemType.USEABLE)
+	var _holy_water: Item = Item.new("Weihwasser", preload("res://items/exorcism_items/assets/holy_water_32.png"), ExorcismEffect.new(), ItemManager.ItemType.USEABLE, 20)
+	var _holy_cross: Item = Item.new("Heiliges Kreuz", preload("res://items/exorcism_items/assets/holy_cross_32.png"), ExorcismEffect.new(), ItemManager.ItemType.USEABLE, 20)
+	var _silver_bullet: Item = Item.new("Silber Kugel", preload("res://items/exorcism_items/assets/silver_bullet_32.png"), ExorcismEffect.new(), ItemManager.ItemType.USEABLE, 20)
 	ItemManager.add_item_to_slot(_holy_water, 3)
 
