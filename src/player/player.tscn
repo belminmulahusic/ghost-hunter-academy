@@ -1,4 +1,4 @@
-[gd_scene load_steps=95 format=3 uid="uid://bt3lxsk7o7jsm"]
+[gd_scene load_steps=96 format=3 uid="uid://bt3lxsk7o7jsm"]
 
 [ext_resource type="Script" path="res://player/player.gd" id="1_1g58h"]
 [ext_resource type="Texture2D" uid="uid://ctk03qbsfd12r" path="res://player/assets/Light/circle_light.png" id="2_fqe32"]
@@ -4603,7 +4603,7 @@ _data = {
 }
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_d1gie"]
-radius = 60.0
+radius = 50.0
 
 [node name="Player" type="CharacterBody2D" groups=["Player"]]
 collision_layer = 4
