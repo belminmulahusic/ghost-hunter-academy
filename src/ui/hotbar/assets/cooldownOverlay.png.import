@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://djiqiftdjkhy"
-path="res://.godot/imported/EMF_32px.png-dc9ac88aa81bf81dc00e55b0a2160945.ctex"
+uid="uid://c0lruefy6xw3o"
+path="res://.godot/imported/cooldownOverlay.png-027a2724543325cbce67ec9d2e4f4ee6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://items/assets/EMF_32px.png"
-dest_files=["res://.godot/imported/EMF_32px.png-dc9ac88aa81bf81dc00e55b0a2160945.ctex"]
+source_file="res://ui/hotbar/assets/cooldownOverlay.png"
+dest_files=["res://.godot/imported/cooldownOverlay.png-027a2724543325cbce67ec9d2e4f4ee6.ctex"]
 
 [params]
 

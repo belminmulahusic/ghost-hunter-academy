@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://chyyywnjytdm"]
+
+[ext_resource type="Script" path="res://level/level.gd" id="1_gwgvb"]
+[ext_resource type="PackedScene" uid="uid://dulsm6qm72hv2" path="res://ui/hud.tscn" id="2_goqc5"]
+[ext_resource type="PackedScene" uid="uid://bkoie10trcogq" path="res://ghosts/ghost_main.tscn" id="3_83vxc"]
+[ext_resource type="PackedScene" uid="uid://bt3lxsk7o7jsm" path="res://player/player.tscn" id="4_44gr1"]
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_gwgvb")
+
+[node name="Hud" parent="." instance=ExtResource("2_goqc5")]
+
+[node name="Map" type="Node2D" parent="."]
+
+[node name="Ghost" parent="." instance=ExtResource("3_83vxc")]
+position = Vector2(1025, -255)
+scale = Vector2(0.66, 0.66)
+
+[node name="Player" parent="." instance=ExtResource("4_44gr1")]
+position = Vector2(84, 23)
+scale = Vector2(1.3, 1.3)
+
+[node name="Items" type="Node" parent="."]
+
+[connection signal="running_ended" from="Player" to="Hud" method="_on_player_running_ended"]

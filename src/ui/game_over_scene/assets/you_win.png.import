@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dewe61knrag52"
-path="res://.godot/imported/flashlight.png-9fe4bc079c37ac4dafbe9e9955dc67be.ctex"
+uid="uid://cm8ng0fnivti6"
+path="res://.godot/imported/you_win.png-972a3f0d7f57bc451e7f762996cd7b10.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://items/flashlight/flashlight.png"
-dest_files=["res://.godot/imported/flashlight.png-9fe4bc079c37ac4dafbe9e9955dc67be.ctex"]
+source_file="res://ui/game_over_scene/assets/you_win.png"
+dest_files=["res://.godot/imported/you_win.png-972a3f0d7f57bc451e7f762996cd7b10.ctex"]
 
 [params]
 

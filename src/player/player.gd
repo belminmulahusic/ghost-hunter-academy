@@ -13,6 +13,9 @@ const ENDURANCE_REFILL_DELAY: float = 1.0
 const ENDURANCE_REFILL_COOLDOWN: float = 3.0
 var current_speed: float = SPEED
 var direction: Vector2 = Vector2.ZERO
+
+var ghost_is_in_range := false
+
 var moving_allowed: bool = true
 var is_running: bool = false
 var wants_running: bool = false
@@ -43,7 +46,7 @@ func _process(delta: float) -> void:
 		is_running = false
 	if Global.endurance_status.value <= 0:
 		running_ended.emit()
-	
+
 	if is_running:
 		current_speed = SPEED * RUNNING_MULTIPLIER
 		refill_endurance = false
@@ -60,7 +63,7 @@ func _process(delta: float) -> void:
 			endurance_refill_cooldown -= delta
 		elif endurance_refill_cooldown <= 0.0:
 			refill_endurance = true
-	
+
 	if refill_endurance:
 		if untill_endurance_refill > 0.0:
 			untill_endurance_refill -= delta
@@ -77,7 +80,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _physics_process(_delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 	direction = Input.get_vector("move_left", "move_right", "move_up", "move_down", 0.1)
-	
+
 	if direction.length() > 0 && moving_allowed:
 		velocity = velocity.move_toward(direction * current_speed, ACCELERATION)
 		animation_tree.set("parameters/Run/BlendSpaceRun/blend_position", direction)
@@ -87,14 +90,26 @@ func _physics_process(_delta: float) -> void:
 	else:
 		animation_mode.travel("Idle")
 		velocity = velocity.move_toward(Vector2.ZERO, ACCELERATION)
-		
+
 	if Global.is_flashlight_on:
 		flashlight.texture_scale = 0.5
 	else:
 		flashlight.texture_scale = 0.2
-		
+
 
 	#returns true when colliding
 	@warning_ignore("return_value_discarded") move_and_slide()
 
-	
+func is_ghost_in_range() -> bool:
+	return ghost_is_in_range
+
+
+func _on_exorcism_range_body_entered(body: Node2D) -> void:
+	if body.is_in_group("Ghost"):
+		ghost_is_in_range = true
+
+
+
+func _on_exorcism_range_body_exited(body: Node2D) -> void:
+	if body.is_in_group("Ghost"):
+		ghost_is_in_range = false

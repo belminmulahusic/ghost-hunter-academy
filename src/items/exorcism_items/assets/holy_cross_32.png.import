@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d12hhvcc0fdx6"
-path="res://.godot/imported/books_byBatuhan.png-97f662b65cc1942f54f75186150ceb79.ctex"
+uid="uid://c17bwrkh5qwcw"
+path="res://.godot/imported/holy_cross_32.png-61f2f3a84faa287b6bdb9b4a501cc9c4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://items/assets/books_byBatuhan.png"
-dest_files=["res://.godot/imported/books_byBatuhan.png-97f662b65cc1942f54f75186150ceb79.ctex"]
+source_file="res://items/exorcism_items/assets/holy_cross_32.png"
+dest_files=["res://.godot/imported/holy_cross_32.png-61f2f3a84faa287b6bdb9b4a501cc9c4.ctex"]
 
 [params]
 
