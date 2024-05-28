@@ -38,6 +38,7 @@ func _input(event: InputEvent) -> void:
 		var item := ItemManager.inventory[ItemManager.active_slot_index]
 		if item:
 			item.activate()
+			_update_hotbar()
 		elif !pickup_item.is_empty():
 			if (pickup_item.front() as PlaceItem).pickup():
 				pickup_item.pop_front()
@@ -58,12 +59,15 @@ func _update_hotbar() -> void:
 		slot.slot_index = i
 		container.add_child(slot)
 		slot.setup()
-		var item := ItemManager.inventory[i]
+		var item: Item = ItemManager.inventory[i]
 		if i == ItemManager.active_slot_index:
 			slot.set_active()
 			if item != null:
 				item.setup()
-				if item.type == ItemManager.ItemType.USEABLE:
+				if (
+					item.type == ItemManager.ItemType.USEABLE
+					and (not item.cooldown_time or item.cooldown_time.time_left <= 0)
+				):
 					use_button.texture_normal = use_texture
 					use_button.texture_pressed = use_texture_pressed
 					use_button.show()
@@ -89,9 +93,10 @@ func _clear_hotbar() -> void:
 
 
 func _on_use_button_pressed() -> void:
-	var item := ItemManager.inventory[ItemManager.active_slot_index]
+	var item: Item = ItemManager.inventory[ItemManager.active_slot_index]
 	if item:
 		item.activate()
+		_update_hotbar()
 	elif !pickup_item.is_empty():
 		if (pickup_item.front() as PlaceItem).pickup():
 			pickup_item.pop_front()

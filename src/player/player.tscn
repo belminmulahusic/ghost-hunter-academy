@@ -1,4 +1,4 @@
-[gd_scene load_steps=95 format=3 uid="uid://bt3lxsk7o7jsm"]
+[gd_scene load_steps=96 format=3 uid="uid://bt3lxsk7o7jsm"]
 
 [ext_resource type="Script" path="res://player/player.gd" id="1_1g58h"]
 [ext_resource type="Texture2D" uid="uid://ctk03qbsfd12r" path="res://player/assets/Light/circle_light.png" id="2_fqe32"]
@@ -4602,6 +4602,9 @@ _data = {
 "throw_right": SubResource("Animation_362w7")
 }
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_d1gie"]
+radius = 50.0
+
 [node name="Player" type="CharacterBody2D" groups=["Player"]]
 collision_layer = 4
 script = ExtResource("1_1g58h")
@@ -4688,3 +4691,12 @@ parameters/Run/TimeScale/scale = 1.0
 libraries = {
 "": SubResource("AnimationLibrary_bfe7k")
 }
+
+[node name="ExorcismRange" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExorcismRange"]
+shape = SubResource("CircleShape2D_d1gie")
+
+[connection signal="body_entered" from="ExorcismRange" to="." method="_on_exorcism_range_body_entered"]
+[connection signal="body_exited" from="ExorcismRange" to="." method="_on_exorcism_range_body_exited"]

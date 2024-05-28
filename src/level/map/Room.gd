@@ -1,7 +1,6 @@
 class_name Room
 extends Node2D
 
-
 var base_temperature: float
 var current_temperature: float
 var ghost_spawnpoint: Vector2

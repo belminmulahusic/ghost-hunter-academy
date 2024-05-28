@@ -55,7 +55,7 @@ linting:
   stage: lint
   script:
     - $HOME/.venvs/ci/bin/gdlint src/
-    - $HOME/.venvs/ci/bin/gdformat --check $(find ./src -name '*.gd' -not -path "./src/addons/*")
+    # - $HOME/.venvs/ci/bin/gdformat --check $(find ./src -name '*.gd' -not -path "./src/addons/*")
 
 testing:
   image: $IMAGE

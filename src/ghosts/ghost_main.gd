@@ -17,6 +17,7 @@ var ghost_current_room: Vector2
 var old_position: Vector2
 var ghost_aggro := 1
 var new_aggro: float
+var hitpoints := 2
 
 @onready var animation_tree := $AnimationTree
 @onready
@@ -110,3 +111,9 @@ func interaction(is_book: bool) -> bool:
 		if is_book && ghost_object.is_writing:
 			return true
 	return false
+
+
+# removes one hitpoint and returns true if ghost has no hitpoints left
+func damage() -> bool:
+	hitpoints -= 1
+	return hitpoints <= 0

@@ -34,3 +34,23 @@ func test_change_room() -> void:
 	var room_list: Array = [Vector2(10, 20), Vector2(90, 22), Vector2(23, 48), Vector2(89, 10)]
 	main_scene.change_room(room_list)
 	assert_object(main_scene.ghost_current_room).is_not_equal(Vector2(10, 20))
+
+
+func test_damage_hitpoints_are_reduced() -> void:
+	var main_scene: GhostMain = auto_free(GhostMain.new())
+	var expected := main_scene.hitpoints - 1
+	main_scene.damage()
+	assert_int(main_scene.hitpoints).is_equal(expected)
+
+
+func test_damage_hitpoints_at_zero_returns_true() -> void:
+	var main_scene: GhostMain = auto_free(GhostMain.new())
+	main_scene.damage()
+	var actual := main_scene.damage()
+	assert_bool(actual).is_true()
+
+
+func test_damage_hitpoints_at_greater_than_zero_returns_false() -> void:
+	var main_scene: GhostMain = auto_free(GhostMain.new())
+	var actual := main_scene.damage()
+	assert_bool(actual).is_false()
