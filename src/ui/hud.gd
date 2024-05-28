@@ -120,7 +120,9 @@ func _on_player_could_pickup(can_pickup: bool, placed_item: PlaceItem) -> void:
 	if can_pickup:
 		pickup_item.push_back(placed_item)
 	else:
-		pickup_item.remove_at(pickup_item.find(placed_item))
+		var item := pickup_item.find(placed_item)
+		if item >= 0:
+			pickup_item.remove_at(item)
 	_update_hotbar()
 
 
