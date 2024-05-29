@@ -5,7 +5,7 @@
 Main: [![pipeline status](https://git.thm.de/rbhl98/swtp-ghost-hunter-academy/badges/main/pipeline.svg)](https://git.thm.de/rbhl98/swtp-ghost-hunter-academy/-/commits/main)
 Dev: [![pipeline status](https://git.thm.de/rbhl98/swtp-ghost-hunter-academy/badges/dev/pipeline.svg)](https://git.thm.de/rbhl98/swtp-ghost-hunter-academy/-/commits/dev)
 
-Ein SWT Projekt von Anhelina Nazarchuk, Belmin Mulahusic, Nils Polek, Ramon Biehl, Thorben Winkler und Tom Graf
+Ein SWT Projekt von Belmin Mulahusic, Nils Polek, Ramon Biehl, Thorben Winkler und Tom Graf
 
 
 ## Development
