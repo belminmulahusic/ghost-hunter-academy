@@ -2,6 +2,7 @@ extends Node2D
 class_name Level
 
 @onready var spawn: Marker2D = $Player_spawn
+@onready var ghost_barriers := $Rooms/Ghost_barriers
 
 #Rooms
 var living_room : Room
@@ -17,7 +18,9 @@ var storage_room : Room
 func _ready() -> void:
 	Global.player.position = spawn.position
 	Global.player.show()
-
+	NavigationServer2D.map_set_edge_connection_margin($Rooms/Livingroom/AIPathArea, 2)
+	NavigationServer2D.map_set_edge_connection_margin($Rooms/Hallway/AIPathArea, 2)
+	
 
 	living_room = Room.new(20.5, $Rooms/Livingroom/spawnpoint.position, $Rooms/Livingroom)
 	add_room_ghost_spawns(living_room)

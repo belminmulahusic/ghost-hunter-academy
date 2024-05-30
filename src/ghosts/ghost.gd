@@ -8,6 +8,7 @@ var hunt_speed := 20
 var aggro_multiplier : float
 var speed_multiplier : float
 var temperature : Vector2
+var hitpoints : int = 2
 
 var exorcism_item: String
 

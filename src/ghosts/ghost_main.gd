@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-class_name GhostMain
+class_name GhostMainOld
 
 enum GhostStates {IDLE, ROAMING, HUNTING}
 
