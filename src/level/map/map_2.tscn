@@ -1,4 +1,4 @@
-[gd_scene load_steps=41 format=3 uid="uid://b0ly6gnbk12v8"]
+[gd_scene load_steps=40 format=3 uid="uid://b0ly6gnbk12v8"]
 
 [ext_resource type="Texture2D" uid="uid://cqpgyxhmearl2" path="res://level/map/Assets/Wände und Boden/Room_Builder_3d_walls_32x32.png" id="1_bsajo"]
 [ext_resource type="Script" path="res://level/map/map_2.gd" id="1_uruy2"]
@@ -14,7 +14,6 @@
 [ext_resource type="Texture2D" uid="uid://bfanrlepd75qb" path="res://level/map/Assets/Außen/Grass.png" id="8_en7qm"]
 [ext_resource type="Texture2D" uid="uid://clb7dy1kf1ief" path="res://level/map/Assets/Möbel/11_Halloween_Black_Shadow_32x32.png" id="9_e4i3w"]
 [ext_resource type="Texture2D" uid="uid://csskhciesiiqn" path="res://level/map/Assets/Möbel/12_Kitchen_Black_Shadow_32x32.png" id="10_eycwj"]
-[ext_resource type="Script" path="res://level/map/Room.gd" id="15_gsj5h"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vpjod"]
 texture = ExtResource("1_bsajo")
@@ -77575,7 +77574,6 @@ layer_9/z_index = 10
 layer_9/tile_data = PackedInt32Array(-393212, 14, 4, -327676, 14, 5, -262140, 14, 6, -393211, 65550, 4, -327675, 65550, 5, -262139, 65550, 6, -393210, 131086, 4, -327674, 131086, 5, -262138, 131086, 6, -393209, 196622, 4, -327673, 196622, 5, -262137, 196622, 6, 1900543, 393230, 268435468, 1966079, 393230, 268435469, 2031615, 393230, 268435470, 2097151, 393230, 268435471, 1900522, 393230, 12, 1966058, 393230, 13, 2031594, 393230, 14, 2097130, 393230, 15, -327684, 393230, 12, -262148, 393230, 13, -196612, 393230, 14, -131076, 393230, 15, 1376288, 393230, 268435468, 1441824, 393230, 268435469, 1507360, 393230, 268435470, 1572896, 393230, 268435471, 1376261, 458752, 38, 1376262, 524288, 38, 1376263, 524288, 38, 1376260, 393216, 38)
 
 [node name="Rooms" type="Node2D" parent="."]
-script = ExtResource("15_gsj5h")
 
 [node name="Livingroom" type="Area2D" parent="Rooms"]
 collision_mask = 11

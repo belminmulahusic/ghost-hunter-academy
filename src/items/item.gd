@@ -1,42 +1,58 @@
 class_name Item
 
 var name: String
-var texture: Texture # displayed in hotbar
-var ui_scene: Control # ui element, displayed when selecting the item; can be null
-var effect: ItemEffect # effect executed when using item button; can be null
-var type: ItemManager.ItemType # UIONLY, Place or Use Item
-var place_item_texture: Texture # displayed when placed; can be null
+var texture: Texture  # displayed in hotbar
+var ui_scene: Control  # ui element, displayed when selecting the item; can be null
+var effect: ItemEffect  # effect executed when using item button; can be null
+var type: ItemManager.ItemType  # UIONLY, Place or Use Item
+var place_item_texture: Texture  # displayed when placed; can be null
 var item_room: Room
-var cooldown_time : SceneTreeTimer
-var max_cooldown : int
+var cooldown_time: SceneTreeTimer
+var max_cooldown: int
 
 var place_item_scene := preload("res://items/place_item.tscn")
 
-func _init(n: String, t: Texture, e: ItemEffect, it: ItemManager.ItemType, cd: int = 0) -> void:
-	name = n
-	texture = t
-	effect = e
-	type = it
-	max_cooldown = cd
-	if effect:
-		effect.item = self
+
+func _init(
+	_name: String,
+	_texture: Texture,
+	_effect: ItemEffect,
+	_type: ItemManager.ItemType,
+	cooldown: int = 0
+) -> void:
+	self.name = _name
+	self.texture = _texture
+	self.effect = _effect
+	self.type = _type
+	self.max_cooldown = cooldown
+	if self.effect:
+		self.effect.item = self
 
 
 func set_place_texture(t: Texture) -> void:
 	place_item_texture = t
 
+
 func set_ui_scene(ui: PackedScene) -> void:
-	if ui:
+	if ui && is_instance_valid(Global.item_hud):
 		ui_scene = ui.instantiate()
+		ui_scene.hide()
+		Global.item_hud.add_child(ui_scene)
+
 
 # called when the item is selected in hotbar
 func setup() -> void:
-	if ui_scene && is_instance_valid(Global.item_hud):
-		Global.item_hud.add_child(ui_scene)
+	if ui_scene:
+		ui_scene.show()
+
 
 # called when the item button is clicked
 func activate() -> void:
-	if type == ItemManager.ItemType.USEABLE and effect and (not cooldown_time or cooldown_time.time_left <= 0):
+	if (
+		type == ItemManager.ItemType.USEABLE
+		and effect
+		and (not cooldown_time or cooldown_time.time_left <= 0)
+	):
 		if max_cooldown > 0:
 			start_cooldown()
 		var _result := effect.execute()
@@ -54,10 +70,12 @@ func placeable_place(position: Vector2) -> void:
 	if effect:
 		effect.placed_item = place_item
 
+
 func start_cooldown() -> void:
 	cooldown_time = Global.current_scene.get_tree().create_timer(max_cooldown)
 
+
 # called when the item is unselected in hotbar
 func teardown() -> void:
-	if ui_scene && is_instance_valid(Global.item_hud):
-		Global.item_hud.remove_child(ui_scene)
+	if ui_scene:
+		ui_scene.hide()

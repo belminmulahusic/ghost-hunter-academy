@@ -1,14 +1,18 @@
 # Ghost Hunter Academy
 
-Ein SWT Projekt von Anhelina Nazarchuk, Belmin Mulahusic, Nils Polek, Ramon Biehl, Thorben Winkler und Tom Graf
+
+[![Latest Release](https://git.thm.de/rbhl98/swtp-ghost-hunter-academy/-/badges/release.svg)](https://git.thm.de/rbhl98/swtp-ghost-hunter-academy/-/releases)
+Main: [![pipeline status](https://git.thm.de/rbhl98/swtp-ghost-hunter-academy/badges/main/pipeline.svg)](https://git.thm.de/rbhl98/swtp-ghost-hunter-academy/-/commits/main)
+Dev: [![pipeline status](https://git.thm.de/rbhl98/swtp-ghost-hunter-academy/badges/dev/pipeline.svg)](https://git.thm.de/rbhl98/swtp-ghost-hunter-academy/-/commits/dev)
+
+Ein SWT Projekt von Belmin Mulahusic, Nils Polek, Ramon Biehl, Thorben Winkler und Tom Graf
 
 
-## Installation
-https://godotengine.org/download
-
+## Development
+Engine: https://godotengine.org/download \
 Editor > Editor Settings > Text Editor > Completion > Add Type Hint
 
-## Nutzung
+Linter: https://github.com/Scony/godot-gdscript-toolkit
 
 ## Repo
 - main -> Sprint Release (Siehe Definition of Done)
@@ -29,3 +33,10 @@ Mit dem Anlegen der Datei override.cfg im src Verzeichnis, können Projekteinste
 
 ### Touch Features Testen
 `input_devices/pointing/emulate_touch_from_mouse = true` - Mauseingaben werden als Touchinput gewertet.
+
+## Pipeline
+Jeder Commit überpüft die Codequalität und lässt die Unittests laufen.
+
+Commits zu Dev erstellen eine Debug Versions des Spiels für alle Plattformen
+
+Commits zu Main erstellen einen Release mit einer Version für jede Plattform und publishen die Web Version.
