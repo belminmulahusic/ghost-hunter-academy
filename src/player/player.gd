@@ -26,7 +26,8 @@ var untill_endurance_refill: float = ENDURANCE_REFILL_DELAY
 var untill_endurance_decay: float = ENDURANCE_DECAY_DELAY
 
 @onready var animation_tree: AnimationTree = $AnimationTree
-@onready var animation_mode: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/playback")
+@onready var animation_mode: AnimationNodeStateMachinePlayback = (
+	animation_tree.get("parameters/playback"))
 @onready var flashlight : PointLight2D = $PointLight2D
 @onready var player_skeleton : CanvasGroup = $Skeleton
 @onready var camera : Camera2D = $Camera2D

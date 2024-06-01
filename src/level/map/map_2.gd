@@ -61,7 +61,6 @@ func _ready() -> void:
 
 	Global.ghost.change_room(Global.ghost_spawnpoints)
 	Global.ghost.show()
-	
 	Global.is_hiding_possible = true
 
 
@@ -184,5 +183,3 @@ func _on_hidingspots_area_entered(body: Area2D) -> void:
 func _on_hidingspots_area_exited(body: Area2D) -> void:
 	if body.is_in_group("PlayerRoomShape"):
 			Global.in_hiding_area = false
-			
-

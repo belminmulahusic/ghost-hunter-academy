@@ -1,6 +1,11 @@
 class_name GameHud
 extends CanvasLayer
 
+signal fading_animation_finished
+
+@export var hide_time: int = 3
+@export var hide_cooldown_time: int = 2
+
 var use_texture := preload("res://ui/hotbar/assets/buttons/use_button.png")
 var use_texture_pressed := preload("res://ui/hotbar/assets/buttons/use_button_pressed.png")
 var place_texture := preload("res://ui/hotbar/assets/buttons/place_button.png")
@@ -19,8 +24,6 @@ var pickup_item: Array[PlaceItem] = []
 @onready var color_rect: ColorRect = $ColorRect
 @onready var hiding_timer: Timer = $Control/HideButton/HidingTimer
 @onready var hiding_cooldown: Timer = $Control/HideButton/HidingCooldown
-@export var hide_time: int = 3
-@export var hide_cooldown_time: int = 2
 @onready var hide_button: BetterButton = $Control/HideButton
 @onready var transition_rect: ColorRect = $TransitionRect
 @onready var transition_player: AnimationPlayer = $TransitionPlayer
@@ -29,7 +32,6 @@ var pickup_item: Array[PlaceItem] = []
 @onready var hotbar: Control = $Hotbar
 @onready var endurance_status: TextureProgressBar = $EnduranceStatus
 
-signal fading_animation_finished
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
