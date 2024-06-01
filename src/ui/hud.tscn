@@ -74,7 +74,7 @@ _data = {
 
 [node name="Hud" type="CanvasLayer"]
 script = ExtResource("1_8b1dv")
-hide_time = 20
+hide_time = 30
 hide_cooldown_time = 10
 metadata/_edit_vertical_guides_ = [1231.0, 1122.0, 1116.0]
 
