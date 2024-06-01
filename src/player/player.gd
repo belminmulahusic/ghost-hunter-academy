@@ -16,6 +16,7 @@ var direction: Vector2 = Vector2.ZERO
 var moving_allowed: bool = true
 var is_running: bool = false
 var wants_running: bool = false
+var wants_hiding: bool = false
 var refill_endurance: bool = false
 var endurance_refill_cooldown: float = ENDURANCE_REFILL_COOLDOWN
 var untill_endurance_refill: float = ENDURANCE_REFILL_DELAY
@@ -24,7 +25,10 @@ var untill_endurance_decay: float = ENDURANCE_DECAY_DELAY
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var animation_mode: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/playback")
 @onready var flashlight : PointLight2D = $PointLight2D
-
+@onready var player_skeleton : CanvasGroup = $Skeleton
+@onready var camera : Camera2D = $Camera2D
+@onready var flashlight_texture: Texture2D = load("res://player/assets/Light/circle_light.png")
+@onready var half_flashlight_texture: Texture2D = load("res://player/assets/Light/half_circle_light.png")
 #Regarding weird error messages on project startup
 # https://github.com/godotengine/godot/issues/85456
 
@@ -34,15 +38,15 @@ func _ready() -> void:
 	Global.endurance_status.step = 1
 	Global.endurance_status.value = ENDURANCE_MAX
 
+
 func _process(delta: float) -> void:
+	
 	if wants_running && Global.endurance_status.value > 0 && direction.length() > 0.99:
 		is_running = true
 		#line below could be used to fix endurance refill if player has no endurance but wants to run
 		#endurance_refill_cooldown = ENDURANCE_REFILL_DELAY
 	else:
 		is_running = false
-	if Global.endurance_status.value <= 0:
-		running_ended.emit()
 	
 	if is_running:
 		current_speed = SPEED * RUNNING_MULTIPLIER
@@ -67,13 +71,61 @@ func _process(delta: float) -> void:
 		elif untill_endurance_refill <= 0.0:
 			Global.endurance_status.value += ENDURANCE_PER_DECAY
 			untill_endurance_refill = ENDURANCE_REFILL_DELAY
-
+	
+	
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("move_run"):
 		wants_running = true
 	elif event.is_action_released("move_run"):
 		wants_running = false
+		
+	if event.is_action_pressed("hide_key"):
+		Global.hud._on_hide_button_pressed()
 
+
+func hiding(state: bool) -> void:
+	Global.hud.fade_to_black()
+	await Global.hud.fading_animation_finished
+	player_skeleton.visible = state
+		
+	if state:
+		Global.is_hiding = false
+		Global.items_enabled = true
+		moving_allowed = true
+		camera.zoom = Vector2(3,3)
+		flashlight.texture_scale = 0.5
+		Global.hud.hiding_timer.stop()
+		Global.hud.hiding_cooldown.start(Global.hud.hide_cooldown_time)
+		Global.is_hiding_possible = false
+		
+	
+	else:
+		Global.is_hiding = true
+		Global.items_enabled = false
+		moving_allowed = false
+		camera.zoom = Vector2(4.5, 4.5)
+		flashlight.texture_scale = 0.2
+		Global.hud.hiding_timer.start(Global.hud.hide_time)
+		
+	Global.hud.active_item_hud.visible = state
+	
+	Global.hud.virtualjoystick.visible = state
+
+	Global.hud.use_button.visible = state
+
+	Global.hud.run_button.visible = state
+
+	Global.hud.hotbar.visible = state
+
+	Global.hud.endurance_status.visible = state
+		
+	#Global.current_level.canvas.color = Color(0.2, 1, 0, 0.5)
+	
+	Global.hud.fade_from_black()
+	await Global.hud.fading_animation_finished
+
+			
+			
 func _physics_process(_delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 	direction = Input.get_vector("move_left", "move_right", "move_up", "move_down", 0.1)
@@ -87,14 +139,14 @@ func _physics_process(_delta: float) -> void:
 	else:
 		animation_mode.travel("Idle")
 		velocity = velocity.move_toward(Vector2.ZERO, ACCELERATION)
+	
+	if !Global.is_hiding:
+		if Global.is_flashlight_on:
+			flashlight.texture_scale = 0.5
+		else:
+			flashlight.texture_scale = 0.2
 		
-	if Global.is_flashlight_on:
-		flashlight.texture_scale = 0.5
-	else:
-		flashlight.texture_scale = 0.2
-		
-
-	#returns true when colliding
+#returns true when colliding
 	@warning_ignore("return_value_discarded") move_and_slide()
 
-	
+
