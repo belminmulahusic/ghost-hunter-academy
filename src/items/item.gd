@@ -9,7 +9,7 @@ var place_item_texture: Texture  # displayed when placed; can be null
 var item_room: Room
 var cooldown_time: SceneTreeTimer
 var max_cooldown: int
-
+var on_pickup: Callable 
 var place_item_scene := preload("res://items/place_item.tscn")
 
 
@@ -33,6 +33,7 @@ func set_place_texture(t: Texture) -> void:
 	place_item_texture = t
 
 
+
 func set_ui_scene(ui: PackedScene) -> void:
 	if ui && is_instance_valid(Global.item_hud):
 		ui_scene = ui.instantiate()
@@ -45,6 +46,8 @@ func setup() -> void:
 	if ui_scene:
 		ui_scene.show()
 
+func add_on_pickup(function: Callable) -> void:
+	on_pickup = function
 
 # called when the item button is clicked
 func activate() -> void:

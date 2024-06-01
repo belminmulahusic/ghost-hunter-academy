@@ -51,8 +51,17 @@ func item_loadout() -> void:
 		ItemManager.ItemType.PLACEABLE
 	)
 	_book.set_place_texture(preload("res://items/book/assets/place_book.tres"))
-	ItemManager.add_item_to_slot(_book, 2)
-
+	#ItemManager.add_item_to_slot(_book, 2)
+	
+	# Ouijaboard
+	var _ouija: Item = Item.new(
+		"Ouijaboard",
+		preload("res://items/ouija_board/assets/OijaboardUnused.png"),
+		OuijaBoardAsk.new(),
+		ItemManager.ItemType.USEABLE
+	)
+	ItemManager.add_item_to_slot(_ouija, 2)
+	
 	# Thermometer
 	var _thermometer: Item = Item.new(
 		"Thermometer",
