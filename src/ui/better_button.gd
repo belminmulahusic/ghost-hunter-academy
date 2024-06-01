@@ -35,3 +35,5 @@ func _on_action() -> void:
 
 func emit_action() -> void:
 	emit_signal(action_name[action_mode])
+
+

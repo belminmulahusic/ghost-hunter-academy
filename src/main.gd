@@ -11,6 +11,7 @@ func _ready() -> void:
 	Global.hud = $Hud
 	Global.item_container = $Items
 	Global.is_flashlight_on = false
+	Global.hide_button = $Hud/Control/HideButton
 	item_loadout()
 	ItemManager.inventory_updated.emit()
 	load_level("map_2")

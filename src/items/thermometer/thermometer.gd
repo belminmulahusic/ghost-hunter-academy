@@ -1,7 +1,7 @@
 extends Control
 
-@onready var label := $TextureRect/Label
+@onready var label := $ThermometerHousing/Label
 
 func _process(_delta: float) -> void:
 	if Global.player_room != null:
-		label.text = str(round(Global.player_room.current_temperature * 10)/10) + "°C"
+		label.text = str(Global.player_room.current_temperature).pad_decimals(1) + "°C"

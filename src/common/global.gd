@@ -11,6 +11,11 @@ var player: Node2D
 var player_room: Room
 var is_flashlight_on : bool
 var endurance_status: TextureProgressBar
+var in_hiding_area : bool
+var is_hiding_possible : bool
+var is_hiding : bool
+var items_enabled : bool
+var hide_button : BetterButton
 
 var current_scene: PackedScene
 var current_level: Node2D
