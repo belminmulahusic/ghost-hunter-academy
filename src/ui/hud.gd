@@ -1,3 +1,4 @@
+class_name GameHud
 extends CanvasLayer
 
 var use_texture := preload("res://ui/hotbar/assets/buttons/use_button.png")
@@ -23,6 +24,10 @@ var pickup_item: Array[PlaceItem] = []
 @onready var hide_button: BetterButton = $Control/HideButton
 @onready var transition_rect: ColorRect = $TransitionRect
 @onready var transition_player: AnimationPlayer = $TransitionPlayer
+@onready var active_item_hud: Control = $ActiveItemHud
+@onready var virtual_joystick: VirtualJoystick = $VirtualJoystick
+@onready var hotbar: Control = $Hotbar
+@onready var endurance_status: TextureProgressBar = $EnduranceStatus
 
 signal fading_animation_finished
 
@@ -37,12 +42,12 @@ func _ready() -> void:
 	transition_rect.visible = false
 	Global.items_enabled = true
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 
 	if(Global.in_hiding_area && Global.is_hiding_possible):
-		Global.hide_button.visible = true
+		hide_button.visible = true
 	else:
-		Global.hide_button.visible = false
+		hide_button.visible = false
 
 
 func _input(event: InputEvent) -> void:
@@ -57,10 +62,12 @@ func _input(event: InputEvent) -> void:
 			var item := ItemManager.inventory[ItemManager.active_slot_index]
 			if item:
 				item.activate()
-                _update_hotbar()
+				_update_hotbar()
 			elif !pickup_item.is_empty():
-			    if (pickup_item.front() as PlaceItem).pickup():
-				    pickup_item.pop_front()
+				if (pickup_item.front() as PlaceItem).pickup():
+					pickup_item.pop_front()
+	if event.is_action_pressed("hide_key"):
+		_on_hide_button_pressed()
 # empty and rebuild hotbar
 func _update_hotbar() -> void:
 	# remove ui scene of last active item

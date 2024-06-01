@@ -26,16 +26,10 @@ var untill_endurance_refill: float = ENDURANCE_REFILL_DELAY
 var untill_endurance_decay: float = ENDURANCE_DECAY_DELAY
 
 @onready var animation_tree: AnimationTree = $AnimationTree
-@onready
-var animation_mode: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/playback")
-@onready var flashlight: PointLight2D = $PointLight2D
-
 @onready var animation_mode: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/playback")
 @onready var flashlight : PointLight2D = $PointLight2D
 @onready var player_skeleton : CanvasGroup = $Skeleton
 @onready var camera : Camera2D = $Camera2D
-@onready var flashlight_texture: Texture2D = load("res://player/assets/Light/circle_light.png")
-@onready var half_flashlight_texture: Texture2D = load("res://player/assets/Light/half_circle_light.png")
 #Regarding weird error messages on project startup
 # https://github.com/godotengine/godot/issues/85456
 
@@ -90,11 +84,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		wants_running = false
 
 
-
-	if event.is_action_pressed("hide_key"):
-		Global.hud._on_hide_button_pressed()
-
-
 func hiding(state: bool) -> void:
 	Global.hud.fade_to_black()
 	await Global.hud.fading_animation_finished
@@ -121,7 +110,7 @@ func hiding(state: bool) -> void:
 
 	Global.hud.active_item_hud.visible = state
 
-	Global.hud.virtualjoystick.visible = state
+	Global.hud.virtual_joystick.visible = state
 
 	Global.hud.use_button.visible = state
 
@@ -162,7 +151,7 @@ func _physics_process(_delta: float) -> void:
 			flashlight.texture_scale = 0.2
 
 #returns true when colliding
-    move_and_slide()
+	move_and_slide()
 
 
 func is_ghost_in_range() -> bool:

@@ -4,7 +4,7 @@ signal player_could_pickup(can_pickup: bool, placed_item: PlaceItem)
 
 var main_scene: MainScene
 var item_slot := preload("res://ui/hotbar/item_slot.tscn")
-var hud: CanvasLayer
+var hud: GameHud
 var item_hud: Control
 var item_container: Node
 var player: PlayerCharacter
