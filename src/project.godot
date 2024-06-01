@@ -27,7 +27,6 @@ gdscript/warnings/unsafe_property_access=1
 gdscript/warnings/unsafe_method_access=1
 gdscript/warnings/unsafe_cast=1
 gdscript/warnings/unsafe_call_argument=1
-gdscript/warnings/return_value_discarded=1
 
 [display]
 
@@ -37,18 +36,18 @@ window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=4
 
-[dotnet]
-
-project/assembly_name="Ghost Hunter Academy"
-
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/gdUnit4/plugin.cfg")
+enabled=PackedStringArray("res://addons/coi_serviceworker/plugin.cfg", "res://addons/gdUnit4/plugin.cfg")
 
 [filesystem]
 
 import/blender/enabled=false
 import/fbx/enabled=false
+
+[gdunit4]
+
+ui/toolbar/run_overall=true
 
 [input]
 

@@ -1,48 +1,62 @@
-extends Node2D
 class_name Level
+extends Node2D
+
+#Rooms
+var living_room: Room
+var kitchen: Room
+var hallway: Room
+var garage: Room
+var master_bedroom: Room
+var bathroom: Room
+var kids_room: Room
+var storage_room: Room
 
 @onready var spawn: Marker2D = $Player_spawn
 @onready var canvas: CanvasModulate = $CanvasModulate
 # @onready var player : CharacterBody2D = Global.player as CharacterBody2D
 
-#Rooms
-var living_room : Room
-var kitchen : Room
-var hallway : Room
-var garage : Room
-var master_bedroom : Room
-var bathroom : Room
-var kids_room : Room
-var storage_room : Room
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Global.player.position = spawn.position
 	Global.player.show()
 
-
-	living_room = Room.new(20.5, $Rooms/Livingroom/spawnpoint.position, $Rooms/Livingroom)
+	living_room = Room.new(
+		20.5, ($Rooms/Livingroom/spawnpoint as Node2D).position, $Rooms/Livingroom as Area2D
+	)
 	add_room_ghost_spawns(living_room)
 
-	kitchen = Room.new(18.2, $Rooms/Kitchen/spawnpoint.position, $Rooms/Kitchen)
+	kitchen = Room.new(
+		18.2, ($Rooms/Kitchen/spawnpoint as Node2D).position, $Rooms/Kitchen as Area2D
+	)
 	add_room_ghost_spawns(kitchen)
 
-	hallway = Room.new(17.9, $Rooms/Hallway/spawnpoint.position, $Rooms/Hallway)
+	hallway = Room.new(
+		17.9, ($Rooms/Hallway/spawnpoint as Node2D).position, $Rooms/Hallway as Area2D
+	)
 	add_room_ghost_spawns(hallway)
 
-	garage = Room.new(15, $Rooms/Garage/spawnpoint.position, $Rooms/Garage)
+	garage = Room.new(15, ($Rooms/Garage/spawnpoint as Node2D).position, $Rooms/Garage as Area2D)
 	add_room_ghost_spawns(garage)
 
-	master_bedroom = Room.new(21.8, $Rooms/Masterbedroom/spawnpoint.position, $Rooms/Masterbedroom)
+	master_bedroom = Room.new(
+		21.8, ($Rooms/Masterbedroom/spawnpoint as Node2D).position, $Rooms/Masterbedroom as Area2D
+	)
 	add_room_ghost_spawns(master_bedroom)
 
-	bathroom = Room.new(19, $Rooms/Bathroom/spawnpoint.position, $Rooms/Bathroom)
+	bathroom = Room.new(
+		19, ($Rooms/Bathroom/spawnpoint as Node2D).position, $Rooms/Bathroom as Area2D
+	)
 	add_room_ghost_spawns(bathroom)
 
-	kids_room = Room.new(22, $Rooms/Kids_room/spawnpoint.position, $Rooms/Kids_room)
+	kids_room = Room.new(
+		22, ($Rooms/Kids_room/spawnpoint as Node2D).position, $Rooms/Kids_room as Area2D
+	)
 	add_room_ghost_spawns(hallway)
 
-	storage_room = Room.new(20.1, $Rooms/Storage_room/spawnpoint.position, $Rooms/Storage_room)
+	storage_room = Room.new(
+		20.1, ($Rooms/Storage_room/spawnpoint as Node2D).position, $Rooms/Storage_room as Area2D
+	)
 	add_room_ghost_spawns(storage_room)
 
 	Global.ghost.change_room(Global.ghost_spawnpoints)
@@ -51,17 +65,21 @@ func _ready() -> void:
 	Global.is_hiding_possible = true
 
 
-func add_room_ghost_spawns(room : Room) -> void:
+func add_room_ghost_spawns(room: Room) -> void:
 	var spawnpoint := room.ghost_spawnpoint
 	Global.ghost_spawnpoints.append(spawnpoint)
 
-func update_temperature_on_entry(room : Room) -> void:
-	room.current_temperature = randf_range(Global.ghost.ghost_object.temperature.x, Global.ghost.ghost_object.temperature.y)
+
+func update_temperature_on_entry(room: Room) -> void:
+	room.current_temperature = randf_range(
+		Global.ghost.ghost_object.temperature.x, Global.ghost.ghost_object.temperature.y
+	)
 	Global.ghost_room = room
 
 
-func update_temperature_on_exit(room : Room) -> void:
+func update_temperature_on_exit(room: Room) -> void:
 	room.current_temperature = room.base_temperature
+
 
 func _on_livingroom_body_entered(body: Area2D) -> void:
 	if body.is_in_group("PlayerRoomShape"):

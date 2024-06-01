@@ -2,14 +2,14 @@ extends Node
 
 signal player_could_pickup(can_pickup: bool, placed_item: PlaceItem)
 
-var main_scene: Node
+var main_scene: MainScene
 var item_slot := preload("res://ui/hotbar/item_slot.tscn")
 var hud: CanvasLayer
 var item_hud: Control
 var item_container: Node
-var player: Node2D
+var player: PlayerCharacter
 var player_room: Room
-var is_flashlight_on : bool
+var is_flashlight_on: bool
 var endurance_status: TextureProgressBar
 var in_hiding_area : bool
 var is_hiding_possible : bool
@@ -17,9 +17,9 @@ var is_hiding : bool
 var items_enabled : bool
 var hide_button : BetterButton
 
-var current_scene: PackedScene
+var current_scene: Node
 var current_level: Node2D
 
 var ghost: GhostMain
-var ghost_spawnpoints : Array
+var ghost_spawnpoints: Array
 var ghost_room: Room

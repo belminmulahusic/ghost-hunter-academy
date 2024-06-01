@@ -1,6 +1,6 @@
 extends Control
 
-@onready var label := $ThermometerHousing/Label
+@onready var label: Label= $ThermometerHousing/Label
 
 func _process(_delta: float) -> void:
 	if Global.player_room != null:

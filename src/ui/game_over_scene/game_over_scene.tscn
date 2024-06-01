@@ -1,0 +1,78 @@
+[gd_scene load_steps=7 format=3 uid="uid://p0dktpyc2iev"]
+
+[ext_resource type="Script" path="res://ui/game_over_scene/game_over_scene.gd" id="1_fp03s"]
+[ext_resource type="Texture2D" uid="uid://cm8ng0fnivti6" path="res://ui/game_over_scene/assets/you_win.png" id="2_550u7"]
+[ext_resource type="Texture2D" uid="uid://c467l1kdvr1ep" path="res://ui/game_over_scene/assets/play_again_button.png" id="3_uqjps"]
+[ext_resource type="Texture2D" uid="uid://bx6ohg4yniytc" path="res://ui/game_over_scene/assets/play_again_button_pressed.png" id="4_7kx10"]
+[ext_resource type="Texture2D" uid="uid://buw3ii65gpq8v" path="res://ui/game_over_scene/assets/main_menu_button.png" id="5_adt31"]
+[ext_resource type="Texture2D" uid="uid://bdol2bgac5htf" path="res://ui/game_over_scene/assets/main_menu_button_pressed.png" id="6_cqed7"]
+
+[node name="GameOverScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fp03s")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 300
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="WonText" type="TextureRect" parent="MarginContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("2_550u7")
+expand_mode = 3
+stretch_mode = 3
+
+[node name="LostText" type="TextureRect" parent="MarginContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+texture = ExtResource("2_550u7")
+expand_mode = 3
+stretch_mode = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = -60
+
+[node name="PlayAgain" type="TextureButton" parent="MarginContainer/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("3_uqjps")
+texture_pressed = ExtResource("4_7kx10")
+
+[node name="MainMenu" type="TextureButton" parent="MarginContainer/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("5_adt31")
+texture_pressed = ExtResource("6_cqed7")
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/PlayAgain" to="." method="_on_play_again_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]
