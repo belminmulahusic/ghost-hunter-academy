@@ -1,4 +1,4 @@
-[gd_scene load_steps=49 format=3 uid="uid://b0ly6gnbk12v8"]
+[gd_scene load_steps=51 format=3 uid="uid://b0ly6gnbk12v8"]
 
 [ext_resource type="Texture2D" uid="uid://cqpgyxhmearl2" path="res://level/map/Assets/Wände und Boden/Room_Builder_3d_walls_32x32.png" id="1_bsajo"]
 [ext_resource type="Script" path="res://level/map/map_2.gd" id="1_uruy2"]
@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://clb7dy1kf1ief" path="res://level/map/Assets/Möbel/11_Halloween_Black_Shadow_32x32.png" id="9_e4i3w"]
 [ext_resource type="Texture2D" uid="uid://csskhciesiiqn" path="res://level/map/Assets/Möbel/12_Kitchen_Black_Shadow_32x32.png" id="10_eycwj"]
 [ext_resource type="Script" path="res://level/map/Room.gd" id="15_gsj5h"]
+[ext_resource type="PackedScene" uid="uid://bt3lxsk7o7jsm" path="res://player/player.tscn" id="16_an8oj"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vpjod"]
 texture = ExtResource("1_bsajo")
@@ -77504,22 +77505,28 @@ sources/10 = SubResource("TileSetAtlasSource_w4ucr")
 sources/13 = SubResource("TileSetAtlasSource_dvyj0")
 sources/14 = SubResource("TileSetAtlasSource_g4o60")
 
-[sub_resource type="NavigationPolygon" id="NavigationPolygon_ggv01"]
-vertices = PackedVector2Array(-74, 266, -10, 266, -10, 282, -22, 326, -330, 438, -128, 290, 10, 282, 10, 326, -22, 438, -330, 270, -201, 270, -194, 290, -118, 257, -118, 246, -74, 246)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4, 5), PackedInt32Array(2, 6, 7, 3), PackedInt32Array(3, 8, 4), PackedInt32Array(4, 9, 10, 11), PackedInt32Array(12, 13, 14, 0), PackedInt32Array(5, 12, 0), PackedInt32Array(5, 4, 11)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(-340, 448, -340, 260, -193, 260, -187, 280, -135, 280, -128, 256, -128, 236, -64, 236, -64, 256, 0, 256, 0, 272.002, 20, 272, 20, 336, 0, 336, -12, 336, -12, 448)])
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_hxca3"]
+vertices = PackedVector2Array(-200, 438, -330, 438, -330, 362, -246, 362, -200, 278, -246, 288, -330, 278, -330, 288, -33, 438, -173, 438, -173, 419, -33, 417)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 0, 3, 5), PackedInt32Array(6, 4, 5, 7), PackedInt32Array(8, 9, 10, 11)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-340, 448, -340, 352, -256, 352, -256, 298, -340, 298, -340, 268, -190, 269, -190, 448), PackedVector2Array(-183, 410, -24, 407, -23, 449, -183, 448)])
+source_geometry_group_name = &"navigation_polygon_source_group"
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_p0rjf"]
+vertices = PackedVector2Array(-26, 326, -24, 439, -33, 439, -35, 309, -174, 309, -172, 439, -199, 439, -199, 297, -117, 297, -79, 266, -10, 266, -10, 326, -117, 266, -107, 266, -99, 247, -92, 247)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(4, 7, 8, 3), PackedInt32Array(9, 10, 11, 3), PackedInt32Array(8, 12, 13, 3), PackedInt32Array(3, 13, 14, 9), PackedInt32Array(11, 0, 3), PackedInt32Array(15, 9, 14)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-209, 449, -210, 271, -192, 271, -192, 288, -127, 287, -127, 257, -114, 256, -105, 237, -87, 237, -74, 256, 0, 256, 0, 282, 0, 325.919, 0, 336, -16, 336, -14, 449, -43, 450, -45, 319, -164, 319, -162, 449)])
 source_geometry_group_name = &"navigation_polygon_source_group"
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_n7g0u"]
-vertices = PackedVector2Array(-323, 112, -323, 72, -259, 73, -252, 87, -207, 88, 2, 88, 2, 118, -10, 118, -10, 182, -74, 182, -74, 246, -118, 246, -118, 182, -132, 172, -145, 159, -191, 182, -330, 182, -330, 114, -188, 172, -177, 159, -130, 182)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(7, 8, 9, 4), PackedInt32Array(9, 10, 11, 12), PackedInt32Array(4, 9, 12, 13, 14), PackedInt32Array(15, 16, 17, 0), PackedInt32Array(18, 15, 0, 3, 4), PackedInt32Array(19, 18, 4), PackedInt32Array(12, 20, 13), PackedInt32Array(19, 4, 14)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(-340, 192, -340, 106, -333, 104, -333, 62, -253, 64, -246, 77, -207, 78, -3, 78, 12, 78, 12, 128, 0, 128, 0, 192, -64, 192, -64, 256, -128, 256, -128, 192, -139, 192, -141, 177, -149, 169, -172, 169, -179, 177, -183, 192)])
+vertices = PackedVector2Array(-323, 112, -323, 72, -259, 73, -252, 87, -191, 182, -330, 182, -330, 114, -188, 172, -207, 88, -177, 159, -7, 92, -145, 159, 2, 103, -11, 125, -81, 182, -115, 183, -132, 172, 2, 97, -15, 179, -93, 246, -98, 246, -130, 182)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 0), PackedInt32Array(7, 4, 0, 3, 8), PackedInt32Array(9, 7, 8), PackedInt32Array(9, 8, 10, 11), PackedInt32Array(12, 13, 14, 15, 16, 11, 10, 17), PackedInt32Array(13, 18, 14), PackedInt32Array(14, 19, 20, 15), PackedInt32Array(15, 21, 16)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-340, 192, -340, 106, -333, 104, -333, 62, -253, 64, -246, 77, -207, 78, -6, 83, 12, 91, 12, 107, -1, 128, -6, 189, -73, 192, -84, 256, -106, 256, -123, 193, -139, 192, -141, 177, -149, 169, -172, 169, -179, 177, -183, 192)])
 source_geometry_group_name = &"navigation_polygon_source_group"
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_vrftf"]
-vertices = PackedVector2Array(314, -182, 333, -182, 333, -154, 314, -154, 314, -38, 333, -38, 333, -26, 314, -26, 314, 6, 170, 6, 202, -22, 170, 138, 190, 138, 190, 166, 170, 166, 170, 282, 190, 282, 190, 310, 170, 310, 170, 326, 10, 326, 10, 282, 22, 282, 22, 118, 22, 90, 2, 118, 2, 90, 22, -22, 86, -22, 86, -41, 106, -41, 106, -22, 202, -214, 314, -214)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(7, 8, 9, 10), PackedInt32Array(11, 12, 13, 14), PackedInt32Array(15, 16, 17, 18), PackedInt32Array(18, 19, 20, 21, 22), PackedInt32Array(15, 18, 22), PackedInt32Array(14, 15, 22, 23), PackedInt32Array(11, 14, 23), PackedInt32Array(9, 11, 23, 24), PackedInt32Array(23, 25, 26, 24), PackedInt32Array(9, 24, 27, 28), PackedInt32Array(28, 29, 30, 31), PackedInt32Array(9, 28, 31), PackedInt32Array(9, 31, 10), PackedInt32Array(7, 10, 32, 4), PackedInt32Array(3, 4, 32), PackedInt32Array(0, 3, 32), PackedInt32Array(33, 0, 32)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(12, 336, 0, 336, 0, 272, 12, 272, 12, 144.404, 12, 138.253, 12, 128.25, -8, 128, -8, 80, 12, 79.9701, 12, -32, 75.8849, -32, 76, -51, 116, -51, 116.065, -32, 192, -32, 192, -224, 324, -224, 324, -191.939, 343, -192, 343, -144, 324, -143.91, 324, -48.169, 343, -48, 343, -16, 324, -15.7384, 324, 16, 180, 16, 180, 127.845, 200, 128, 200, 176, 180, 176.014, 180, 271.834, 200, 272, 200, 320, 180, 319.918, 180, 336)])
+vertices = PackedVector2Array(49, 88, 47, -22, 86, -22, 170, 6, 170, 138, 314, -182, 333, -182, 333, -154, 314, -154, 314, -38, 333, -38, 333, -26, 314, -26, 314, 6, 202, -22, 190, 138, 190, 166, 170, 166, 170, 282, 190, 282, 190, 310, 170, 310, 170, 326, 9, 326, 9, 282, 29, 282, 27, 102, 86, -41, 106, -41, 106, -22, 202, -214, 314, -214, 3, 99, 3, 97)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4), PackedInt32Array(5, 6, 7, 8), PackedInt32Array(9, 10, 11, 12), PackedInt32Array(12, 13, 3, 14), PackedInt32Array(4, 15, 16, 17), PackedInt32Array(18, 19, 20, 21), PackedInt32Array(21, 22, 23, 24, 25), PackedInt32Array(18, 21, 25), PackedInt32Array(17, 18, 25, 26), PackedInt32Array(4, 17, 26, 0), PackedInt32Array(2, 27, 28, 29), PackedInt32Array(14, 30, 31, 5), PackedInt32Array(14, 5, 8), PackedInt32Array(14, 8, 9), PackedInt32Array(14, 9, 12), PackedInt32Array(29, 14, 3), PackedInt32Array(26, 32, 33, 0), PackedInt32Array(29, 3, 2)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(12, 336, -1, 336, -1, 272, 19, 272, 17, 111, -7, 108, -7, 89, 39, 80, 37, -32, 75.8849, -32, 76, -51, 116, -51, 116.065, -32, 192, -32, 192, -224, 324, -224, 324, -191.939, 343, -192, 343, -144, 324, -143.91, 324, -48.169, 343, -48, 343, -16, 324, -15.7384, 324, 16, 180, 16, 180, 127.845, 200, 128, 200, 176, 180, 176.014, 180, 271.834, 200, 272, 200, 320, 180, 319.918, 180, 336)])
 source_geometry_group_name = &"navigation_polygon_source_group"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i8x33"]
@@ -77629,29 +77636,34 @@ script = ExtResource("15_gsj5h")
 collision_mask = 11
 
 [node name="area" type="CollisionPolygon2D" parent="Rooms/Livingroom"]
+visible = false
 position = Vector2(-340, 448)
 polygon = PackedVector2Array(0, 0, 328, 0, 328, -112, 340, -112, 340, -192, 0, -192)
 
 [node name="spawnpoint" type="Node2D" parent="Rooms/Livingroom"]
 position = Vector2(-156, 117)
 
-[node name="AIPathArea" type="NavigationRegion2D" parent="Rooms/Livingroom"]
-navigation_polygon = SubResource("NavigationPolygon_ggv01")
-constrain_avoidance = true
+[node name="AIPath" type="Node2D" parent="Rooms/Livingroom"]
 
-[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="Rooms/Livingroom/AIPathArea"]
-vertices = PackedVector2Array(-340, 347, -256, 346, -256, 298, -340, 298)
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="Rooms/Livingroom/AIPath"]
+navigation_polygon = SubResource("NavigationPolygon_hxca3")
 
-[node name="NavigationObstacle2D2" type="NavigationObstacle2D" parent="Rooms/Livingroom/AIPathArea"]
-vertices = PackedVector2Array(-156, 324, -156, 395, -123, 402, -52, 402, -52, 323, -81, 323, -83, 320, -126, 320)
+[node name="NavigationRegion2D2" type="NavigationRegion2D" parent="Rooms/Livingroom/AIPath"]
+navigation_polygon = SubResource("NavigationPolygon_p0rjf")
 
-[node name="NavigationObstacle2D3" type="NavigationObstacle2D" parent="Rooms/Livingroom/AIPathArea"]
-vertices = PackedVector2Array(-326, 373, -326, 402, -320, 411, -288, 412, -283, 402, -282, 374, -287, 370, -322, 370)
+[node name="NavigationLink2D" type="NavigationLink2D" parent="Rooms/Livingroom/AIPath/NavigationRegion2D2"]
+position = Vector2(-15, 299)
+start_position = Vector2(32, 0)
 
 [node name="Kitchen" type="Area2D" parent="Rooms"]
 collision_mask = 11
 
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="Rooms/Kitchen"]
+z_index = 1
+vertices = PackedVector2Array(-296, 156, -300, 150, -300, 115, -297, 114, -270, 112, -240, 112, -214, 114, -212, 116, -212, 150, -216, 156, -239, 156, -246, 164, -268, 164, -278, 156)
+
 [node name="Kitchen_borders" type="CollisionPolygon2D" parent="Rooms/Kitchen"]
+visible = false
 position = Vector2(-352, 192)
 polygon = PackedVector2Array(12, 0, 224, 0, 224, 55, 288, 55, 288, 0, 352, 0, 352, -128, 12, -128)
 
@@ -77662,13 +77674,11 @@ position = Vector2(-207, 339)
 navigation_polygon = SubResource("NavigationPolygon_n7g0u")
 constrain_avoidance = true
 
-[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="Rooms/Kitchen/AIPathArea"]
-vertices = PackedVector2Array(-296, 156, -300, 150, -300, 115, -297, 114, -270, 112, -240, 112, -214, 114, -212, 116, -212, 150, -216, 156, -239, 156, -246, 164, -268, 164, -278, 156)
-
 [node name="Hallway" type="Area2D" parent="Rooms"]
 collision_mask = 11
 
 [node name="Hallway_borders" type="CollisionPolygon2D" parent="Rooms/Hallway"]
+visible = false
 position = Vector2(0, 282)
 polygon = PackedVector2Array(180, 54, 180, -266, 324, -266, 324, -506, 192, -506, 192, -314, 12, -314, 12, 54)
 
@@ -77790,6 +77800,11 @@ position = Vector2(98, 179)
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
 visible = false
 color = Color(0.00784314, 0.0117647, 0.0705882, 1)
+
+[node name="Player" parent="." instance=ExtResource("16_an8oj")]
+visible = false
+position = Vector2(6, 114)
+scale = Vector2(1.3, 1.3)
 
 [connection signal="area_entered" from="Rooms/Livingroom" to="." method="_on_livingroom_body_entered"]
 [connection signal="area_exited" from="Rooms/Livingroom" to="." method="_on_livingroom_body_exited"]

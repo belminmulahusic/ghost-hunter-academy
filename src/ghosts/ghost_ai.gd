@@ -32,6 +32,9 @@ var ghost_object : Ghost
 @onready var hunt_timer := $Hunt_Timer
 @onready var pathfinder := $AIPathFinder
 @onready var los := $"Line-of-sight"
+@onready var hit_timer := $Hit_Timer
+@onready var last_position_timer := $Last_position_Timer
+
 
 var walking_speed := 40
 var direction := Vector2.ZERO
@@ -116,3 +119,16 @@ func _on_room_change_timer_timeout() -> void:
 func _on_hunt_timer_timeout() -> void:
 	aggro_timer.start(10)
 	hunt_timer.stop()
+
+
+func _on_hit_timer_timeout() -> void:
+	hunting_state_script.on_hit_timer_timeout()
+
+
+func _on_last_position_timer_timeout() -> void:
+	hunting_state_script.on_last_position_timer_timeout()
+
+
+func _on_damage_body_entered(body: Node2D) -> void:
+	if body is CharacterBody2D && !hunting_state_script.has_hit:
+		hunting_state_script.let_off_player()

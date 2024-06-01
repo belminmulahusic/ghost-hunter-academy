@@ -28,6 +28,14 @@ var untill_endurance_decay: float = ENDURANCE_DECAY_DELAY
 @onready var animation_mode: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/playback")
 @onready var flashlight : PointLight2D = $PointLight2D
 
+# Ghost needs these markers for pathfinding
+@onready var head_marker := $AIPathfindingPoints/head_marker
+@onready var body_marker := $AIPathfindingPoints/body_marker
+@onready var collision_edge_1 := $AIPathfindingPoints/collision_edge_1
+@onready var collision_edge_2 := $AIPathfindingPoints/collision_edge_2
+@onready var collision_edge_3 := $AIPathfindingPoints/collision_edge_3
+@onready var collision_edge_4 := $AIPathfindingPoints/collision_edge_4
+
 #Regarding weird error messages on project startup
 # https://github.com/godotengine/godot/issues/85456
 
