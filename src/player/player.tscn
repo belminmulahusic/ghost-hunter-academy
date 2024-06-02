@@ -13,7 +13,7 @@
 radius = 0.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_en2y7"]
-size = Vector2(11.1111, 5.55556)
+size = Vector2(12, 6.88889)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7o84y"]
 animation = &"idle_left"
@@ -4624,7 +4624,7 @@ texture = ExtResource("2_fqe32")
 texture_scale = 0.2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 1.11111)
+position = Vector2(-2.38419e-07, 0.444445)
 shape = SubResource("RectangleShape2D_en2y7")
 
 [node name="Camera2D" type="Camera2D" parent="."]
@@ -4699,26 +4699,6 @@ collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExorcismRange"]
 shape = SubResource("CircleShape2D_d1gie")
-
-[node name="AIPathfindingPoints" type="Node2D" parent="."]
-
-[node name="head_marker" type="Marker2D" parent="AIPathfindingPoints"]
-position = Vector2(0, -13)
-
-[node name="body_marker" type="Marker2D" parent="AIPathfindingPoints"]
-position = Vector2(0, -4)
-
-[node name="collision_edge_1" type="Marker2D" parent="AIPathfindingPoints"]
-position = Vector2(-6, -2)
-
-[node name="collision_edge_2" type="Marker2D" parent="AIPathfindingPoints"]
-position = Vector2(6, -2)
-
-[node name="collision_edge_3" type="Marker2D" parent="AIPathfindingPoints"]
-position = Vector2(-6, 4)
-
-[node name="collision_edge_4" type="Marker2D" parent="AIPathfindingPoints"]
-position = Vector2(6, 4)
 
 [connection signal="body_entered" from="ExorcismRange" to="." method="_on_exorcism_range_body_entered"]
 [connection signal="body_exited" from="ExorcismRange" to="." method="_on_exorcism_range_body_exited"]

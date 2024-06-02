@@ -77683,6 +77683,7 @@ shape = SubResource("RectangleShape2D_hq72g")
 position = Vector2(98, 179)
 
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
+visible = false
 color = Color(0.00784314, 0.0117647, 0.0705882, 1)
 
 [node name="TileMap Parts" type="Node2D" parent="."]

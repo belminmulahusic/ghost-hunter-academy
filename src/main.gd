@@ -4,7 +4,6 @@ class_name MainScene
 func _ready() -> void:
 	Global.main_scene = self
 	load_level()
-	
 
 func _unload_current_scene() -> void:
 	if (is_instance_valid(Global.current_scene)):

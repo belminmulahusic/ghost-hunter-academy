@@ -1,7 +1,7 @@
 [gd_scene load_steps=38 format=3 uid="uid://bkoie10trcogq"]
 
-[ext_resource type="Script" path="res://ghosts/ghost_ai.gd" id="1_5crh8"]
-[ext_resource type="Texture2D" uid="uid://c0bbrli0wvo7n" path="res://ghosts/Assets/ghost_sprite.png" id="2_t01o7"]
+[ext_resource type="Script" path="res://ghosts/ghost_ai.gd" id="1_juqc6"]
+[ext_resource type="Texture2D" uid="uid://c0bbrli0wvo7n" path="res://ghosts/Assets/ghost_sprite.png" id="2_ogf3b"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gjw3o"]
 
@@ -325,17 +325,18 @@ radius = 0.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_mt7sk"]
 
 [node name="Ghost" type="CharacterBody2D" groups=["Ghost"]]
+visible = false
 scale = Vector2(0.9, 0.9)
 collision_layer = 2
 collision_mask = 3
 motion_mode = 1
 wall_min_slide_angle = 0.0
-script = ExtResource("1_5crh8")
+script = ExtResource("1_juqc6")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture_filter = 1
 position = Vector2(0, -18)
-texture = ExtResource("2_t01o7")
+texture = ExtResource("2_ogf3b")
 hframes = 24
 vframes = 3
 
@@ -375,7 +376,6 @@ shape = SubResource("CircleShape2D_07ojn")
 avoidance_enabled = true
 neighbor_distance = 20.0
 avoidance_layers = 3
-debug_enabled = true
 
 [node name="Line-of-sight" type="RayCast2D" parent="."]
 visible = false

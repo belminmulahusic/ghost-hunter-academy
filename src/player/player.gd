@@ -6,7 +6,7 @@ signal running_ended
 const SPEED: float = 60.0
 const ACCELERATION: float = 20.0
 const RUNNING_MULTIPLIER: float = 1.5
-const ENDURANCE_MAX: int = 1000
+const ENDURANCE_MAX: int = 100
 const ENDURANCE_PER_DECAY: int = 4
 const ENDURANCE_DECAY_DELAY: float = 0.25
 const ENDURANCE_REFILL_DELAY: float = 1.0
@@ -15,7 +15,6 @@ var current_speed: float = SPEED
 var direction: Vector2 = Vector2.ZERO
 
 var ghost_is_in_range := false
-
 var moving_allowed: bool = true
 var is_running: bool = false
 var wants_running: bool = false
@@ -27,14 +26,6 @@ var untill_endurance_decay: float = ENDURANCE_DECAY_DELAY
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var animation_mode: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/playback")
 @onready var flashlight : PointLight2D = $PointLight2D
-
-# Ghost needs these markers for pathfinding
-@onready var head_marker := $AIPathfindingPoints/head_marker
-@onready var body_marker := $AIPathfindingPoints/body_marker
-@onready var collision_edge_1 := $AIPathfindingPoints/collision_edge_1
-@onready var collision_edge_2 := $AIPathfindingPoints/collision_edge_2
-@onready var collision_edge_3 := $AIPathfindingPoints/collision_edge_3
-@onready var collision_edge_4 := $AIPathfindingPoints/collision_edge_4
 
 #Regarding weird error messages on project startup
 # https://github.com/godotengine/godot/issues/85456

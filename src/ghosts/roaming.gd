@@ -19,22 +19,21 @@ func set_ghost(ghost_instance: CharacterBody2D) -> void:
 	ghost = ghostAI.ghost_object
 
 func enter() -> void:
-	# Initialization code for roaming state
 	pick_random_state()
-	ghostAI.room_change_timer.start(randi_range(30, 90))
+	ghostAI.visible = false
+	ghostAI.room_change_timer.start(randi_range(120, 180))
 
 func update(delta: float) -> void:
-	if (state == State.WALKING):
+	if state == State.WALKING:
 		ghostAI.velocity = direction * walking_speed
 		
-		if (ghostAI.move_and_slide()):
+		if ghostAI.move_and_slide():
 			var current_direction := direction
-			while (direction.x == current_direction.x || direction.y == current_direction.y):
+			while direction.x == current_direction.x or direction.y == current_direction.y:
 				change_direction()
 			ghostAI.update_animation(direction)
 
 func exit() -> void:
-	# Cleanup code for roaming state
 	ghostAI.room_change_timer.stop()
 	ghostAI.timer.stop()
 	ghostAI.position = Global.ghost_room.ghost_spawnpoint
@@ -54,21 +53,20 @@ func on_room_change_timer_timeout() -> void:
 	change_room(Global.ghost_spawnpoints)
 
 func pick_random_state() -> void:
-	if (state == State.WALKING):
+	if state == State.WALKING:
 		update_state_machine("Walk", ghostAI.walking_time)
-	elif (state == State.IDLE):
+	elif state == State.IDLE:
 		update_state_machine("Idle", ghostAI.idle_time)
 		direction = Vector2.ZERO
 	ghostAI.update_animation(direction)
 
 func update_state() -> void:
-	if (state == State.IDLE && direction != Vector2.ZERO):
+	if state == State.IDLE and direction != Vector2.ZERO:
 		state = State.WALKING
 	else:
 		state = State.IDLE
 
 func on_timer_timeout() -> void:
-	var current_direction := direction
 	change_direction()
 	update_state()
 	pick_random_state()
