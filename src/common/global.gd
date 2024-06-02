@@ -11,6 +11,7 @@ var player: PlayerCharacter
 var player_room: Room
 var is_flashlight_on: bool
 var endurance_status: TextureProgressBar
+var sound: GameSounds
 
 var current_scene: Node
 var current_level: Node2D
