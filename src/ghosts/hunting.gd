@@ -15,7 +15,6 @@ func set_ghost(ghost_instance: CharacterBody2D) -> void:
 	ghostAI.pathfinder.max_speed = hunting_speed
 
 func enter() -> void:
-	ghostAI.hunt_timer.start(20)
 	ghostAI.position = Global.ghost_room.ghost_spawnpoint
 	ghostAI.state_machine.travel("Run")
 	Global.current_level.ghost_barriers.set_collision_layer_value(2, false)

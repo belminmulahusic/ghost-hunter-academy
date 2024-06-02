@@ -50,7 +50,7 @@ func _ready() -> void:
 	hunting_state_script.set_ghost(self)
 
 	switch_state(State.ROAMING)
-	aggro_timer.start(1)
+	aggro_timer.start(10)
 
 func _physics_process(delta: float) -> void:
 	if current_state_script:
@@ -117,7 +117,7 @@ func interaction(is_book: bool) -> bool:
 
 func start_hunt() -> void:
 	aggro_timer.stop()
-	hunt_timer.start(randi_range(90, 120))
+	hunt_timer.start(randi_range(60, 120))
 	switch_state(State.HUNTING)
 	
 func stop_hunt() -> void:
