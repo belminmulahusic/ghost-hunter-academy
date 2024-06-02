@@ -12,9 +12,12 @@ var place_texture := preload("res://ui/hotbar/assets/buttons/place_button.png")
 var place_texture_pressed := preload("res://ui/hotbar/assets/buttons/place_button_pressed.png")
 var pickup_texture := preload("res://ui/hotbar/assets/buttons/pickup_button.png")
 var pickup_texture_pressed := preload("res://ui/hotbar/assets/buttons/pickup_button_pressed.png")
-var hide_toggled: bool = false
 
+var backpack_scene := preload("res://ui/backpack/backpack.tscn")
+
+var hide_toggled: bool = false
 var last_slot := 0
+var is_backpack_open := false
 
 var pickup_item: Array[PlaceItem] = []
 
@@ -70,6 +73,11 @@ func _input(event: InputEvent) -> void:
 					pickup_item.pop_front()
 	if event.is_action_pressed("hide_key") && Global.is_hiding_possible && Global.in_hiding_area:
 		_on_hide_button_pressed()
+	
+	if OS.has_feature("editor") and event.is_action_pressed("debug_open_backpack"):
+		open_backpack()
+		Global.items_enabled = false
+		is_backpack_open = true
 # empty and rebuild hotbar
 func _update_hotbar() -> void:
 	# remove ui scene of last active item
@@ -186,5 +194,9 @@ func _on_hide_button_pressed() -> void:
 		hide_button.texture_normal = load("res://ui/assets/leave_button.png")
 	else:
 		hide_button.texture_normal = load("res://ui/assets/hide_button.png")
-
 	Global.player.hiding(!hide_toggled)
+
+func open_backpack() -> void:
+	print("opening...")
+	var scene := backpack_scene.instantiate()
+	add_child(scene)
