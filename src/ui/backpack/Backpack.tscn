@@ -1,0 +1,79 @@
+[gd_scene load_steps=2 format=3 uid="uid://0mu65sjcls7h"]
+
+[ext_resource type="PackedScene" uid="uid://d1ejqsxw4i3o8" path="res://ui/backpack/BackpackItemSlot.tscn" id="1_ib620"]
+
+[node name="Backpack" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 300
+
+[node name="Panel" type="Panel" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="BackpackItemSlot" parent="MarginContainer/Panel/VBoxContainer/HBoxContainer" instance=ExtResource("1_ib620")]
+layout_mode = 2
+
+[node name="BackpackItemSlot2" parent="MarginContainer/Panel/VBoxContainer/HBoxContainer" instance=ExtResource("1_ib620")]
+layout_mode = 2
+
+[node name="BackpackItemSlot3" parent="MarginContainer/Panel/VBoxContainer/HBoxContainer" instance=ExtResource("1_ib620")]
+layout_mode = 2
+
+[node name="BackpackItemSlot4" parent="MarginContainer/Panel/VBoxContainer/HBoxContainer" instance=ExtResource("1_ib620")]
+layout_mode = 2
+
+[node name="BackpackItemSlot5" parent="MarginContainer/Panel/VBoxContainer/HBoxContainer" instance=ExtResource("1_ib620")]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="BackpackItemSlot" parent="MarginContainer/Panel/VBoxContainer/HBoxContainer2" instance=ExtResource("1_ib620")]
+layout_mode = 2
+
+[node name="BackpackItemSlot2" parent="MarginContainer/Panel/VBoxContainer/HBoxContainer2" instance=ExtResource("1_ib620")]
+layout_mode = 2
+
+[node name="BackpackItemSlot3" parent="MarginContainer/Panel/VBoxContainer/HBoxContainer2" instance=ExtResource("1_ib620")]
+layout_mode = 2
+
+[node name="BackpackItemSlot4" parent="MarginContainer/Panel/VBoxContainer/HBoxContainer2" instance=ExtResource("1_ib620")]
+layout_mode = 2
+
+[node name="BackpackItemSlot5" parent="MarginContainer/Panel/VBoxContainer/HBoxContainer2" instance=ExtResource("1_ib620")]
+layout_mode = 2

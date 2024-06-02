@@ -5,7 +5,9 @@ signal inventory_updated  # emit when inventory is changed
 enum ItemType { USEABLE, PLACEABLE, UIONLY }
 
 var inventory: Array[Item]
+var storage: Array[Item]
 var inventory_size := 4
+var storage_min_size := 15
 var active_slot_index := 0
 
 
