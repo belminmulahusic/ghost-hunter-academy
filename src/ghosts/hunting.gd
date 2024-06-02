@@ -27,7 +27,7 @@ func update(delta: float) -> void:
 	var space_state := ghostAI.get_world_2d().direct_space_state
 	var result := space_state.intersect_ray(PhysicsRayQueryParameters2D.create(ghostAI.position, Global.player.position, ghostAI.collision_mask, [ghostAI]))
 	
-	if !result and !has_hit:
+	if !result and !has_hit && !Global.is_hiding:
 		hunting_speed += 0.013
 		ghostAI.line_of_sight = true
 		chasing = true
@@ -36,7 +36,7 @@ func update(delta: float) -> void:
 		ghostAI.line_of_sight = false
 		if chasing and not has_hit:
 			chasing = false
-			ghostAI.last_position_timer.start(1)
+			ghostAI.last_position_timer.start(0.5)
 	
 	var next_point: Vector2 = ghostAI.pathfinder.get_next_path_position()
 	velocity = (next_point - ghostAI.position).normalized() * hunting_speed

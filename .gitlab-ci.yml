@@ -1,0 +1,363 @@
+#based on https://gitlab.com/sdggames/template
+stages:
+  - prepare
+  - lint
+  - test
+  - build
+  - tagging
+  - pack
+  - release
+
+variables:
+  GAME_NAME: GhostHunterAcademy
+  IMAGE: yusako/gitlab-ci:422
+
+cache:
+  key: import-assets
+  paths:
+  - src/.godot/imported/
+
+.build-debug: &debug
+  image: $IMAGE
+  script:
+    - export RELEASE_NUMBER=$(git semver get || echo "0.0.0")
+    - mkdir -v -p build/$BUILD_FOLDER
+    - godot -v --headless --path src $EXPORT_MODE "$BUILD_TARGET" ../build/$BUILD_FOLDER/$GAME_NAME-$RELEASE_NUMBER-$CI_COMMIT_SHORT_SHA$BUILD_FILE_EXTENSION
+    - test -f build/$BUILD_FOLDER/$GAME_NAME-$RELEASE_NUMBER-$CI_COMMIT_SHORT_SHA$BUILD_FILE_EXTENSION || (echo "$GAME_NAME-$RELEASE_NUMBER-$CI_COMMIT_SHORT_SHA$BUILD_FILE_EXTENSION is missing!" && exit 1)
+
+.build-release: &release
+  image: $IMAGE
+  script:
+    - export RELEASE_NUMBER=$(git semver minor --dryrun)
+    - mkdir -v -p build/$BUILD_FOLDER
+    - godot -v --headless --path src $EXPORT_MODE "$BUILD_TARGET" ../build/$BUILD_FOLDER/$GAME_NAME-$RELEASE_NUMBER$BUILD_FILE_EXTENSION
+    - test -f build/$BUILD_FOLDER/$GAME_NAME-$RELEASE_NUMBER$BUILD_FILE_EXTENSION || (echo "$GAME_NAME-$RELEASE_NUMBER$BUILD_FILE_EXTENSION is missing!" && exit 1)
+
+.build-web: &web
+  image: $IMAGE
+  script:
+    - export RELEASE_NUMBER=$(git semver minor --dryrun)
+    - mkdir -v -p build/$BUILD_FOLDER
+    - godot -v --headless --path src $EXPORT_MODE "$BUILD_TARGET" ../build/$BUILD_FOLDER/index.html
+    - ls build/$BUILD_FOLDER
+    - test -f build/$BUILD_FOLDER/index.html || (echo "web build is missing!" && exit 1)
+
+
+import-assets:
+  image: $IMAGE
+  stage: prepare
+  script:
+    - godot e --path src --quit --headless
+
+
+linting:
+  image: $Image
+  stage: lint
+  script:
+    - $HOME/.venvs/ci/bin/gdlint src/
+    # - $HOME/.venvs/ci/bin/gdformat --check $(find ./src -name '*.gd' -not -path "./src/addons/*")
+
+testing:
+  image: $IMAGE
+  stage: test
+  script:
+    - cd src
+    - godot -e --path . -s res://addons/gdUnit4/bin/ProjectScanner.gd --headless --audio-driver Dummy
+    - chmod u+x addons/gdUnit4/runtest.sh
+    - xvfb-run --auto-servernum addons/gdUnit4/runtest.sh -a test --audio-driver Dummy --display-driver x11 --rendering-driver opengl3 --screen 0 --continue --verbose
+  artifacts:
+    when: always
+    paths:
+      - src/reports/report_1/results.xml
+    reports:
+      junit: src/reports/report_1/results.xml
+
+
+build:windows-debug:
+  stage: build
+  variables:
+    BUILD_FILE_EXTENSION: .exe
+    BUILD_TARGET: "Windows"
+    BUILD_FOLDER: "windows-debug"
+    EXPORT_MODE: "--export-debug"
+  rules:
+    - if: $CI_COMMIT_BRANCH == "dev"
+  <<: *debug
+  artifacts:
+    name: $GAME_NAME-$RELEASE_NUMBER-$CI_COMMIT_SHORT_SHA
+    paths:
+      - build/
+    expire_in: 1 week
+
+build:linux-debug:
+  stage: build
+  variables:
+    BUILD_FILE_EXTENSION: .x86_64
+    BUILD_TARGET: "Linux"
+    BUILD_FOLDER: "linux-debug"
+    EXPORT_MODE: "--export-debug"
+  rules:
+    - if: $CI_COMMIT_BRANCH == "dev"
+  <<: *debug
+  artifacts:
+    name: $GAME_NAME-$RELEASE_NUMBER-$CI_COMMIT_SHORT_SHA
+    paths:
+      - build/
+    expire_in: 1 week
+
+build:mac-debug:
+  stage: build
+  variables:
+    BUILD_FILE_EXTENSION: .zip
+    BUILD_TARGET: "macOS"
+    BUILD_FOLDER: "mac-debug"
+    EXPORT_MODE: "--export-debug"
+  rules:
+    - if: $CI_COMMIT_BRANCH == "dev"
+  <<: *debug
+  artifacts:
+    name: $GAME_NAME-$RELEASE_NUMBER-$CI_COMMIT_SHORT_SHA
+    paths:
+      - build/
+    expire_in: 1 week
+
+build:ios-debug:
+  image: $IMAGE
+  stage: build
+  variables:
+    BUILD_FILE_EXTENSION: .ipa
+    BUILD_TARGET: "iOS"
+    BUILD_FOLDER: "ios-debug"
+    EXPORT_MODE: "--export-debug"
+  rules:
+    - if: $CI_COMMIT_BRANCH == "dev"
+  script:
+    - export RELEASE_NUMBER=$(git semver minor --dryrun)
+    - mkdir -v -p build/$BUILD_FOLDER
+    - godot -v --headless --path src $EXPORT_MODE "$BUILD_TARGET" ../build/$BUILD_FOLDER/$GAME_NAME-$RELEASE_NUMBER-$CI_COMMIT_SHORT_SHA$BUILD_FILE_EXTENSION
+    - test -f build/$BUILD_FOLDER/*.pck || (echo "$GAME_NAME-$RELEASE_NUMBER-$CI_COMMIT_SHORT_SHA$BUILD_FILE_EXTENSION is missing!" && exit 1)
+  artifacts:
+    name: $GAME_NAME-$RELEASE_NUMBER-$CI_COMMIT_SHORT_SHA
+    paths:
+      - build/
+    expire_in: 1 week
+
+build:android-debug:
+  stage: build
+  variables:
+    BUILD_FILE_EXTENSION: .apk
+    BUILD_TARGET: "Android"
+    BUILD_FOLDER: "android-debug"
+    EXPORT_MODE: "--export-debug"
+  rules:
+    - if: $CI_COMMIT_BRANCH == "dev"
+  <<: *debug
+  artifacts:
+    name: $GAME_NAME-$RELEASE_NUMBER-$CI_COMMIT_SHORT_SHA
+    paths:
+      - build/
+    expire_in: 1 week
+
+build:web-debug:
+  stage: build
+  variables:
+    BUILD_TARGET: "Web"
+    BUILD_FOLDER: "web-debug"
+    EXPORT_MODE: "--export-debug"
+  rules:
+    - if: $CI_COMMIT_BRANCH == "dev"
+  <<: *web
+  artifacts:
+    name: $GAME_NAME-$RELEASE_NUMBER-$CI_COMMIT_SHORT_SHA
+    paths:
+      - build/
+    expire_in: 1 week
+
+
+build:windows-release:
+  stage: build
+  variables:
+    BUILD_FILE_EXTENSION: .exe
+    BUILD_TARGET: "Windows"
+    BUILD_FOLDER: "windows-release"
+    EXPORT_MODE: "--export-release"
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+  <<: *release
+  artifacts:
+    name: $GAME_NAME-$RELEASE_NUMBER
+    paths:
+      - build/
+    expire_in: 3 hour
+
+build:linux-release:
+  stage: build
+  variables:
+    BUILD_FILE_EXTENSION: .x86_64
+    BUILD_TARGET: "Linux"
+    BUILD_FOLDER: "linux-release"
+    EXPORT_MODE: "--export-release"
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+  <<: *release
+  artifacts:
+    name: $GAME_NAME-$RELEASE_NUMBER
+    paths:
+      - build/
+    expire_in: 3 hour
+
+build:mac-release:
+  stage: build
+  variables:
+    BUILD_FILE_EXTENSION: .zip
+    BUILD_TARGET: "macOS"
+    BUILD_FOLDER: "mac-release"
+    EXPORT_MODE: "--export-release"
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+  <<: *release
+  artifacts:
+    name: $GAME_NAME-$RELEASE_NUMBER
+    paths:
+      - build/
+    expire_in: 3 hour
+
+build:android-release:
+  stage: build
+  variables:
+    BUILD_FILE_EXTENSION: .apk
+    BUILD_TARGET: "Android"
+    BUILD_FOLDER: "android-release"
+    EXPORT_MODE: "--export-release"
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+  script:
+    - bash -c -- "[[ $ANDROID_KEYSTORE_BASE64 != '' ]]"
+    - bash -c -- "[[ $ANDROID_KEYSTORE_USER != '' ]]"
+    - bash -c -- "[[ $ANDROID_KEYSTORE_PASSWORD != '' ]]"
+    # Setup release keystore file, user and password
+    - cd src
+    - echo $ANDROID_KEYSTORE_BASE64 | base64 --decode > /root/release.keystore
+    - sed 's@keystore/release[[:space:]]*=[[:space:]]*".*"@keystore/release = "/root/release.keystore"@g' -i export_presets.cfg
+    - sed 's@keystore/release_password[[:space:]]*=[[:space:]]*".*"@keystore/release_password="'$ANDROID_KEYSTORE_PASSWORD'"@g' -i export_presets.cfg
+    - sed 's@keystore/release_user[[:space:]]*=[[:space:]]*".*"@keystore/release_user="'$ANDROID_KEYSTORE_USER'"@g' -i export_presets.cfg
+    - export RELEASE_NUMBER=$(git semver minor --dryrun)
+    - mkdir -v -p ../build/$BUILD_FOLDER
+    - godot -v --headless $EXPORT_MODE "$BUILD_TARGET" ../build/$BUILD_FOLDER/$GAME_NAME-$RELEASE_NUMBER$BUILD_FILE_EXTENSION
+    - test -f ../build/$BUILD_FOLDER/$GAME_NAME-$RELEASE_NUMBER$BUILD_FILE_EXTENSION || (echo "$GAME_NAME-$RELEASE_NUMBER$BUILD_FILE_EXTENSION is missing!" && exit 1)
+  artifacts:
+    name: $GAME_NAME-$RELEASE_NUMBER
+    paths:
+      - build/
+    expire_in: 3 hour
+
+build:ios-release:
+  image: $IMAGE
+  stage: build
+  variables:
+    BUILD_FILE_EXTENSION: .ipa
+    BUILD_TARGET: "iOS"
+    BUILD_FOLDER: "ios-release"
+    EXPORT_MODE: "--export-release"
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+  script:
+    - export RELEASE_NUMBER=$(git semver minor --dryrun)
+    - mkdir -v -p build/$BUILD_FOLDER
+    - godot -v --headless --path src $EXPORT_MODE "$BUILD_TARGET" ../build/$BUILD_FOLDER/$GAME_NAME-$RELEASE_NUMBER$BUILD_FILE_EXTENSION
+    - test -f build/$BUILD_FOLDER/*.pck || (echo "$GAME_NAME-$RELEASE_NUMBER$BUILD_FILE_EXTENSION is missing!" && exit 1)
+  artifacts:
+    name: $GAME_NAME-$RELEASE_NUMBER
+    paths:
+      - build/
+    expire_in: 3 hour
+
+build:web-release:
+  stage: build
+  variables:
+    BUILD_TARGET: "Web"
+    BUILD_FOLDER: "web-release"
+    EXPORT_MODE: "--export-release"
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+  <<: *web
+  artifacts:
+    name: $GAME_NAME-$RELEASE_NUMBER
+    paths:
+      - build/
+
+
+combineArtifacts:
+  image: $IMAGE
+  stage: pack
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+  script:
+    - export RELEASE_NUMBER=$(git semver get || echo "0.0.0")
+    - ls ./build
+    - '[ "$(ls -A ./build/windows-release)" ] || (echo "Error: ./build/windows-release is empty!" && exit 1)'
+    - '[ "$(ls -A ./build/mac-release)" ] || (echo "Error: ./build/mac-release is empty!" && exit 1)'
+    - '[ "$(ls -A ./build/linux-release)" ] || (echo "Error: ./build/linux-release is empty!" && exit 1)'
+    - '[ "$(ls -A ./build/android-release)" ] || (echo "Error: ./build/android-release is empty!" && exit 1)'
+    - '[ "$(ls -A ./build/ios-release)" ] || (echo "Error: ./build/ios-release is empty!" && exit 1)'
+    - zip -j build/$GAME_NAME-$RELEASE_NUMBER-Windows.zip build/windows-release/*
+    - zip -j build/$GAME_NAME-$RELEASE_NUMBER-Linux.zip build/linux-release/*
+    - zip -j build/$GAME_NAME-$RELEASE_NUMBER-iOS.zip build/ios-release/*
+    - mv build/mac-release/$GAME_NAME-$RELEASE_NUMBER.zip build/$GAME_NAME-$RELEASE_NUMBER-MacOS.zip
+    - mv build/android-release/$GAME_NAME-$RELEASE_NUMBER.apk build/$GAME_NAME-$RELEASE_NUMBER-Android.apk
+    - echo BUILD_JOB_ID=$CI_JOB_ID >> CI_JOB.env
+  needs:
+    - job: build:windows-release
+      artifacts: true
+    - job: build:mac-release
+      artifacts: true
+    - job: build:linux-release
+      artifacts: true
+    - job: build:android-release
+      artifacts: true
+    - job: build:ios-release
+      artifacts: true
+    - job: create_tag
+      artifacts: false
+  artifacts:
+    name: $GAME_NAME_$RELEASE_NUMBER
+    expose_as: "Build Output"
+    paths:
+      - ./build/
+    reports:
+      dotenv: CI_JOB.env
+
+create_tag:
+  stage: tagging
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+  script:
+    - git semver minor
+    - git push --tags https://root:$GITLAB_TOKEN@$CI_SERVER_HOST/$CI_PROJECT_PATH.git HEAD:main
+
+
+publish:
+  stage: release
+  image: $IMAGE
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+  needs:
+    - job: combineArtifacts
+      artifacts: true
+  script:
+    - export RELEASE_NUMBER=$(git semver get)
+    - release-cli create --name "Release $RELEASE_NUMBER" --description "..." --tag-name "$RELEASE_NUMBER" --ref "$CI_COMMIT_SHORT_SHA" --assets-link "{\"url\":\"${CI_PROJECT_URL}/-/jobs/$BUILD_JOB_ID/artifacts/file/build/$GAME_NAME-$RELEASE_NUMBER-Windows.zip\",\"name\":\"$GAME_NAME-$RELEASE_NUMBER-Windows.zip\"}" --assets-link "{\"url\":\"${CI_PROJECT_URL}/-/jobs/$BUILD_JOB_ID/artifacts/file/build/$GAME_NAME-$RELEASE_NUMBER-Linux.zip\",\"name\":\"$GAME_NAME-$RELEASE_NUMBER-Linux.zip\"}" --assets-link "{\"url\":\"${CI_PROJECT_URL}/-/jobs/$BUILD_JOB_ID/artifacts/file/build/$GAME_NAME-$RELEASE_NUMBER-MacOS.zip\",\"name\":\"$GAME_NAME-$RELEASE_NUMBER-MacOS.zip\"}" --assets-link "{\"url\":\"${CI_PROJECT_URL}/-/jobs/$BUILD_JOB_ID/artifacts/file/build/$GAME_NAME-$RELEASE_NUMBER-iOS.zip\",\"name\":\"$GAME_NAME-$RELEASE_NUMBER-iOS.zip\"}" --assets-link "{\"url\":\"${CI_PROJECT_URL}/-/jobs/$BUILD_JOB_ID/artifacts/file/build/$GAME_NAME-$RELEASE_NUMBER-Android.apk\",\"name\":\"$GAME_NAME-$RELEASE_NUMBER-Android.apk\"}"
+
+pages:
+  image: $IMAGE
+  stage: release
+  script:
+    - mv build/web-release public
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+  needs:
+    - job: build:web-release
+      artifacts: true
+  artifacts:
+    paths:
+      - public

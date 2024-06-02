@@ -50,7 +50,7 @@ func _ready() -> void:
 	hunting_state_script.set_ghost(self)
 
 	switch_state(State.ROAMING)
-	aggro_timer.start(10)
+	aggro_timer.start(1)
 
 func _physics_process(delta: float) -> void:
 	if current_state_script:
@@ -102,7 +102,7 @@ func _on_last_position_timer_timeout() -> void:
 	hunting_state_script.on_last_position_timer_timeout()
 
 func _on_damage_body_entered(body: Node2D) -> void:
-	if body is CharacterBody2D and not hunting_state_script.has_hit:
+	if body is CharacterBody2D and not hunting_state_script.has_hit and !Global.is_hiding:
 		hunting_state_script.let_off_player()
 
 func damage() -> bool:
