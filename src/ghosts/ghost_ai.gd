@@ -65,7 +65,7 @@ func _ready() -> void:
 	hunting_state_script.set_ghost(self)
 
 	switch_state(State.ROAMING)
-	aggro_timer.start(10)
+	aggro_timer.start(3)
 
 func _physics_process(delta: float) -> void:
 	if current_state_script:
@@ -83,7 +83,7 @@ func switch_state(new_state: State) -> void:
 	if current_state_script:
 		current_state_script.enter()
 
-
+ 
 func update_animation(direction : Vector2) -> void:
 	if (direction != Vector2.ZERO):
 		animation_tree.set("parameters/Walk/blend_position", direction)
@@ -132,3 +132,10 @@ func _on_last_position_timer_timeout() -> void:
 func _on_damage_body_entered(body: Node2D) -> void:
 	if body is CharacterBody2D && !hunting_state_script.has_hit:
 		hunting_state_script.let_off_player()
+
+
+func _on_ai_path_finder_velocity_computed(safe_velocity: Vector2) -> void:
+	print("-----Safe velocity-----")
+	print(safe_velocity)
+	hunting_state_script.velocity = safe_velocity
+	print("------------------------")

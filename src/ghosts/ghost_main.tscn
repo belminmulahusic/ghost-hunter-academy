@@ -3,8 +3,7 @@
 [ext_resource type="Script" path="res://ghosts/ghost_ai.gd" id="1_5crh8"]
 [ext_resource type="Texture2D" uid="uid://c0bbrli0wvo7n" path="res://ghosts/Assets/ghost_sprite.png" id="2_t01o7"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_2by6g"]
-size = Vector2(17.7778, 10.1667)
+[sub_resource type="CircleShape2D" id="CircleShape2D_gjw3o"]
 
 [sub_resource type="Animation" id="Animation_jnuco"]
 length = 0.001
@@ -329,6 +328,8 @@ radius = 0.0
 scale = Vector2(0.9, 0.9)
 collision_layer = 2
 collision_mask = 3
+motion_mode = 1
+wall_min_slide_angle = 0.0
 script = ExtResource("1_5crh8")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
@@ -339,8 +340,9 @@ hframes = 24
 vframes = 3
 
 [node name="Collision" type="CollisionShape2D" parent="."]
-position = Vector2(0, 1.58333)
-shape = SubResource("RectangleShape2D_2by6g")
+position = Vector2(0, -2.22222)
+scale = Vector2(1.1, 1.1)
+shape = SubResource("CircleShape2D_gjw3o")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
@@ -371,10 +373,13 @@ shape = SubResource("CircleShape2D_07ojn")
 
 [node name="AIPathFinder" type="NavigationAgent2D" parent="."]
 avoidance_enabled = true
-radius = 50.0
+neighbor_distance = 20.0
+avoidance_layers = 3
+debug_enabled = true
 
 [node name="Line-of-sight" type="RayCast2D" parent="."]
-target_position = Vector2(2.08165e-12, 30)
+visible = false
+target_position = Vector2(-20, 0)
 collision_mask = 5
 
 [node name="Hit_Timer" type="Timer" parent="."]
@@ -395,6 +400,7 @@ debug_color = Color(0.979836, 0, 0.384735, 0.42)
 [connection signal="timeout" from="Room_change_timer" to="." method="_on_room_change_timer_timeout"]
 [connection signal="timeout" from="Aggro_Timer" to="." method="_on_aggro_timer_timeout"]
 [connection signal="timeout" from="Hunt_Timer" to="." method="_on_hunt_timer_timeout"]
+[connection signal="velocity_computed" from="AIPathFinder" to="." method="_on_ai_path_finder_velocity_computed"]
 [connection signal="timeout" from="Hit_Timer" to="." method="_on_hit_timer_timeout"]
 [connection signal="timeout" from="Last_position_Timer" to="." method="_on_last_position_timer_timeout"]
 [connection signal="body_entered" from="Damage" to="." method="_on_damage_body_entered"]

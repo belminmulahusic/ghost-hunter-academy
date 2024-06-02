@@ -6,7 +6,7 @@ signal running_ended
 const SPEED: float = 60.0
 const ACCELERATION: float = 20.0
 const RUNNING_MULTIPLIER: float = 1.5
-const ENDURANCE_MAX: int = 100
+const ENDURANCE_MAX: int = 1000
 const ENDURANCE_PER_DECAY: int = 4
 const ENDURANCE_DECAY_DELAY: float = 0.25
 const ENDURANCE_REFILL_DELAY: float = 1.0

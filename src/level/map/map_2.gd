@@ -4,6 +4,7 @@ class_name Level
 @onready var spawn: Marker2D = $Player_spawn
 @onready var ghost_barriers := $Rooms/Ghost_barriers
 
+
 #Rooms
 var living_room : Room
 var kitchen : Room
