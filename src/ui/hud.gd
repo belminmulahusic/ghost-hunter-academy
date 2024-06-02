@@ -1,4 +1,10 @@
+class_name GameHud
 extends CanvasLayer
+
+signal fading_animation_finished
+
+@export var hide_time: int = 3
+@export var hide_cooldown_time: int = 2
 
 var use_texture := preload("res://ui/hotbar/assets/buttons/use_button.png")
 var use_texture_pressed := preload("res://ui/hotbar/assets/buttons/use_button_pressed.png")
@@ -6,6 +12,7 @@ var place_texture := preload("res://ui/hotbar/assets/buttons/place_button.png")
 var place_texture_pressed := preload("res://ui/hotbar/assets/buttons/place_button_pressed.png")
 var pickup_texture := preload("res://ui/hotbar/assets/buttons/pickup_button.png")
 var pickup_texture_pressed := preload("res://ui/hotbar/assets/buttons/pickup_button_pressed.png")
+var hide_toggled: bool = false
 
 var last_slot := 0
 
@@ -15,6 +22,15 @@ var pickup_item: Array[PlaceItem] = []
 @onready var use_button: BetterButton = $Control/UseButton
 @onready var run_button: BetterButton = $Control/RunButton
 @onready var color_rect: ColorRect = $ColorRect
+@onready var hiding_timer: Timer = $Control/HideButton/HidingTimer
+@onready var hiding_cooldown: Timer = $Control/HideButton/HidingCooldown
+@onready var hide_button: BetterButton = $Control/HideButton
+@onready var transition_rect: ColorRect = $TransitionRect
+@onready var transition_player: AnimationPlayer = $TransitionPlayer
+@onready var active_item_hud: Control = $ActiveItemHud
+@onready var virtual_joystick: VirtualJoystick = $VirtualJoystick
+@onready var hotbar: Control = $Hotbar
+@onready var endurance_status: TextureProgressBar = $EnduranceStatus
 
 
 # Called when the node enters the scene tree for the first time.
@@ -25,25 +41,35 @@ func _ready() -> void:
 	Global.item_hud = $ActiveItemHud
 	var _x := ItemManager.inventory_updated.connect(_update_hotbar)
 	_update_hotbar()
+	transition_rect.visible = false
+	Global.items_enabled = true
+
+func _process(_delta: float) -> void:
+
+	if(Global.in_hiding_area && Global.is_hiding_possible):
+		hide_button.visible = true
+	else:
+		hide_button.visible = false
 
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("item_next"):
-		ItemManager.active_slot_index = (ItemManager.active_slot_index + 1) % 4
-		_update_hotbar()
-	if event.is_action_pressed("item_prev"):
-		ItemManager.active_slot_index = (ItemManager.active_slot_index + 4 - 1) % 4
-		_update_hotbar()
-	if event.is_action_pressed("use_item"):
-		var item := ItemManager.inventory[ItemManager.active_slot_index]
-		if item:
-			item.activate()
+	if Global.items_enabled:
+		if event.is_action_pressed("item_next"):
+			ItemManager.active_slot_index = (ItemManager.active_slot_index + 1) % 4
 			_update_hotbar()
-		elif !pickup_item.is_empty():
-			if (pickup_item.front() as PlaceItem).pickup():
-				pickup_item.pop_front()
-
-
+		if event.is_action_pressed("item_prev"):
+			ItemManager.active_slot_index = (ItemManager.active_slot_index + 4 - 1) % 4
+			_update_hotbar()
+		if event.is_action_pressed("use_item"):
+			var item := ItemManager.inventory[ItemManager.active_slot_index]
+			if item:
+				item.activate()
+				_update_hotbar()
+			elif !pickup_item.is_empty():
+				if (pickup_item.front() as PlaceItem).pickup():
+					pickup_item.pop_front()
+	if event.is_action_pressed("hide_key") && Global.is_hiding_possible && Global.in_hiding_area:
+		_on_hide_button_pressed()
 # empty and rebuild hotbar
 func _update_hotbar() -> void:
 	# remove ui scene of last active item
@@ -129,3 +155,36 @@ func _on_player_could_pickup(can_pickup: bool, placed_item: PlaceItem) -> void:
 func _on_player_running_ended() -> void:
 	if run_button.button_pressed:
 		run_button.emit_action()
+
+
+func fade_to_black() -> void:
+	transition_rect.visible = true
+	transition_player.play("fade_to_black")
+
+func fade_from_black() -> void:
+	transition_rect.visible = true
+	transition_player.play("fade_from_black")
+
+func _on_transition_player_animation_finished(anim_name: String) -> void:
+	transition_rect.visible = false
+	if(anim_name == "fade_to_black" || "fade_from_black"):
+		fading_animation_finished.emit()
+
+
+func _on_hiding_cooldown_timeout() -> void:
+	Global.is_hiding_possible = true
+
+
+func _on_hiding_timer_timeout() -> void:
+	_on_hide_button_pressed()
+	Global.is_hiding_possible = false
+
+
+func _on_hide_button_pressed() -> void:
+	hide_toggled = !hide_toggled
+	if hide_toggled:
+		hide_button.texture_normal = load("res://ui/assets/leave_button.png")
+	else:
+		hide_button.texture_normal = load("res://ui/assets/hide_button.png")
+
+	Global.player.hiding(!hide_toggled)

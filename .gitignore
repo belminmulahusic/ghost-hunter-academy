@@ -4,3 +4,4 @@ build
 override.cfg
 .DS_Store
 .vscode
+.idea

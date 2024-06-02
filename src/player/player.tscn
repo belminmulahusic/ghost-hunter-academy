@@ -4681,6 +4681,9 @@ region_enabled = true
 region_rect = Rect2(0, 0, 896, 640)
 
 [node name="AnimationTree" type="AnimationTree" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_bfe7k")
+}
 tree_root = SubResource("AnimationNodeStateMachine_umwb0")
 anim_player = NodePath("../PlayerAnimations")
 parameters/Idle/blend_position = Vector2(0, 0)

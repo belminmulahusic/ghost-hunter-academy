@@ -12,6 +12,8 @@ var kids_room: Room
 var storage_room: Room
 
 @onready var spawn: Marker2D = $Player_spawn
+@onready var canvas: CanvasModulate = $CanvasModulate
+# @onready var player : CharacterBody2D = Global.player as CharacterBody2D
 
 
 # Called when the node enters the scene tree for the first time.
@@ -59,6 +61,7 @@ func _ready() -> void:
 
 	Global.ghost.change_room(Global.ghost_spawnpoints)
 	Global.ghost.show()
+	Global.is_hiding_possible = true
 
 
 func add_room_ghost_spawns(room: Room) -> void:
@@ -171,3 +174,12 @@ func _on_storage_room_body_entered(body: Area2D) -> void:
 func _on_storage_room_body_exited(body: Area2D) -> void:
 	if body.is_in_group("GhostRoomShape"):
 		update_temperature_on_exit(storage_room)
+
+
+func _on_hidingspots_area_entered(body: Area2D) -> void:
+	if body.is_in_group("PlayerRoomShape"):
+			Global.in_hiding_area = true
+
+func _on_hidingspots_area_exited(body: Area2D) -> void:
+	if body.is_in_group("PlayerRoomShape"):
+			Global.in_hiding_area = false
