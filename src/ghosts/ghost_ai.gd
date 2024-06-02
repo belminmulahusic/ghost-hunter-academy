@@ -7,7 +7,7 @@ enum State {
 	HUNTING
 }
 
-var state: State = State.ROAMING
+var state: State
 var roaming_state_script: Node = null
 var hunting_state_script: Node = null
 var current_state_script: Node = null

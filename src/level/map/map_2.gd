@@ -46,7 +46,6 @@ func _ready() -> void:
 	add_room_ghost_spawns(storage_room)
 
 	Global.ghost.change_room(Global.ghost_spawnpoints)
-	Global.ghost.show()
 
 
 func add_room_ghost_spawns(room : Room) -> void:
