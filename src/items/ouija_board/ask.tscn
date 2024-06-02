@@ -1,0 +1,84 @@
+[gd_scene load_steps=4 format=3 uid="uid://dckakj3l5qx6b"]
+
+[ext_resource type="Texture2D" uid="uid://cl7jemcra1xgv" path="res://items/ouija_board/assets/ouija_board.png" id="1_fbgc2"]
+[ext_resource type="Script" path="res://items/ouija_board/ask.gd" id="1_uuvsy"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_olmts"]
+font_size = 150
+
+[node name="Ask" type="Control"]
+layout_mode = 3
+anchor_left = 0.188
+anchor_top = 0.08
+anchor_right = 0.829
+anchor_bottom = 0.825
+offset_left = 399.36
+offset_top = 302.4
+offset_right = -421.12
+offset_bottom = -234.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+script = ExtResource("1_uuvsy")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0.794861, 0.329895)
+scale = Vector2(1.25076, 1.25208)
+texture = ExtResource("1_fbgc2")
+
+[node name="Heading" type="Label" parent="Sprite2D"]
+anchors_preset = -1
+anchor_left = 0.191
+anchor_top = 0.074
+anchor_right = 0.822
+anchor_bottom = 0.238
+offset_left = -634.48
+offset_top = -360.28
+offset_right = -105.16
+offset_bottom = -273.36
+scale = Vector2(0.598758, 0.574539)
+text = "Frage den Geist"
+label_settings = SubResource("LabelSettings_olmts")
+horizontal_alignment = 1
+
+[node name="Ask1" type="Label" parent="Sprite2D"]
+anchors_preset = -1
+anchor_left = 0.191
+anchor_top = 0.074
+anchor_right = 0.822
+anchor_bottom = 0.238
+offset_left = -616.48
+offset_top = -218.28
+offset_right = 805.84
+offset_bottom = -131.36
+scale = Vector2(0.350723, 0.554728)
+text = "Nach seinem Alter"
+label_settings = SubResource("LabelSettings_olmts")
+
+[node name="Ask2" type="Label" parent="Sprite2D"]
+anchors_preset = -1
+anchor_left = 0.191
+anchor_top = 0.074
+anchor_right = 0.822
+anchor_bottom = 0.238
+offset_left = -618.889
+offset_top = -117.437
+offset_right = 803.431
+offset_bottom = -30.517
+scale = Vector2(0.350723, 0.554728)
+text = "Nach seiner Groesse"
+label_settings = SubResource("LabelSettings_olmts")
+
+[node name="Ask3" type="Label" parent="Sprite2D"]
+anchors_preset = -1
+anchor_left = 0.191
+anchor_top = 0.074
+anchor_right = 0.822
+anchor_bottom = 0.238
+offset_left = -617.89
+offset_top = -10.615
+offset_right = 804.43
+offset_bottom = 76.305
+scale = Vector2(0.350723, 0.554728)
+text = "Nach seinem Geschlecht"
+label_settings = SubResource("LabelSettings_olmts")
