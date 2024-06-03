@@ -3,8 +3,8 @@ extends ItemEffect
 
 
 func execute() -> bool:
-	# is not ghost.state == hunting?
-	# start hunt state
+	if Global.ghost.state == Global.ghost.State.ROAMING:
+		Global.ghost.start_hunt()
 
 	if (
 		Global.player.is_ghost_in_range()

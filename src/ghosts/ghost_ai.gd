@@ -74,7 +74,7 @@ func update_animation(direction: Vector2) -> void:
 		animation_tree.set("parameters/Idle/blend_position", direction)
 		animation_tree.set("parameters/Run/blend_position", direction)
 
-func change_room(room_list: Array) -> void:
+func change_room(room_list: Array[Vector2]) -> void:
 	if state == State.ROAMING:
 		roaming_state_script.change_room(room_list)
 

@@ -41,7 +41,7 @@ func exit() -> void:
 func change_direction() -> void:
 	direction = Vector2(randi_range(-1, 1), randi_range(-1, 1))
 
-func change_room(room_list: Array) -> void:
+func change_room(room_list: Array[Vector2]) -> void:
 	var random_index: int
 	while ghost_current_room == old_position:
 		random_index = randi_range(0, room_list.size() - 1)
@@ -74,3 +74,4 @@ func on_timer_timeout() -> void:
 func update_state_machine(state_name: String, time: int) -> void:
 	ghostAI.state_machine.travel(state_name)
 	ghostAI.timer.start(time)
+
