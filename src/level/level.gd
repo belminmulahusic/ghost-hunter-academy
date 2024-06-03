@@ -61,7 +61,7 @@ func item_loadout() -> void:
 		ItemManager.ItemType.UIONLY
 	)
 	_thermometer.set_ui_scene(preload("res://items/thermometer/thermometer.tscn"))
-	# ItemManager.add_item_to_slot(_thermometer, 3)
+	ItemManager.add_item_to_slot(_thermometer, 3)
 
 	# Exorcism Items
 	var _holy_water: Item = Item.new(
@@ -85,4 +85,4 @@ func item_loadout() -> void:
 		ItemManager.ItemType.USEABLE,
 		20
 	)
-	ItemManager.add_item_to_slot(_holy_water, 3)
+	#ItemManager.add_item_to_slot(_holy_water, 3)
