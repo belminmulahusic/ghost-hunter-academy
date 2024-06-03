@@ -7,7 +7,7 @@ enum State {
 }
 
 const DAMAGE_RANGE: float = 25.0
-const DAMAGE_COOLDOWN: float = 3.0
+const DAMAGE_COOLDOWN: float = 1.0
 
 @export var idle_time: int = 2
 @export var walking_time: int = 4
@@ -116,6 +116,9 @@ func _on_last_position_timer_timeout() -> void:
 
 func damage() -> bool:
 	hitpoints -= 1
+	print("Remaining: " + str(hitpoints))
+	if state == State.HUNTING:
+		stop_hunt()
 	return hitpoints <= 0
 
 func interaction(is_book: bool) -> bool:
