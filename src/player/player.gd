@@ -136,6 +136,8 @@ func hiding(state: bool) -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	if not Global.player_controles_enabled:
+		return
 	# Get the input direction and handle the movement/deceleration.
 	if animation_tree["parameters/conditions/hurt"]:
 		direction = Vector2.ZERO

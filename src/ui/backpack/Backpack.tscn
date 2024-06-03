@@ -1,0 +1,101 @@
+[gd_scene load_steps=5 format=3 uid="uid://0mu65sjcls7h"]
+
+[ext_resource type="Script" path="res://ui/backpack/backpack.gd" id="1_3aogi"]
+[ext_resource type="Texture2D" uid="uid://bpdoiypiajguy" path="res://ui/backpack/assets/backpack_background.png" id="1_epep6"]
+[ext_resource type="Texture2D" uid="uid://dph1ksoet8vi3" path="res://ui/backpack/assets/backpack_close.png" id="3_ygiwu"]
+[ext_resource type="Texture2D" uid="uid://ccx0jarnf7y4u" path="res://ui/backpack/assets/backpack_close_button_pressed.png" id="4_jg5v8"]
+
+[node name="Backpack" type="Control"]
+custom_minimum_size = Vector2(1280, 580)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 359.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3aogi")
+
+[node name="Background" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(720, 520)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -360.0
+offset_top = 20.0
+offset_right = 360.0
+offset_bottom = 559.0
+grow_horizontal = 2
+texture = ExtResource("1_epep6")
+expand_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="Background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 150
+theme_override_constants/margin_top = 120
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 115
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Background/MarginContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Background/MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(356, 270)
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="ItemSlotContainer" type="GridContainer" parent="Background/MarginContainer/HBoxContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 12
+columns = 4
+
+[node name="CloseButton" type="TextureButton" parent="Background"]
+layout_mode = 0
+offset_left = 599.0
+offset_top = 57.0
+offset_right = 735.0
+offset_bottom = 185.0
+texture_normal = ExtResource("3_ygiwu")
+texture_pressed = ExtResource("4_jg5v8")
+
+[node name="Hotbar" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -19.0
+offset_bottom = -19.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(10, 10)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Hotbar"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 3
+alignment = 1
+
+[connection signal="pressed" from="Background/CloseButton" to="." method="_on_close_button_pressed"]
