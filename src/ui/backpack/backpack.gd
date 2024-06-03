@@ -2,10 +2,12 @@ class_name Backpack
 extends Control
 
 var slot_scene :=  preload("res://ui/backpack/backpack_item_slot.tscn")
+var hotbar_scene := preload("res://ui/backpack/backpack_hotbar_slot.tscn")
+
 @onready var container: GridContainer = (
 	$Background/MarginContainer/HBoxContainer/ScrollContainer/ItemSlotContainer)
-
 @onready var scroll: ScrollContainer = $Background/MarginContainer/HBoxContainer/ScrollContainer
+@onready var hotbar_container: HBoxContainer = $Hotbar/HBoxContainer
 
 func _ready() -> void:
 	ItemManager.storage_updated.connect(_update)
@@ -51,9 +53,22 @@ func _update() -> void:
 		container.add_child(slot)
 		if i == ItemManager.active_backpack_slot_index:
 			slot.set_active()
+	for i in range(ItemManager.inventory.size()):
+		var slot: BackpackHotbarSlot = hotbar_scene.instantiate()
+		slot.slot_index = i
+		slot.hotbar_pressed.connect(_on_hotbar_pressed)
+		hotbar_container.add_child(slot)
+		
 
 func _clear() -> void:
 	while container.get_child_count() > 0:
 		var child := container.get_child(0)
 		container.remove_child(child)
 		child.queue_free()
+	while hotbar_container.get_child_count() > 0:
+		var child := hotbar_container.get_child(0)
+		hotbar_container.remove_child(child)
+		child.queue_free()
+
+func _on_hotbar_pressed(slot: int) -> void:
+	assign_item_to_hotbar(slot)

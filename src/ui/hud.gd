@@ -224,6 +224,7 @@ func open_backpack() -> void:
 	endurance_status.hide()
 	ingame_menu.hide()
 	button_container.hide()
+	hotbar.hide()
 	backpack_overlay.show()
 	Global.items_enabled = false
 	Global.player_controles_enabled = false
@@ -237,6 +238,7 @@ func close_backpack() -> void:
 	ingame_menu.show()
 	button_container.show()
 	backpack_overlay.hide()
+	hotbar.show()
 	Global.items_enabled = true
 	Global.player_controles_enabled = true
 	is_backpack_open = false
