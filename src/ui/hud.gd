@@ -37,6 +37,7 @@ var pickup_item: Array[PlaceItem] = []
 @onready var backpack_overlay: ColorRect = $BackpackOverlay
 @onready var backpack: Backpack = $BackpackOverlay/Backpack
 @onready var backpack_button: BetterButton = $ButtonContainer/BackpackButton
+@onready var hp_bar: TextureProgressBar = $HPBar
 
 
 # Called when the node enters the scene tree for the first time.
@@ -220,6 +221,7 @@ func _on_hide_button_pressed() -> void:
 	Global.player.hiding(!hide_toggled)
 
 func open_backpack() -> void:
+	hp_bar.hide()
 	virtual_joystick.hide()
 	endurance_status.hide()
 	ingame_menu.hide()
@@ -240,6 +242,7 @@ func close_backpack() -> void:
 	button_container.show()
 	backpack_overlay.hide()
 	hotbar.show()
+	hp_bar.show()
 	Global.items_enabled = true
 	Global.player_controles_enabled = true
 	is_backpack_open = false

@@ -1,7 +1,7 @@
 class_name Hunting
 extends GhostState
 
-@export var hit_cooldown: int = 3
+@export var hit_cooldown: float = 3
 
 var ghost_ai: GhostMain = null
 var hunting_speed: float = 50

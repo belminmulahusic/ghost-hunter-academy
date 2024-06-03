@@ -58,11 +58,11 @@ func _ready() -> void:
 	aggro_timer.start(10)
 
 func _process(_delta: float) -> void:
-	if state == State.HUNTING && $DamageCast.is_colliding()\
-			&& $DamageCast.get_collider() is PlayerCharacter\
+	if state == State.HUNTING && damage_cast.is_colliding()\
+			&& damage_cast.get_collider() is PlayerCharacter\
 			&& hit_timer.is_stopped() && !Global.is_hiding:
-		var player: PlayerCharacter = $DamageCast.get_collider()
-		if player.damage(1):
+		var collision_player: PlayerCharacter = damage_cast.get_collider()
+		if collision_player.damage(1):
 			hunting_state_script.let_off_player()
 			stop_hunt()
 
@@ -128,11 +128,11 @@ func start_hunt() -> void:
 	aggro_timer.stop()
 	hunt_timer.start(randi_range(60, 120))
 	switch_state(State.HUNTING)
-	$DamageCast.enabled = true
+	damage_cast.enabled = true
 	hit_timer.start(DAMAGE_COOLDOWN)
 
 func stop_hunt() -> void:
-	$DamageCast.enabled = false
+	damage_cast.enabled = false
 	aggro_timer.start(10)
 	switch_state(State.ROAMING)
 	ghost_aggro = randi_range(10, 30)
