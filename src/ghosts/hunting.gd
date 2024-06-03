@@ -1,7 +1,7 @@
 class_name Hunting
 extends GhostState
 
-@export var hit_cooldown: int = 3
+@export var hit_cooldown: float = 3
 
 var ghost_ai: GhostMain = null
 var hunting_speed: float = 50
@@ -47,6 +47,9 @@ func update() -> void:
 	ghost_ai.move_and_slide()
 	ghost_ai.update_animation(velocity.normalized())
 
+	ghost_ai.damage_cast.target_position = (next_point - ghost_ai.position).normalized()\
+			* ghost_ai.DAMAGE_RANGE
+
 	if ghost_ai.pathfinder.is_navigation_finished():
 		search_rooms()
 
@@ -62,6 +65,7 @@ func exit() -> void:
 	ghost_ai.hunt_timer.stop()
 	Global.current_level.ghost_barriers.set_collision_layer_value(2, true)
 	Global.current_level.ghost_barriers.set_collision_mask_value(2, true)
+	ghost_ai.line_of_sight = false
 
 func on_hit_timer_timeout() -> void:
 	ghost_ai.hit_timer.stop()
