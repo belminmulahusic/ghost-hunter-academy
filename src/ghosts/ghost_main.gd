@@ -3,12 +3,13 @@ extends CharacterBody2D
 
 enum GhostStates { IDLE, ROAMING, HUNTING }
 
+const DAMAGE_RANGE: float = 25.0
+const DAMAGE_COOLDOWN: float = 3.0
+
 @export var idle_time: int = 2
 @export var walking_time: int = 4
 @export var room_change_time: int
 
-const DAMAGE_RANGE: float = 25.0
-const DAMAGE_COOLDOWN: float = 3.0
 var damage_amount: int = 1
 
 var walking_speed := 40
@@ -41,14 +42,15 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	$DamageCast.target_position = direction.normalized() * DAMAGE_RANGE
-	if $DamageCast.is_colliding() && $DamageCast.get_collider() is PlayerCharacter && $DamageCooldown.is_stopped():
+	if $DamageCast.is_colliding()\
+			&& $DamageCast.get_collider() is PlayerCharacter\
+			&& $DamageCooldown.is_stopped():
 		var player: PlayerCharacter = $DamageCast.get_collider()
 		$DamageCooldown.start(DAMAGE_COOLDOWN)
 		if await player.damage(damage_amount):
 			pass #end hunt
 	if current_state == GhostStates.ROAMING:
 		velocity = direction * walking_speed
-		
 		if move_and_slide():
 			current_direction = direction
 			while direction.x == current_direction.x || direction.y == current_direction.y:

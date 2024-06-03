@@ -4,7 +4,6 @@ extends CharacterBody2D
 signal running_ended
 
 const HP_MAX: int = 2
-var current_hp: int = HP_MAX
 
 const SPEED: float = 60.0
 const ACCELERATION: float = 20.0
@@ -16,6 +15,8 @@ const ENDURANCE_REFILL_DELAY: float = 1.0
 const ENDURANCE_REFILL_COOLDOWN: float = 3.0
 var current_speed: float = SPEED
 var direction: Vector2 = Vector2.ZERO
+
+var current_hp: int = HP_MAX
 
 var ghost_is_in_range := false
 
@@ -34,6 +35,7 @@ var untill_endurance_decay: float = ENDURANCE_DECAY_DELAY
 @onready var flashlight : PointLight2D = $PointLight2D
 @onready var player_skeleton : CanvasGroup = $Skeleton
 @onready var camera : Camera2D = $Camera2D
+@onready var hp_ui: TextureProgressBar = Global.player_hp
 #Regarding weird error messages on project startup
 # https://github.com/godotengine/godot/issues/85456
 
@@ -43,15 +45,13 @@ func _ready() -> void:
 	Global.endurance_status.max_value = ENDURANCE_MAX
 	Global.endurance_status.step = 1
 	Global.endurance_status.value = ENDURANCE_MAX
-	
-	Global.player_hp.max_value = HP_MAX
-	Global.player_hp.value = current_hp
-	Global.player_hp.stretch_margin_right = Global.player_hp.texture_under.get_width() * HP_MAX
-	Global.player_hp.position.x -= (Global.player_hp.stretch_margin_right * Global.player_hp.scale.x) / 2.0
+	hp_ui.max_value = HP_MAX
+	hp_ui.value = current_hp
+	hp_ui.stretch_margin_right = hp_ui.texture_under.get_width() * HP_MAX
+	hp_ui.position.x -= (hp_ui.stretch_margin_right * hp_ui.scale.x) / 2.0
 
 
 func _process(delta: float) -> void:
-
 	if wants_running && Global.endurance_status.value > 0 && direction.length() > 0.99:
 		is_running = true
 		#line below could be used to fix endurance refill if player has no endurance but wants to run
@@ -144,26 +144,27 @@ func _physics_process(_delta: float) -> void:
 		direction = Vector2.ZERO
 	else:
 		direction = Input.get_vector("move_left", "move_right", "move_up", "move_down", 0.1)
-	
+
 	if direction.length() > 0 && moving_allowed:
 		velocity = velocity.move_toward(direction * current_speed, ACCELERATION)
 		animation_tree["parameters/Run/BlendSpaceRun/blend_position"] = direction
 		animation_tree["parameters/Idle/blend_position"] = direction
 		animation_tree["parameters/Hurt/blend_position"] = direction
-		animation_tree["parameters/Run/TimeScale/scale"] = 0.5 + ((direction.length() * current_speed) / SPEED) * 0.7
+		animation_tree["parameters/Run/TimeScale/scale"] = 0.5 +\
+				((direction.length() * current_speed) / SPEED) * 0.7
 		animation_tree["parameters/conditions/idle"] = false
 		animation_tree["parameters/conditions/moving"] = true
 	else:
 		animation_tree["parameters/conditions/moving"] = false
 		animation_tree["parameters/conditions/idle"] = true
 		velocity = velocity.move_toward(Vector2.ZERO, ACCELERATION)
-	
+
 	if !Global.is_hiding:
 		if Global.is_flashlight_on:
 			flashlight.texture_scale = 0.5
 		else:
 			flashlight.texture_scale = 0.2
-	
+
 #returns true when colliding
 	move_and_slide()
 
