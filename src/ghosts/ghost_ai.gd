@@ -52,6 +52,7 @@ func _ready() -> void:
 
 	roaming_state_script.set_ghost(self)
 	hunting_state_script.set_ghost(self)
+	hunting_state_script.hit_cooldown = DAMAGE_COOLDOWN
 
 	switch_state(State.ROAMING)
 	aggro_timer.start(10)
@@ -59,10 +60,10 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if state == State.HUNTING && $DamageCast.is_colliding()\
 			&& $DamageCast.get_collider() is PlayerCharacter\
-			&& $DamageCooldown.is_stopped():
+			&& hit_timer.is_stopped():
 		var player: PlayerCharacter = $DamageCast.get_collider()
 		if player.damage(1):
-			$DamageCooldown.start(DAMAGE_COOLDOWN)
+			hunting_state_script.let_off_player()
 			stop_hunt()
 
 func _physics_process(_delta: float) -> void:
@@ -113,10 +114,6 @@ func _on_hit_timer_timeout() -> void:
 func _on_last_position_timer_timeout() -> void:
 	hunting_state_script.on_last_position_timer_timeout()
 
-func _on_damage_body_entered(body: Node2D) -> void:
-	if body is CharacterBody2D and not hunting_state_script.has_hit and !Global.is_hiding:
-		hunting_state_script.let_off_player()
-
 func damage() -> bool:
 	hitpoints -= 1
 	return hitpoints <= 0
@@ -132,7 +129,7 @@ func start_hunt() -> void:
 	hunt_timer.start(randi_range(60, 120))
 	switch_state(State.HUNTING)
 	$DamageCast.enabled = true
-	$DamageCooldown.start(DAMAGE_COOLDOWN)
+	hit_timer.start(DAMAGE_COOLDOWN)
 
 func stop_hunt() -> void:
 	$DamageCast.enabled = false

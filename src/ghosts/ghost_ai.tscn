@@ -1,4 +1,4 @@
-[gd_scene load_steps=38 format=3 uid="uid://bkoie10trcogq"]
+[gd_scene load_steps=37 format=3 uid="uid://bkoie10trcogq"]
 
 [ext_resource type="Script" path="res://ghosts/ghost_ai.gd" id="1_juqc6"]
 [ext_resource type="Texture2D" uid="uid://c0bbrli0wvo7n" path="res://ghosts/Assets/ghost_sprite.png" id="2_ogf3b"]
@@ -322,8 +322,6 @@ graph_offset = Vector2(-300, 0)
 [sub_resource type="CircleShape2D" id="CircleShape2D_07ojn"]
 radius = 0.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_mt7sk"]
-
 [node name="Ghost" type="CharacterBody2D" groups=["Ghost"]]
 visible = false
 scale = Vector2(0.9, 0.9)
@@ -383,27 +381,15 @@ target_position = Vector2(-20, 0)
 collision_mask = 5
 
 [node name="Hit_Timer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
 
 [node name="Last_position_Timer" type="Timer" parent="."]
-
-[node name="Damage" type="Area2D" parent="."]
-collision_layer = 0
-collision_mask = 4
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Damage"]
-position = Vector2(0, -3.33333)
-scale = Vector2(1.90269, 1.15847)
-shape = SubResource("CircleShape2D_mt7sk")
-debug_color = Color(0.979836, 0, 0.384735, 0.42)
 
 [node name="DamageCast" type="RayCast2D" parent="."]
 enabled = false
 target_position = Vector2(0, 25)
 collision_mask = 4
-
-[node name="DamageCooldown" type="Timer" parent="."]
-wait_time = 3.0
-one_shot = true
 
 [connection signal="timeout" from="State_Timer" to="." method="_on_state_timer_timeout"]
 [connection signal="timeout" from="Room_change_timer" to="." method="_on_room_change_timer_timeout"]
@@ -411,4 +397,3 @@ one_shot = true
 [connection signal="timeout" from="Hunt_Timer" to="." method="_on_hunt_timer_timeout"]
 [connection signal="timeout" from="Hit_Timer" to="." method="_on_hit_timer_timeout"]
 [connection signal="timeout" from="Last_position_Timer" to="." method="_on_last_position_timer_timeout"]
-[connection signal="body_entered" from="Damage" to="." method="_on_damage_body_entered"]
