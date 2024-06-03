@@ -64,10 +64,10 @@ func activate() -> void:
 func placeable_place(position: Vector2) -> void:
 	var place_item: PlaceItem = place_item_scene.instantiate() as PlaceItem
 	place_item.position = position
-	
+
 	if self.name == "Buch":
 		Global.book_position = place_item.position
-	
+
 	Global.item_container.add_child(place_item)
 	place_item.set_item(self)
 	item_room = Global.player_room

@@ -50,12 +50,10 @@ func _play_music(music: AudioStream) -> void:
 	play()
 	fade_in.start()
 
-<<<<<<< HEAD
-=======
+
 func play_background_music(audio: AudioStream = background_music_randomizer(),\
 		volume:float = -30) -> void:
 	_play_music(audio, volume)
->>>>>>> origin/feature/music
 
 
 func play_background_music(audio: AudioStream = background_music_randomizer()) -> void:
