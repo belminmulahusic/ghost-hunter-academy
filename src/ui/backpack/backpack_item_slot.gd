@@ -13,6 +13,8 @@ func _ready() -> void:
 
 func set_active() -> void:
 	background.texture_normal = texture_active
+	call_deferred("grab_focus")
+
 
 func _on_slot_pressed() -> void:
 	ItemManager.active_backpack_slot_index = slot_index

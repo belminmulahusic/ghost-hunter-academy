@@ -5,10 +5,28 @@ var slot_scene :=  preload("res://ui/backpack/backpack_item_slot.tscn")
 @onready var container: GridContainer = (
 	$Background/MarginContainer/HBoxContainer/ScrollContainer/ItemSlotContainer)
 
+@onready var scroll: ScrollContainer = $Background/MarginContainer/HBoxContainer/ScrollContainer
+
 func _ready() -> void:
 	ItemManager.storage_updated.connect(_update)
 
 func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("move_down"):
+		ItemManager.active_backpack_slot_index = (ItemManager.active_backpack_slot_index + 4) % (
+				ItemManager.storage.size())
+		_update()
+	if event.is_action_pressed("move_up"):
+		ItemManager.active_backpack_slot_index = (ItemManager.storage.size() \
+				+ ItemManager.active_backpack_slot_index - 4) % ItemManager.storage.size()
+		_update()
+	if event.is_action_pressed("move_left"):
+		ItemManager.active_backpack_slot_index = (ItemManager.storage.size() \
+				+ ItemManager.active_backpack_slot_index - 1) % ItemManager.storage.size()
+		_update()
+	if event.is_action_pressed("move_right"):
+		ItemManager.active_backpack_slot_index = (ItemManager.active_backpack_slot_index + 1) % (
+				ItemManager.storage.size())
+		_update()
 	if event.is_action_pressed("assign_hotbar_1"):
 		assign_item_to_hotbar(0)
 	if event.is_action_pressed("assign_hotbar_2"):

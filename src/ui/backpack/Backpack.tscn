@@ -55,6 +55,7 @@ alignment = 1
 [node name="ScrollContainer" type="ScrollContainer" parent="Background/MarginContainer/HBoxContainer"]
 custom_minimum_size = Vector2(356, 270)
 layout_mode = 2
+follow_focus = true
 horizontal_scroll_mode = 0
 
 [node name="ItemSlotContainer" type="GridContainer" parent="Background/MarginContainer/HBoxContainer/ScrollContainer"]

@@ -10,7 +10,7 @@
 [ext_resource type="Script" path="res://ui/better_button.gd" id="5_ocm5j"]
 [ext_resource type="Texture2D" uid="uid://dqthtbbmygyf8" path="res://ui/assets/hide_button.png" id="6_5cow2"]
 [ext_resource type="Texture2D" uid="uid://dj21kvs1sukfn" path="res://ui/assets/leave_button.png" id="7_u6mpx"]
-[ext_resource type="PackedScene" uid="uid://0mu65sjcls7h" path="res://ui/backpack/backpack.tscn" id="8_dug7s"]
+[ext_resource type="PackedScene" uid="uid://0mu65sjcls7h" path="res://ui/backpack/Backpack.tscn" id="8_dug7s"]
 
 [sub_resource type="Gradient" id="Gradient_1ok7a"]
 offsets = PackedFloat32Array(0, 0.5, 1)
