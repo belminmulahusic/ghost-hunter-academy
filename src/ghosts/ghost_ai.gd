@@ -63,7 +63,7 @@ func _process(_delta: float) -> void:
 		var player: PlayerCharacter = $DamageCast.get_collider()
 		if await player.damage(1):
 			stop_hunt()
-		$DamageCooldown.start(DAMAGE_COOLDOWN)
+			$DamageCooldown.start(DAMAGE_COOLDOWN)
 
 func _physics_process(_delta: float) -> void:
 	if current_state_script:
