@@ -28,7 +28,6 @@ var untill_endurance_decay: float = ENDURANCE_DECAY_DELAY
 @onready
 var animation_mode: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/playback")
 @onready var flashlight: PointLight2D = $PointLight2D
-@onready var footsteps: AudioStream = preload("res://sounds/assets/footsteps-on-wooden-floor-26822_FAlJCQZw.mp3")
 
 #Regarding weird error messages on project startup
 # https://github.com/godotengine/godot/issues/85456
