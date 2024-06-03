@@ -1,11 +1,11 @@
 class_name GameSounds
 extends AudioStreamPlayer
 
-# konstanten auch typ geben?
-var background_music: AudioStream
+@onready var hunt_music: AudioStream = preload("res://sounds/assets/hunt_music.mp3")
 
+var background_music: AudioStream
 var footstep_player: AudioStreamPlayer = AudioStreamPlayer.new()
-var footstep_volume: float = 1.0
+var footstep_volume: float = -15
 
 func _ready() -> void:
 	footstep_player.stream = preload("res://sounds/assets/footsteps.ogg")
@@ -24,8 +24,8 @@ func _play_music(music: AudioStream, volume: float = 0.0) -> void:
 	volume_db = volume
 	play()	
 
-func play_background_music() -> void:
-	_play_music(background_music_randomizer(), -40)
+func play_background_music(audio: AudioStream = background_music_randomizer(), volume:float = -30) -> void:
+	_play_music(audio, volume)
 
 func play_FX(audio: AudioStream, volume:float = 0.0) -> void:
 	var fx_player: AudioStreamPlayer = AudioStreamPlayer.new()
@@ -38,8 +38,6 @@ func play_FX(audio: AudioStream, volume:float = 0.0) -> void:
 	await fx_player.finished
 	fx_player.queue_free()
 
-func hunt_music() -> void:
-	pass
 
 func background_music_randomizer() -> AudioStream:
 	var nmbr: int = randi_range(1,4)
@@ -60,3 +58,10 @@ func footsteps_start() -> void:
 
 func footsteps_stop() -> void:
 	footstep_player.stop()
+	
+
+func start_hunt_music() -> void:
+	play_background_music(hunt_music)
+	
+func stop_hunt_music() -> void:
+	play_background_music()

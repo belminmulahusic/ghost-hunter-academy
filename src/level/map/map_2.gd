@@ -148,7 +148,6 @@ func _on_bathroom_body_exited(body: Area2D) -> void:
 	if body.is_in_group("GhostRoomShape"):
 		update_temperature_on_exit(bathroom)
 
-
 func _on_kids_room_body_entered(body: Area2D) -> void:
 	if body.is_in_group("PlayerRoomShape"):
 		Global.player_room = kids_room
