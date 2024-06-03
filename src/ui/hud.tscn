@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://dulsm6qm72hv2"]
+[gd_scene load_steps=20 format=3 uid="uid://dulsm6qm72hv2"]
 
 [ext_resource type="Script" path="res://ui/hud.gd" id="1_8b1dv"]
 [ext_resource type="PackedScene" uid="uid://cqt1i4en1ib6h" path="res://ui/joystick/virtual_joystick.tscn" id="1_edw65"]
@@ -11,6 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://dqthtbbmygyf8" path="res://ui/assets/hide_button.png" id="6_5cow2"]
 [ext_resource type="Texture2D" uid="uid://dj21kvs1sukfn" path="res://ui/assets/leave_button.png" id="7_u6mpx"]
 [ext_resource type="PackedScene" uid="uid://0mu65sjcls7h" path="res://ui/backpack/Backpack.tscn" id="8_dug7s"]
+[ext_resource type="Texture2D" uid="uid://brvein5kvspe4" path="res://ui/assets/hp_empty.png" id="10_6nv4c"]
+[ext_resource type="Texture2D" uid="uid://dja8odf0xxw27" path="res://ui/assets/hp_full.png" id="10_jhxjn"]
 
 [sub_resource type="Gradient" id="Gradient_1ok7a"]
 offsets = PackedFloat32Array(0, 0.5, 1)
@@ -225,6 +227,24 @@ color = Color(0, 0, 0, 1)
 libraries = {
 "": SubResource("AnimationLibrary_es2g1")
 }
+
+[node name="HPBar" type="TextureProgressBar" parent="."]
+texture_repeat = 2
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = 20.0
+offset_right = 36.0
+offset_bottom = 36.0
+grow_horizontal = 2
+scale = Vector2(4, 4)
+max_value = 2.0
+value = 1.0
+nine_patch_stretch = true
+stretch_margin_right = 36
+stretch_margin_bottom = 16
+texture_under = ExtResource("10_6nv4c")
+texture_progress = ExtResource("10_jhxjn")
 
 [connection signal="on_action" from="ButtonContainer/UseButton" to="." method="_on_use_button_pressed"]
 [connection signal="on_action" from="ButtonContainer/BackpackButton" to="." method="_on_backpack_button_on_action"]
