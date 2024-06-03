@@ -45,7 +45,7 @@ func _ready() -> void:
 	var instance: GhostCreator = GhostCreator.new()
 	ghost_object = instance.get_random_ghost()
 	player = Global.player
-	self.visible = true
+	self.visible = false
 
 	hunting_state_script = Hunting.new()
 	roaming_state_script = Roaming.new()
