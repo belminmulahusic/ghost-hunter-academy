@@ -58,7 +58,7 @@ func _update() -> void:
 		slot.slot_index = i
 		slot.hotbar_pressed.connect(_on_hotbar_pressed)
 		hotbar_container.add_child(slot)
-		
+
 
 func _clear() -> void:
 	while container.get_child_count() > 0:
