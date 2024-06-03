@@ -1,9 +1,6 @@
 class_name Level
 extends Node2D
 
-@onready var spawn: Marker2D = $Player_spawn
-@onready var ghost_barriers := $Rooms/Ghost_barriers
-@onready var canvas: CanvasModulate = $CanvasModulate
 
 #Rooms
 var living_room: Room
@@ -15,6 +12,9 @@ var bathroom: Room
 var kids_room: Room
 var storage_room: Room
 
+@onready var spawn: Marker2D = $Player_spawn
+@onready var ghost_barriers := $Rooms/Ghost_barriers
+@onready var canvas: CanvasModulate = $CanvasModulate
 
 
 # Called when the node enters the scene tree for the first time.
