@@ -4,7 +4,15 @@ extends AudioStreamPlayer
 # konstanten auch typ geben?
 var background_music: AudioStream
 
+var footstep_player: AudioStreamPlayer = AudioStreamPlayer.new()
+var footstep_volume: float = 1.0
+
 func _ready() -> void:
+	footstep_player.stream = preload("res://sounds/assets/footsteps.ogg")
+	footstep_player.name = "FX_PLAYER"
+	footstep_player.volume_db = footstep_volume
+	add_child(footstep_player)
+
 	Global.sound = self
 	Global.sound.play_background_music()
 
@@ -43,3 +51,12 @@ func background_music_randomizer() -> AudioStream:
 		return preload("res://sounds/assets/Background_roaming_3.mp3")
 	else:
 		return preload("res://sounds/assets/Background_roaming_4.mp3")
+
+
+func footsteps_start() -> void:
+	if !footstep_player.playing:
+		footstep_player.play()
+
+
+func footsteps_stop() -> void:
+	footstep_player.stop()

@@ -89,9 +89,7 @@ func _physics_process(_delta: float) -> void:
 	direction = Input.get_vector("move_left", "move_right", "move_up", "move_down", 0.1)
 
 	if direction.length() > 0 && moving_allowed:
-		if(!Global.is_walking):
-			Global.sound.play_FX(footsteps)
-			Global.is_walking = true
+		Global.sound.footsteps_start()
 		velocity = velocity.move_toward(direction * current_speed, ACCELERATION)
 		animation_tree.set("parameters/Run/BlendSpaceRun/blend_position", direction)
 		animation_tree.set(
@@ -101,6 +99,7 @@ func _physics_process(_delta: float) -> void:
 		animation_tree.set("parameters/Idle/blend_position", direction)
 		animation_mode.travel("Run")
 	else:
+		Global.sound.footsteps_stop()
 		animation_mode.travel("Idle")
 		velocity = velocity.move_toward(Vector2.ZERO, ACCELERATION)
 
