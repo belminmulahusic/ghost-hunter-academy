@@ -1,6 +1,7 @@
 class_name Level
 extends Node2D
 
+
 #Rooms
 var living_room: Room
 var kitchen: Room
@@ -12,8 +13,8 @@ var kids_room: Room
 var storage_room: Room
 
 @onready var spawn: Marker2D = $Player_spawn
+@onready var ghost_barriers : StaticBody2D = $Rooms/Ghost_barriers
 @onready var canvas: CanvasModulate = $CanvasModulate
-# @onready var player : CharacterBody2D = Global.player as CharacterBody2D
 
 
 # Called when the node enters the scene tree for the first time.
@@ -60,7 +61,6 @@ func _ready() -> void:
 	add_room_ghost_spawns(storage_room)
 
 	Global.ghost.change_room(Global.ghost_spawnpoints)
-	Global.ghost.show()
 	Global.is_hiding_possible = true
 
 

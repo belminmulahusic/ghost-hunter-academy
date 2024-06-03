@@ -20,8 +20,8 @@ var player_controles_enabled := true
 var hide_button : BetterButton
 
 var current_scene: Node
-var current_level: Node2D
+var current_level: Level
 
 var ghost: GhostMain
-var ghost_spawnpoints: Array
+var ghost_spawnpoints: Array[Vector2]
 var ghost_room: Room

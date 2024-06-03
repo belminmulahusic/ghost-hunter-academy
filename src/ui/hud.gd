@@ -91,7 +91,8 @@ func _input(event: InputEvent) -> void:
 			elif !pickup_item.is_empty():
 				if (pickup_item.front() as PlaceItem).pickup():
 					pickup_item.pop_front()
-	if event.is_action_pressed("hide_key") && Global.is_hiding_possible && Global.in_hiding_area:
+	if (event.is_action_pressed("hide_key") && Global.is_hiding_possible && (
+			Global.in_hiding_area && !Global.ghost.line_of_sight)):
 		_on_hide_button_pressed()
 
 	if (OS.has_feature("editor") or Global.is_at_backpack) and (

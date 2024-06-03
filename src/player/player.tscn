@@ -12,8 +12,8 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_5ai4o"]
 radius = 0.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_lpemq"]
-radius = 7.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_en2y7"]
+size = Vector2(12, 6.88889)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7o84y"]
 animation = &"idle_left"
@@ -4615,22 +4615,24 @@ script = ExtResource("1_1g58h")
 shape = SubResource("CircleShape2D_5ai4o")
 
 [node name="PointLight2D" type="PointLight2D" parent="."]
-position = Vector2(0, -10)
+position = Vector2(0, -4.44444)
 color = Color(0.733333, 0.733333, 0.733333, 1)
 range_z_min = -5
 range_z_max = 15
+shadow_color = Color(0, 0, 0, 0.678431)
 texture = ExtResource("2_fqe32")
 texture_scale = 0.2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -7)
-shape = SubResource("CircleShape2D_lpemq")
+position = Vector2(-2.38419e-07, 0.444445)
+shape = SubResource("RectangleShape2D_en2y7")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 zoom = Vector2(3, 3)
+position_smoothing_enabled = true
 
 [node name="Skeleton" type="CanvasGroup" parent="."]
-position = Vector2(0, -16)
+position = Vector2(0, -12.2222)
 
 [node name="BodyKnife" type="Sprite2D" parent="Skeleton"]
 visible = false
