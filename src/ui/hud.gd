@@ -225,11 +225,12 @@ func open_backpack() -> void:
 	ingame_menu.hide()
 	button_container.hide()
 	hotbar.hide()
-	backpack_overlay.show()
 	Global.items_enabled = false
 	Global.player_controles_enabled = false
 	is_backpack_open = true
 	_update_hotbar()
+	ItemManager.active_backpack_slot_index = 0
+	backpack_overlay.show()
 	ItemManager.storage_updated.emit()
 
 func close_backpack() -> void:
@@ -247,3 +248,7 @@ func close_backpack() -> void:
 
 func _on_backpack_button_on_action() -> void:
 	open_backpack()
+
+
+func _on_backpack_closed() -> void:
+	close_backpack()

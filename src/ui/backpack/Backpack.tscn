@@ -1,7 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://0mu65sjcls7h"]
+[gd_scene load_steps=5 format=3 uid="uid://0mu65sjcls7h"]
 
 [ext_resource type="Script" path="res://ui/backpack/backpack.gd" id="1_3aogi"]
 [ext_resource type="Texture2D" uid="uid://bpdoiypiajguy" path="res://ui/backpack/assets/backpack_background.png" id="1_epep6"]
+[ext_resource type="Texture2D" uid="uid://dph1ksoet8vi3" path="res://ui/backpack/assets/backpack_close.png" id="3_ygiwu"]
+[ext_resource type="Texture2D" uid="uid://ccx0jarnf7y4u" path="res://ui/backpack/assets/backpack_close_button_pressed.png" id="4_jg5v8"]
 
 [node name="Backpack" type="Control"]
 custom_minimum_size = Vector2(1280, 580)
@@ -62,6 +64,15 @@ theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 12
 columns = 4
 
+[node name="CloseButton" type="TextureButton" parent="Background"]
+layout_mode = 0
+offset_left = 599.0
+offset_top = 57.0
+offset_right = 735.0
+offset_bottom = 185.0
+texture_normal = ExtResource("3_ygiwu")
+texture_pressed = ExtResource("4_jg5v8")
+
 [node name="Hotbar" type="Control" parent="."]
 layout_mode = 1
 anchors_preset = 7
@@ -86,3 +97,5 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/separation = 3
 alignment = 1
+
+[connection signal="pressed" from="Background/CloseButton" to="." method="_on_close_button_pressed"]

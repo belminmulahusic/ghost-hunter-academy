@@ -1,6 +1,8 @@
 class_name Backpack
 extends Control
 
+signal closed
+
 var slot_scene :=  preload("res://ui/backpack/backpack_item_slot.tscn")
 var hotbar_scene := preload("res://ui/backpack/backpack_hotbar_slot.tscn")
 
@@ -72,3 +74,7 @@ func _clear() -> void:
 
 func _on_hotbar_pressed(slot: int) -> void:
 	assign_item_to_hotbar(slot)
+
+
+func _on_close_button_pressed() -> void:
+	closed.emit()
