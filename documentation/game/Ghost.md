@@ -3,13 +3,13 @@
 Jeder Geist hat spezifische Eigenschaften die ihn charakterisieren.
 Diese Eigenschaften erlauben es einen Geist eindeutig zu identifizieren.
 
-| Geist       | EMF 5 | Temperatur | Geisterbuch | Ouija |
-| ----------- | ----- | ---------- | ----------- | ----- |
-| Dämon       | Ja    | < 0°       | Ja          | Nein  |
-| Bloody Mary | Ja    | < 0°       | Nein        | Ja    |
-| Banshee     | Ja    | 1° - 35°   | Ja          | Ja    |
-| Poltergeist | Ja    | 1° - 35°   | Ja          | Nein  |
-| Kitsune     | Ja    | > 35°      | Nein        | Ja    |
+| Geist       | EMF 5 | Temperatur | Geisterbuch |
+| ----------- | ----- | ---------- | ----------- |
+| Dämon       | Ja    | < 0°       | Ja          |
+| Bloody Mary | Ja    | < 0°       | Nein        |
+| Banshee     | Ja    | 1° - 35°   | Ja          |
+| Poltergeist | Ja    | 1° - 35°   | Nein        |
+| Kitsune     | Ja    | > 35°      | Nein        |
 
 
 ## Geister-Zustände
