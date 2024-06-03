@@ -42,7 +42,6 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-
 	if wants_running && Global.endurance_status.value > 0 && direction.length() > 0.99:
 		is_running = true
 		#line below could be used to fix endurance refill if player has no endurance but wants to run
@@ -128,6 +127,8 @@ func hiding(state: bool) -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	if not Global.player_controles_enabled:
+		return
 	# Get the input direction and handle the movement/deceleration.
 	direction = Input.get_vector("move_left", "move_right", "move_up", "move_down", 0.1)
 

@@ -51,7 +51,7 @@ func item_loadout() -> void:
 		ItemManager.ItemType.PLACEABLE
 	)
 	_book.set_place_texture(preload("res://items/book/assets/place_book.tres"))
-	ItemManager.add_item_to_slot(_book, 2)
+	ItemManager.add_item_to_backpack(_book)
 
 	# Thermometer
 	var _thermometer: Item = Item.new(
@@ -61,7 +61,7 @@ func item_loadout() -> void:
 		ItemManager.ItemType.UIONLY
 	)
 	_thermometer.set_ui_scene(preload("res://items/thermometer/thermometer.tscn"))
-	ItemManager.add_item_to_slot(_thermometer, 3)
+	ItemManager.add_item_to_backpack(_thermometer)
 
 	# Exorcism Items
 	var _holy_water: Item = Item.new(
@@ -71,6 +71,7 @@ func item_loadout() -> void:
 		ItemManager.ItemType.USEABLE,
 		20
 	)
+	ItemManager.add_item_to_backpack(_holy_water)
 	var _holy_cross: Item = Item.new(
 		"Heiliges Kreuz",
 		preload("res://items/exorcism_items/assets/holy_cross_32.png"),
@@ -78,6 +79,7 @@ func item_loadout() -> void:
 		ItemManager.ItemType.USEABLE,
 		20
 	)
+	ItemManager.add_item_to_backpack(_holy_cross)
 	var _silver_bullet: Item = Item.new(
 		"Silber Kugel",
 		preload("res://items/exorcism_items/assets/silver_bullet_32.png"),
@@ -85,6 +87,7 @@ func item_loadout() -> void:
 		ItemManager.ItemType.USEABLE,
 		20
 	)
+	ItemManager.add_item_to_backpack(_silver_bullet)
 	var _talisman: Item = Item.new(
 		"Talisman",
 		preload("res://items/exorcism_items/assets/talisman_32.png"),
@@ -92,6 +95,7 @@ func item_loadout() -> void:
 		ItemManager.ItemType.USEABLE,
 		20
 	)
+	ItemManager.add_item_to_backpack(_talisman)
 	var _mirror: Item = Item.new(
 		"Magic Hand Mirror",
 		preload("res://items/exorcism_items/assets/mirror_32.png"),
@@ -99,4 +103,4 @@ func item_loadout() -> void:
 		ItemManager.ItemType.USEABLE,
 		20
 	)
-	# ItemManager.add_item_to_slot(_holy_water, 3)
+	ItemManager.add_item_to_backpack(_mirror)

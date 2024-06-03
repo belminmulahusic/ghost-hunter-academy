@@ -12,25 +12,31 @@ var place_texture := preload("res://ui/hotbar/assets/buttons/place_button.png")
 var place_texture_pressed := preload("res://ui/hotbar/assets/buttons/place_button_pressed.png")
 var pickup_texture := preload("res://ui/hotbar/assets/buttons/pickup_button.png")
 var pickup_texture_pressed := preload("res://ui/hotbar/assets/buttons/pickup_button_pressed.png")
-var hide_toggled: bool = false
 
+var hide_toggled: bool = false
 var last_slot := 0
+var is_backpack_open := false
 
 var pickup_item: Array[PlaceItem] = []
 
+@onready var button_container: Control = $ButtonContainer
 @onready var container := $Hotbar/ItemSlotContainer
-@onready var use_button: BetterButton = $Control/UseButton
-@onready var run_button: BetterButton = $Control/RunButton
+@onready var use_button: BetterButton = $ButtonContainer/UseButton
+@onready var run_button: BetterButton = $ButtonContainer/RunButton
 @onready var color_rect: ColorRect = $ColorRect
-@onready var hiding_timer: Timer = $Control/HideButton/HidingTimer
-@onready var hiding_cooldown: Timer = $Control/HideButton/HidingCooldown
-@onready var hide_button: BetterButton = $Control/HideButton
+@onready var hiding_timer: Timer = $ButtonContainer/HideButton/HidingTimer
+@onready var hiding_cooldown: Timer = $ButtonContainer/HideButton/HidingCooldown
+@onready var hide_button: BetterButton = $ButtonContainer/HideButton
 @onready var transition_rect: ColorRect = $TransitionRect
 @onready var transition_player: AnimationPlayer = $TransitionPlayer
 @onready var active_item_hud: Control = $ActiveItemHud
 @onready var virtual_joystick: VirtualJoystick = $VirtualJoystick
 @onready var hotbar: Control = $Hotbar
 @onready var endurance_status: TextureProgressBar = $EnduranceStatus
+@onready var ingame_menu: MarginContainer = $IngameMenu
+@onready var backpack_overlay: ColorRect = $BackpackOverlay
+@onready var backpack: Backpack = $BackpackOverlay/Backpack
+@onready var backpack_button: BetterButton = $ButtonContainer/BackpackButton
 
 
 # Called when the node enters the scene tree for the first time.
@@ -39,7 +45,7 @@ func _ready() -> void:
 	Global.player_could_pickup.connect(_on_player_could_pickup)
 	Global.endurance_status = $EnduranceStatus
 	Global.item_hud = $ActiveItemHud
-	var _x := ItemManager.inventory_updated.connect(_update_hotbar)
+	ItemManager.inventory_updated.connect(_update_hotbar)
 	_update_hotbar()
 	transition_rect.visible = false
 	Global.items_enabled = true
@@ -51,9 +57,26 @@ func _process(_delta: float) -> void:
 	else:
 		hide_button.visible = false
 
+	if Global.is_at_backpack:
+		backpack_button.show()
+	else:
+		backpack_button.hide()
+
 
 func _input(event: InputEvent) -> void:
 	if Global.items_enabled:
+		if event.is_action_pressed("hotbar_1"):
+			ItemManager.active_slot_index = 0
+			_update_hotbar()
+		if event.is_action_pressed("hotbar_2"):
+			ItemManager.active_slot_index = 1
+			_update_hotbar()
+		if event.is_action_pressed("hotbar_3"):
+			ItemManager.active_slot_index = 2
+			_update_hotbar()
+		if event.is_action_pressed("hotbar_4"):
+			ItemManager.active_slot_index = 3
+			_update_hotbar()
 		if event.is_action_pressed("item_next"):
 			ItemManager.active_slot_index = (ItemManager.active_slot_index + 1) % 4
 			_update_hotbar()
@@ -71,6 +94,13 @@ func _input(event: InputEvent) -> void:
 	if (event.is_action_pressed("hide_key") && Global.is_hiding_possible && (
 			Global.in_hiding_area && !Global.ghost.line_of_sight)):
 		_on_hide_button_pressed()
+
+	if (OS.has_feature("editor") or Global.is_at_backpack) and (
+			event.is_action_pressed("open_backpack")):
+		if is_backpack_open:
+			close_backpack()
+		else:
+			open_backpack()
 # empty and rebuild hotbar
 func _update_hotbar() -> void:
 	# remove ui scene of last active item
@@ -87,7 +117,7 @@ func _update_hotbar() -> void:
 		container.add_child(slot)
 		slot.setup()
 		var item: Item = ItemManager.inventory[i]
-		if i == ItemManager.active_slot_index:
+		if not is_backpack_open and i == ItemManager.active_slot_index:
 			slot.set_active()
 			if item != null:
 				item.setup()
@@ -187,5 +217,38 @@ func _on_hide_button_pressed() -> void:
 		hide_button.texture_normal = load("res://ui/assets/leave_button.png")
 	else:
 		hide_button.texture_normal = load("res://ui/assets/hide_button.png")
-
 	Global.player.hiding(!hide_toggled)
+
+func open_backpack() -> void:
+	virtual_joystick.hide()
+	endurance_status.hide()
+	ingame_menu.hide()
+	button_container.hide()
+	hotbar.hide()
+	Global.items_enabled = false
+	Global.player_controles_enabled = false
+	is_backpack_open = true
+	_update_hotbar()
+	ItemManager.active_backpack_slot_index = 0
+	backpack_overlay.show()
+	ItemManager.storage_updated.emit()
+
+func close_backpack() -> void:
+	virtual_joystick.show()
+	endurance_status.show()
+	ingame_menu.show()
+	button_container.show()
+	backpack_overlay.hide()
+	hotbar.show()
+	Global.items_enabled = true
+	Global.player_controles_enabled = true
+	is_backpack_open = false
+	_update_hotbar()
+
+
+func _on_backpack_button_on_action() -> void:
+	open_backpack()
+
+
+func _on_backpack_closed() -> void:
+	close_backpack()

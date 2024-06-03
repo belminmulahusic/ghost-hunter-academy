@@ -14,7 +14,9 @@ var endurance_status: TextureProgressBar
 var in_hiding_area : bool
 var is_hiding_possible : bool
 var is_hiding : bool
+var is_at_backpack: bool
 var items_enabled : bool
+var player_controles_enabled := true
 var hide_button : BetterButton
 
 var current_scene: Node

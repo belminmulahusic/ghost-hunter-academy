@@ -178,8 +178,18 @@ func _on_storage_room_body_exited(body: Area2D) -> void:
 
 func _on_hidingspots_area_entered(body: Area2D) -> void:
 	if body.is_in_group("PlayerRoomShape"):
-			Global.in_hiding_area = true
+		Global.in_hiding_area = true
 
 func _on_hidingspots_area_exited(body: Area2D) -> void:
 	if body.is_in_group("PlayerRoomShape"):
-			Global.in_hiding_area = false
+		Global.in_hiding_area = false
+
+
+func _on_backpack_body_entered(body: Node2D) -> void:
+	if body.is_in_group("Player"):
+		Global.is_at_backpack = true
+
+
+func _on_backpack_body_exited(body: Node2D) -> void:
+	if body.is_in_group("Player"):
+		Global.is_at_backpack = false
