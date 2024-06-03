@@ -1,33 +1,62 @@
 class_name GameSounds
 extends AudioStreamPlayer
 
+@export var footstep_volume: float
+@export var background_music_volume : int
+@export var rain_volume: float 
+@export var hide_volume: float 
+@export var flashlight_volume : float 
+@export var emf_volume : float 
+@export var writing_volume: float
 
-# konstanten auch typ geben?
 var background_music: AudioStream
-
 var footstep_player: AudioStreamPlayer = AudioStreamPlayer.new()
-var footstep_volume: float = -10
+var rain_player: AudioStreamPlayer = AudioStreamPlayer.new()
+var emf_player: AudioStreamPlayer = AudioStreamPlayer.new()
+
 @onready var hunt_music: AudioStream = preload("res://sounds/assets/hunt_music.mp3")
+@onready var hide_sound: AudioStream = preload("res://sounds/assets/closet_door.mp3")
+@onready var flashlight_sound: AudioStream = preload("res://sounds/assets/flashlight.mp3")
+@onready var writing_sound: AudioStream = preload("res://sounds/assets/writing_sound.mp3")
+@onready var fade_in: Timer = $FadeIn
+@onready var fade_out: Timer = $FadeOut
+
 
 func _ready() -> void:
 	footstep_player.stream = preload("res://sounds/assets/footsteps.ogg")
-	footstep_player.name = "FX_PLAYER"
+	footstep_player.name = "FOOTSTEP_PLAYER"
 	footstep_player.volume_db = footstep_volume
 	add_child(footstep_player)
 
+	rain_player.stream = preload("res://sounds/assets/light_rain.mp3")
+	rain_player.name = "Rain_PLAYER"
+	rain_player.volume_db = rain_volume
+	add_child(rain_player)
+	rain_player.play()
+	
+	emf_player.stream = preload("res://sounds/assets/emf_sound.mp3")
+	emf_player.name = "EMF_PLAYER"
+	emf_player.volume_db = emf_volume
+	add_child(emf_player)
+	
 	Global.sound = self
-	Global.sound.play_background_music()
+	play_background_music()
 	connect("finished", play_background_music)
 
-func _play_music(music: AudioStream, volume: float = 0.0) -> void:
+
+func _play_music(music: AudioStream) -> void:
 	stream = music
-	volume_db = volume
+	volume_db = -60
 	play()
+	fade_in.start()
 
-func play_background_music(audio: AudioStream = background_music_randomizer(), volume:float = -30) -> void:
-	_play_music(audio, volume)
 
-func play_fx(audio: AudioStream, volume:float = 0.0) -> void:
+
+func play_background_music(audio: AudioStream = background_music_randomizer()) -> void:
+	_play_music(audio)
+
+
+func play_fx(audio: AudioStream, volume:float = -10) -> void:
 	var fx_player: AudioStreamPlayer = AudioStreamPlayer.new()
 	fx_player.stream = audio
 	fx_player.name = "FX_PLAYER"
@@ -38,22 +67,43 @@ func play_fx(audio: AudioStream, volume:float = 0.0) -> void:
 	await fx_player.finished
 	fx_player.queue_free()
 
+
+func play_fx_2D(audio: AudioStream, position: Vector2,  volume: float = 0.0) -> void:
+	var fx_2D_player: AudioStreamPlayer2D = AudioStreamPlayer2D.new()
+	fx_2D_player.stream = audio
+	fx_2D_player.name = "FX_2D_PLAYER"
+	fx_2D_player.volume_db = volume
+	fx_2D_player.position = position
+
+	add_child(fx_2D_player)
+	fx_2D_player.play()
+	await fx_2D_player.finished
+	fx_2D_player.queue_free()
+
 func background_music_randomizer() -> AudioStream:
-	var nmbr: int = randi_range(1,4)
+	var nmbr: int = randi_range(1,3)
 	match nmbr:
 		1:
 			return preload("res://sounds/assets/Background_roaming_1.mp3")
 		2:
 			return preload("res://sounds/assets/Background_roaming_2.mp3")
-		3:
-			return preload("res://sounds/assets/Background_roaming_3.mp3")
 		_:
-			return preload("res://sounds/assets/Background_roaming_4.mp3")
+			return preload("res://sounds/assets/Background_roaming_3.mp3")
 
 
 func footsteps_start() -> void:
+	
 	if !footstep_player.playing:
 		footstep_player.play()
+	if Global.player.is_running:
+		footstep_player.pitch_scale = 1.5
+	else:
+		footstep_player.pitch_scale = 1
+		if Global.virtual_joystick.is_pressed :
+			if is_greater_or_less(Global.virtual_joystick.output, 0.5):
+				footstep_player.pitch_scale = 1
+			else:
+				footstep_player.pitch_scale = 0.5
 
 
 func footsteps_stop() -> void:
@@ -63,5 +113,52 @@ func footsteps_stop() -> void:
 func start_hunt_music() -> void:
 	play_background_music(hunt_music)
 
+
 func stop_hunt_music() -> void:
-	play_background_music()
+	fade_out.start()
+
+
+
+func _on_fade_in_timeout() -> void:
+	if volume_db > background_music_volume:
+		fade_in.stop()
+	
+	volume_db += 1
+	
+
+func _on_fade_out_timeout() -> void:
+	if volume_db <= -60:
+		fade_out.stop()
+		
+	volume_db -= 1	
+	
+	if fade_out.is_stopped():
+		play_background_music()
+
+
+func play_hide_sound() -> void:
+	play_fx(hide_sound, hide_volume)
+
+
+func play_flashlight_sound() -> void:
+	play_fx(flashlight_sound, flashlight_volume)
+
+
+func play_emf_sound(level: int) -> void:
+	if(level > 0):
+		if !emf_player.playing:
+			emf_player.play()
+		match level:
+			1: emf_player.pitch_scale = 0.8
+			2: emf_player.pitch_scale = 0.9 
+			3: emf_player.pitch_scale = 1 
+			4: emf_player.pitch_scale = 1.1
+			_: emf_player.pitch_scale = 1.2
+
+
+func play_writing_sound() -> void:
+	play_fx_2D(writing_sound, Global.book_position, writing_volume)
+
+
+func is_greater_or_less(vector: Vector2, value: float) -> bool:
+	return vector.x > value or vector.x < -value or vector.y > value or vector.y < -value

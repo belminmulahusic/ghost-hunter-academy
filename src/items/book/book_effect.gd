@@ -4,6 +4,7 @@ extends ItemEffect
 
 func execute() -> bool:
 	if Global.ghost_room == self.item.item_room && Global.ghost.interaction(true):
+		Global.sound.play_writing_sound()
 		var book_used: Item = Item.new(
 			"Buch",
 			preload("res://items/book/assets/icon_book_used.tres"),

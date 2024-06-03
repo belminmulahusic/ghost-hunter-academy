@@ -2,7 +2,7 @@
 
 importer="mp3"
 type="AudioStreamMP3"
-uid="uid://wxrgqqu14hoc"
+uid="uid://dkqyougdfyxvi"
 path="res://.godot/imported/light_rain.mp3-84c59280611ae89ad056c137982fce94.mp3str"
 
 [deps]
@@ -12,8 +12,8 @@ dest_files=["res://.godot/imported/light_rain.mp3-84c59280611ae89ad056c137982fce
 
 [params]
 
-loop=false
-loop_offset=0
-bpm=0
+loop=true
+loop_offset=0.0
+bpm=0.0
 beat_count=0
 bar_beats=4
