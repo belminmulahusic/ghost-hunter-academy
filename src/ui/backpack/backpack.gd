@@ -8,6 +8,21 @@ var slot_scene :=  preload("res://ui/backpack/backpack_item_slot.tscn")
 func _ready() -> void:
 	ItemManager.storage_updated.connect(_update)
 
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("assign_hotbar_1"):
+		assign_item_to_hotbar(0)
+	if event.is_action_pressed("assign_hotbar_2"):
+		assign_item_to_hotbar(1)
+	if event.is_action_pressed("assign_hotbar_3"):
+		assign_item_to_hotbar(2)
+	if event.is_action_pressed("assign_hotbar_4"):
+		assign_item_to_hotbar(3)
+
+func assign_item_to_hotbar(slot: int) -> void:
+	ItemManager.swap_item(slot)
+	ItemManager.inventory_updated.emit()
+	ItemManager.storage_updated.emit()
+
 func _update() -> void:
 	_clear()
 	for i in range(ItemManager.storage.size()):

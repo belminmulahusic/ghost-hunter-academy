@@ -65,6 +65,18 @@ func _process(_delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	if Global.items_enabled:
+		if event.is_action_pressed("hotbar_1"):
+			ItemManager.active_slot_index = 0
+			_update_hotbar()
+		if event.is_action_pressed("hotbar_2"):
+			ItemManager.active_slot_index = 1
+			_update_hotbar()
+		if event.is_action_pressed("hotbar_3"):
+			ItemManager.active_slot_index = 2
+			_update_hotbar()
+		if event.is_action_pressed("hotbar_4"):
+			ItemManager.active_slot_index = 3
+			_update_hotbar()
 		if event.is_action_pressed("item_next"):
 			ItemManager.active_slot_index = (ItemManager.active_slot_index + 1) % 4
 			_update_hotbar()

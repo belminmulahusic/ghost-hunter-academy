@@ -19,13 +19,15 @@ func _ready() -> void:
 	inventory_updated.emit()
 
 
-func is_slot_free() -> bool:
-	return inventory[active_slot_index] == null
+func is_slot_free(slot: int = -1) -> bool:
+	return inventory[active_slot_index if slot == -1 else slot] == null
+
+func is_backpack_slot_free(slot: int = -1) -> bool:
+	return storage[active_backpack_slot_index if slot == -1 else slot] == null
 
 
 func add_item(item: Item) -> void:
 	add_item_to_slot(item, active_slot_index)
-
 
 func add_item_to_slot(item: Item, slot: int) -> void:
 	if slot < 0 or slot > inventory_size:
@@ -37,7 +39,6 @@ func add_item_to_slot(item: Item, slot: int) -> void:
 	inventory_updated.emit()
 	return
 
-
 func remove_item() -> void:
 	if active_slot_index < 0 or active_slot_index > inventory_size:
 		return
@@ -47,6 +48,7 @@ func remove_item() -> void:
 	inventory[active_slot_index] = null
 	inventory_updated.emit()
 	return
+
 
 func add_item_to_backpack(item: Item) -> void:
 	for i in range(storage.size()):
@@ -63,7 +65,6 @@ func add_item_to_backpack_slot(item: Item, slot: int) -> void:
 	storage[slot] = item
 	return
 
-
 func remove_item_from_backpack(slot: int) -> void:
 	if slot < 0 or slot > storage.size():
 		return
@@ -72,6 +73,14 @@ func remove_item_from_backpack(slot: int) -> void:
 
 	storage[slot] = null
 	return
+
+func swap_item(hotbar_slot: int) -> void:
+	if hotbar_slot < 0 or hotbar_slot > inventory.size():
+		return
+
+	var hotbar_item: Item = inventory[hotbar_slot]
+	inventory[hotbar_slot] = storage[active_backpack_slot_index]
+	storage[active_backpack_slot_index] = hotbar_item
 
 func clear_inventory() -> void:
 	for i in inventory_size:
