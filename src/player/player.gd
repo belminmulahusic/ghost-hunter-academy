@@ -28,18 +28,18 @@ var untill_endurance_decay: float = ENDURANCE_DECAY_DELAY
 @onready
 var animation_mode: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/playback")
 @onready var flashlight: PointLight2D = $PointLight2D
-@onready var footsteps: AudioStream = preload("res://sounds/assets/light_rain.mp3")
+@onready var footsteps: AudioStream = preload("res://sounds/assets/footsteps-on-wooden-floor-26822_FAlJCQZw.mp3")
 
 #Regarding weird error messages on project startup
 # https://github.com/godotengine/godot/issues/85456
 
 
 func _ready() -> void:
-	print("hello")
 	Global.endurance_status.min_value = 0
 	Global.endurance_status.max_value = ENDURANCE_MAX
 	Global.endurance_status.step = 1
 	Global.endurance_status.value = ENDURANCE_MAX
+	Global.is_walking = false
 
 
 func _process(delta: float) -> void:
@@ -89,7 +89,9 @@ func _physics_process(_delta: float) -> void:
 	direction = Input.get_vector("move_left", "move_right", "move_up", "move_down", 0.1)
 
 	if direction.length() > 0 && moving_allowed:
-		Global.sound.play_FX(footsteps)
+		if(!Global.is_walking):
+			Global.sound.play_FX(footsteps)
+			Global.is_walking = true
 		velocity = velocity.move_toward(direction * current_speed, ACCELERATION)
 		animation_tree.set("parameters/Run/BlendSpaceRun/blend_position", direction)
 		animation_tree.set(
