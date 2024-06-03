@@ -61,9 +61,9 @@ func _process(_delta: float) -> void:
 			&& $DamageCast.get_collider() is PlayerCharacter\
 			&& $DamageCooldown.is_stopped():
 		var player: PlayerCharacter = $DamageCast.get_collider()
-		if await player.damage(1):
+		if player.damage(1):
+			$DamageCooldown.start(DAMAGE_COOLDOWN)
 			stop_hunt()
-		$DamageCooldown.start(DAMAGE_COOLDOWN)
 
 func _physics_process(_delta: float) -> void:
 	if current_state_script:

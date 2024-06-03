@@ -186,10 +186,6 @@ func damage(amount: int) -> bool:
 		current_hp = 0
 	Global.player_hp.value = current_hp
 	animation_tree["parameters/conditions/hurt"] = true
-	await animation_tree.animation_finished
-	animation_tree["parameters/conditions/hurt"] = false
-	if current_hp == 0:
-		Global.main_scene.load_lose_scene()
 	return true
 
 func heal(amount: int) -> bool:
@@ -200,3 +196,25 @@ func heal(amount: int) -> bool:
 		current_hp = HP_MAX
 	Global.player_hp.value = current_hp
 	return true
+
+
+func _on_animation_tree_animation_finished(anim_name: StringName) -> void:
+	match anim_name:
+		"hurt_front":
+			animation_tree["parameters/conditions/hurt"] = false
+			if current_hp == 0:
+				Global.main_scene.load_lose_scene()
+		"hurt_back":
+			animation_tree["parameters/conditions/hurt"] = false
+			if current_hp == 0:
+				Global.main_scene.load_lose_scene()
+		"hurt_left":
+			animation_tree["parameters/conditions/hurt"] = false
+			if current_hp == 0:
+				Global.main_scene.load_lose_scene()
+		"hurt_right":
+			animation_tree["parameters/conditions/hurt"] = false
+			if current_hp == 0:
+				Global.main_scene.load_lose_scene()
+		_:
+			return
