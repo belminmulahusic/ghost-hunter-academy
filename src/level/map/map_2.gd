@@ -13,7 +13,7 @@ var kids_room: Room
 var storage_room: Room
 
 @onready var spawn: Marker2D = $Player_spawn
-@onready var ghost_barriers := $Rooms/Ghost_barriers
+@onready var ghost_barriers : StaticBody2D = $Rooms/Ghost_barriers
 @onready var canvas: CanvasModulate = $CanvasModulate
 
 

@@ -1,9 +1,9 @@
 class_name Hunting
-extends Node
+extends GhostState
 
 @export var hit_cooldown: int = 3
 
-var ghost_ai: CharacterBody2D = null
+var ghost_ai: GhostMain = null
 var hunting_speed: float = 50
 var current_room: Vector2
 var previous_room: Vector2

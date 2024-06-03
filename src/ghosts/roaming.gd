@@ -1,12 +1,12 @@
 class_name Roaming
-extends Node
+extends GhostState
 
 enum State {
 	IDLE,
 	WALKING
 }
 
-var ghost_ai: CharacterBody2D = null
+var ghost_ai: GhostMain = null
 var ghost: Ghost
 
 var walking_speed := 40

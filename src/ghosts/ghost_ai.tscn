@@ -400,7 +400,6 @@ debug_color = Color(0.979836, 0, 0.384735, 0.42)
 [connection signal="timeout" from="Room_change_timer" to="." method="_on_room_change_timer_timeout"]
 [connection signal="timeout" from="Aggro_Timer" to="." method="_on_aggro_timer_timeout"]
 [connection signal="timeout" from="Hunt_Timer" to="." method="_on_hunt_timer_timeout"]
-[connection signal="velocity_computed" from="AIPathFinder" to="." method="_on_ai_path_finder_velocity_computed"]
 [connection signal="timeout" from="Hit_Timer" to="." method="_on_hit_timer_timeout"]
 [connection signal="timeout" from="Last_position_Timer" to="." method="_on_last_position_timer_timeout"]
 [connection signal="body_entered" from="Damage" to="." method="_on_damage_body_entered"]

@@ -11,30 +11,30 @@ enum State {
 @export var room_change_time: int
 
 var state: State
-var roaming_state_script: Node = null
-var hunting_state_script: Node = null
-var current_state_script: Node = null
+var roaming_state_script: Roaming = null
+var hunting_state_script: Hunting = null
+var current_state_script: GhostState = null
 var player: Node2D = null
 var ghost_object: Ghost
 var hitpoints := 2
 var direction := Vector2.ZERO
 var ghost_current_room: Vector2
 var old_position: Vector2
-var ghost_aggro := 1
+var ghost_aggro : float = 1
 var new_aggro: float
 var line_of_sight : bool = false
 
 @onready var animation_tree := $AnimationTree
 @onready var state_machine: AnimationNodeStateMachinePlayback = (
 	animation_tree.get("parameters/playback"))
-@onready var timer := $State_Timer
-@onready var room_change_timer := $Room_change_timer
-@onready var aggro_timer := $Aggro_Timer
-@onready var hunt_timer := $Hunt_Timer
-@onready var pathfinder := $AIPathFinder
+@onready var timer : Timer = $State_Timer
+@onready var room_change_timer : Timer = $Room_change_timer
+@onready var aggro_timer : Timer = $Aggro_Timer
+@onready var hunt_timer : Timer = $Hunt_Timer
+@onready var pathfinder : NavigationAgent2D = $AIPathFinder
 @onready var los := $"Line-of-sight"
-@onready var hit_timer := $Hit_Timer
-@onready var last_position_timer := $Last_position_Timer
+@onready var hit_timer : Timer = $Hit_Timer
+@onready var last_position_timer : Timer = $Last_position_Timer
 
 
 
@@ -44,8 +44,8 @@ func _ready() -> void:
 	player = Global.player
 	self.visible = false
 
-	hunting_state_script = load("res://ghosts/hunting.gd").new()
-	roaming_state_script = load("res://ghosts/roaming.gd").new()
+	hunting_state_script = Hunting.new()
+	roaming_state_script = Roaming.new()
 
 	roaming_state_script.set_ghost(self)
 	hunting_state_script.set_ghost(self)
@@ -53,9 +53,9 @@ func _ready() -> void:
 	switch_state(State.ROAMING)
 	aggro_timer.start(10)
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if current_state_script:
-		current_state_script.update(delta)
+		current_state_script.update()
 
 func switch_state(new_state: State) -> void:
 	state = new_state
@@ -69,11 +69,11 @@ func switch_state(new_state: State) -> void:
 	if current_state_script:
 		current_state_script.enter()
 
-func update_animation(direction: Vector2) -> void:
-	if direction != Vector2.ZERO:
-		animation_tree.set("parameters/Walk/blend_position", direction)
-		animation_tree.set("parameters/Idle/blend_position", direction)
-		animation_tree.set("parameters/Run/blend_position", direction)
+func update_animation(_direction: Vector2) -> void:
+	if _direction != Vector2.ZERO:
+		animation_tree.set("parameters/Walk/blend_position", _direction)
+		animation_tree.set("parameters/Idle/blend_position", _direction)
+		animation_tree.set("parameters/Run/blend_position", _direction)
 
 func change_room(room_list: Array[Vector2]) -> void:
 	if state == State.ROAMING:

@@ -18,7 +18,7 @@ var items_enabled : bool
 var hide_button : BetterButton
 
 var current_scene: Node
-var current_level: Node2D
+var current_level: Level
 
 var ghost: GhostMain
 var ghost_spawnpoints: Array[Vector2]
