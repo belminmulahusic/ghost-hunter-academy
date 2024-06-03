@@ -4,15 +4,14 @@ extends GdUnitTestSuite
 @warning_ignore('unused_parameter')
 @warning_ignore('return_value_discarded')
 
+# gdlint: disable = constant-name
 # TestSuite generated from
 const __source = 'res://ghosts/ghost_ai.gd'
 
-func on_main_scene_ready() -> bool:
-	return true
 
 func test_update_state_is_correct_after_changed_direction() -> void:
 	var main_scene: GhostMain = auto_free(GhostMain.new())
-	main_scene.roaming_state_script = auto_free(load('res://ghosts/roaming.gd').new())
+	main_scene.roaming_state_script = auto_free(Roaming.new())
 	var roaming_script := main_scene.roaming_state_script
 	roaming_script.state = roaming_script.State.IDLE
 	roaming_script.direction = Vector2(0, 0)
@@ -55,11 +54,12 @@ func test_damage_hitpoints_at_greater_than_zero_returns_false() -> void:
 
 func test_change_room() -> void:
 	var main_scene: GhostMain = auto_free(GhostMain.new())
-	main_scene.roaming_state_script = auto_free(load('res://ghosts/roaming.gd').new())
+	main_scene.roaming_state_script = auto_free(Roaming.new())
 	main_scene.roaming_state_script.set_ghost(main_scene)
 	var roaming_script := main_scene.roaming_state_script
 	roaming_script.old_position = Vector2(10, 20)
-	var room_list: Array[Vector2] = [Vector2(10, 20), Vector2(90, 22), Vector2(23, 48), Vector2(89, 10)]
+	var room_list: Array[Vector2] = (
+		[Vector2(10, 20), Vector2(90, 22), Vector2(23, 48), Vector2(89, 10)])
 	main_scene.change_room(room_list)
 	assert_object(roaming_script.ghost_current_room).is_not_equal(Vector2(10, 20))
 

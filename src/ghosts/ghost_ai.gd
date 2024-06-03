@@ -1,11 +1,14 @@
-extends CharacterBody2D
-
 class_name GhostMain
+extends CharacterBody2D
 
 enum State {
 	ROAMING,
 	HUNTING
 }
+
+@export var idle_time: int = 2
+@export var walking_time: int = 4
+@export var room_change_time: int
 
 var state: State
 var roaming_state_script: Node = null
@@ -14,13 +17,16 @@ var current_state_script: Node = null
 var player: Node2D = null
 var ghost_object: Ghost
 var hitpoints := 2
-
-@export var idle_time: int = 2
-@export var walking_time: int = 4
-@export var room_change_time: int
+var direction := Vector2.ZERO
+var ghost_current_room: Vector2
+var old_position: Vector2
+var ghost_aggro := 1
+var new_aggro: float
+var line_of_sight : bool = false
 
 @onready var animation_tree := $AnimationTree
-@onready var state_machine: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/playback")
+@onready var state_machine: AnimationNodeStateMachinePlayback = (
+	animation_tree.get("parameters/playback"))
 @onready var timer := $State_Timer
 @onready var room_change_timer := $Room_change_timer
 @onready var aggro_timer := $Aggro_Timer
@@ -30,12 +36,7 @@ var hitpoints := 2
 @onready var hit_timer := $Hit_Timer
 @onready var last_position_timer := $Last_position_Timer
 
-var direction := Vector2.ZERO
-var ghost_current_room: Vector2
-var old_position: Vector2
-var ghost_aggro := 1
-var new_aggro: float
-var line_of_sight : bool = false
+
 
 func _ready() -> void:
 	var instance: GhostCreator = GhostCreator.new()
@@ -81,7 +82,6 @@ func change_room(room_list: Array[Vector2]) -> void:
 func _on_aggro_timer_timeout() -> void:
 	if ghost_aggro >= 50 && ghost_aggro > randi_range(0, 100):
 		start_hunt()
-	
 	new_aggro = ghost_aggro + ghost_object.base_aggro * ghost_object.aggro_multiplier
 	if new_aggro < 100:
 		ghost_aggro = new_aggro
@@ -108,7 +108,7 @@ func _on_damage_body_entered(body: Node2D) -> void:
 func damage() -> bool:
 	hitpoints -= 1
 	return hitpoints <= 0
-	
+
 func interaction(is_book: bool) -> bool:
 	if(ghost_aggro >= randi_range(1,100) && 2 > randi_range(0,9) && state == State.ROAMING):
 		if is_book && ghost_object.is_writing:
@@ -119,7 +119,7 @@ func start_hunt() -> void:
 	aggro_timer.stop()
 	hunt_timer.start(randi_range(60, 120))
 	switch_state(State.HUNTING)
-	
+
 func stop_hunt() -> void:
 	aggro_timer.start(10)
 	switch_state(State.ROAMING)
