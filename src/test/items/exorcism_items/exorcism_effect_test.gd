@@ -28,7 +28,7 @@ func test_execute_does_not_hit_when_wrong_item() -> void:
 		)
 	)
 
-	var actual := item.effect.execute()
+	var actual := (item.effect as ExorcismEffect).can_ghost_be_damaged()
 
 	assert_bool(actual).is_false()
 
@@ -51,7 +51,7 @@ func test_execute_does_not_hit_when_wrong_room() -> void:
 		)
 	)
 
-	var actual := item.effect.execute()
+	var actual := (item.effect as ExorcismEffect).can_ghost_be_damaged()
 
 	assert_bool(actual).is_false()
 
@@ -75,7 +75,7 @@ func test_execute_does_not_hit_when_out_of_range() -> void:
 		)
 	)
 
-	var actual := item.effect.execute()
+	var actual := (item.effect as ExorcismEffect).can_ghost_be_damaged()
 
 	assert_bool(actual).is_false()
 
@@ -99,6 +99,6 @@ func test_execute_does_hit_when_conditions_met() -> void:
 		)
 	)
 
-	var actual := item.effect.execute()
+	var actual := (item.effect as ExorcismEffect).can_ghost_be_damaged()
 
 	assert_bool(actual).is_true()
