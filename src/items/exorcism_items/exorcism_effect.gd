@@ -6,12 +6,15 @@ func execute() -> bool:
 	if Global.ghost.state == Global.ghost.State.ROAMING:
 		Global.ghost.start_hunt()
 
-	if (
-		Global.player.is_ghost_in_range()
-		and Global.ghost_room == Global.player_room
-		and item.name == Global.ghost.ghost_object.exorcism_item
-	):
+	if can_ghost_be_damaged():
 		if Global.ghost.damage():
 			Global.main_scene.load_win_scene()
 		return true
 	return false
+
+func can_ghost_be_damaged() -> bool:
+	return (
+		Global.player.is_ghost_in_range()
+		and Global.ghost_room == Global.player_room
+		and item.name == Global.ghost.ghost_object.exorcism_item
+	)
