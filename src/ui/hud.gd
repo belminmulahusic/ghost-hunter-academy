@@ -38,6 +38,7 @@ func _ready() -> void:
 	ItemManager.clear_inventory()
 	Global.player_could_pickup.connect(_on_player_could_pickup)
 	Global.endurance_status = $EnduranceStatus
+	Global.player_hp = $HPBar
 	Global.item_hud = $ActiveItemHud
 	var _x := ItemManager.inventory_updated.connect(_update_hotbar)
 	_update_hotbar()
@@ -45,7 +46,6 @@ func _ready() -> void:
 	Global.items_enabled = true
 
 func _process(_delta: float) -> void:
-
 	if(Global.in_hiding_area && Global.is_hiding_possible):
 		hide_button.visible = true
 	else:

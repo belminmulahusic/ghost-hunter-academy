@@ -9,6 +9,7 @@ var item_hud: Control
 var item_container: Node
 var player: PlayerCharacter
 var player_room: Room
+var player_hp: TextureProgressBar
 var is_flashlight_on: bool
 var endurance_status: TextureProgressBar
 var in_hiding_area : bool

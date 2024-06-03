@@ -1,7 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://p0dktpyc2iev"]
+[gd_scene load_steps=8 format=3 uid="uid://p0dktpyc2iev"]
 
 [ext_resource type="Script" path="res://ui/game_over_scene/game_over_scene.gd" id="1_fp03s"]
 [ext_resource type="Texture2D" uid="uid://cm8ng0fnivti6" path="res://ui/game_over_scene/assets/you_win.png" id="2_550u7"]
+[ext_resource type="Texture2D" uid="uid://b88jt4e4gpdhk" path="res://ui/game_over_scene/assets/endscreen_lose.png" id="3_o3i2h"]
 [ext_resource type="Texture2D" uid="uid://c467l1kdvr1ep" path="res://ui/game_over_scene/assets/play_again_button.png" id="3_uqjps"]
 [ext_resource type="Texture2D" uid="uid://bx6ohg4yniytc" path="res://ui/game_over_scene/assets/play_again_button_pressed.png" id="4_7kx10"]
 [ext_resource type="Texture2D" uid="uid://buw3ii65gpq8v" path="res://ui/game_over_scene/assets/main_menu_button.png" id="5_adt31"]
@@ -51,7 +52,7 @@ stretch_mode = 3
 [node name="LostText" type="TextureRect" parent="MarginContainer/VBoxContainer"]
 visible = false
 layout_mode = 2
-texture = ExtResource("2_550u7")
+texture = ExtResource("3_o3i2h")
 expand_mode = 3
 stretch_mode = 3
 
