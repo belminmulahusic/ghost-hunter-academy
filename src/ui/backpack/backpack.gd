@@ -19,6 +19,8 @@ func _input(event: InputEvent) -> void:
 		assign_item_to_hotbar(3)
 
 func assign_item_to_hotbar(slot: int) -> void:
+	if ItemManager.inventory[slot] and ItemManager.inventory[slot].name == "Flashlight":
+		Global.is_flashlight_on = false
 	ItemManager.swap_item(slot)
 	ItemManager.inventory_updated.emit()
 	ItemManager.storage_updated.emit()
