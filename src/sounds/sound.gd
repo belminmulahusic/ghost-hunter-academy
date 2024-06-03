@@ -3,10 +3,10 @@ extends AudioStreamPlayer
 
 @export var footstep_volume: float
 @export var background_music_volume : int
-@export var rain_volume: float 
-@export var hide_volume: float 
-@export var flashlight_volume : float 
-@export var emf_volume : float 
+@export var rain_volume: float
+@export var hide_volume: float
+@export var flashlight_volume : float
+@export var emf_volume : float
 @export var writing_volume: float
 
 var background_music: AudioStream
@@ -33,12 +33,12 @@ func _ready() -> void:
 	rain_player.volume_db = rain_volume
 	add_child(rain_player)
 	rain_player.play()
-	
+
 	emf_player.stream = preload("res://sounds/assets/emf_sound.mp3")
 	emf_player.name = "EMF_PLAYER"
 	emf_player.volume_db = emf_volume
 	add_child(emf_player)
-	
+
 	Global.sound = self
 	play_background_music()
 	connect("finished", play_background_music)
@@ -49,11 +49,6 @@ func _play_music(music: AudioStream) -> void:
 	volume_db = -60
 	play()
 	fade_in.start()
-
-
-func play_background_music(audio: AudioStream = background_music_randomizer(),\
-		volume:float = -30) -> void:
-	_play_music(audio, volume)
 
 
 func play_background_music(audio: AudioStream = background_music_randomizer()) -> void:
@@ -72,17 +67,17 @@ func play_fx(audio: AudioStream, volume:float = -10) -> void:
 	fx_player.queue_free()
 
 
-func play_fx_2D(audio: AudioStream, position: Vector2,  volume: float = 0.0) -> void:
-	var fx_2D_player: AudioStreamPlayer2D = AudioStreamPlayer2D.new()
-	fx_2D_player.stream = audio
-	fx_2D_player.name = "FX_2D_PLAYER"
-	fx_2D_player.volume_db = volume
-	fx_2D_player.position = position
+func play_fx_2d(audio: AudioStream, position: Vector2,  volume: float = 0.0) -> void:
+	var fx_2d_player: AudioStreamPlayer2D = AudioStreamPlayer2D.new()
+	fx_2d_player.stream = audio
+	fx_2d_player.name = "FX_2D_PLAYER"
+	fx_2d_player.volume_db = volume
+	fx_2d_player.position = position
 
-	add_child(fx_2D_player)
-	fx_2D_player.play()
-	await fx_2D_player.finished
-	fx_2D_player.queue_free()
+	add_child(fx_2d_player)
+	fx_2d_player.play()
+	await fx_2d_player.finished
+	fx_2d_player.queue_free()
 
 func background_music_randomizer() -> AudioStream:
 	var nmbr: int = randi_range(1,3)
@@ -96,7 +91,7 @@ func background_music_randomizer() -> AudioStream:
 
 
 func footsteps_start() -> void:
-	
+
 	if !footstep_player.playing:
 		footstep_player.play()
 	if Global.player.is_running:
@@ -126,16 +121,16 @@ func stop_hunt_music() -> void:
 func _on_fade_in_timeout() -> void:
 	if volume_db > background_music_volume:
 		fade_in.stop()
-	
+
 	volume_db += 1
-	
+
 
 func _on_fade_out_timeout() -> void:
 	if volume_db <= -60:
 		fade_out.stop()
-		
-	volume_db -= 1	
-	
+
+	volume_db -= 1
+
 	if fade_out.is_stopped():
 		play_background_music()
 
@@ -154,14 +149,14 @@ func play_emf_sound(level: int) -> void:
 			emf_player.play()
 		match level:
 			1: emf_player.pitch_scale = 0.8
-			2: emf_player.pitch_scale = 0.9 
-			3: emf_player.pitch_scale = 1 
+			2: emf_player.pitch_scale = 0.9
+			3: emf_player.pitch_scale = 1
 			4: emf_player.pitch_scale = 1.1
 			_: emf_player.pitch_scale = 1.2
 
 
 func play_writing_sound() -> void:
-	play_fx_2D(writing_sound, Global.book_position, writing_volume)
+	play_fx_2d(writing_sound, Global.book_position, writing_volume)
 
 
 func is_greater_or_less(vector: Vector2, value: float) -> bool:
