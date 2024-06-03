@@ -47,6 +47,9 @@ func update() -> void:
 	ghost_ai.move_and_slide()
 	ghost_ai.update_animation(velocity.normalized())
 
+	ghost_ai.damage_cast.target_position = (next_point - ghost_ai.position).normalized()\
+			* ghost_ai.DAMAGE_RANGE
+
 	if ghost_ai.pathfinder.is_navigation_finished():
 		search_rooms()
 

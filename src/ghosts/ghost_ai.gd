@@ -6,6 +6,9 @@ enum State {
 	HUNTING
 }
 
+const DAMAGE_RANGE: float = 25.0
+const DAMAGE_COOLDOWN: float = 3.0
+
 @export var idle_time: int = 2
 @export var walking_time: int = 4
 @export var room_change_time: int
@@ -35,14 +38,14 @@ var line_of_sight : bool = false
 @onready var los := $"Line-of-sight"
 @onready var hit_timer : Timer = $Hit_Timer
 @onready var last_position_timer : Timer = $Last_position_Timer
-
+@onready var damage_cast: RayCast2D = $DamageCast
 
 
 func _ready() -> void:
 	var instance: GhostCreator = GhostCreator.new()
 	ghost_object = instance.get_random_ghost()
 	player = Global.player
-	self.visible = false
+	self.visible = true
 
 	hunting_state_script = Hunting.new()
 	roaming_state_script = Roaming.new()
@@ -53,7 +56,18 @@ func _ready() -> void:
 	switch_state(State.ROAMING)
 	aggro_timer.start(10)
 
+func _process(delta: float) -> void:
+	if state == State.HUNTING && $DamageCast.is_colliding()\
+			&& $DamageCast.get_collider() is PlayerCharacter\
+			&& $DamageCooldown.is_stopped():
+		var player: PlayerCharacter = $DamageCast.get_collider()
+		$DamageCooldown.start(DAMAGE_COOLDOWN)
+		if await player.damage(1):
+			stop_hunt()
+
 func _physics_process(_delta: float) -> void:
+	
+
 	if current_state_script:
 		current_state_script.update()
 
@@ -63,6 +77,7 @@ func switch_state(new_state: State) -> void:
 		current_state_script.exit()
 	match state:
 		State.ROAMING:
+			
 			current_state_script = roaming_state_script
 		State.HUNTING:
 			current_state_script = hunting_state_script
@@ -119,8 +134,11 @@ func start_hunt() -> void:
 	aggro_timer.stop()
 	hunt_timer.start(randi_range(60, 120))
 	switch_state(State.HUNTING)
+	$DamageCast.enabled = true
+	$DamageCooldown.start(DAMAGE_COOLDOWN)
 
 func stop_hunt() -> void:
+	$DamageCast.enabled = false
 	aggro_timer.start(10)
 	switch_state(State.ROAMING)
 	ghost_aggro = randi_range(10, 30)

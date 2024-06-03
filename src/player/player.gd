@@ -86,8 +86,6 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("damage"):
-		damage(1)
 	if event.is_action_pressed("move_run"):
 		wants_running = true
 	elif event.is_action_released("move_run"):
@@ -141,6 +139,8 @@ func _physics_process(_delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 	if animation_tree["parameters/conditions/hurt"]:
 		direction = Vector2.ZERO
+		wants_running = false
+		running_ended.emit()
 	else:
 		direction = Input.get_vector("move_left", "move_right", "move_up", "move_down", 0.1)
 
