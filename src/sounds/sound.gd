@@ -1,6 +1,7 @@
 class_name GameSounds
 extends AudioStreamPlayer
 
+
 # konstanten auch typ geben?
 var background_music: AudioStream
 
@@ -15,10 +16,9 @@ func _ready() -> void:
 
 	Global.sound = self
 	Global.sound.play_background_music()
+	connect("finished", play_background_music)
 
 func _play_music(music: AudioStream, volume: float = 0.0) -> void:
-	if stream == music:
-		return
 	stream = music
 	volume_db = volume
 	play()
