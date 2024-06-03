@@ -36,3 +36,5 @@ func _on_action() -> void:
 
 func emit_action() -> void:
 	emit_signal(ACTION_NAME[action_mode])
+	if toggle_mode && action_mode == ActionType.ON_BUTTON_PRESS:
+		emit_signal(ACTION_NAME[0])

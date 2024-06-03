@@ -19,7 +19,6 @@ var direction: Vector2 = Vector2.ZERO
 var current_hp: int = HP_MAX
 
 var ghost_is_in_range := false
-
 var moving_allowed: bool = true
 var is_running: bool = false
 var wants_running: bool = false
