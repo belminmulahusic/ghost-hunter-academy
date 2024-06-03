@@ -60,7 +60,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if state == State.HUNTING && $DamageCast.is_colliding()\
 			&& $DamageCast.get_collider() is PlayerCharacter\
-			&& hit_timer.is_stopped():
+			&& hit_timer.is_stopped() && !Global.is_hiding:
 		var player: PlayerCharacter = $DamageCast.get_collider()
 		if player.damage(1):
 			hunting_state_script.let_off_player()

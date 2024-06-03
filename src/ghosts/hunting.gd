@@ -65,6 +65,7 @@ func exit() -> void:
 	ghost_ai.hunt_timer.stop()
 	Global.current_level.ghost_barriers.set_collision_layer_value(2, true)
 	Global.current_level.ghost_barriers.set_collision_mask_value(2, true)
+	ghost_ai.line_of_sight = false
 
 func on_hit_timer_timeout() -> void:
 	ghost_ai.hit_timer.stop()
