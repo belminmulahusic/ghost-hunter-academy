@@ -1,13 +1,16 @@
-[gd_scene load_steps=15 format=3 uid="uid://dulsm6qm72hv2"]
+[gd_scene load_steps=18 format=3 uid="uid://dulsm6qm72hv2"]
 
 [ext_resource type="Script" path="res://ui/hud.gd" id="1_8b1dv"]
 [ext_resource type="PackedScene" uid="uid://cqt1i4en1ib6h" path="res://ui/joystick/virtual_joystick.tscn" id="1_edw65"]
 [ext_resource type="PackedScene" uid="uid://b2xfvp0lwkg35" path="res://ui/menu/ingame_menu.tscn" id="3_p7f4c"]
 [ext_resource type="Texture2D" uid="uid://d1eu4wrj3eu73" path="res://ui/assets/run_button.png" id="3_uf70v"]
+[ext_resource type="Texture2D" uid="uid://b2y6gk6ihjpja" path="res://ui/hotbar/assets/buttons/use_button.png" id="4_1x8eo"]
 [ext_resource type="Texture2D" uid="uid://nyhjvhcllv0n" path="res://ui/assets/walk_button.png" id="4_4vm1s"]
+[ext_resource type="Texture2D" uid="uid://deumnablqs1fx" path="res://ui/hotbar/assets/buttons/use_button_pressed.png" id="5_dej71"]
 [ext_resource type="Script" path="res://ui/better_button.gd" id="5_ocm5j"]
 [ext_resource type="Texture2D" uid="uid://dqthtbbmygyf8" path="res://ui/assets/hide_button.png" id="6_5cow2"]
 [ext_resource type="Texture2D" uid="uid://dj21kvs1sukfn" path="res://ui/assets/leave_button.png" id="7_u6mpx"]
+[ext_resource type="PackedScene" uid="uid://0mu65sjcls7h" path="res://ui/backpack/backpack.tscn" id="8_dug7s"]
 
 [sub_resource type="Gradient" id="Gradient_1ok7a"]
 offsets = PackedFloat32Array(0, 0.5, 1)
@@ -98,7 +101,7 @@ grow_horizontal = 0
 grow_vertical = 0
 scale = Vector2(0.6, 0.6)
 
-[node name="Control" type="Control" parent="."]
+[node name="ButtonContainer" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 2
 anchor_top = 1.0
@@ -110,18 +113,25 @@ offset_bottom = -130.0
 grow_vertical = 0
 scale = Vector2(1.25, 1.25)
 
-[node name="UseButton" type="TouchScreenButton" parent="Control"]
+[node name="UseButton" type="TouchScreenButton" parent="ButtonContainer"]
 position = Vector2(0, -80)
 script = ExtResource("5_ocm5j")
 
-[node name="RunButton" type="TouchScreenButton" parent="Control"]
+[node name="BackpackButton" type="TouchScreenButton" parent="ButtonContainer"]
+visible = false
+position = Vector2(0, -80)
+texture_normal = ExtResource("4_1x8eo")
+texture_pressed = ExtResource("5_dej71")
+script = ExtResource("5_ocm5j")
+
+[node name="RunButton" type="TouchScreenButton" parent="ButtonContainer"]
 texture_normal = ExtResource("3_uf70v")
 texture_pressed = ExtResource("4_4vm1s")
 script = ExtResource("5_ocm5j")
 action_mode = 1
 toggle_mode = true
 
-[node name="HideButton" type="TouchScreenButton" parent="Control"]
+[node name="HideButton" type="TouchScreenButton" parent="ButtonContainer"]
 visible = false
 position = Vector2(772, -256)
 scale = Vector2(1, 1.00625)
@@ -129,12 +139,24 @@ texture_normal = ExtResource("6_5cow2")
 texture_pressed = ExtResource("7_u6mpx")
 script = ExtResource("5_ocm5j")
 
-[node name="HidingTimer" type="Timer" parent="Control/HideButton"]
+[node name="HidingTimer" type="Timer" parent="ButtonContainer/HideButton"]
 wait_time = 20.0
 one_shot = true
 
-[node name="HidingCooldown" type="Timer" parent="Control/HideButton"]
+[node name="HidingCooldown" type="Timer" parent="ButtonContainer/HideButton"]
 wait_time = 10.0
+
+[node name="BackpackOverlay" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.827451)
+
+[node name="Backpack" parent="BackpackOverlay" instance=ExtResource("8_dug7s")]
+layout_mode = 1
 
 [node name="Hotbar" type="Control" parent="."]
 layout_mode = 3
@@ -202,10 +224,11 @@ libraries = {
 "": SubResource("AnimationLibrary_es2g1")
 }
 
-[connection signal="on_action" from="Control/UseButton" to="." method="_on_use_button_pressed"]
-[connection signal="toggled" from="Control/RunButton" to="." method="_on_run_button_toggled"]
-[connection signal="pressed" from="Control/HideButton" to="." method="_on_hide_button_pressed"]
-[connection signal="timeout" from="Control/HideButton/HidingTimer" to="." method="_on_hiding_timer_timeout"]
-[connection signal="timeout" from="Control/HideButton/HidingCooldown" to="." method="_on_hiding_cooldown_timeout"]
+[connection signal="on_action" from="ButtonContainer/UseButton" to="." method="_on_use_button_pressed"]
+[connection signal="on_action" from="ButtonContainer/BackpackButton" to="." method="_on_backpack_button_on_action"]
+[connection signal="toggled" from="ButtonContainer/RunButton" to="." method="_on_run_button_toggled"]
+[connection signal="pressed" from="ButtonContainer/HideButton" to="." method="_on_hide_button_pressed"]
+[connection signal="timeout" from="ButtonContainer/HideButton/HidingTimer" to="." method="_on_hiding_timer_timeout"]
+[connection signal="timeout" from="ButtonContainer/HideButton/HidingCooldown" to="." method="_on_hiding_cooldown_timeout"]
 [connection signal="game_paused" from="IngameMenu" to="." method="_on_ingame_menu_game_paused"]
 [connection signal="animation_finished" from="TransitionPlayer" to="." method="_on_transition_player_animation_finished"]

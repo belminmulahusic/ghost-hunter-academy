@@ -1,18 +1,21 @@
 extends Node
 
 signal inventory_updated  # emit when inventory is changed
+signal storage_updated  # emit when inventory is changed
 
 enum ItemType { USEABLE, PLACEABLE, UIONLY }
 
 var inventory: Array[Item]
 var storage: Array[Item]
 var inventory_size := 4
-var storage_min_size := 15
+var storage_size := 32
 var active_slot_index := 0
+var active_backpack_slot_index := 0
 
 
 func _ready() -> void:
-	var _size := inventory.resize(inventory_size)
+	inventory.resize(inventory_size)
+	storage.resize(storage_size)
 	inventory_updated.emit()
 
 
@@ -45,6 +48,30 @@ func remove_item() -> void:
 	inventory_updated.emit()
 	return
 
+func add_item_to_backpack(item: Item) -> void:
+	for i in range(storage.size()):
+		if storage[i] == null:
+			storage[i] = item
+			return
+
+func add_item_to_backpack_slot(item: Item, slot: int) -> void:
+	if slot < 0 or slot > storage.size():
+		return
+	if storage[slot] != null:
+		return
+
+	storage[slot] = item
+	return
+
+
+func remove_item_from_backpack(slot: int) -> void:
+	if slot < 0 or slot > storage.size():
+		return
+	if storage[slot] == null:
+		return
+
+	storage[slot] = null
+	return
 
 func clear_inventory() -> void:
 	for i in inventory_size:

@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://0mu65sjcls7h"]
 
-[ext_resource type="PackedScene" uid="uid://cgsqr6mh4etl4" path="res://ui/backpack/backpack_item_slot.tscn" id="1_bj328"]
+[ext_resource type="Script" path="res://ui/backpack/backpack.gd" id="1_3aogi"]
 [ext_resource type="Texture2D" uid="uid://bpdoiypiajguy" path="res://ui/backpack/assets/backpack_background.png" id="1_epep6"]
 
 [node name="Backpack" type="Control"]
@@ -17,6 +17,7 @@ offset_right = 640.0
 offset_bottom = 220.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_3aogi")
 
 [node name="Background" type="TextureRect" parent="."]
 custom_minimum_size = Vector2(720, 520)
@@ -56,69 +57,9 @@ custom_minimum_size = Vector2(356, 270)
 layout_mode = 2
 horizontal_scroll_mode = 0
 
-[node name="GridContainer" type="GridContainer" parent="Background/MarginContainer/HBoxContainer/ScrollContainer"]
+[node name="ItemSlotContainer" type="GridContainer" parent="Background/MarginContainer/HBoxContainer/ScrollContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 12
 columns = 4
-
-[node name="BackpackItemSlot" parent="Background/MarginContainer/HBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("1_bj328")]
-layout_mode = 2
-
-[node name="BackpackItemSlot2" parent="Background/MarginContainer/HBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("1_bj328")]
-layout_mode = 2
-
-[node name="BackpackItemSlot3" parent="Background/MarginContainer/HBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("1_bj328")]
-layout_mode = 2
-
-[node name="BackpackItemSlot4" parent="Background/MarginContainer/HBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("1_bj328")]
-layout_mode = 2
-
-[node name="BackpackItemSlot5" parent="Background/MarginContainer/HBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("1_bj328")]
-layout_mode = 2
-
-[node name="BackpackItemSlot6" parent="Background/MarginContainer/HBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("1_bj328")]
-layout_mode = 2
-
-[node name="BackpackItemSlot7" parent="Background/MarginContainer/HBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("1_bj328")]
-layout_mode = 2
-
-[node name="BackpackItemSlot8" parent="Background/MarginContainer/HBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("1_bj328")]
-layout_mode = 2
-
-[node name="BackpackItemSlot9" parent="Background/MarginContainer/HBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("1_bj328")]
-layout_mode = 2
-
-[node name="BackpackItemSlot10" parent="Background/MarginContainer/HBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("1_bj328")]
-layout_mode = 2
-
-[node name="BackpackItemSlot11" parent="Background/MarginContainer/HBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("1_bj328")]
-layout_mode = 2
-
-[node name="BackpackItemSlot12" parent="Background/MarginContainer/HBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("1_bj328")]
-layout_mode = 2
-
-[node name="BackpackItemSlot13" parent="Background/MarginContainer/HBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("1_bj328")]
-layout_mode = 2
-
-[node name="BackpackItemSlot14" parent="Background/MarginContainer/HBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("1_bj328")]
-layout_mode = 2
-
-[node name="BackpackItemSlot15" parent="Background/MarginContainer/HBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("1_bj328")]
-layout_mode = 2
-
-[node name="BackpackItemSlot16" parent="Background/MarginContainer/HBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("1_bj328")]
-layout_mode = 2
-
-[node name="BackpackItemSlot17" parent="Background/MarginContainer/HBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("1_bj328")]
-layout_mode = 2
-
-[node name="BackpackItemSlot18" parent="Background/MarginContainer/HBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("1_bj328")]
-layout_mode = 2
-
-[node name="BackpackItemSlot19" parent="Background/MarginContainer/HBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("1_bj328")]
-layout_mode = 2
-
-[node name="BackpackItemSlot20" parent="Background/MarginContainer/HBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("1_bj328")]
-layout_mode = 2

@@ -1,0 +1,24 @@
+class_name Backpack
+extends Control
+
+var slot_scene :=  preload("res://ui/backpack/backpack_item_slot.tscn")
+@onready var container: GridContainer = (
+	$Background/MarginContainer/HBoxContainer/ScrollContainer/ItemSlotContainer)
+
+func _ready() -> void:
+	ItemManager.storage_updated.connect(_update)
+
+func _update() -> void:
+	_clear()
+	for i in range(ItemManager.storage.size()):
+		var slot: BackpackItemSlot = slot_scene.instantiate()
+		slot.slot_index = i
+		container.add_child(slot)
+		if i == ItemManager.active_backpack_slot_index:
+			slot.set_active()
+
+func _clear() -> void:
+	while container.get_child_count() > 0:
+		var child := container.get_child(0)
+		container.remove_child(child)
+		child.queue_free()
