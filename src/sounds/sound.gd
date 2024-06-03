@@ -24,7 +24,8 @@ func _play_music(music: AudioStream, volume: float = 0.0) -> void:
 	volume_db = volume
 	play()
 
-func play_background_music(audio: AudioStream = background_music_randomizer(), volume:float = -30) -> void:
+func play_background_music(audio: AudioStream = background_music_randomizer(),\
+		volume:float = -30) -> void:
 	_play_music(audio, volume)
 
 func play_fx(audio: AudioStream, volume:float = 0.0) -> void:
