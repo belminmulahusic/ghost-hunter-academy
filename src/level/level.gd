@@ -85,4 +85,18 @@ func item_loadout() -> void:
 		ItemManager.ItemType.USEABLE,
 		20
 	)
-	#ItemManager.add_item_to_slot(_holy_water, 3)
+	var _talisman: Item = Item.new(
+		"Talisman",
+		preload("res://items/exorcism_items/assets/talisman_32.png"),
+		ExorcismEffect.new(),
+		ItemManager.ItemType.USEABLE,
+		20
+	)
+	var _mirror: Item = Item.new(
+		"Magic Hand Mirror",
+		preload("res://items/exorcism_items/assets/mirror_32.png"),
+		ExorcismEffect.new(),
+		ItemManager.ItemType.USEABLE,
+		20
+	)
+	# ItemManager.add_item_to_slot(_holy_water, 3)
