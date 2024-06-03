@@ -6,6 +6,7 @@ var background_music: AudioStream
 
 var footstep_player: AudioStreamPlayer = AudioStreamPlayer.new()
 var footstep_volume: float = -10
+@onready var hunt_music: AudioStream = preload("res://sounds/assets/hunt_music.mp3")
 
 func _ready() -> void:
 	footstep_player.stream = preload("res://sounds/assets/footsteps.ogg")
@@ -37,9 +38,6 @@ func play_fx(audio: AudioStream, volume:float = 0.0) -> void:
 	fx_player.play()
 	await fx_player.finished
 	fx_player.queue_free()
-
-func hunt_music() -> void:
-	pass
 
 func background_music_randomizer() -> AudioStream:
 	var nmbr: int = randi_range(1,4)
