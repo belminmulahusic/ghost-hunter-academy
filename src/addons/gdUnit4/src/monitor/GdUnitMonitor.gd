@@ -5,7 +5,7 @@ extends RefCounted
 var _id :String
 
 # constructs new Monitor with given id
-func _init(p_id :String) -> void:
+func _init(p_id :String):
 	_id = p_id
 
 
@@ -15,10 +15,10 @@ func id() -> String:
 
 
 # starts monitoring
-func start() -> void:
+func start():
 	pass
 
 
 # stops monitoring
-func stop() -> void:
+func stop():
 	pass

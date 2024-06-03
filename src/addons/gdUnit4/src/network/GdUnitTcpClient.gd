@@ -1,9 +1,10 @@
 class_name GdUnitTcpClient
 extends Node
 
-signal connection_succeeded(message :String)
-signal connection_failed(message :String)
+signal connection_succeeded(message)
+signal connection_failed(message)
 
+var _timer :Timer
 
 var _host :String
 var _port :int
@@ -12,10 +13,14 @@ var _connected :bool
 var _stream :StreamPeerTCP
 
 
-func _ready() -> void:
+func _ready():
 	_connected = false
 	_stream = StreamPeerTCP.new()
 	_stream.set_big_endian(true)
+	_timer = Timer.new()
+	add_child(_timer)
+	_timer.set_one_shot(true)
+	_timer.connect('timeout', Callable(self, '_connecting_timeout'))
 
 
 func stop() -> void:
@@ -42,7 +47,7 @@ func start(host :String, port :int) -> GdUnitResult:
 	return GdUnitResult.success("GdUnit3: Client connected checked port %d" % port)
 
 
-func _process(_delta :float) -> void:
+func _process(_delta):
 	match _stream.get_status():
 		StreamPeerTCP.STATUS_NONE:
 			return
@@ -61,11 +66,11 @@ func _process(_delta :float) -> void:
 			set_process(true)
 			_stream.disconnect_from_host()
 			console("connection failed")
-			connection_failed.emit("Connect to TCP Server %s:%d faild!" % [_host, _port])
+			emit_signal("connection_failed", "Connect to TCP Server %s:%d faild!" % [_host, _port])
 
 		StreamPeerTCP.STATUS_CONNECTED:
 			if not _connected:
-				var rpc_ :RPC = null
+				var rpc_ = null
 				set_process(false)
 				while rpc_ == null:
 					await get_tree().create_timer(0.500).timeout
@@ -73,14 +78,14 @@ func _process(_delta :float) -> void:
 				set_process(true)
 				_client_id = rpc_.client_id()
 				console("Connected to Server: %d" % _client_id)
-				connection_succeeded.emit("Connect to TCP Server %s:%d success." % [_host, _port])
+				emit_signal("connection_succeeded", "Connect to TCP Server %s:%d success." % [_host, _port])
 				_connected = true
 			process_rpc()
 
 		StreamPeerTCP.STATUS_ERROR:
 			console("connection failed")
 			_stream.disconnect_from_host()
-			connection_failed.emit("Connect to TCP Server %s:%d faild!" % [_host, _port])
+			emit_signal("connection_failed", "Connect to TCP Server %s:%d faild!" % [_host, _port])
 			return
 
 
@@ -90,7 +95,7 @@ func is_client_connected() -> bool:
 
 func process_rpc() -> void:
 	if _stream.get_available_bytes() > 0:
-		var rpc_ := rpc_receive()
+		var rpc_ = rpc_receive()
 		if rpc_ is RPCClientDisconnect:
 			stop()
 
@@ -98,7 +103,7 @@ func process_rpc() -> void:
 func rpc_send(p_rpc :RPC) -> void:
 	if _stream != null:
 		var data := GdUnitServerConstants.JSON_RESPONSE_DELIMITER + p_rpc.serialize() + GdUnitServerConstants.JSON_RESPONSE_DELIMITER
-		_stream.put_data(data.to_utf8_buffer())
+		_stream.put_data(data.to_ascii_buffer())
 
 
 func rpc_receive() -> RPC:
@@ -111,9 +116,9 @@ func rpc_receive() -> RPC:
 			var header := Array(received_data.slice(0, 4))
 			if header == [0, 0, 0, 124]:
 				received_data = received_data.slice(12, available_bytes)
-			var decoded := received_data.get_string_from_utf8()
+			var decoded := received_data.get_string_from_ascii()
 			if decoded == "":
-				#prints("decoded is empty", available_bytes, received_data.get_string_from_utf8())
+				#prints("decoded is empty", available_bytes, received_data.get_string_from_ascii())
 				return null
 			return RPC.deserialize(decoded)
 	return null
@@ -124,9 +129,9 @@ func console(message :String) -> void:
 	pass
 
 
-func _on_connection_failed(message :String) -> void:
+func _on_connection_failed(message :String):
 	console("connection faild: " + message)
 
 
-func _on_connection_succeeded(message :String) -> void:
+func _on_connection_succeeded(message :String):
 	console("connected: " + message)

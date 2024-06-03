@@ -6,16 +6,16 @@ var _orphan_count := 0
 var _orphan_detection_enabled :bool
 
 
-func _init(name :String = "") -> void:
+func _init(name :String = ""):
 	super("OrphanNodesMonitor:" + name)
 	_orphan_detection_enabled = GdUnitSettings.is_verbose_orphans()
 
 
-func start() -> void:
+func start():
 	_initial_count = _orphans()
 
 
-func stop() -> void:
+func stop():
 	_orphan_count = max(0, _orphans() - _initial_count)
 
 

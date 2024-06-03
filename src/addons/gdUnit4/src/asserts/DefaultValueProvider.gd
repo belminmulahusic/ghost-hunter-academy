@@ -2,12 +2,11 @@
 class_name DefaultValueProvider
 extends ValueProvider
 
-var _value: Variant
+var _value
 
-
-func _init(value: Variant) -> void:
+func _init(value):
 	_value = value
 
 
-func get_value() -> Variant:
+func get_value():
 	return _value

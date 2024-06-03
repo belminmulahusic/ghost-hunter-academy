@@ -6,7 +6,7 @@ var _is_failed := false
 var _failure_message :String
 
 
-func _set_do_expect_fail(enabled :bool = true) -> void:
+static func _set_do_expect_fail(enabled :bool = true):
 	Engine.set_meta(GdUnitConstants.EXPECT_ASSERT_REPORT_FAILURES, enabled)
 
 

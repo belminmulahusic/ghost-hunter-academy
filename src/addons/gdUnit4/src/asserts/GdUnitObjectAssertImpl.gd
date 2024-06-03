@@ -3,7 +3,7 @@ extends GdUnitObjectAssert
 var _base :GdUnitAssert
 
 
-func _init(current :Variant) -> void:
+func _init(current):
 	_base = ResourceLoader.load("res://addons/gdUnit4/src/asserts/GdUnitAssertImpl.gd", "GDScript",
 								ResourceLoader.CACHE_MODE_REUSE).new(current)
 	# save the actual assert instance on the current thread context
@@ -16,7 +16,7 @@ func _init(current :Variant) -> void:
 			report_error("GdUnitObjectAssert inital error, unexpected type <%s>" % GdObjects.typeof_as_string(current))
 
 
-func _notification(event :int) -> void:
+func _notification(event):
 	if event == NOTIFICATION_PREDELETE:
 		if _base != null:
 			_base.notification(event)
@@ -46,12 +46,12 @@ func override_failure_message(message :String) -> GdUnitObjectAssert:
 	return self
 
 
-func is_equal(expected :Variant) -> GdUnitObjectAssert:
+func is_equal(expected) -> GdUnitObjectAssert:
 	_base.is_equal(expected)
 	return self
 
 
-func is_not_equal(expected :Variant) -> GdUnitObjectAssert:
+func is_not_equal(expected) -> GdUnitObjectAssert:
 	_base.is_not_equal(expected)
 	return self
 
@@ -67,7 +67,7 @@ func is_not_null() -> GdUnitObjectAssert:
 
 
 @warning_ignore("shadowed_global_identifier")
-func is_same(expected :Variant) -> GdUnitObjectAssert:
+func is_same(expected) -> GdUnitObjectAssert:
 	var current :Variant = current_value()
 	if not is_same(current, expected):
 		report_error(GdAssertMessages.error_is_same(current, expected))
@@ -76,8 +76,8 @@ func is_same(expected :Variant) -> GdUnitObjectAssert:
 	return self
 
 
-func is_not_same(expected :Variant) -> GdUnitObjectAssert:
-	var current :Variant = current_value()
+func is_not_same(expected) -> GdUnitObjectAssert:
+	var current = current_value()
 	if is_same(current, expected):
 		report_error(GdAssertMessages.error_not_same(current, expected))
 		return self
@@ -86,7 +86,7 @@ func is_not_same(expected :Variant) -> GdUnitObjectAssert:
 
 
 func is_instanceof(type :Object) -> GdUnitObjectAssert:
-	var current :Variant = current_value()
+	var current = current_value()
 	if current == null or not is_instance_of(current, type):
 		var result_expected: = GdObjects.extract_class_name(type)
 		var result_current: = GdObjects.extract_class_name(current)
@@ -96,7 +96,7 @@ func is_instanceof(type :Object) -> GdUnitObjectAssert:
 	return self
 
 
-func is_not_instanceof(type :Variant) -> GdUnitObjectAssert:
+func is_not_instanceof(type) -> GdUnitObjectAssert:
 	var current :Variant = current_value()
 	if is_instance_of(current, type):
 		var result: = GdObjects.extract_class_name(type)
