@@ -56,7 +56,7 @@ func _ready() -> void:
 	switch_state(State.ROAMING)
 	aggro_timer.start(10)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if state == State.HUNTING && $DamageCast.is_colliding()\
 			&& $DamageCast.get_collider() is PlayerCharacter\
 			&& $DamageCooldown.is_stopped():
@@ -66,8 +66,6 @@ func _process(delta: float) -> void:
 			stop_hunt()
 
 func _physics_process(_delta: float) -> void:
-	
-
 	if current_state_script:
 		current_state_script.update()
 
@@ -77,7 +75,6 @@ func switch_state(new_state: State) -> void:
 		current_state_script.exit()
 	match state:
 		State.ROAMING:
-			
 			current_state_script = roaming_state_script
 		State.HUNTING:
 			current_state_script = hunting_state_script
