@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3 uid="uid://c3e2elqoqgy1y"]
+
+[ext_resource type="Texture2D" uid="uid://blva82sqljcdo" path="res://ui/hotbar/assets/itemSlot.png" id="1_e05y3"]
+[ext_resource type="Script" path="res://ui/backpack/backpack_hotbar_slot.gd" id="2_5d8j2"]
+
+[node name="ItemSlot1" type="TextureButton"]
+offset_left = 636.0
+offset_top = 354.0
+offset_right = 648.0
+offset_bottom = 366.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("1_e05y3")
+script = ExtResource("2_5d8j2")
+
+[node name="Icon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 6.0
+offset_bottom = 6.0
+scale = Vector2(0.25, 0.25)
+size_flags_horizontal = 4
+expand_mode = 2
+stretch_mode = 3
+
+[connection signal="pressed" from="." to="." method="_button_pressed"]

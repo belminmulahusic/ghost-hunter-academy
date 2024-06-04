@@ -3,6 +3,8 @@ extends CharacterBody2D
 
 signal running_ended
 
+const HP_MAX: int = 2
+
 const SPEED: float = 60.0
 const ACCELERATION: float = 20.0
 const RUNNING_MULTIPLIER: float = 1.5
@@ -14,21 +16,25 @@ const ENDURANCE_REFILL_COOLDOWN: float = 3.0
 var current_speed: float = SPEED
 var direction: Vector2 = Vector2.ZERO
 
-var ghost_is_in_range := false
+var current_hp: int = HP_MAX
 
+var ghost_is_in_range := false
 var moving_allowed: bool = true
 var is_running: bool = false
 var wants_running: bool = false
+var wants_hiding: bool = false
 var refill_endurance: bool = false
 var endurance_refill_cooldown: float = ENDURANCE_REFILL_COOLDOWN
 var untill_endurance_refill: float = ENDURANCE_REFILL_DELAY
 var untill_endurance_decay: float = ENDURANCE_DECAY_DELAY
 
 @onready var animation_tree: AnimationTree = $AnimationTree
-@onready
-var animation_mode: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/playback")
-@onready var flashlight: PointLight2D = $PointLight2D
-
+@onready var animation_mode: AnimationNodeStateMachinePlayback = (
+	animation_tree.get("parameters/playback"))
+@onready var flashlight : PointLight2D = $PointLight2D
+@onready var player_skeleton : CanvasGroup = $Skeleton
+@onready var camera : Camera2D = $Camera2D
+@onready var hp_ui: TextureProgressBar = Global.player_hp
 #Regarding weird error messages on project startup
 # https://github.com/godotengine/godot/issues/85456
 
@@ -39,6 +45,10 @@ func _ready() -> void:
 	Global.endurance_status.step = 1
 	Global.endurance_status.value = ENDURANCE_MAX
 	Global.is_walking = false
+	hp_ui.max_value = HP_MAX
+	hp_ui.value = current_hp
+	hp_ui.stretch_margin_right = hp_ui.texture_under.get_width() * HP_MAX
+	hp_ui.position.x -= (hp_ui.stretch_margin_right * hp_ui.scale.x) / 2.0
 
 
 func _process(delta: float) -> void:
@@ -83,38 +93,89 @@ func _unhandled_input(event: InputEvent) -> void:
 		wants_running = false
 
 
+func hiding(state: bool) -> void:
+	Global.hud.fade_to_black()
+	await Global.hud.fading_animation_finished
+	player_skeleton.visible = state
+
+	if state:
+		Global.is_hiding = false
+		Global.items_enabled = true
+		moving_allowed = true
+		camera.zoom = Vector2(3,3)
+		flashlight.texture_scale = 0.5
+		Global.hud.hiding_timer.stop()
+		Global.hud.hiding_cooldown.start(Global.hud.hide_cooldown_time)
+		Global.is_hiding_possible = false
+
+
+	else:
+		Global.is_hiding = true
+		Global.items_enabled = false
+		moving_allowed = false
+		camera.zoom = Vector2(4.5, 4.5)
+		flashlight.texture_scale = 0.2
+		Global.hud.hiding_timer.start(Global.hud.hide_time)
+
+	Global.hud.active_item_hud.visible = state
+
+	Global.hud.virtual_joystick.visible = state
+
+	Global.hud.use_button.visible = state
+
+	Global.hud.run_button.visible = state
+
+	Global.hud.hotbar.visible = state
+
+	Global.hud.endurance_status.visible = state
+
+	#Global.current_level.canvas.color = Color(0.2, 1, 0, 0.5)
+
+	Global.hud.fade_from_black()
+	await Global.hud.fading_animation_finished
+
+
+
 func _physics_process(_delta: float) -> void:
+	if not Global.player_controles_enabled:
+		return
 	# Get the input direction and handle the movement/deceleration.
-	direction = Input.get_vector("move_left", "move_right", "move_up", "move_down", 0.1)
+	if animation_tree["parameters/conditions/hurt"]:
+		direction = Vector2.ZERO
+		wants_running = false
+		running_ended.emit()
+	else:
+		direction = Input.get_vector("move_left", "move_right", "move_up", "move_down", 0.1)
 
 	if direction.length() > 0 && moving_allowed:
 		Global.sound.footsteps_start()
 		velocity = velocity.move_toward(direction * current_speed, ACCELERATION)
-		animation_tree.set("parameters/Run/BlendSpaceRun/blend_position", direction)
-		animation_tree.set(
-			"parameters/Run/TimeScale/scale",
-			0.5 + ((direction.length() * current_speed) / SPEED) * 0.7
-		)
-		animation_tree.set("parameters/Idle/blend_position", direction)
-		animation_mode.travel("Run")
+		animation_tree["parameters/Run/BlendSpaceRun/blend_position"] = direction
+		animation_tree["parameters/Idle/blend_position"] = direction
+		animation_tree["parameters/Hurt/blend_position"] = direction
+		animation_tree["parameters/Run/TimeScale/scale"] = 0.5 +\
+				((direction.length() * current_speed) / SPEED) * 0.7
+		animation_tree["parameters/conditions/idle"] = false
+		animation_tree["parameters/conditions/moving"] = true
 	else:
 		Global.sound.footsteps_stop()
 		animation_mode.travel("Idle")
+		animation_tree["parameters/conditions/moving"] = false
+		animation_tree["parameters/conditions/idle"] = true
 		velocity = velocity.move_toward(Vector2.ZERO, ACCELERATION)
 
-	if Global.is_flashlight_on:
-		flashlight.texture_scale = 0.5
-	else:
-		flashlight.texture_scale = 0.2
+	if !Global.is_hiding:
+		if Global.is_flashlight_on:
+			flashlight.texture_scale = 0.5
+		else:
+			flashlight.texture_scale = 0.2
 
-	#returns true when colliding
+#returns true when colliding
 	move_and_slide()
 
 
 func is_ghost_in_range() -> bool:
 	return ghost_is_in_range
-
-
 func _on_exorcism_range_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Ghost"):
 		ghost_is_in_range = true
@@ -123,3 +184,44 @@ func _on_exorcism_range_body_entered(body: Node2D) -> void:
 func _on_exorcism_range_body_exited(body: Node2D) -> void:
 	if body.is_in_group("Ghost"):
 		ghost_is_in_range = false
+
+
+func damage(amount: int) -> bool:
+	Global.sound.play_damage_sound()
+	current_hp -= amount
+	if current_hp < 0:
+		current_hp = 0
+	Global.player_hp.value = current_hp
+	animation_tree["parameters/conditions/hurt"] = true
+	return true
+
+func heal(amount: int) -> bool:
+	if current_hp == HP_MAX:
+		return false
+	current_hp += amount
+	if current_hp > HP_MAX:
+		current_hp = HP_MAX
+	Global.player_hp.value = current_hp
+	return true
+
+
+func _on_animation_tree_animation_finished(anim_name: StringName) -> void:
+	match anim_name:
+		"hurt_front":
+			animation_tree["parameters/conditions/hurt"] = false
+			if current_hp == 0:
+				Global.main_scene.load_lose_scene()
+		"hurt_back":
+			animation_tree["parameters/conditions/hurt"] = false
+			if current_hp == 0:
+				Global.main_scene.load_lose_scene()
+		"hurt_left":
+			animation_tree["parameters/conditions/hurt"] = false
+			if current_hp == 0:
+				Global.main_scene.load_lose_scene()
+		"hurt_right":
+			animation_tree["parameters/conditions/hurt"] = false
+			if current_hp == 0:
+				Global.main_scene.load_lose_scene()
+		_:
+			return

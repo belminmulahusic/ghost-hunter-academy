@@ -1,4 +1,4 @@
-[gd_scene load_steps=96 format=3 uid="uid://bt3lxsk7o7jsm"]
+[gd_scene load_steps=105 format=3 uid="uid://bt3lxsk7o7jsm"]
 
 [ext_resource type="Script" path="res://player/player.gd" id="1_1g58h"]
 [ext_resource type="Texture2D" uid="uid://ctk03qbsfd12r" path="res://player/assets/Light/circle_light.png" id="2_fqe32"]
@@ -12,8 +12,141 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_5ai4o"]
 radius = 0.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_lpemq"]
-radius = 7.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_en2y7"]
+size = Vector2(12, 6.88889)
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ky01v"]
+animation = &"hurt_front"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vqd3n"]
+animation = &"hurt_back"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1o7ge"]
+animation = &"hurt_left"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_yh02r"]
+animation = &"hurt_right"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_4d0js"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_ky01v")
+blend_point_0/pos = Vector2(0, 1)
+blend_point_1/node = SubResource("AnimationNodeAnimation_vqd3n")
+blend_point_1/pos = Vector2(0, -1)
+blend_point_2/node = SubResource("AnimationNodeAnimation_1o7ge")
+blend_point_2/pos = Vector2(-1, 0)
+blend_point_3/node = SubResource("AnimationNodeAnimation_yh02r")
+blend_point_3/pos = Vector2(1, 0)
+snap = Vector2(1, 1)
+blend_mode = 1
+
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7o84y"]
+animation = &"idle_left"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0jn1g"]
+animation = &"idle_right"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ol34n"]
+animation = &"idle_front"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qlqo2"]
+animation = &"idle_back"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_c7ct2"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_7o84y")
+blend_point_0/pos = Vector2(-1, 0)
+blend_point_1/node = SubResource("AnimationNodeAnimation_0jn1g")
+blend_point_1/pos = Vector2(1, 0)
+blend_point_2/node = SubResource("AnimationNodeAnimation_ol34n")
+blend_point_2/pos = Vector2(0, 1)
+blend_point_3/node = SubResource("AnimationNodeAnimation_qlqo2")
+blend_point_3/pos = Vector2(0, -1)
+snap = Vector2(1, 1)
+blend_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_u64g5"]
+animation = &"run_front"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mowq5"]
+animation = &"run_back"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_b62j5"]
+animation = &"run_left"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_sh2wn"]
+animation = &"run_right"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_gewb7"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_u64g5")
+blend_point_0/pos = Vector2(0, 1)
+blend_point_1/node = SubResource("AnimationNodeAnimation_mowq5")
+blend_point_1/pos = Vector2(0, -1)
+blend_point_2/node = SubResource("AnimationNodeAnimation_b62j5")
+blend_point_2/pos = Vector2(-1, 0)
+blend_point_3/node = SubResource("AnimationNodeAnimation_sh2wn")
+blend_point_3/pos = Vector2(1, 0)
+snap = Vector2(1, 1)
+blend_mode = 1
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_f1h35"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_slfft"]
+graph_offset = Vector2(-146.446, 75.1724)
+nodes/BlendSpaceRun/node = SubResource("AnimationNodeBlendSpace2D_gewb7")
+nodes/BlendSpaceRun/position = Vector2(380, 120)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_f1h35")
+nodes/TimeScale/position = Vector2(580, 120)
+nodes/output/position = Vector2(780, 140)
+node_connections = [&"TimeScale", 0, &"BlendSpaceRun", &"output", 0, &"TimeScale"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wgoo5"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jeapj"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1b7ui"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ovfp2"]
+advance_mode = 2
+advance_condition = &"moving"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_v3q3b"]
+advance_mode = 2
+advance_condition = &"idle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_w2jbm"]
+advance_mode = 2
+advance_condition = &"hurt"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8qoyw"]
+switch_mode = 2
+advance_mode = 2
+advance_condition = &"idle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_df6wp"]
+switch_mode = 2
+advance_mode = 2
+advance_condition = &"moving"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_w6ak6"]
+advance_mode = 2
+advance_condition = &"hurt"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_umwb0"]
+states/End/position = Vector2(489, -70)
+states/Hurt/node = SubResource("AnimationNodeBlendSpace2D_4d0js")
+states/Hurt/position = Vector2(489, 157)
+states/Idle/node = SubResource("AnimationNodeBlendSpace2D_c7ct2")
+states/Idle/position = Vector2(348, 34)
+states/Run/node = SubResource("AnimationNodeBlendTree_slfft")
+states/Run/position = Vector2(629, 34)
+states/Start/position = Vector2(143, 34)
+transitions = ["Run", "End", SubResource("AnimationNodeStateMachineTransition_wgoo5"), "Start", "Idle", SubResource("AnimationNodeStateMachineTransition_jeapj"), "Idle", "End", SubResource("AnimationNodeStateMachineTransition_1b7ui"), "Idle", "Run", SubResource("AnimationNodeStateMachineTransition_ovfp2"), "Run", "Idle", SubResource("AnimationNodeStateMachineTransition_v3q3b"), "Idle", "Hurt", SubResource("AnimationNodeStateMachineTransition_w2jbm"), "Hurt", "Idle", SubResource("AnimationNodeStateMachineTransition_8qoyw"), "Hurt", "Run", SubResource("AnimationNodeStateMachineTransition_df6wp"), "Run", "Hurt", SubResource("AnimationNodeStateMachineTransition_w6ak6")]
+graph_offset = Vector2(-110, -76)
 
 [sub_resource type="Animation" id="Animation_vbkyy"]
 length = 0.001
@@ -966,8 +1099,7 @@ tracks/4/keys = {
 
 [sub_resource type="Animation" id="Animation_d0wxd"]
 resource_name = "hurt_back"
-length = 0.475
-loop_mode = 1
+length = 0.7
 step = 0.166
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -976,7 +1108,7 @@ tracks/0/path = NodePath("Skeleton/Body:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.166, 0.332),
+"times": PackedFloat32Array(0, 0.332, 0.664),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [1067, 1068, 1069]
@@ -988,7 +1120,7 @@ tracks/1/path = NodePath("Skeleton/Eyes:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.166, 0.332),
+"times": PackedFloat32Array(0, 0.332, 0.664),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [1067, 1068, 1069]
@@ -1000,7 +1132,7 @@ tracks/2/path = NodePath("Skeleton/Outfit:frame")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.166, 0.332),
+"times": PackedFloat32Array(0, 0.332, 0.664),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [1067, 1068, 1069]
@@ -1012,7 +1144,7 @@ tracks/3/path = NodePath("Skeleton/Hairstyle:frame")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.166, 0.332),
+"times": PackedFloat32Array(0, 0.332, 0.664),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [1067, 1068, 1069]
@@ -1024,7 +1156,7 @@ tracks/4/path = NodePath("Skeleton/Accessories:frame")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.166, 0.332),
+"times": PackedFloat32Array(0, 0.332, 0.664),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [1067, 1068, 1069]
@@ -1032,8 +1164,7 @@ tracks/4/keys = {
 
 [sub_resource type="Animation" id="Animation_wq5u8"]
 resource_name = "hurt_front"
-length = 0.475
-loop_mode = 1
+length = 0.7
 step = 0.166
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -1042,7 +1173,7 @@ tracks/0/path = NodePath("Skeleton/Body:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.166, 0.332),
+"times": PackedFloat32Array(0, 0.332, 0.664),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [1073, 1074, 1075]
@@ -1054,7 +1185,7 @@ tracks/1/path = NodePath("Skeleton/Eyes:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.166, 0.332),
+"times": PackedFloat32Array(0, 0.332, 0.664),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [1073, 1074, 1075]
@@ -1066,7 +1197,7 @@ tracks/2/path = NodePath("Skeleton/Outfit:frame")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.166, 0.332),
+"times": PackedFloat32Array(0, 0.332, 0.664),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [1073, 1074, 1075]
@@ -1078,7 +1209,7 @@ tracks/3/path = NodePath("Skeleton/Hairstyle:frame")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.166, 0.332),
+"times": PackedFloat32Array(0, 0.332, 0.664),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [1073, 1074, 1075]
@@ -1090,7 +1221,7 @@ tracks/4/path = NodePath("Skeleton/Accessories:frame")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.166, 0.332),
+"times": PackedFloat32Array(0, 0.332, 0.664),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [1073, 1074, 1075]
@@ -1098,8 +1229,7 @@ tracks/4/keys = {
 
 [sub_resource type="Animation" id="Animation_rtjbf"]
 resource_name = "hurt_left"
-length = 0.475
-loop_mode = 1
+length = 0.7
 step = 0.166
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -1108,7 +1238,7 @@ tracks/0/path = NodePath("Skeleton/Body:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.166, 0.332),
+"times": PackedFloat32Array(0, 0.332, 0.664),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [1070, 1071, 1072]
@@ -1120,7 +1250,7 @@ tracks/1/path = NodePath("Skeleton/Eyes:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.166, 0.332),
+"times": PackedFloat32Array(0, 0.332, 0.664),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [1070, 1071, 1072]
@@ -1132,7 +1262,7 @@ tracks/2/path = NodePath("Skeleton/Outfit:frame")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.166, 0.332),
+"times": PackedFloat32Array(0, 0.332, 0.664),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [1070, 1071, 1072]
@@ -1144,7 +1274,7 @@ tracks/3/path = NodePath("Skeleton/Hairstyle:frame")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.166, 0.332),
+"times": PackedFloat32Array(0, 0.332, 0.664),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [1070, 1071, 1072]
@@ -1156,7 +1286,7 @@ tracks/4/path = NodePath("Skeleton/Accessories:frame")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.166, 0.332),
+"times": PackedFloat32Array(0, 0.332, 0.664),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [1070, 1071, 1072]
@@ -1164,8 +1294,7 @@ tracks/4/keys = {
 
 [sub_resource type="Animation" id="Animation_oayyg"]
 resource_name = "hurt_right"
-length = 0.475
-loop_mode = 1
+length = 0.7
 step = 0.166
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -1174,7 +1303,7 @@ tracks/0/path = NodePath("Skeleton/Body:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.166, 0.332),
+"times": PackedFloat32Array(0, 0.332, 0.664),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [1064, 1065, 1066]
@@ -1186,7 +1315,7 @@ tracks/1/path = NodePath("Skeleton/Eyes:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.166, 0.332),
+"times": PackedFloat32Array(0, 0.332, 0.664),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [1064, 1065, 1066]
@@ -1198,7 +1327,7 @@ tracks/2/path = NodePath("Skeleton/Outfit:frame")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.166, 0.332),
+"times": PackedFloat32Array(0, 0.332, 0.664),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [1064, 1065, 1066]
@@ -1210,7 +1339,7 @@ tracks/3/path = NodePath("Skeleton/Hairstyle:frame")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.166, 0.332),
+"times": PackedFloat32Array(0, 0.332, 0.664),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [1064, 1065, 1066]
@@ -1222,7 +1351,7 @@ tracks/4/path = NodePath("Skeleton/Accessories:frame")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.166, 0.332),
+"times": PackedFloat32Array(0, 0.332, 0.664),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [1064, 1065, 1066]
@@ -4615,22 +4744,24 @@ script = ExtResource("1_1g58h")
 shape = SubResource("CircleShape2D_5ai4o")
 
 [node name="PointLight2D" type="PointLight2D" parent="."]
-position = Vector2(0, -10)
+position = Vector2(0, -4.44444)
 color = Color(0.733333, 0.733333, 0.733333, 1)
 range_z_min = -5
 range_z_max = 15
+shadow_color = Color(0, 0, 0, 0.678431)
 texture = ExtResource("2_fqe32")
 texture_scale = 0.2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -7)
-shape = SubResource("CircleShape2D_lpemq")
+position = Vector2(-2.38419e-07, 0.444445)
+shape = SubResource("RectangleShape2D_en2y7")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 zoom = Vector2(3, 3)
+position_smoothing_enabled = true
 
 [node name="Skeleton" type="CanvasGroup" parent="."]
-position = Vector2(0, -16)
+position = Vector2(0, -12.2222)
 
 [node name="BodyKnife" type="Sprite2D" parent="Skeleton"]
 visible = false
@@ -4686,7 +4817,11 @@ libraries = {
 }
 tree_root = SubResource("AnimationNodeStateMachine_umwb0")
 anim_player = NodePath("../PlayerAnimations")
-parameters/Idle/blend_position = Vector2(0, 0)
+parameters/conditions/hurt = false
+parameters/conditions/idle = true
+parameters/conditions/moving = false
+parameters/Hurt/blend_position = Vector2(0, 1)
+parameters/Idle/blend_position = Vector2(0, 1)
 parameters/Run/BlendSpaceRun/blend_position = Vector2(0, 0)
 parameters/Run/TimeScale/scale = 1.0
 
@@ -4701,5 +4836,6 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExorcismRange"]
 shape = SubResource("CircleShape2D_d1gie")
 
+[connection signal="animation_finished" from="AnimationTree" to="." method="_on_animation_tree_animation_finished"]
 [connection signal="body_entered" from="ExorcismRange" to="." method="_on_exorcism_range_body_entered"]
 [connection signal="body_exited" from="ExorcismRange" to="." method="_on_exorcism_range_body_exited"]

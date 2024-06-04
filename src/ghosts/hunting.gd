@@ -1,0 +1,81 @@
+class_name Hunting
+extends GhostState
+
+@export var hit_cooldown: float = 3
+
+var ghost_ai: GhostMain = null
+var hunting_speed: float = 50
+var current_room: Vector2
+var previous_room: Vector2
+var chasing: bool
+var has_hit: bool
+var velocity: Vector2
+
+
+func set_ghost(ghost_instance: CharacterBody2D) -> void:
+	ghost_ai = ghost_instance
+	ghost_ai.pathfinder.max_speed = hunting_speed
+
+func enter() -> void:
+	ghost_ai.position = Global.ghost_room.ghost_spawnpoint
+	ghost_ai.state_machine.travel("Run")
+	Global.current_level.ghost_barriers.set_collision_layer_value(2, false)
+	Global.current_level.ghost_barriers.set_collision_mask_value(2, false)
+	ghost_ai.pathfinder.target_position = Global.player.position
+	ghost_ai.visible = true
+
+func update() -> void:
+	var space_state := ghost_ai.get_world_2d().direct_space_state
+	var physicsray_query := PhysicsRayQueryParameters2D.create(
+		ghost_ai.position, Global.player.position, ghost_ai.collision_mask, [ghost_ai])
+	var result := space_state.intersect_ray(physicsray_query)
+
+	if !result and !has_hit && !Global.is_hiding:
+		hunting_speed += 0.013
+		ghost_ai.line_of_sight = true
+		chasing = true
+		ghost_ai.pathfinder.target_position = Global.player.position
+	else:
+		ghost_ai.line_of_sight = false
+		if chasing and not has_hit:
+			chasing = false
+			ghost_ai.last_position_timer.start(0.5)
+
+	var next_point: Vector2 = ghost_ai.pathfinder.get_next_path_position()
+	velocity = (next_point - ghost_ai.position).normalized() * hunting_speed
+	ghost_ai.velocity = velocity
+	ghost_ai.move_and_slide()
+	ghost_ai.update_animation(velocity.normalized())
+
+	ghost_ai.damage_cast.target_position = (next_point - ghost_ai.position).normalized()\
+			* ghost_ai.DAMAGE_RANGE
+
+	if ghost_ai.pathfinder.is_navigation_finished():
+		search_rooms()
+
+func search_rooms() -> void:
+	var random_index: int
+	while current_room == previous_room:
+		random_index = randi_range(0, Global.ghost_spawnpoints.size() - 1)
+		current_room = Global.ghost_spawnpoints[random_index]
+	ghost_ai.pathfinder.target_position = current_room
+	previous_room = current_room
+
+func exit() -> void:
+	ghost_ai.hunt_timer.stop()
+	Global.current_level.ghost_barriers.set_collision_layer_value(2, true)
+	Global.current_level.ghost_barriers.set_collision_mask_value(2, true)
+	ghost_ai.line_of_sight = false
+
+func on_hit_timer_timeout() -> void:
+	ghost_ai.hit_timer.stop()
+	has_hit = false
+
+func on_last_position_timer_timeout() -> void:
+	ghost_ai.last_position_timer.stop()
+	if not has_hit:
+		ghost_ai.pathfinder.target_position = Global.player.position
+
+func let_off_player() -> void:
+	has_hit = true
+	ghost_ai.hit_timer.start(hit_cooldown)

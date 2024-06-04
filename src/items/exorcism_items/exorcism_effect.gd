@@ -3,15 +3,19 @@ extends ItemEffect
 
 
 func execute() -> bool:
-	# is not ghost.state == hunting?
-	# start hunt state
+	if Global.ghost.state == Global.ghost.State.ROAMING:
+		Global.ghost.start_hunt()
 
-	if (
+	if can_ghost_be_damaged():
+		if Global.ghost.damage():
+			Global.main_scene.load_win_scene()
+		Global.ghost.stop_hunt()
+		return true
+	return false
+
+func can_ghost_be_damaged() -> bool:
+	return (
 		Global.player.is_ghost_in_range()
 		and Global.ghost_room == Global.player_room
 		and item.name == Global.ghost.ghost_object.exorcism_item
-	):
-		if Global.ghost.damage():
-			Global.main_scene.load_win_scene()
-		return true
-	return false
+	)

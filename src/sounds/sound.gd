@@ -157,7 +157,7 @@ func play_emf_sound(level: int) -> void:
 			_: emf_player.pitch_scale = 1.2
 
 
-func play_hit_sound() -> void:
+func play_damage_sound() -> void:
 	play_fx(hit_sound, hit_volume)
 
 
