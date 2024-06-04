@@ -8,6 +8,7 @@ extends AudioStreamPlayer
 @export var flashlight_volume : float
 @export var emf_volume : float
 @export var writing_volume: float
+@export var hit_volume: float
 
 var background_music: AudioStream
 var footstep_player: AudioStreamPlayer = AudioStreamPlayer.new()
@@ -18,6 +19,7 @@ var emf_player: AudioStreamPlayer = AudioStreamPlayer.new()
 @onready var hide_sound: AudioStream = preload("res://sounds/assets/closet_door.mp3")
 @onready var flashlight_sound: AudioStream = preload("res://sounds/assets/flashlight.mp3")
 @onready var writing_sound: AudioStream = preload("res://sounds/assets/writing_sound.mp3")
+@onready var hit_sound: AudioStream = preload("res://sounds/assets/hit_sound.mp3")
 @onready var fade_in: Timer = $FadeIn
 @onready var fade_out: Timer = $FadeOut
 
@@ -153,6 +155,10 @@ func play_emf_sound(level: int) -> void:
 			3: emf_player.pitch_scale = 1
 			4: emf_player.pitch_scale = 1.1
 			_: emf_player.pitch_scale = 1.2
+
+
+func play_hit_sound() -> void:
+	play_fx(hit_sound, hit_volume)
 
 
 func play_writing_sound() -> void:
