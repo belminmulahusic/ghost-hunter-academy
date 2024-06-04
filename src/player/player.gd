@@ -15,6 +15,7 @@ const ENDURANCE_REFILL_DELAY: float = 1.0
 const ENDURANCE_REFILL_COOLDOWN: float = 3.0
 var current_speed: float = SPEED
 var direction: Vector2 = Vector2.ZERO
+var is_moving: bool = false
 
 var current_hp: int = HP_MAX
 
@@ -44,7 +45,6 @@ func _ready() -> void:
 	Global.endurance_status.max_value = ENDURANCE_MAX
 	Global.endurance_status.step = 1
 	Global.endurance_status.value = ENDURANCE_MAX
-	Global.is_walking = false
 	hp_ui.max_value = HP_MAX
 	hp_ui.value = current_hp
 	hp_ui.stretch_margin_right = hp_ui.texture_under.get_width() * HP_MAX
@@ -140,7 +140,7 @@ func _physics_process(_delta: float) -> void:
 	if not Global.player_controles_enabled:
 		return
 	# Get the input direction and handle the movement/deceleration.
-	if animation_tree["parameters/conditions/hurt"]:
+	if !moving_allowed:
 		direction = Vector2.ZERO
 		wants_running = false
 		running_ended.emit()
@@ -155,13 +155,12 @@ func _physics_process(_delta: float) -> void:
 		animation_tree["parameters/Hurt/blend_position"] = direction
 		animation_tree["parameters/Run/TimeScale/scale"] = 0.5 +\
 				((direction.length() * current_speed) / SPEED) * 0.7
-		animation_tree["parameters/conditions/idle"] = false
-		animation_tree["parameters/conditions/moving"] = true
+		is_moving = true
+		animation_mode.travel("Run")
 	else:
 		Global.sound.footsteps_stop()
 		animation_mode.travel("Idle")
-		animation_tree["parameters/conditions/moving"] = false
-		animation_tree["parameters/conditions/idle"] = true
+		is_moving = false
 		velocity = velocity.move_toward(Vector2.ZERO, ACCELERATION)
 
 	if !Global.is_hiding:
@@ -192,7 +191,8 @@ func damage(amount: int) -> bool:
 	if current_hp < 0:
 		current_hp = 0
 	Global.player_hp.value = current_hp
-	animation_tree["parameters/conditions/hurt"] = true
+	moving_allowed = false
+	animation_mode.travel("Hurt")
 	return true
 
 func heal(amount: int) -> bool:
@@ -208,19 +208,35 @@ func heal(amount: int) -> bool:
 func _on_animation_tree_animation_finished(anim_name: StringName) -> void:
 	match anim_name:
 		"hurt_front":
-			animation_tree["parameters/conditions/hurt"] = false
+			moving_allowed = true
+			if is_moving:
+				animation_mode.travel("Run")
+			else:
+				animation_mode.travel("Idle")
 			if current_hp == 0:
 				Global.main_scene.load_lose_scene()
 		"hurt_back":
-			animation_tree["parameters/conditions/hurt"] = false
+			moving_allowed = true
+			if is_moving:
+				animation_mode.travel("Run")
+			else:
+				animation_mode.travel("Idle")
 			if current_hp == 0:
 				Global.main_scene.load_lose_scene()
 		"hurt_left":
-			animation_tree["parameters/conditions/hurt"] = false
+			moving_allowed = true
+			if is_moving:
+				animation_mode.travel("Run")
+			else:
+				animation_mode.travel("Idle")
 			if current_hp == 0:
 				Global.main_scene.load_lose_scene()
 		"hurt_right":
-			animation_tree["parameters/conditions/hurt"] = false
+			moving_allowed = true
+			if is_moving:
+				animation_mode.travel("Run")
+			else:
+				animation_mode.travel("Idle")
 			if current_hp == 0:
 				Global.main_scene.load_lose_scene()
 		_:
