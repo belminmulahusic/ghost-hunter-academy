@@ -7,7 +7,7 @@ enum State {
 }
 
 const DAMAGE_RANGE: float = 25.0
-const DAMAGE_COOLDOWN: float = 3.0
+const DAMAGE_COOLDOWN: float = 1.0
 
 @export var idle_time: int = 2
 @export var walking_time: int = 4
