@@ -45,6 +45,7 @@ func _ready() -> void:
 	Global.endurance_status.max_value = ENDURANCE_MAX
 	Global.endurance_status.step = 1
 	Global.endurance_status.value = ENDURANCE_MAX
+	Global.is_walking = false
 	hp_ui.max_value = HP_MAX
 	hp_ui.value = current_hp
 	hp_ui.stretch_margin_right = hp_ui.texture_under.get_width() * HP_MAX
@@ -97,7 +98,7 @@ func hiding(state: bool) -> void:
 	Global.hud.fade_to_black()
 	await Global.hud.fading_animation_finished
 	player_skeleton.visible = state
-
+	Global.hud.update_hotbar()
 	if state:
 		Global.is_hiding = false
 		Global.items_enabled = true
@@ -148,6 +149,7 @@ func _physics_process(_delta: float) -> void:
 		direction = Input.get_vector("move_left", "move_right", "move_up", "move_down", 0.1)
 
 	if direction.length() > 0 && moving_allowed:
+		Global.sound.footsteps_start()
 		velocity = velocity.move_toward(direction * current_speed, ACCELERATION)
 		animation_tree["parameters/Run/BlendSpaceRun/blend_position"] = direction
 		animation_tree["parameters/Idle/blend_position"] = direction
@@ -157,6 +159,8 @@ func _physics_process(_delta: float) -> void:
 		is_moving = true
 		animation_mode.travel("Run")
 	else:
+		Global.sound.footsteps_stop()
+		animation_mode.travel("Idle")
 		is_moving = false
 		animation_mode.travel("Idle")
 		velocity = velocity.move_toward(Vector2.ZERO, ACCELERATION)
@@ -184,6 +188,7 @@ func _on_exorcism_range_body_exited(body: Node2D) -> void:
 
 
 func damage(amount: int) -> bool:
+	Global.sound.play_damage_sound()
 	current_hp -= amount
 	if current_hp < 0:
 		current_hp = 0

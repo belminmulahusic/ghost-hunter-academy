@@ -7,7 +7,7 @@ enum State {
 }
 
 const DAMAGE_RANGE: float = 25.0
-const DAMAGE_COOLDOWN: float = 3.0
+const DAMAGE_COOLDOWN: float = 1.0
 
 @export var idle_time: int = 2
 @export var walking_time: int = 4
@@ -125,6 +125,7 @@ func interaction(is_book: bool) -> bool:
 	return false
 
 func start_hunt() -> void:
+	Global.sound.start_hunt_music()
 	aggro_timer.stop()
 	hunt_timer.start(randi_range(60, 120))
 	switch_state(State.HUNTING)
@@ -132,6 +133,7 @@ func start_hunt() -> void:
 	hit_timer.start(DAMAGE_COOLDOWN)
 
 func stop_hunt() -> void:
+	Global.sound.stop_hunt_music()
 	damage_cast.enabled = false
 	aggro_timer.start(10)
 	switch_state(State.ROAMING)

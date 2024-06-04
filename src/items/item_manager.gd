@@ -86,4 +86,6 @@ func clear_inventory() -> void:
 	for i in inventory_size:
 		active_slot_index = i
 		remove_item()
+	for i in storage.size():
+		remove_item_from_backpack(i)
 	active_slot_index = 0
