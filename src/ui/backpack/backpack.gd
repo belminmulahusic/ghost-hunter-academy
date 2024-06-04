@@ -31,17 +31,13 @@ func _input(event: InputEvent) -> void:
 		ItemManager.active_backpack_slot_index = (ItemManager.active_backpack_slot_index + 1) % (
 				ItemManager.storage.size())
 		_update()
-	if event.is_action_pressed("assign_hotbar_1") or (
-			event.is_action_pressed("assign_mod") and event.is_action_pressed("assign_con_hotbar_1")):
+	if event.is_action_pressed("assign_hotbar_1"):
 		assign_item_to_hotbar(0)
-	if event.is_action_pressed("assign_hotbar_2") or (
-			event.is_action_pressed("assign_mod") and event.is_action_pressed("assign_con_hotbar_2")):
+	if event.is_action_pressed("assign_hotbar_2"):
 		assign_item_to_hotbar(1)
-	if event.is_action_pressed("assign_hotbar_3") or (
-			event.is_action_pressed("assign_mod") and event.is_action_pressed("assign_con_hotbar_3")):
+	if event.is_action_pressed("assign_hotbar_3"):
 		assign_item_to_hotbar(2)
-	if event.is_action_pressed("assign_hotbar_4") or (
-			event.is_action_pressed("assign_mod") and event.is_action_pressed("assign_con_hotbar_4")):
+	if event.is_action_pressed("assign_hotbar_4"):
 		assign_item_to_hotbar(3)
 
 func assign_item_to_hotbar(slot: int) -> void:
