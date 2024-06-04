@@ -48,8 +48,8 @@ func _ready() -> void:
 	Global.endurance_status = $EnduranceStatus
 	Global.player_hp = $HPBar
 	Global.item_hud = $ActiveItemHud
-	ItemManager.inventory_updated.connect(_update_hotbar)
-	_update_hotbar()
+	ItemManager.inventory_updated.connect(update_hotbar)
+	update_hotbar()
 	transition_rect.visible = false
 	Global.items_enabled = true
 
@@ -69,27 +69,27 @@ func _input(event: InputEvent) -> void:
 	if Global.items_enabled:
 		if event.is_action_pressed("hotbar_1"):
 			ItemManager.active_slot_index = 0
-			_update_hotbar()
+			update_hotbar()
 		if event.is_action_pressed("hotbar_2"):
 			ItemManager.active_slot_index = 1
-			_update_hotbar()
+			update_hotbar()
 		if event.is_action_pressed("hotbar_3"):
 			ItemManager.active_slot_index = 2
-			_update_hotbar()
+			update_hotbar()
 		if event.is_action_pressed("hotbar_4"):
 			ItemManager.active_slot_index = 3
-			_update_hotbar()
+			update_hotbar()
 		if event.is_action_pressed("item_next"):
 			ItemManager.active_slot_index = (ItemManager.active_slot_index + 1) % 4
-			_update_hotbar()
+			update_hotbar()
 		if event.is_action_pressed("item_prev"):
 			ItemManager.active_slot_index = (ItemManager.active_slot_index + 4 - 1) % 4
-			_update_hotbar()
+			update_hotbar()
 		if event.is_action_pressed("use_item"):
 			var item := ItemManager.inventory[ItemManager.active_slot_index]
 			if item:
 				item.activate()
-				_update_hotbar()
+				update_hotbar()
 			elif !pickup_item.is_empty():
 				if (pickup_item.front() as PlaceItem).pickup():
 					pickup_item.pop_front()
@@ -104,7 +104,7 @@ func _input(event: InputEvent) -> void:
 		else:
 			open_backpack()
 # empty and rebuild hotbar
-func _update_hotbar() -> void:
+func update_hotbar() -> void:
 	# remove ui scene of last active item
 	if ItemManager.inventory[last_slot]:
 		ItemManager.inventory[last_slot].teardown()
@@ -155,7 +155,7 @@ func _on_use_button_pressed() -> void:
 	var item: Item = ItemManager.inventory[ItemManager.active_slot_index]
 	if item:
 		item.activate()
-		_update_hotbar()
+		update_hotbar()
 	elif !pickup_item.is_empty():
 		if (pickup_item.front() as PlaceItem).pickup():
 			pickup_item.pop_front()
@@ -182,7 +182,7 @@ func _on_player_could_pickup(can_pickup: bool, placed_item: PlaceItem) -> void:
 		var item := pickup_item.find(placed_item)
 		if item >= 0:
 			pickup_item.remove_at(item)
-	_update_hotbar()
+	update_hotbar()
 
 
 func _on_player_running_ended() -> void:
@@ -231,7 +231,7 @@ func open_backpack() -> void:
 	Global.items_enabled = false
 	Global.player_controles_enabled = false
 	is_backpack_open = true
-	_update_hotbar()
+	update_hotbar()
 	ItemManager.active_backpack_slot_index = 0
 	backpack_overlay.show()
 	ItemManager.storage_updated.emit()
@@ -247,7 +247,7 @@ func close_backpack() -> void:
 	Global.items_enabled = true
 	Global.player_controles_enabled = true
 	is_backpack_open = false
-	_update_hotbar()
+	update_hotbar()
 
 
 func _on_backpack_button_on_action() -> void:
