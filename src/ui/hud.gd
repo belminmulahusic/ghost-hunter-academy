@@ -233,6 +233,7 @@ func open_backpack() -> void:
 	is_backpack_open = true
 	update_hotbar()
 	ItemManager.active_backpack_slot_index = 0
+	backpack.set_process_input(true)
 	backpack_overlay.show()
 	ItemManager.storage_updated.emit()
 
@@ -241,6 +242,7 @@ func close_backpack() -> void:
 	endurance_status.show()
 	ingame_menu.show()
 	button_container.show()
+	backpack.set_process_input(false)
 	backpack_overlay.hide()
 	hotbar.show()
 	hp_bar.show()
