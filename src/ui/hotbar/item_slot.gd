@@ -41,4 +41,5 @@ func _on_cooldown_checker_timeout() -> void:
 		if item.cooldown_time.time_left > 0:
 			cooldown_checker.start()
 		else:
-			ItemManager.inventory_updated.emit()
+			if !Global.is_hiding:
+				ItemManager.inventory_updated.emit()

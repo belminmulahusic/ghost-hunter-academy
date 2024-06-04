@@ -2,9 +2,10 @@ class_name Hunting
 extends GhostState
 
 @export var hit_cooldown: float = 3
+@export var base_hunting_speed : float = 55
 
 var ghost_ai: GhostMain = null
-var hunting_speed: float = 50
+var hunting_speed: float
 var current_room: Vector2
 var previous_room: Vector2
 var chasing: bool
@@ -23,6 +24,7 @@ func enter() -> void:
 	Global.current_level.ghost_barriers.set_collision_mask_value(2, false)
 	ghost_ai.pathfinder.target_position = Global.player.position
 	ghost_ai.visible = true
+	hunting_speed = base_hunting_speed
 
 func update() -> void:
 	var space_state := ghost_ai.get_world_2d().direct_space_state
@@ -30,7 +32,7 @@ func update() -> void:
 		ghost_ai.position, Global.player.position, ghost_ai.collision_mask, [ghost_ai])
 	var result := space_state.intersect_ray(physicsray_query)
 
-	if !result and !has_hit && !Global.is_hiding:
+	if !result and !has_hit and !Global.is_hiding:
 		hunting_speed += 0.013
 		ghost_ai.line_of_sight = true
 		chasing = true
@@ -73,7 +75,7 @@ func on_hit_timer_timeout() -> void:
 
 func on_last_position_timer_timeout() -> void:
 	ghost_ai.last_position_timer.stop()
-	if not has_hit:
+	if not has_hit and !Global.is_hiding:
 		ghost_ai.pathfinder.target_position = Global.player.position
 
 func let_off_player() -> void:
