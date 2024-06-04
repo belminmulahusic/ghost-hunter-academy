@@ -110,29 +110,19 @@ switch_mode = 2
 advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ovfp2"]
-advance_mode = 2
-advance_condition = &"moving"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_v3q3b"]
-advance_mode = 2
-advance_condition = &"idle"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_w2jbm"]
-advance_mode = 2
 advance_condition = &"hurt"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8qoyw"]
 switch_mode = 2
-advance_mode = 2
-advance_condition = &"idle"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_df6wp"]
 switch_mode = 2
-advance_mode = 2
-advance_condition = &"moving"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_w6ak6"]
-advance_mode = 2
 advance_condition = &"hurt"
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_umwb0"]
@@ -4668,11 +4658,12 @@ texture = ExtResource("2_fqe32")
 texture_scale = 0.2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
 position = Vector2(-2.38419e-07, 0.444445)
 shape = SubResource("RectangleShape2D_en2y7")
 
 [node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(3, 3)
+zoom = Vector2(6, 6)
 position_smoothing_enabled = true
 
 [node name="Skeleton" type="CanvasGroup" parent="."]
@@ -4730,8 +4721,6 @@ region_rect = Rect2(0, 0, 896, 640)
 tree_root = SubResource("AnimationNodeStateMachine_umwb0")
 anim_player = NodePath("../PlayerAnimations")
 parameters/conditions/hurt = false
-parameters/conditions/idle = true
-parameters/conditions/moving = false
 parameters/Hurt/blend_position = Vector2(0, 1)
 parameters/Idle/blend_position = Vector2(0, 1)
 parameters/Run/BlendSpaceRun/blend_position = Vector2(0, 0)
@@ -4743,6 +4732,7 @@ libraries = {
 }
 
 [node name="ExorcismRange" type="Area2D" parent="."]
+visible = false
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExorcismRange"]
