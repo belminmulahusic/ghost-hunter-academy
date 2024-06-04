@@ -102,7 +102,7 @@ func hiding(state: bool) -> void:
 		Global.is_hiding = false
 		Global.items_enabled = true
 		moving_allowed = true
-		camera.zoom = Vector2(3,3)
+		camera.zoom = Vector2(4,4)
 		flashlight.texture_scale = 0.5
 		Global.hud.hiding_timer.stop()
 		Global.hud.hiding_cooldown.start(Global.hud.hide_cooldown_time)
@@ -113,7 +113,7 @@ func hiding(state: bool) -> void:
 		Global.is_hiding = true
 		Global.items_enabled = false
 		moving_allowed = false
-		camera.zoom = Vector2(4.5, 4.5)
+		camera.zoom = Vector2(5, 5)
 		flashlight.texture_scale = 0.2
 		Global.hud.hiding_timer.start(Global.hud.hide_time)
 
