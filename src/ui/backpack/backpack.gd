@@ -15,19 +15,19 @@ func _ready() -> void:
 	ItemManager.storage_updated.connect(_update)
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("move_down"):
+	if event.is_action_pressed("ui_down"):
 		ItemManager.active_backpack_slot_index = (ItemManager.active_backpack_slot_index + 4) % (
 				ItemManager.storage.size())
 		_update()
-	if event.is_action_pressed("move_up"):
+	if event.is_action_pressed("ui_up"):
 		ItemManager.active_backpack_slot_index = (ItemManager.storage.size() \
 				+ ItemManager.active_backpack_slot_index - 4) % ItemManager.storage.size()
 		_update()
-	if event.is_action_pressed("move_left"):
+	if event.is_action_pressed("ui_left"):
 		ItemManager.active_backpack_slot_index = (ItemManager.storage.size() \
 				+ ItemManager.active_backpack_slot_index - 1) % ItemManager.storage.size()
 		_update()
-	if event.is_action_pressed("move_right"):
+	if event.is_action_pressed("ui_right"):
 		ItemManager.active_backpack_slot_index = (ItemManager.active_backpack_slot_index + 1) % (
 				ItemManager.storage.size())
 		_update()
