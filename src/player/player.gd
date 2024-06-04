@@ -45,7 +45,6 @@ func _ready() -> void:
 	Global.endurance_status.max_value = ENDURANCE_MAX
 	Global.endurance_status.step = 1
 	Global.endurance_status.value = ENDURANCE_MAX
-	Global.is_walking = false
 	hp_ui.max_value = HP_MAX
 	hp_ui.value = current_hp
 	hp_ui.stretch_margin_right = hp_ui.texture_under.get_width() * HP_MAX
@@ -141,7 +140,7 @@ func _physics_process(_delta: float) -> void:
 	if not Global.player_controles_enabled:
 		return
 	# Get the input direction and handle the movement/deceleration.
-	if animation_tree["parameters/conditions/hurt"]:
+	if !moving_allowed:
 		direction = Vector2.ZERO
 		wants_running = false
 		running_ended.emit()
@@ -162,7 +161,6 @@ func _physics_process(_delta: float) -> void:
 		Global.sound.footsteps_stop()
 		animation_mode.travel("Idle")
 		is_moving = false
-		animation_mode.travel("Idle")
 		velocity = velocity.move_toward(Vector2.ZERO, ACCELERATION)
 
 	if !Global.is_hiding:
