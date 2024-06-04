@@ -13,6 +13,7 @@ var hotbar_scene := preload("res://ui/backpack/backpack_hotbar_slot.tscn")
 
 func _ready() -> void:
 	ItemManager.storage_updated.connect(_update)
+	set_process_input(false)
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_down"):
