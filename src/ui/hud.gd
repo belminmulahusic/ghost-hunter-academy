@@ -42,6 +42,7 @@ var pickup_item: Array[PlaceItem] = []
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Global.virtual_joystick = $VirtualJoystick
 	ItemManager.clear_inventory()
 	Global.player_could_pickup.connect(_on_player_could_pickup)
 	Global.endurance_status = $EnduranceStatus

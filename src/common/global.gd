@@ -9,6 +9,10 @@ var item_hud: Control
 var item_container: Node
 var player: PlayerCharacter
 var player_room: Room
+var virtual_joystick: VirtualJoystick
+var sound: GameSounds
+var is_walking: bool
+var book_position: Vector2
 var player_hp: TextureProgressBar
 var is_flashlight_on: bool
 var endurance_status: TextureProgressBar
