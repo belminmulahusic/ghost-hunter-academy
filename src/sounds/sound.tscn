@@ -1,0 +1,23 @@
+[gd_scene load_steps=2 format=3 uid="uid://b2wes0u8lpnes"]
+
+[ext_resource type="Script" path="res://sounds/sound.gd" id="1_a4bje"]
+
+[node name="Sound" type="AudioStreamPlayer"]
+volume_db = 1.0
+script = ExtResource("1_a4bje")
+footstep_volume = -20.0
+background_music_volume = -35
+rain_volume = -25.0
+hide_volume = -20.0
+flashlight_volume = -30.0
+emf_volume = -35.0
+hit_volume = -20.0
+
+[node name="FadeIn" type="Timer" parent="."]
+wait_time = 0.05
+
+[node name="FadeOut" type="Timer" parent="."]
+wait_time = 0.05
+
+[connection signal="timeout" from="FadeIn" to="." method="_on_fade_in_timeout"]
+[connection signal="timeout" from="FadeOut" to="." method="_on_fade_out_timeout"]

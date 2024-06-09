@@ -4,3 +4,6 @@ build
 override.cfg
 .DS_Store
 .vscode
+tmp-update
+.idea
+tmp-update

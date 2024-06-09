@@ -1,11 +1,9 @@
 class_name MainScene
 extends Node
 
-
 func _ready() -> void:
 	Global.main_scene = self
 	load_level()
-
 
 func _unload_current_scene() -> void:
 	if is_instance_valid(Global.current_scene):
@@ -24,11 +22,18 @@ func load_level() -> void:
 	var scene := packed_scene.instantiate()
 	load_scene(scene)
 
-
 func load_win_scene() -> void:
 	var packed_scene: PackedScene = ResourceLoader.load(
 		"res://ui/game_over_scene/game_over_scene.tscn"
 	)
 	var scene: GameOverScreen = packed_scene.instantiate() as GameOverScreen
 	scene.is_game_won = true
+	load_scene(scene)
+
+func load_lose_scene() -> void:
+	var packed_scene: PackedScene = ResourceLoader.load(
+		"res://ui/game_over_scene/game_over_scene.tscn"
+	)
+	var scene: GameOverScreen = packed_scene.instantiate() as GameOverScreen
+	scene.is_game_won = false
 	load_scene(scene)

@@ -5,11 +5,19 @@ var item: Item
 
 
 func _on_emf_reader_cooldown_timeout() -> void:
-	if Global.ghost_room == Global.player_room:
-		if Global.ghost.ghost_object.is_emf5:
-			sprite.frame = randi_range(3, 5)
+	var level: int
+	if self.visible:
+		if Global.ghost_room == Global.player_room:
+			if Global.ghost.ghost_object.is_emf5:
+				level = randi_range(3, 5)
+				sprite.frame = level
+				Global.sound.play_emf_sound(level)
+			else:
+				level = randi_range(1, 4)
+				sprite.frame = level
+				Global.sound.play_emf_sound(level)
 		else:
-			sprite.frame = randi_range(1, 4)
-	else:
-		if sprite.vframes > 0 && 0 <= 0:
-			sprite.frame = randi_range(0, 2)
+			if sprite.vframes > 0 && 0 <= 0:
+				level = randi_range(0, 2)
+				sprite.frame = level
+				Global.sound.play_emf_sound(level)

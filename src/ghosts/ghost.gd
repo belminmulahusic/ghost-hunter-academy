@@ -14,6 +14,7 @@ var exorcism_item: String
 # Evidences
 var is_emf5 := false
 var is_freezing := false
+var is_heating := false
 var is_writing := false
 var is_uv := false
 var is_ouija := false
@@ -25,4 +26,6 @@ func _init(
 	self.aggro_multiplier = _aggro_multiplier
 	self.speed_multiplier = _speed_multiplier
 	self.temperature = temp
+	self.is_freezing = temp.y < 0
+	self.is_heating = temp.x > 35
 # More functions will be added in Sprint 2 when needed
