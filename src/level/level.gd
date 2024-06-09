@@ -57,9 +57,10 @@ func item_loadout() -> void:
 	var _ouija: Item = Item.new(
 		"Ouijaboard",
 		preload("res://items/ouija_board/assets/OijaboardUnused.png"),
-		OuijaBoardAsk.new(),
+		OuijaBoardEffect.new(),
 		ItemManager.ItemType.USEABLE
 	)
+	_ouija.set_place_texture(preload("res://items/ouija_board/assets/OijaboardUnused.png"))
 	ItemManager.add_item_to_slot(_ouija, 2)
 	
 	# Thermometer

@@ -16,7 +16,7 @@ var is_emf5 := false
 var is_freezing := false
 var is_writing := false
 var is_uv := false
-
+var is_ouija := false
 
 func _init(
 	_name: String, _aggro_multiplier: float, _speed_multiplier: float, temp: Vector2
