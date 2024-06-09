@@ -2,10 +2,11 @@ class_name InputPanel
 extends PanelContainer
 
 
-static var label_font: Font = preload("res://items/thermometer/assets/superstar_memesbruh03.ttf")
-
 @onready var hint_container: GridContainer = $MarginContainer/HintContainer
 @onready var move_blendout: Timer = $MoveBlendout
+
+static var label_font: Font = preload("res://items/thermometer/assets/superstar_memesbruh03.ttf")
+
 
 func _ready() -> void:
 	add_input_hint("move_up", "Up")
