@@ -1,0 +1,59 @@
+class_name InputPanel
+extends PanelContainer
+
+
+static var label_font: Font = preload("res://items/thermometer/assets/superstar_memesbruh03.ttf")
+
+@onready var hint_container: GridContainer = $MarginContainer/HintContainer
+@onready var move_blendout: Timer = $MoveBlendout
+
+func _ready() -> void:
+	add_input_hint("move_up", "Up")
+	add_input_hint("move_down", "Down")
+	add_input_hint("move_left", "Left")
+	add_input_hint("move_right", "Right")
+	move_blendout.start(10)
+
+
+func add_input_hint(action: StringName, label: String) -> void:
+	if _has_child(action + "*") != null:
+		return
+	var action_icon := ActionIcon.new()
+	action_icon.name = action + "Icon"
+	action_icon.action_name = action
+	if Global.is_joy_connected && DisplayServer.is_touchscreen_available():
+		action_icon.joypad_mode = ActionIcon.JoypadMode.FORCE_JOYPAD
+	action_icon.custom_minimum_size = Vector2(48.0, 48.0)
+	hint_container.add_child(action_icon)
+	var action_label := Label.new()
+	action_label.label_settings = LabelSettings.new()
+	action_label.label_settings.font = label_font
+	action_label.label_settings.font_size = 24
+	action_label.name = action + "Label"
+	action_label.text = label
+	hint_container.add_child(action_label)
+
+
+func remove_input_hint(action: String) -> void:
+	var action_icon: ActionIcon = _has_child(action + "Icon")
+	if action_icon == null:
+		return
+	action_icon.queue_free()
+	var action_label: Label = _has_child(action + "Label")
+	if action_label == null:
+		return
+	action_label.queue_free()
+
+
+func _has_child(action: String) -> Control:
+	for child in hint_container.get_children():
+		if child.name.match(action):
+			return child
+	return null
+
+
+func _on_move_blendout_timeout() -> void:
+	remove_input_hint("move_up")
+	remove_input_hint("move_down")
+	remove_input_hint("move_left")
+	remove_input_hint("move_right")

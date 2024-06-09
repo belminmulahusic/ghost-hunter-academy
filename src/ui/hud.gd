@@ -38,6 +38,11 @@ var pickup_item: Array[PlaceItem] = []
 @onready var backpack: Backpack = $BackpackOverlay/Backpack
 @onready var backpack_button: BetterButton = $ButtonContainer/BackpackButton
 @onready var hp_bar: TextureProgressBar = $HPBar
+@onready var input_panel: InputPanel = $InputPanel
+
+
+func _init() -> void:
+	Input.connect("joy_connection_changed", _on_joy_connection_changed)
 
 
 # Called when the node enters the scene tree for the first time.
@@ -52,17 +57,34 @@ func _ready() -> void:
 	update_hotbar()
 	transition_rect.visible = false
 	Global.items_enabled = true
+	Global.input_panel = input_panel
+# show input hints or buttons when needed
+	if DisplayServer.is_touchscreen_available():
+		button_container.show()
+		input_panel.hide()
+	if Global.is_joy_connected:
+		button_container.hide()
+		input_panel.show()
+	input_panel.add_input_hint("move_run", "Run")
 
 func _process(_delta: float) -> void:
 	if(Global.in_hiding_area && Global.is_hiding_possible):
-		hide_button.visible = true
+		input_panel.add_input_hint("hide_key", "Hide")
+		if !Global.is_joy_connected:
+			hide_button.show()
 	else:
-		hide_button.visible = false
+		input_panel.remove_input_hint("hide_key")
+		if !Global.is_joy_connected:
+			hide_button.hide()
 
 	if Global.is_at_backpack:
-		backpack_button.show()
+		input_panel.add_input_hint("open_backpack", "Backpack")
+		if !Global.is_joy_connected:
+			backpack_button.show()
 	else:
-		backpack_button.hide()
+		input_panel.remove_input_hint("open_backpack")
+		if !Global.is_joy_connected:
+			backpack_button.hide()
 
 
 func _input(event: InputEvent) -> void:
@@ -127,19 +149,29 @@ func update_hotbar() -> void:
 					item.type == ItemManager.ItemType.USEABLE
 					and (not item.cooldown_time or item.cooldown_time.time_left <= 0)
 				):
-					use_button.texture_normal = use_texture
-					use_button.texture_pressed = use_texture_pressed
-					use_button.show()
+					input_panel.remove_input_hint("use_item")
+					if Global.is_joy_connected:
+						input_panel.add_input_hint("use_item", "Use")
+					else:
+						use_button.texture_normal = use_texture
+						use_button.texture_pressed = use_texture_pressed
+						use_button.show()
 				elif item.type == ItemManager.ItemType.PLACEABLE:
-					use_button.texture_normal = place_texture
-					use_button.texture_pressed = place_texture_pressed
-					use_button.show()
+					input_panel.remove_input_hint("use_item")
+					if Global.is_joy_connected:
+						input_panel.add_input_hint("use_item", "Place")
+					else:
+						use_button.texture_normal = place_texture
+						use_button.texture_pressed = place_texture_pressed
+						use_button.show()
 			else:
-				if !pickup_item.is_empty():
+				input_panel.remove_input_hint("use_item")
+				if !pickup_item.is_empty() && !Global.is_joy_connected:
 					use_button.texture_normal = pickup_texture
 					use_button.texture_pressed = pickup_texture_pressed
 					use_button.show()
 				else:
+					input_panel.add_input_hint("use_item", "Pickup")
 					use_button.hide()
 
 
@@ -222,6 +254,7 @@ func _on_hide_button_pressed() -> void:
 	Global.player.hiding(!hide_toggled)
 
 func open_backpack() -> void:
+	input_panel.hide()
 	hp_bar.hide()
 	virtual_joystick.hide()
 	endurance_status.hide()
@@ -238,6 +271,7 @@ func open_backpack() -> void:
 	ItemManager.storage_updated.emit()
 
 func close_backpack() -> void:
+	input_panel.show()
 	virtual_joystick.show()
 	endurance_status.show()
 	ingame_menu.show()
@@ -258,3 +292,12 @@ func _on_backpack_button_on_action() -> void:
 
 func _on_backpack_closed() -> void:
 	close_backpack()
+
+
+func _on_joy_connection_changed(_device: int, _connected: bool) -> void:
+	if virtual_joystick.check_connected_devices():
+		run_button.hide()
+		input_panel.show()
+	else:
+		run_button.show()
+		input_panel.hide()

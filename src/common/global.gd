@@ -10,6 +10,8 @@ var item_container: Node
 var player: PlayerCharacter
 var player_room: Room
 var virtual_joystick: VirtualJoystick
+var is_joy_connected: bool = false
+var input_panel: InputPanel
 var sound: GameSounds
 var is_walking: bool
 var book_position: Vector2
