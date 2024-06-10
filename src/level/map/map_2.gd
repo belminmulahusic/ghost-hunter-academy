@@ -22,7 +22,7 @@ var storage_room: Room
 @onready var bath_item_spots: Node2D = $ItemSpots/Bath
 @onready var kidsroom_item_spots: Node2D = $ItemSpots/Kidsroom
 @onready var storage_item_spots: Node2D = $ItemSpots/Storage
-@onready var bedroom_item_spots: Node2D = $ItemSpots/ItemSpots/Bedroom
+@onready var bedroom_item_spots: Node2D = $ItemSpots/Bedroom
 
 
 # Called when the node enters the scene tree for the first time.
