@@ -77829,14 +77829,32 @@ visible = false
 [node name="Livingroom1" type="Marker2D" parent="ItemSpots/Livingroom"]
 position = Vector2(-209, 404)
 
+[node name="Livingroom9" type="Marker2D" parent="ItemSpots/Livingroom"]
+position = Vector2(-254, 381)
+
+[node name="Livingroom8" type="Marker2D" parent="ItemSpots/Livingroom"]
+position = Vector2(-258, 420)
+
+[node name="Livingroom7" type="Marker2D" parent="ItemSpots/Livingroom"]
+position = Vector2(-148, 425)
+
 [node name="Livingroom2" type="Marker2D" parent="ItemSpots/Livingroom"]
 position = Vector2(-47, 421)
 
 [node name="Livingroom3" type="Marker2D" parent="ItemSpots/Livingroom"]
-position = Vector2(-206, 317)
+position = Vector2(-172, 311)
+
+[node name="Livingroom6" type="Marker2D" parent="ItemSpots/Livingroom"]
+position = Vector2(-214, 351)
+
+[node name="Livingroom10" type="Marker2D" parent="ItemSpots/Livingroom"]
+position = Vector2(-219, 309)
 
 [node name="Livingroom4" type="Marker2D" parent="ItemSpots/Livingroom"]
-position = Vector2(-63, 292)
+position = Vector2(-33, 307)
+
+[node name="Livingroom5" type="Marker2D" parent="ItemSpots/Livingroom"]
+position = Vector2(-79, 293)
 
 [node name="Kitchen" type="Node2D" parent="ItemSpots"]
 
@@ -77844,7 +77862,16 @@ position = Vector2(-63, 292)
 position = Vector2(-42, 120)
 
 [node name="Kitchen2" type="Marker2D" parent="ItemSpots/Kitchen"]
-position = Vector2(-164, 127)
+position = Vector2(-106, 119)
+
+[node name="Kitchen5" type="Marker2D" parent="ItemSpots/Kitchen"]
+position = Vector2(-163, 128)
+
+[node name="Kitchen6" type="Marker2D" parent="ItemSpots/Kitchen"]
+position = Vector2(-186, 152)
+
+[node name="Kitchen7" type="Marker2D" parent="ItemSpots/Kitchen"]
+position = Vector2(-321, 162)
 
 [node name="Kitchen3" type="Marker2D" parent="ItemSpots/Kitchen"]
 position = Vector2(-288, 93)
@@ -77855,25 +77882,52 @@ position = Vector2(-91, 170)
 [node name="Hallway" type="Node2D" parent="ItemSpots"]
 
 [node name="Hallway1" type="Marker2D" parent="ItemSpots/Hallway"]
-position = Vector2(134, 198)
+position = Vector2(134, 243)
+
+[node name="Hallway12" type="Marker2D" parent="ItemSpots/Hallway"]
+position = Vector2(56, 151)
+
+[node name="Hallway10" type="Marker2D" parent="ItemSpots/Hallway"]
+position = Vector2(135, 174)
+
+[node name="Hallway11" type="Marker2D" parent="ItemSpots/Hallway"]
+position = Vector2(52, 289)
 
 [node name="Hallway2" type="Marker2D" parent="ItemSpots/Hallway"]
-position = Vector2(74, 98)
+position = Vector2(58, 90)
+
+[node name="Hallway9" type="Marker2D" parent="ItemSpots/Hallway"]
+position = Vector2(128, 110)
 
 [node name="Hallway3" type="Marker2D" parent="ItemSpots/Hallway"]
 position = Vector2(130, 17)
 
+[node name="Hallway8" type="Marker2D" parent="ItemSpots/Hallway"]
+position = Vector2(63, 13)
+
 [node name="Hallway4" type="Marker2D" parent="ItemSpots/Hallway"]
-position = Vector2(105, 304)
+position = Vector2(123, 313)
 
 [node name="Hallway5" type="Marker2D" parent="ItemSpots/Hallway"]
-position = Vector2(271, -171)
+position = Vector2(273, -187)
+
+[node name="Hallway16" type="Marker2D" parent="ItemSpots/Hallway"]
+position = Vector2(230, -168)
 
 [node name="Hallway6" type="Marker2D" parent="ItemSpots/Hallway"]
-position = Vector2(240, -107)
+position = Vector2(226, -106)
+
+[node name="Hallway14" type="Marker2D" parent="ItemSpots/Hallway"]
+position = Vector2(276, -72)
+
+[node name="Hallway15" type="Marker2D" parent="ItemSpots/Hallway"]
+position = Vector2(283, -129)
 
 [node name="Hallway7" type="Marker2D" parent="ItemSpots/Hallway"]
-position = Vector2(258, -33)
+position = Vector2(285, -14)
+
+[node name="Hallway13" type="Marker2D" parent="ItemSpots/Hallway"]
+position = Vector2(233, -18)
 
 [node name="Garage" type="Node2D" parent="ItemSpots"]
 
@@ -77881,24 +77935,42 @@ position = Vector2(258, -33)
 position = Vector2(244, 302)
 
 [node name="Garage2" type="Marker2D" parent="ItemSpots/Garage"]
-position = Vector2(411, 283)
+position = Vector2(411, 310)
 
 [node name="Garage3" type="Marker2D" parent="ItemSpots/Garage"]
-position = Vector2(329, 292)
+position = Vector2(325, 294)
+
+[node name="Garage5" type="Marker2D" parent="ItemSpots/Garage"]
+position = Vector2(408, 267)
+
+[node name="Garage6" type="Marker2D" parent="ItemSpots/Garage"]
+position = Vector2(472, 271)
 
 [node name="Garage4" type="Marker2D" parent="ItemSpots/Garage"]
-position = Vector2(475, 303)
+position = Vector2(474, 312)
 
 [node name="Bedroom" type="Node2D" parent="ItemSpots"]
 
 [node name="Bedroom1" type="Marker2D" parent="ItemSpots/Bedroom"]
-position = Vector2(240, 154)
+position = Vector2(227, 162)
+
+[node name="Bedroom8" type="Marker2D" parent="ItemSpots/Bedroom"]
+position = Vector2(273, 151)
 
 [node name="Bedroom2" type="Marker2D" parent="ItemSpots/Bedroom"]
-position = Vector2(397, 139)
+position = Vector2(430, 127)
+
+[node name="Bedroom5" type="Marker2D" parent="ItemSpots/Bedroom"]
+position = Vector2(384, 143)
 
 [node name="Bedroom3" type="Marker2D" parent="ItemSpots/Bedroom"]
-position = Vector2(322, 135)
+position = Vector2(329, 155)
+
+[node name="Bedroom7" type="Marker2D" parent="ItemSpots/Bedroom"]
+position = Vector2(312, 120)
+
+[node name="Bedroom6" type="Marker2D" parent="ItemSpots/Bedroom"]
+position = Vector2(359, 110)
 
 [node name="Bedroom4" type="Marker2D" parent="ItemSpots/Bedroom"]
 position = Vector2(486, 117)
