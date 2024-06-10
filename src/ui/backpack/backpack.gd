@@ -6,6 +6,8 @@ signal closed
 var slot_scene :=  preload("res://ui/backpack/backpack_item_slot.tscn")
 var hotbar_scene := preload("res://ui/backpack/backpack_hotbar_slot.tscn")
 
+var hotbar_active := false
+
 @onready var container: GridContainer = (
 	$Background/MarginContainer/HBoxContainer/ScrollContainer/ItemSlotContainer)
 @onready var scroll: ScrollContainer = $Background/MarginContainer/HBoxContainer/ScrollContainer
@@ -16,22 +18,11 @@ func _ready() -> void:
 	set_process_input(false)
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_down"):
-		ItemManager.active_backpack_slot_index = (ItemManager.active_backpack_slot_index + 4) % (
-				ItemManager.storage.size())
-		_update()
-	if event.is_action_pressed("ui_up"):
-		ItemManager.active_backpack_slot_index = (ItemManager.storage.size() \
-				+ ItemManager.active_backpack_slot_index - 4) % ItemManager.storage.size()
-		_update()
-	if event.is_action_pressed("ui_left"):
-		ItemManager.active_backpack_slot_index = (ItemManager.storage.size() \
-				+ ItemManager.active_backpack_slot_index - 1) % ItemManager.storage.size()
-		_update()
-	if event.is_action_pressed("ui_right"):
-		ItemManager.active_backpack_slot_index = (ItemManager.active_backpack_slot_index + 1) % (
-				ItemManager.storage.size())
-		_update()
+	if not hotbar_active:
+		process_backpack(event)
+	else:
+		process_hotbar(event)
+
 	if event.is_action_pressed("assign_hotbar_1"):
 		assign_item_to_hotbar(0)
 	if event.is_action_pressed("assign_hotbar_2"):
@@ -41,12 +32,55 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("assign_hotbar_4"):
 		assign_item_to_hotbar(3)
 
+func process_backpack(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_down") or event.is_action_pressed("move_down"):
+		ItemManager.active_backpack_slot_index = (ItemManager.active_backpack_slot_index + 4) % (
+				ItemManager.storage.size())
+		_update()
+	if event.is_action_pressed("ui_up") or event.is_action_pressed("move_up"):
+		ItemManager.active_backpack_slot_index = (ItemManager.storage.size() \
+				+ ItemManager.active_backpack_slot_index - 4) % ItemManager.storage.size()
+		_update()
+	if event.is_action_pressed("ui_left") or event.is_action_pressed("move_left"):
+		ItemManager.active_backpack_slot_index = (ItemManager.storage.size() \
+				+ ItemManager.active_backpack_slot_index - 1) % ItemManager.storage.size()
+		_update()
+	if event.is_action_pressed("ui_right") or event.is_action_pressed("move_right"):
+		ItemManager.active_backpack_slot_index = (ItemManager.active_backpack_slot_index + 1) % (
+				ItemManager.storage.size())
+		_update()
+
+	if event.is_action_pressed("ui_cancel"):
+		closed.emit()
+
+	if event.is_action_pressed("ui_accept"):
+		hotbar_active = true
+		_update()
+
+func process_hotbar(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_left") or event.is_action_pressed("move_left"):
+		ItemManager.active_slot_index = (ItemManager.inventory.size() \
+				+ ItemManager.active_slot_index - 1) % ItemManager.inventory.size()
+		_update()
+	if event.is_action_pressed("ui_right") or event.is_action_pressed("move_right"):
+		ItemManager.active_slot_index = (ItemManager.active_slot_index + 1) % (
+				ItemManager.inventory.size())
+		_update()
+
+	if event.is_action_pressed("ui_cancel"):
+		hotbar_active = false
+		_update()
+
+	if event.is_action_pressed("ui_accept"):
+		hotbar_active = false
+		assign_item_to_hotbar(ItemManager.active_slot_index)
+
 func assign_item_to_hotbar(slot: int) -> void:
 	if ItemManager.inventory[slot] and ItemManager.inventory[slot].name == "Flashlight":
 		Global.is_flashlight_on = false
 	ItemManager.swap_item(slot)
 	ItemManager.inventory_updated.emit()
-	ItemManager.storage_updated.emit()
+	_update()
 
 func _update() -> void:
 	_clear()
@@ -54,13 +88,15 @@ func _update() -> void:
 		var slot: BackpackItemSlot = slot_scene.instantiate()
 		slot.slot_index = i
 		container.add_child(slot)
-		if i == ItemManager.active_backpack_slot_index:
+		if not hotbar_active and i == ItemManager.active_backpack_slot_index:
 			slot.set_active()
 	for i in range(ItemManager.inventory.size()):
 		var slot: BackpackHotbarSlot = hotbar_scene.instantiate()
 		slot.slot_index = i
 		slot.hotbar_pressed.connect(_on_hotbar_pressed)
 		hotbar_container.add_child(slot)
+		if hotbar_active and i == ItemManager.active_slot_index:
+			slot.set_active()
 
 
 func _clear() -> void:

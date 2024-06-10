@@ -232,6 +232,7 @@ func open_backpack() -> void:
 	Global.player_controls_enabled = false
 	is_backpack_open = true
 	update_hotbar()
+	backpack.hotbar_active = false
 	ItemManager.active_backpack_slot_index = 0
 	backpack.set_process_input(true)
 	backpack_overlay.show()
