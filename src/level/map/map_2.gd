@@ -1,7 +1,6 @@
 class_name Level
 extends Node2D
 
-
 #Rooms
 var living_room: Room
 var kitchen: Room
@@ -13,8 +12,17 @@ var kids_room: Room
 var storage_room: Room
 
 @onready var spawn: Marker2D = $Player_spawn
-@onready var ghost_barriers : StaticBody2D = $Rooms/Ghost_barriers
+@onready var ghost_barriers: StaticBody2D = $Rooms/Ghost_barriers
 @onready var canvas: CanvasModulate = $CanvasModulate
+
+@onready var livingroom_item_spots: Node2D = $ItemSpots/Livingroom
+@onready var kitchen_item_spots: Node2D = $ItemSpots/Kitchen
+@onready var hallway_item_spots: Node2D = $ItemSpots/Hallway
+@onready var garage_item_spots: Node2D = $ItemSpots/Garage
+@onready var bath_item_spots: Node2D = $ItemSpots/Bath
+@onready var kidsroom_item_spots: Node2D = $ItemSpots/Kidsroom
+@onready var storage_item_spots: Node2D = $ItemSpots/Storage
+@onready var bedroom_item_spots: Node2D = $ItemSpots/ItemSpots/Bedroom
 
 
 # Called when the node enters the scene tree for the first time.
@@ -23,40 +31,66 @@ func _ready() -> void:
 	Global.player.show()
 
 	living_room = Room.new(
-		20.5, ($Rooms/Livingroom/spawnpoint as Node2D).position, $Rooms/Livingroom as Area2D
+		20.5,
+		($Rooms/Livingroom/spawnpoint as Node2D).position,
+		$Rooms/Livingroom as Area2D,
+		livingroom_item_spots.get_children()
 	)
 	add_room_ghost_spawns(living_room)
 
 	kitchen = Room.new(
-		18.2, ($Rooms/Kitchen/spawnpoint as Node2D).position, $Rooms/Kitchen as Area2D
+		18.2,
+		($Rooms/Kitchen/spawnpoint as Node2D).position,
+		$Rooms/Kitchen as Area2D,
+		kitchen_item_spots.get_children()
 	)
 	add_room_ghost_spawns(kitchen)
 
 	hallway = Room.new(
-		17.9, ($Rooms/Hallway/spawnpoint as Node2D).position, $Rooms/Hallway as Area2D
+		17.9,
+		($Rooms/Hallway/spawnpoint as Node2D).position,
+		$Rooms/Hallway as Area2D,
+		hallway_item_spots.get_children()
 	)
 	add_room_ghost_spawns(hallway)
 
-	garage = Room.new(15, ($Rooms/Garage/spawnpoint as Node2D).position, $Rooms/Garage as Area2D)
+	garage = Room.new(
+		15,
+		($Rooms/Garage/spawnpoint as Node2D).position,
+		$Rooms/Garage as Area2D,
+		garage_item_spots.get_children()
+	)
 	add_room_ghost_spawns(garage)
 
 	master_bedroom = Room.new(
-		21.8, ($Rooms/Masterbedroom/spawnpoint as Node2D).position, $Rooms/Masterbedroom as Area2D
+		21.8,
+		($Rooms/Masterbedroom/spawnpoint as Node2D).position,
+		$Rooms/Masterbedroom as Area2D,
+		bedroom_item_spots.get_children()
 	)
 	add_room_ghost_spawns(master_bedroom)
 
 	bathroom = Room.new(
-		19, ($Rooms/Bathroom/spawnpoint as Node2D).position, $Rooms/Bathroom as Area2D
+		19,
+		($Rooms/Bathroom/spawnpoint as Node2D).position,
+		$Rooms/Bathroom as Area2D,
+		bath_item_spots.get_children()
 	)
 	add_room_ghost_spawns(bathroom)
 
 	kids_room = Room.new(
-		22, ($Rooms/Kids_room/spawnpoint as Node2D).position, $Rooms/Kids_room as Area2D
+		22,
+		($Rooms/Kids_room/spawnpoint as Node2D).position,
+		$Rooms/Kids_room as Area2D,
+		kidsroom_item_spots.get_children()
 	)
 	add_room_ghost_spawns(hallway)
 
 	storage_room = Room.new(
-		20.1, ($Rooms/Storage_room/spawnpoint as Node2D).position, $Rooms/Storage_room as Area2D
+		20.1,
+		($Rooms/Storage_room/spawnpoint as Node2D).position,
+		$Rooms/Storage_room as Area2D,
+		storage_item_spots.get_children()
 	)
 	add_room_ghost_spawns(storage_room)
 
@@ -151,6 +185,7 @@ func _on_bathroom_body_exited(body: Area2D) -> void:
 	if body.is_in_group("GhostRoomShape"):
 		update_temperature_on_exit(bathroom)
 
+
 func _on_kids_room_body_entered(body: Area2D) -> void:
 	if body.is_in_group("PlayerRoomShape"):
 		Global.player_room = kids_room
@@ -178,6 +213,7 @@ func _on_storage_room_body_exited(body: Area2D) -> void:
 func _on_hidingspots_area_entered(body: Area2D) -> void:
 	if body.is_in_group("PlayerRoomShape"):
 		Global.in_hiding_area = true
+
 
 func _on_hidingspots_area_exited(body: Area2D) -> void:
 	if body.is_in_group("PlayerRoomShape"):
