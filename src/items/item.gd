@@ -61,9 +61,11 @@ func activate() -> void:
 		placeable_place(Global.player.global_position)
 
 
-func placeable_place(position: Vector2) -> void:
+func placeable_place(position: Vector2, adjust := true) -> void:
 	var place_item: PlaceItem = place_item_scene.instantiate() as PlaceItem
-	place_item.global_position = adjust_position(position, Global.player_room.item_spots)
+	place_item.global_position = (
+		adjust_position(position, Global.player_room.item_spots) if adjust else position
+	)
 
 	Global.item_container.add_child(place_item)
 	place_item.set_item(self)
@@ -71,11 +73,21 @@ func placeable_place(position: Vector2) -> void:
 	if effect:
 		effect.placed_item = place_item
 
+
 func adjust_position(pos: Vector2, spots: Array[Node]) -> Vector2:
 	var closest_spot_distance := INF
 	var closest_spot := Vector2.INF
 	for spot: Node2D in spots:
-		if pos.distance_to(spot.global_position) < closest_spot_distance:
+		if (
+			pos.distance_to(spot.global_position) < closest_spot_distance
+			and not (
+				Global
+				. item_container
+				. get_children()
+				. map(func(node: Node2D) -> Vector2: return node.global_position)
+				. has(spot.global_position)
+			)
+		):
 			closest_spot_distance = pos.distance_to(spot.global_position)
 			closest_spot = spot.global_position
 	return closest_spot

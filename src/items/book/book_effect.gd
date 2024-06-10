@@ -13,6 +13,6 @@ func execute() -> bool:
 		)
 		book_used.set_place_texture(preload("res://items/book/assets/place_book_used.tres"))
 
-		book_used.placeable_place(self.placed_item.position)
+		book_used.placeable_place(self.placed_item.position, false)
 		return true
 	return false
