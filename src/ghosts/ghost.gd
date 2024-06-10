@@ -17,7 +17,8 @@ var is_freezing := false
 var is_heating := false
 var is_writing := false
 var is_uv := false
-var is_ouija := false
+#TODO for testing true
+var is_ouija := true
 
 func _init(
 	_name: String, _aggro_multiplier: float, _speed_multiplier: float, temp: Vector2

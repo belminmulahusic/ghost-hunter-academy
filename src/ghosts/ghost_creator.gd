@@ -8,8 +8,6 @@ func _init() -> void:
 	demon.is_emf5 = true
 	demon.is_writing = true
 	demon.exorcism_item = "Weihwasser"
-	# TODO: remove
-	demon.is_ouija = true
 
 	var bloody_mary := Ghost.new("Bloody Mary", 5, 2, Vector2(-7, -2))
 	bloody_mary.is_emf5 = true

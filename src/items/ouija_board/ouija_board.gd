@@ -5,9 +5,12 @@ var ask_scene : OuijaAsk
 var is_placed : bool
 var selected_question : int
 var ask := preload("res://items/ouija_board/ask.tscn")
+var answer := preload("res://items/ouija_board/answer.tscn")
+var answer_scene:= answer.instantiate()
 
 func on_pickup() -> void:
 	is_placed = false
+	Global.hud.remove_child(answer_scene)
 
 func place(_selected_question: int) -> void:
 	is_placed = true
@@ -23,6 +26,7 @@ func execute() -> bool:
 		Global.hud.add_child(ask_scene)
 	else:
 		if Global.ghost_room == self.item.item_room && Global.ghost.interaction() && Global.ghost.ghost_object.is_ouija:
+			print("interacted")
 			var ouija_used: Item = Item.new(
 					"Ouija",
 					preload("res://items/ouija_board/assets/Oijaboard.png"),
