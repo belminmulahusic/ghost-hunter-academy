@@ -77709,6 +77709,7 @@ shape = SubResource("RectangleShape2D_hq72g")
 position = Vector2(98, 179)
 
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
+visible = false
 color = Color(0.00784314, 0.0117647, 0.0705882, 1)
 
 [node name="TileMap Parts" type="Node2D" parent="."]
@@ -77849,6 +77850,9 @@ position = Vector2(-214, 351)
 
 [node name="Livingroom10" type="Marker2D" parent="ItemSpots/Livingroom"]
 position = Vector2(-219, 309)
+
+[node name="Livingroom11" type="Marker2D" parent="ItemSpots/Livingroom"]
+position = Vector2(-311, 283)
 
 [node name="Livingroom4" type="Marker2D" parent="ItemSpots/Livingroom"]
 position = Vector2(-33, 307)
