@@ -16,7 +16,6 @@ func load_scene(scene: Node) -> void:
 	Global.current_scene = scene
 	Global.main_scene.add_child(scene)
 
-
 func load_level() -> void:
 	var packed_scene: PackedScene = ResourceLoader.load("res://level/level.tscn")
 	var scene := packed_scene.instantiate()

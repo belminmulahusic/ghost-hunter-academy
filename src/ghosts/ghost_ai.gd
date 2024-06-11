@@ -125,6 +125,7 @@ func interaction(is_book: bool) -> bool:
 	return false
 
 func start_hunt() -> void:
+	Global.hud.add_child(preload("res://ui/hunt_effect/getting_hunted_text.tscn").instantiate())
 	Global.sound.start_hunt_music()
 	aggro_timer.stop()
 	hunt_timer.start(randi_range(60, 120))
