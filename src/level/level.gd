@@ -60,7 +60,7 @@ func item_loadout() -> void:
 		OuijaBoardEffect.new(),
 		ItemManager.ItemType.USEABLE
 	)
-	_ouija.set_place_texture(preload("res://items/ouija_board/assets/OijaboardUnused.png"))
+	_ouija.set_place_texture(preload("res://items/ouija_board/assets/Oijaboard.png"))
 	ItemManager.add_item_to_backpack(_ouija)
 
 	# Thermometer

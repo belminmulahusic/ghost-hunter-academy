@@ -11,6 +11,7 @@ var answer_scene:= answer.instantiate()
 func on_pickup() -> void:
 	is_placed = false
 	Global.hud.remove_child(answer_scene)
+	answer_scene.hide()
 
 func place(_selected_question: int) -> void:
 	is_placed = true
@@ -22,14 +23,13 @@ func execute() -> bool:
 	if not is_placed:
 		ask_scene = ask.instantiate()
 		ask_scene.effect = self
-		# ToDo Frage stellen	
 		Global.hud.add_child(ask_scene)
 	else:
 		if Global.ghost_room == self.item.item_room && Global.ghost.interaction() && Global.ghost.ghost_object.is_ouija:
-			print("interacted")
+			answer_scene.show()
 			var ouija_used: Item = Item.new(
 					"Ouija",
-					preload("res://items/ouija_board/assets/Oijaboard.png"),
+					preload("res://items/ouija_board/assets/OijaboardUnused.png"),
 					self,
 					ItemManager.ItemType.USEABLE
 					)

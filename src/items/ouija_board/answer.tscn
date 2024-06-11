@@ -4,18 +4,21 @@
 
 [node name="Answer" type="Control"]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchor_left = 0.354
+anchor_right = 0.648
+anchor_bottom = 0.141
+offset_left = 186.88
+offset_right = -189.44
+offset_bottom = -101.52
 grow_horizontal = 2
-grow_vertical = 2
 script = ExtResource("1_knf43")
 
 [node name="Label" type="Label" parent="."]
 layout_mode = 1
 anchors_preset = -1
-anchor_right = 0.13
-anchor_bottom = 0.085
-offset_right = 0.599991
-offset_bottom = -0.200001
-text = "Abc test antwort ..."
+offset_left = -640.0
+offset_top = 135.0
+offset_right = 640.0
+offset_bottom = 158.0
+text = "N/A"
+horizontal_alignment = 1

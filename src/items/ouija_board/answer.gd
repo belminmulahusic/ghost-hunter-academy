@@ -1,13 +1,19 @@
 extends Control
 
 class_name Answer
-@onready var lable: Label = $Label
+@onready var label: Label = $Label
+var label_text: String = "N/A"
+var item: Item
+
 func _ready() -> void:
-	lable.text = "Test"
+	label.text = label_text
+	self.hide()
 	pass
 
 func set_answer(_answer: String) -> void:
-	lable.text = _answer
+	label_text = _answer
+	if label != null:
+		label.text = label_text
 
 func _process(delta: float) -> void:
 	pass
