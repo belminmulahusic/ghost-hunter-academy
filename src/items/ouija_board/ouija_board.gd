@@ -1,5 +1,5 @@
-extends ItemEffect
 class_name OuijaBoardEffect
+extends ItemEffect
 
 var ask_scene : OuijaAsk
 var is_placed : bool
@@ -25,7 +25,9 @@ func execute() -> bool:
 		ask_scene.effect = self
 		Global.hud.add_child(ask_scene)
 	else:
-		if Global.ghost_room == self.item.item_room && Global.ghost.interaction() && Global.ghost.ghost_object.is_ouija:
+		if Global.ghost_room == self.item.item_room \
+		&& Global.ghost.interaction() \
+		&& Global.ghost.ghost_object.is_ouija:
 			answer_scene.show()
 			var ouija_used: Item = Item.new(
 					"Ouija",

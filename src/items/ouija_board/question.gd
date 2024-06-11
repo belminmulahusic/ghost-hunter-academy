@@ -1,5 +1,5 @@
-extends Node
 class_name Question
+extends Node
 
 var label : Label
 var answer : String
