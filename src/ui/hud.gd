@@ -126,7 +126,9 @@ func update_hotbar() -> void:
 				item.setup()
 				if (
 					item.type == ItemManager.ItemType.USEABLE
-					and (not item.cooldown_time or item.cooldown_time.time_left <= 0)
+					and (not item.effect is ExorcismEffect or
+					not ItemManager.exorcism_cooldown_time or
+					ItemManager.exorcism_cooldown_time.time_left <= 0)
 				):
 					use_button.texture_normal = use_texture
 					use_button.texture_pressed = use_texture_pressed
