@@ -7,7 +7,6 @@ var effect: ItemEffect  # effect executed when using item button; can be null
 var type: ItemManager.ItemType  # UIONLY, Place or Use Item
 var place_item_texture: Texture  # displayed when placed; can be null
 var item_room: Room
-var cooldown_time: SceneTreeTimer
 var max_cooldown: int
 
 var place_item_scene := preload("res://items/place_item.tscn")
@@ -51,11 +50,12 @@ func activate() -> void:
 	if (
 		type == ItemManager.ItemType.USEABLE
 		and effect
-		and (not cooldown_time or cooldown_time.time_left <= 0)
+		and (not effect is ExorcismEffect
+		or not ItemManager.is_on_exorcism_cooldown())
 	):
 		if max_cooldown > 0:
-			start_cooldown()
-		var _result := effect.execute()
+			ItemManager.start_exorcism_cooldown(max_cooldown)
+		effect.execute()
 	if type == ItemManager.ItemType.PLACEABLE:
 		ItemManager.remove_item()
 		placeable_place(Global.player.position)
@@ -73,10 +73,6 @@ func placeable_place(position: Vector2) -> void:
 	item_room = Global.player_room
 	if effect:
 		effect.placed_item = place_item
-
-
-func start_cooldown() -> void:
-	cooldown_time = Global.current_scene.get_tree().create_timer(max_cooldown)
 
 
 # called when the item is unselected in hotbar
