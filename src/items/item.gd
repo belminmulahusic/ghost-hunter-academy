@@ -95,8 +95,6 @@ func adjust_position(pos: Vector2, spots: Array[Node], placed_items: Array[Node]
 	return closest_spot
 
 
-func start_cooldown() -> void:
-	cooldown_time = Global.current_scene.get_tree().create_timer(max_cooldown)
 
 
 # called when the item is unselected in hotbar
