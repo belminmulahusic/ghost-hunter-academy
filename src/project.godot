@@ -170,14 +170,6 @@ move_run={
 , Object(InputEventJoypadMotion,"resource_local_to_scene":false,"resource_name":"","device":-1,"axis":5,"axis_value":1.0,"script":null)
 ]
 }
-next_ask={
-"deadzone": 0.5,
-"events": []
-}
-prev_ask={
-"deadzone": 0.5,
-"events": []
-}
 
 [input_devices]
 
