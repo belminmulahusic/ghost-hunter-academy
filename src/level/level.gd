@@ -44,13 +44,15 @@ func item_loadout() -> void:
 	ItemManager.add_item_to_slot(_flashlight, 1)
 
 	# Book
+	var BookTexture := preload("res://items/book/assets/icon_book.tres")
+	var BookTextureUsed := preload("res://items/book/assets/place_book.tres")
 	var _book: Item = Item.new(
 		"Buch",
-		preload("res://items/book/assets/icon_book.tres"),
+		BookTexture,
 		BookEffect.new(),
 		ItemManager.ItemType.PLACEABLE
 	)
-	_book.set_place_texture(preload("res://items/book/assets/place_book.tres"))
+	_book.set_place_texture(BookTextureUsed)
 	ItemManager.add_item_to_backpack(_book)
 	# Ouijaboard
 
@@ -62,6 +64,15 @@ func item_loadout() -> void:
 	)
 	_ouija.set_place_texture(preload("res://items/ouija_board/assets/Oijaboard.png"))
 	ItemManager.add_item_to_backpack(_ouija)
+
+	var _book2: Item = Item.new(
+		"Buch",
+		BookTexture,
+		BookEffect.new(),
+		ItemManager.ItemType.PLACEABLE
+	)
+	_book2.set_place_texture(BookTextureUsed)
+	ItemManager.add_item_to_backpack(_book2)
 
 	# Thermometer
 	var _thermometer: Item = Item.new(

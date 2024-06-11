@@ -4,9 +4,10 @@ extends ItemEffect
 
 func execute() -> bool:
 	if Global.ghost_room == self.item.item_room \
-	&& Global.ghost.interaction() \
+	&& Global.ghost.interaction(true) \
 	&& Global.ghost.ghost_object.is_writing:
-		Global.sound.play_writing_sound()
+		Global.sound.play_writing_sound(placed_item.global_position)
+
 		var book_used: Item = Item.new(
 			"Buch",
 			preload("res://items/book/assets/icon_book_used.tres"),
@@ -15,6 +16,6 @@ func execute() -> bool:
 		)
 		book_used.set_place_texture(preload("res://items/book/assets/place_book_used.tres"))
 
-		book_used.placeable_place(self.placed_item.position)
+		book_used.placeable_place(self.placed_item.position, false)
 		return true
 	return false

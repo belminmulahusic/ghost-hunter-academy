@@ -59,21 +59,43 @@ func activate() -> void:
 		effect.execute()
 	if type == ItemManager.ItemType.PLACEABLE:
 		ItemManager.remove_item()
-		placeable_place(Global.player.position)
+		placeable_place(Global.player.global_position)
 
 
-func placeable_place(position: Vector2) -> void:
+func placeable_place(position: Vector2, adjust := true) -> void:
 	var place_item: PlaceItem = place_item_scene.instantiate() as PlaceItem
-	place_item.position = position
-
-	if self.name == "Buch":
-		Global.book_position = place_item.position
+	place_item.global_position = (
+		adjust_position(
+			position, Global.player_room.item_spots, Global.item_container.get_children()
+		)
+		if adjust
+		else position
+	)
 
 	Global.item_container.add_child(place_item)
 	place_item.set_item(self)
 	item_room = Global.player_room
 	if effect:
 		effect.placed_item = place_item
+
+
+func adjust_position(pos: Vector2, spots: Array[Node], placed_items: Array[Node]) -> Vector2:
+	var closest_spot_distance := INF
+	var closest_spot := Vector2.INF
+	for spot: Node2D in spots:
+		if (
+			pos.distance_to(spot.global_position) < closest_spot_distance
+			and not (
+				placed_items
+				. map(func(node: Node2D) -> Vector2: return node.global_position)
+				. has(spot.global_position)
+			)
+		):
+			closest_spot_distance = pos.distance_to(spot.global_position)
+			closest_spot = spot.global_position
+	return closest_spot
+
+
 
 
 # called when the item is unselected in hotbar
