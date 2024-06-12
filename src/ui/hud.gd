@@ -273,7 +273,8 @@ func open_backpack() -> void:
 	ItemManager.storage_updated.emit()
 
 func close_backpack() -> void:
-	input_panel.show()
+	if Global.is_joy_connected || !DisplayServer.is_touchscreen_available():
+		input_panel.show()
 	virtual_joystick.show()
 	endurance_status.show()
 	ingame_menu.show()
