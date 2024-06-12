@@ -14,7 +14,6 @@ var is_joy_connected: bool = false
 var input_panel: InputPanel
 var sound: GameSounds
 var is_walking: bool
-var book_position: Vector2
 var player_hp: TextureProgressBar
 var is_flashlight_on: bool
 var endurance_status: TextureProgressBar
