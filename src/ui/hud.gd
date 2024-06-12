@@ -149,29 +149,27 @@ func update_hotbar() -> void:
 					item.type == ItemManager.ItemType.USEABLE
 					and (not item.cooldown_time or item.cooldown_time.time_left <= 0)
 				):
-					input_panel.remove_input_hint("use_item")
-					if Global.is_joy_connected:
-						input_panel.add_input_hint("use_item", "Use")
-					else:
-						use_button.texture_normal = use_texture
-						use_button.texture_pressed = use_texture_pressed
-						use_button.show()
+					if !Global.is_hiding:
+						input_panel.change_action_label("use_item", "Use")
+					use_button.texture_normal = use_texture
+					use_button.texture_pressed = use_texture_pressed
+					use_button.show()
 				elif item.type == ItemManager.ItemType.PLACEABLE:
+					if !Global.is_hiding:
+						input_panel.change_action_label("use_item", "Place")
+					use_button.texture_normal = place_texture
+					use_button.texture_pressed = place_texture_pressed
+					use_button.show()
+				elif item.type == ItemManager.ItemType.UIONLY:
 					input_panel.remove_input_hint("use_item")
-					if Global.is_joy_connected:
-						input_panel.add_input_hint("use_item", "Place")
-					else:
-						use_button.texture_normal = place_texture
-						use_button.texture_pressed = place_texture_pressed
-						use_button.show()
 			else:
-				input_panel.remove_input_hint("use_item")
-				if !pickup_item.is_empty() && !Global.is_joy_connected:
+				if !pickup_item.is_empty() && !Global.is_hiding:
+					input_panel.change_action_label("use_item", "Pick up")
 					use_button.texture_normal = pickup_texture
 					use_button.texture_pressed = pickup_texture_pressed
 					use_button.show()
 				else:
-					input_panel.add_input_hint("use_item", "Pickup")
+					input_panel.remove_input_hint("use_item")
 					use_button.hide()
 
 
@@ -189,7 +187,7 @@ func _on_use_button_pressed() -> void:
 		item.activate()
 		update_hotbar()
 	elif !pickup_item.is_empty():
-		if (pickup_item.front() as PlaceItem).pickup():
+		if !Global.is_hiding && (pickup_item.front() as PlaceItem).pickup():
 			pickup_item.pop_front()
 
 
@@ -248,8 +246,12 @@ func _on_hiding_timer_timeout() -> void:
 func _on_hide_button_pressed() -> void:
 	hide_toggled = !hide_toggled
 	if hide_toggled:
+		input_panel.hide_all()
+		input_panel.change_action_label("hide_key", "Leave")
 		hide_button.texture_normal = load("res://ui/assets/leave_button.png")
 	else:
+		input_panel.remove_input_hint("hide_key")
+		input_panel.show_all()
 		hide_button.texture_normal = load("res://ui/assets/hide_button.png")
 	Global.player.hiding(!hide_toggled)
 

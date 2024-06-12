@@ -46,11 +46,33 @@ func remove_input_hint(action: String) -> void:
 	action_label.queue_free()
 
 
+func hide_all() -> void:
+	for child: Control in hint_container.get_children():
+		child.hide()
+
+
+func show_all() -> void:
+	for child: Control in hint_container.get_children():
+		child.show()
+
+
 func _has_child(action: String) -> Control:
 	for child in hint_container.get_children():
 		if child.name.match(action):
 			return child
 	return null
+
+
+func change_action_label(action: StringName, label: String) -> void:
+	var action_icon: ActionIcon = _has_child(action + "Icon")
+	var action_label: Label = _has_child(action + "Label")
+	if action_label:
+		action_label.text = label
+		action_label.show()
+	if action_icon:
+		action_icon.show()
+	else:
+		add_input_hint(action, label)
 
 
 func _on_move_blendout_timeout() -> void:

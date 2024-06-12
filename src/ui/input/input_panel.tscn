@@ -4,7 +4,6 @@
 
 [node name="InputPanel" type="PanelContainer"]
 layout_direction = 2
-anchors_preset = -1
 grow_vertical = 0
 size_flags_horizontal = 3
 size_flags_vertical = 3

@@ -97,18 +97,16 @@ func hiding(state: bool) -> void:
 	Global.hud.fade_to_black()
 	await Global.hud.fading_animation_finished
 	player_skeleton.visible = state
-	Global.hud.update_hotbar()
 	if state:
 		Global.is_hiding = false
 		Global.items_enabled = true
+		Global.hud.update_hotbar()
 		moving_allowed = true
 		camera.zoom = Vector2(4,4)
 		flashlight.texture_scale = 0.5
 		Global.hud.hiding_timer.stop()
 		Global.hud.hiding_cooldown.start(Global.hud.hide_cooldown_time)
 		Global.is_hiding_possible = false
-
-
 	else:
 		Global.is_hiding = true
 		Global.items_enabled = false
