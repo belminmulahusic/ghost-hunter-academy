@@ -4,6 +4,7 @@ extends Node
 func _ready() -> void:
 	Global.main_scene = self
 	load_level()
+	OuijaAsk.set_questions()
 
 func _unload_current_scene() -> void:
 	if is_instance_valid(Global.current_scene):

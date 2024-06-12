@@ -28,7 +28,7 @@ func execute() -> bool:
 		if Global.ghost_room == self.item.item_room \
 		&& Global.ghost.interaction() \
 		&& Global.ghost.ghost_object.is_ouija:
-			answer_scene.show()
+			answer_scene.make_invisible()
 			var ouija_used: Item = Item.new(
 					"Ouija",
 					preload("res://items/ouija_board/assets/OijaboardUnused.png"),
