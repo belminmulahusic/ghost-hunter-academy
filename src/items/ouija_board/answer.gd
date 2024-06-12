@@ -19,12 +19,8 @@ func set_answer(_answer: String) -> void:
 func make_invisible() -> void:
 	if is_placed:
 		is_placed = false
-		
 		self.show()
 		timer.wait_time = 3.0
 		timer.start()
-		timer.connect("timeout",self.hid)
-
-func hid() -> void:
-	print("hiding")
+		timer.connect("timeout",self.hide)
 
