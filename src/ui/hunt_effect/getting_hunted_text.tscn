@@ -1,22 +1,30 @@
-[gd_scene load_steps=2 format=3 uid="uid://coui0deps1c32"]
+[gd_scene load_steps=5 format=3 uid="uid://coui0deps1c32"]
 
-[ext_resource type="Script" path="res://ui/hunt_effect/getting_hunted.gd" id="1_v2pkq"]
+[ext_resource type="Texture2D" uid="uid://cvp54fhcx03un" path="res://ui/hunt_effect/assets/you_are_being_hunted.png" id="1_spmhu"]
+[ext_resource type="Script" path="res://ui/hunt_effect/Sprite2D.gd" id="2_0820u"]
+[ext_resource type="Texture2D" uid="uid://cnow82evud571" path="res://ui/hunt_effect/assets/try_to_hide.png" id="2_u43hc"]
+[ext_resource type="Script" path="res://ui/hunt_effect/TryToHide.gd" id="4_2jyks"]
 
 [node name="GettingHunted" type="Control"]
+layout_direction = 1
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -0.179993
+offset_right = 0.179993
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="."]
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_bottom = 201.0
-text = "You are getting Hunted escape"
-horizontal_alignment = 1
-vertical_alignment = 1
-script = ExtResource("1_v2pkq")
+[node name="BeingHunted" type="Sprite2D" parent="."]
+position = Vector2(0, 80)
+scale = Vector2(0.708487, 0.660494)
+texture = ExtResource("1_spmhu")
+script = ExtResource("2_0820u")
+
+[node name="TryToHide" type="Sprite2D" parent="BeingHunted"]
+position = Vector2(0, 18.5422)
+texture = ExtResource("2_u43hc")
+script = ExtResource("4_2jyks")
