@@ -106,6 +106,7 @@ func _on_room_change_timer_timeout() -> void:
 	roaming_state_script.on_room_change_timer_timeout()
 
 func _on_hunt_timer_timeout() -> void:
+	Global.hud.add_child(preload("res://ui/hunt_effect/you_escaped.tscn").instantiate())
 	stop_hunt()
 
 func _on_hit_timer_timeout() -> void:
