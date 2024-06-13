@@ -17,10 +17,11 @@ func _ready() -> void:
 
 
 func add_input_hint(action: StringName, label: String) -> void:
-	if _has_child(action + "*") != null:
+	if _has_child(action + "[^_]*") != null:
 		return
 	var action_icon := ActionIcon.new()
 	action_icon.name = action + "Icon"
+	action_icon.favor_mouse = false
 	action_icon.action_name = action
 	if Global.is_joy_connected && DisplayServer.is_touchscreen_available():
 		action_icon.joypad_mode = ActionIcon.JoypadMode.FORCE_JOYPAD

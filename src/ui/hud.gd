@@ -66,10 +66,12 @@ func _ready() -> void:
 		button_container.hide()
 		input_panel.show()
 	input_panel.add_input_hint("move_run", "Run")
+	input_panel.add_input_hint("item_next", "Next Item")
+	input_panel.add_input_hint("item_prev", "Previous Item")
 
 func _process(_delta: float) -> void:
 	if(Global.in_hiding_area && Global.is_hiding_possible):
-		input_panel.add_input_hint("hide_key", "Hide")
+		input_panel.change_action_label("hide_key", "Hide")
 		if !Global.is_joy_connected:
 			hide_button.show()
 	else:
@@ -78,7 +80,7 @@ func _process(_delta: float) -> void:
 			hide_button.hide()
 
 	if Global.is_at_backpack:
-		input_panel.add_input_hint("open_backpack", "Backpack")
+		input_panel.change_action_label("open_backpack", "Open backpack")
 		if !Global.is_joy_connected:
 			backpack_button.show()
 	else:
@@ -258,12 +260,22 @@ func _on_hide_button_pressed() -> void:
 	Global.player.hiding(!hide_toggled)
 
 func open_backpack() -> void:
-	input_panel.hide()
+	input_panel.hide_all()
+	input_panel.change_action_label("open_backpack", "Close backpack")
+	input_panel.add_input_hint("ui_up", "Item Up")
+	input_panel.add_input_hint("ui_down", "Item Down")
+	input_panel.add_input_hint("ui_right", "Item Right")
+	input_panel.add_input_hint("ui_left", "Item Left")
+	input_panel.add_input_hint("assign_hotbar_1", "Swap Slot 1")
+	input_panel.add_input_hint("assign_hotbar_2", "Swap Slot 2")
+	input_panel.add_input_hint("assign_hotbar_3", "Swap Slot 3")
+	input_panel.add_input_hint("assign_hotbar_4", "Swap Slot 4")
 	hp_bar.hide()
 	virtual_joystick.hide()
 	endurance_status.hide()
 	ingame_menu.hide()
-	button_container.hide()
+	if !Global.is_joy_connected:
+		button_container.hide()
 	hotbar.hide()
 	Global.items_enabled = false
 	Global.player_controles_enabled = false
@@ -277,10 +289,22 @@ func open_backpack() -> void:
 func close_backpack() -> void:
 	if Global.is_joy_connected || !DisplayServer.is_touchscreen_available():
 		input_panel.show()
-	virtual_joystick.show()
+	input_panel.change_action_label("open_backpack", "Open backpack")
+	input_panel.remove_input_hint("ui_up")
+	input_panel.remove_input_hint("ui_down")
+	input_panel.remove_input_hint("ui_right")
+	input_panel.remove_input_hint("ui_left")
+	input_panel.remove_input_hint("assign_hotbar_1")
+	input_panel.remove_input_hint("assign_hotbar_2")
+	input_panel.remove_input_hint("assign_hotbar_3")
+	input_panel.remove_input_hint("assign_hotbar_4")
+	input_panel.show_all()
+	if Global.is_joy_connected:
+		virtual_joystick.show()
 	endurance_status.show()
 	ingame_menu.show()
-	button_container.show()
+	if !Global.is_joy_connected:
+		button_container.show()
 	backpack.set_process_input(false)
 	backpack_overlay.hide()
 	hotbar.show()
@@ -301,8 +325,8 @@ func _on_backpack_closed() -> void:
 
 func _on_joy_connection_changed(_device: int, _connected: bool) -> void:
 	if virtual_joystick.check_connected_devices():
-		run_button.hide()
+		button_container.hide()
 		input_panel.show()
 	else:
-		run_button.show()
+		button_container.show()
 		input_panel.hide()
