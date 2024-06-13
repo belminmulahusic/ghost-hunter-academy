@@ -28,14 +28,15 @@ func execute() -> bool:
 		if Global.ghost_room == self.item.item_room \
 		&& Global.ghost.interaction() \
 		&& Global.ghost.ghost_object.is_ouija:
-			answer_scene.make_invisible()
-			var ouija_used: Item = Item.new(
-					"Ouija",
-					preload("res://items/ouija_board/assets/OijaboardUnused.png"),
-					self,
-					ItemManager.ItemType.USEABLE
-					)
-			ouija_used.set_place_texture(preload("res://items/ouija_board/assets/Oijaboard.png"))
-			ouija_used.placeable_place(self.placed_item.position)
+			if answer_scene.is_placed:
+				var ouija_used: Item = Item.new(
+						"Ouija",
+						preload("res://items/ouija_board/assets/OijaboardUnused.png"),
+						self,
+						ItemManager.ItemType.USEABLE
+						)
+				ouija_used.set_place_texture(preload("res://items/ouija_board/assets/Oijaboard.png"))
+				ouija_used.placeable_place(self.placed_item.position)
+			answer_scene.make_visible()
 			return true
 	return false
