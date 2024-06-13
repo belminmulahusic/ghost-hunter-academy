@@ -102,8 +102,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			wants_running = true
 		else:
 			wants_running = false
-	
-	
 
 
 func hiding(state: bool) -> void:
