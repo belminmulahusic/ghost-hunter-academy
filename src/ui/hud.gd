@@ -106,7 +106,7 @@ func _input(event: InputEvent) -> void:
 			close_backpack()
 		else:
 			open_backpack()
-	
+
 	if (event.is_action_pressed("phone")):
 		if !phone.visible:
 			open_phone()

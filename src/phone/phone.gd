@@ -1,18 +1,14 @@
 class_name Phone
 extends Node2D
 
+var current_app : Control
 
 @onready var evidence_app := $Apps/evidence
 
-var current_app : Control
 
 func _ready() -> void:
 	pass
-	
-	
-	
-func _process(delta: float) -> void:
-	pass
+
 
 
 func _on_restart_pressed() -> void:
