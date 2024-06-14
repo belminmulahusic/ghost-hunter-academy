@@ -1,6 +1,7 @@
 class_name GhostCreator
 
-var ghosts: Array
+
+var ghosts: Array[Ghost] = []
 
 
 # Creates all the ghosts
@@ -36,6 +37,8 @@ func _init() -> void:
 
 # Picks random ghost from list
 func get_random_ghost() -> Ghost:
+	if ghosts.is_empty():
+		return null
 	var ghost: Ghost = ghosts[randi() % ghosts.size()]
 	print("Choosing Ghost: %s" % ghost.name)
 	return ghost
