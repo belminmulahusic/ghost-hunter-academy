@@ -11,7 +11,7 @@ func _init(pos: Vector2, lvl: int) -> void:
 	self.level = lvl
 	self.id = id
 	id += 1
-	
+
 	emf_timer = Timer.new()
 	emf_timer.wait_time = 15
 	emf_timer.one_shot = true

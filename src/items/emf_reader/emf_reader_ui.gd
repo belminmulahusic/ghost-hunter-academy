@@ -9,4 +9,4 @@ func _on_emf_reader_cooldown_timeout() -> void:
 		var level := Global.ghost_interaction.emitted_emf_signal()
 		if level != -1:
 			sprite.frame = level
-	
+

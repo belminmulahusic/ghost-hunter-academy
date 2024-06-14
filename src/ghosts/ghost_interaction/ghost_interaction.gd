@@ -22,7 +22,7 @@ func emitted_emf_signal() -> int:
 		else:
 			if event.position.distance_to(Global.player.position) < (
 				closest_emf.position.distance_to(Global.player.position)
-				): 
+			): 
 					closest_emf = event
 
 	Global.sound.play_emf_sound(closest_emf.level)
