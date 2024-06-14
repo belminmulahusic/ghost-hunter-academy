@@ -161,8 +161,8 @@ func play_damage_sound() -> void:
 	play_fx(hit_sound, hit_volume)
 
 
-func play_writing_sound() -> void:
-	play_fx_2d(writing_sound, Global.book_position, writing_volume)
+func play_writing_sound(position: Vector2) -> void:
+	play_fx_2d(writing_sound, position, writing_volume)
 
 
 func is_greater_or_less(vector: Vector2, value: float) -> bool:

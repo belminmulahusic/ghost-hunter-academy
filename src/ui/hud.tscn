@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://0mu65sjcls7h" path="res://ui/backpack/Backpack.tscn" id="8_dug7s"]
 [ext_resource type="Texture2D" uid="uid://brvein5kvspe4" path="res://ui/assets/hp_empty.png" id="10_6nv4c"]
 [ext_resource type="Texture2D" uid="uid://dja8odf0xxw27" path="res://ui/assets/hp_full.png" id="10_jhxjn"]
+[ext_resource type="FontFile" uid="uid://cb8lj0f2kjjm3" path="res://items/thermometer/assets/superstar_memesbruh03.ttf" id="14_d0bto"]
 [ext_resource type="PackedScene" uid="uid://b4kbv4omsdhyo" path="res://phone/phone.tscn" id="14_0c38d"]
 
 [sub_resource type="Gradient" id="Gradient_1ok7a"]
@@ -251,6 +252,59 @@ stretch_margin_bottom = 16
 texture_under = ExtResource("10_6nv4c")
 texture_progress = ExtResource("10_jhxjn")
 
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -37.0
+offset_top = -20.0
+offset_right = 37.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+
+[node name="EvidenceChecker" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="IsEMF5" type="CheckBox" parent="HBoxContainer/EvidenceChecker"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("14_d0bto")
+text = "EMF5"
+
+[node name="IsFreezing" type="CheckBox" parent="HBoxContainer/EvidenceChecker"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("14_d0bto")
+text = "Freezing"
+
+[node name="IsHeating" type="CheckBox" parent="HBoxContainer/EvidenceChecker"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("14_d0bto")
+text = "Heating"
+
+[node name="IsWriting" type="CheckBox" parent="HBoxContainer/EvidenceChecker"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("14_d0bto")
+text = "Writing"
+
+[node name="IsUV" type="CheckBox" parent="HBoxContainer/EvidenceChecker"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("14_d0bto")
+text = "UV"
+
+[node name="IsQuija" type="CheckBox" parent="HBoxContainer/EvidenceChecker"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("14_d0bto")
+text = "Quija"
+
+[node name="FilteredGhosts" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/FilteredGhosts"]
+layout_mode = 2
+
 [node name="Phone" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 8
@@ -277,3 +331,9 @@ scale = Vector2(3.2, 3.2)
 [connection signal="closed" from="BackpackOverlay/Backpack" to="." method="_on_backpack_closed"]
 [connection signal="game_paused" from="IngameMenu" to="." method="_on_ingame_menu_game_paused"]
 [connection signal="animation_finished" from="TransitionPlayer" to="." method="_on_transition_player_animation_finished"]
+[connection signal="toggled" from="HBoxContainer/EvidenceChecker/IsEMF5" to="." method="_on_is_emf_5_toggled"]
+[connection signal="toggled" from="HBoxContainer/EvidenceChecker/IsFreezing" to="." method="_on_is_freezing_toggled"]
+[connection signal="toggled" from="HBoxContainer/EvidenceChecker/IsHeating" to="." method="_on_is_heating_toggled"]
+[connection signal="toggled" from="HBoxContainer/EvidenceChecker/IsWriting" to="." method="_on_is_writing_toggled"]
+[connection signal="toggled" from="HBoxContainer/EvidenceChecker/IsUV" to="." method="_on_is_uv_toggled"]
+[connection signal="toggled" from="HBoxContainer/EvidenceChecker/IsQuija" to="." method="_on_is_quija_toggled"]
