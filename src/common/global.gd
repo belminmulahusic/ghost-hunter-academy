@@ -22,6 +22,7 @@ var is_at_backpack: bool
 var items_enabled : bool
 var player_controles_enabled := true
 var hide_button : BetterButton
+var ghost_interaction : GhostInteraction
 
 var current_scene: Node
 var current_level: Level

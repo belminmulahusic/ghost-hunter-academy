@@ -223,6 +223,7 @@ func _on_hidingspots_area_exited(body: Area2D) -> void:
 func _on_backpack_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
 		Global.is_at_backpack = true
+		Global.ghost_interaction.new_emf_event(Vector2(200,40), 1)
 
 
 func _on_backpack_body_exited(body: Node2D) -> void:
