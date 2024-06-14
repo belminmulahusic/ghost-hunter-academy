@@ -3,10 +3,10 @@ class_name Answer
 extends Control
 var label_text: String = "N/A"
 var item: Item
-@onready var label: Label = $Label
 var is_placed: bool = false
 var is_timer_started: bool = false
 var timer: float = 0
+@onready var label: Label = $Label
 
 func _ready() -> void:
 	label.text = label_text

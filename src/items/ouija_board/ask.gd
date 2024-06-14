@@ -4,38 +4,41 @@ extends Control
 var effect : OuijaBoardEffect
 var active: int
 var room: Room
-static var is_init:= false
 @onready var heading: Label = $Sprite2D/Heading
 @onready var ask1: Label = $Sprite2D/Ask1
 @onready var ask2: Label = $Sprite2D/Ask2
 @onready var ask3: Label = $Sprite2D/Ask3
 
+static var is_init:= false
 static var questions: Array[Question]
-static var possibleQuestions : Array[Question]
+static var possible_questions : Array[Question]
 
 static func set_questions() -> void:
-	var question_age := Question.new("Wie alt bist du ?", 13, ["... " + str(randi() % (150 - 90 + 1) + 90) + "Jahre"]) 
-	var question_death_cause := Question.new("Wie bist du gestorben ?",24, 
+	var question_age := Question.new("Wie alt bist du ?",
+		13,
+		["... " + str(randi() % (150 - 90 + 1) + 90) + " Jahre"
+		])
+	var question_death_cause := Question.new("Wie bist du gestorben ?",24,
 		["Ein Stich ... in den nacken ...",
-		 "Es vielen Schüsse ... und da lag ich"])
-	var question_grudge := Question.new("Hegst du einen Groll ?", 10, 
+		"Es vielen Schüsse ... und da lag ich"])
+	var question_grudge := Question.new("Hegst du einen Groll ?", 10,
 		["Jeder der in mien Haus kommt wird ihn spüre",
 		"Du ... du wirst mein leid kennen lernen"])
-	var question_desire := Question.new("Was willst du ?", 17, 
+	var question_desire := Question.new("Was willst du ?", 17,
 		["Ich ... will ... Frieden finden",
 		"Mein leiden soll aufhören",
 		"Ich werde dich leiden lassen"])
-	var question_moved_on := Question.new("Wieso ziehst du nicht Weiter?", 13, 
-		["Dieser Fluch ... er hält mich hier fest", 
+	var question_moved_on := Question.new("Wieso ziehst du nicht Weiter?", 13,
+		["Dieser Fluch ... er hält mich hier fest",
 		"Ich werde meine Familie rechen",
 		"Der Ort ... er hält mich hier fest",])
-	possibleQuestions.append(question_age)
-	possibleQuestions.append(question_death_cause)
-	possibleQuestions.append(question_grudge)
-	possibleQuestions.append(question_desire)
-	possibleQuestions.append(question_moved_on)	
-	questions = get_random_items(possibleQuestions, 3)
-	
+	possible_questions.append(question_age)
+	possible_questions.append(question_death_cause)
+	possible_questions.append(question_grudge)
+	possible_questions.append(question_desire)
+	possible_questions.append(question_moved_on)
+	questions = get_random_items(possible_questions, 3)
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void :
 	# Set Labels
@@ -53,7 +56,7 @@ static func get_random_items(array: Array[Question], count: int) -> Array[Questi
 	randomize()
 	var array_copy: Array[Question] = array.duplicate()
 	var random_items: Array[Question] = []
-	
+
 	# Get random items
 	for i in range(count):
 		if array_copy.size() == 0:
