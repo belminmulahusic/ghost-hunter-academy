@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://dulsm6qm72hv2"]
+[gd_scene load_steps=21 format=3 uid="uid://dulsm6qm72hv2"]
 
 [ext_resource type="Script" path="res://ui/hud.gd" id="1_8b1dv"]
 [ext_resource type="PackedScene" uid="uid://cqt1i4en1ib6h" path="res://ui/joystick/virtual_joystick.tscn" id="1_edw65"]
@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://0mu65sjcls7h" path="res://ui/backpack/Backpack.tscn" id="8_dug7s"]
 [ext_resource type="Texture2D" uid="uid://brvein5kvspe4" path="res://ui/assets/hp_empty.png" id="10_6nv4c"]
 [ext_resource type="Texture2D" uid="uid://dja8odf0xxw27" path="res://ui/assets/hp_full.png" id="10_jhxjn"]
+[ext_resource type="PackedScene" uid="uid://b4kbv4omsdhyo" path="res://phone/phone.tscn" id="14_0c38d"]
 
 [sub_resource type="Gradient" id="Gradient_1ok7a"]
 offsets = PackedFloat32Array(0, 0.5, 1)
@@ -249,6 +250,23 @@ stretch_margin_right = 36
 stretch_margin_bottom = 16
 texture_under = ExtResource("10_6nv4c")
 texture_progress = ExtResource("10_jhxjn")
+
+[node name="Phone" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Phone" parent="Phone" instance=ExtResource("14_0c38d")]
+scale = Vector2(3.2, 3.2)
 
 [connection signal="on_action" from="ButtonContainer/UseButton" to="." method="_on_use_button_pressed"]
 [connection signal="on_action" from="ButtonContainer/BackpackButton" to="." method="_on_backpack_button_on_action"]
