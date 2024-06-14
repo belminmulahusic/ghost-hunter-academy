@@ -14,25 +14,21 @@ static var questions: Array[Question]
 static var possibleQuestions : Array[Question]
 
 static func set_questions() -> void:
-	var question_age := Question.new("Wie alt bist du ?", 13, ["Ich bin " + str(randi() % (150 - 90 + 1) + 90) +" Jahre alt"]) 
+	var question_age := Question.new("Wie alt bist du ?", 13, ["... " + str(randi() % (150 - 90 + 1) + 90) + "Jahre"]) 
 	var question_death_cause := Question.new("Wie bist du gestorben ?",24, 
-		["Ich wurde Enthauptet",
-		 "Ich wuede Erschossen"])
+		["Ein Stich ... in den nacken ...",
+		 "Es vielen Schüsse ... und da lag ich"])
 	var question_grudge := Question.new("Hegst du einen Groll ?", 10, 
-		["Nein ich hege keinen Groll",
-		"Ja gegen jeden der in mein Haus kommt",
-		"ja ich lasse jeden meinen Leid spüren"])
+		["Jeder der in mien Haus kommt wird ihn spüre",
+		"Du ... du wirst mein leid kennen lernen"])
 	var question_desire := Question.new("Was willst du ?", 17, 
-		["Ich will meinen Frieden finden",
-		"Ich will, dass das Leiden aufhört",
-		"Ich will dich leiden lassen"])
+		["Ich ... will ... Frieden finden",
+		"Mein leiden soll aufhören",
+		"Ich werde dich leiden lassen"])
 	var question_moved_on := Question.new("Wieso ziehst du nicht Weiter?", 13, 
-		["Ich bin verflucht", 
-		"Ich habe noch unerledigte Geschäfte in dieser Welt",
-		"Ich bin an diesen Ort gebunden",
-		"Ich suche Erlösung für meine Taten",
-		"Ich kann nicht gehen, bis ich Rache genommen habe",
-		"Etwas hält mich hier fest, aber ich weiß nicht, was es ist"])
+		["Dieser Fluch ... er hält mich hier fest", 
+		"Ich werde meine Familie rechen",
+		"Der Ort ... er hält mich hier fest",])
 	possibleQuestions.append(question_age)
 	possibleQuestions.append(question_death_cause)
 	possibleQuestions.append(question_grudge)
