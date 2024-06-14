@@ -26,7 +26,8 @@ var old_position: Vector2
 var ghost_aggro : float = 1
 var new_aggro: float
 var line_of_sight : bool = false
-
+var you_escaped := preload("res://ui/hunt_effect/you_escaped.tscn")
+var getting_hunted_text := preload("res://ui/hunt_effect/getting_hunted_text.tscn")
 @onready var animation_tree := $AnimationTree
 @onready var state_machine: AnimationNodeStateMachinePlayback = (
 	animation_tree.get("parameters/playback"))
@@ -106,7 +107,7 @@ func _on_room_change_timer_timeout() -> void:
 	roaming_state_script.on_room_change_timer_timeout()
 
 func _on_hunt_timer_timeout() -> void:
-	Global.hud.add_child(preload("res://ui/hunt_effect/you_escaped.tscn").instantiate())
+	Global.hud.add_child(you_escaped.instantiate())
 	stop_hunt()
 
 func _on_hit_timer_timeout() -> void:
@@ -126,7 +127,7 @@ func interaction(is_book: bool) -> bool:
 	return false
 
 func start_hunt() -> void:
-	Global.hud.add_child(preload("res://ui/hunt_effect/getting_hunted_text.tscn").instantiate())
+	Global.hud.add_child(getting_hunted_text.instantiate())
 	Global.sound.start_hunt_music()
 	aggro_timer.stop()
 	hunt_timer.start(randi_range(60, 120))
