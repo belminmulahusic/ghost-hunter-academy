@@ -1,5 +1,5 @@
 class_name LoadingScreen
-extends Node2D
+extends CanvasLayer
 
 
 var progress : Array[float] = []
@@ -10,17 +10,29 @@ var scene_load_status : int = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	scene_name = "res://main.tscn"
-	ResourceLoader.load_threaded_request(scene_name)
-	print("hi")
+	scene_name = "level/level.tscn"
+	var state := ResourceLoader.load_threaded_request(scene_name, "PackedScene")
+	if state == OK:
+		set_process(true)
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	print(delta)
+func _process(_delta: float) -> void:
 	scene_load_status = ResourceLoader.load_threaded_get_status(scene_name, progress)
-	progressbar.value = progress[0]*100
-	print("ha")
-	if scene_load_status == 3:
-		var new_scene : PackedScene = ResourceLoader.load_threaded_get(scene_name)
-		get_tree().change_scene_to_packed(new_scene)
+	match scene_load_status:
+		ResourceLoader.ThreadLoadStatus.THREAD_LOAD_INVALID_RESOURCE:
+			set_process(false)
+			print("error")
+			return
+		ResourceLoader.ThreadLoadStatus.THREAD_LOAD_FAILED:
+			set_process(false)
+			print("error")
+			return
+		ResourceLoader.ThreadLoadStatus.THREAD_LOAD_LOADED:
+			set_process(false)
+			# *2 nur temporäre Lösung
+			progressbar.value = progress[0]*2
+			var scene: PackedScene = ResourceLoader.load_threaded_get(scene_name)
+			Global.main_scene.load_scene(scene.instantiate())
+		ResourceLoader.ThreadLoadStatus.THREAD_LOAD_IN_PROGRESS:
+			# *2 nur temporäre Lösung
+			progressbar.value = progress[0]*2

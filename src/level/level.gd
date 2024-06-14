@@ -2,7 +2,6 @@ extends Node2D
 
 @onready var map: Node2D = $Map
 
-
 func _ready() -> void:
 	Global.player = $Player
 	Global.ghost = $Ghost
@@ -16,10 +15,11 @@ func _ready() -> void:
 
 func load_level() -> void:
 	var path := "res://level/map/map_2.tscn"  # later a random map can here be chosen instead
-	var map_scene: PackedScene = ResourceLoader.load(path)
-	if map_scene:
-		Global.current_level = map_scene.instantiate()
+	var scene: PackedScene = load(path)
+	if scene:
+		Global.current_level = scene.instantiate()
 		map.add_child(Global.current_level)
+
 
 
 func item_loadout() -> void:
