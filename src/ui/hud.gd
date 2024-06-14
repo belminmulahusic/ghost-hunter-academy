@@ -42,6 +42,7 @@ var evidence_helper: EvidenceHelper
 @onready var backpack_button: BetterButton = $ButtonContainer/BackpackButton
 @onready var hp_bar: TextureProgressBar = $HPBar
 @onready var filtered_ghosts_con: VBoxContainer = $HBoxContainer/FilteredGhosts
+@onready var phone : Control = $Phone
 
 
 # Called when the node enters the scene tree for the first time.
@@ -59,6 +60,8 @@ func _ready() -> void:
 	Global.items_enabled = true
 	evidence_helper.filtered_ghosts_changed.connect(_on_filtered_ghosts_changed)
 	evidence_helper.update_filter()
+	phone.hide()
+	show_ui()
 
 func _process(_delta: float) -> void:
 	if(Global.in_hiding_area && Global.is_hiding_possible):
@@ -110,6 +113,13 @@ func _input(event: InputEvent) -> void:
 			close_backpack()
 		else:
 			open_backpack()
+
+	if (event.is_action_pressed("phone")):
+		if !phone.visible:
+			open_phone()
+		else:
+			close_phone()
+
 # empty and rebuild hotbar
 func update_hotbar() -> void:
 	# remove ui scene of last active item
@@ -260,6 +270,43 @@ func close_backpack() -> void:
 	is_backpack_open = false
 	update_hotbar()
 
+func hide_ui() -> void:
+	hp_bar.hide()
+	virtual_joystick.hide()
+	endurance_status.hide()
+	ingame_menu.hide()
+	button_container.hide()
+	hotbar.hide()
+	Global.items_enabled = false
+	Global.player_controles_enabled = false
+	#is_backpack_open = true
+	update_hotbar()
+	#ItemManager.active_backpack_slot_index = 0
+	#backpack.set_process_input(true)
+	#backpack_overlay.show()
+	#ItemManager.storage_updated.emit()
+
+
+func show_ui() -> void:
+	hp_bar.show()
+	virtual_joystick.show()
+	endurance_status.show()
+	ingame_menu.show()
+	button_container.show()
+	hotbar.show()
+	Global.items_enabled = true
+	Global.player_controles_enabled = true
+	#is_backpack_open = true
+	update_hotbar()
+
+
+func open_phone() -> void:
+	phone.show()
+	hide_ui()
+
+func close_phone() -> void:
+	phone.hide()
+	show_ui()
 
 func _on_backpack_button_on_action() -> void:
 	open_backpack()
