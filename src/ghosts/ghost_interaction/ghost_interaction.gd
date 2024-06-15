@@ -32,13 +32,13 @@ func get_emf_signal() -> int:
 		emf_level = 5
 	elif distance_to_player < 50 and emf_event.level > 3:
 		emf_level = 4
-	elif distance_to_player < 100 and emf_event.level > 2:
+	elif distance_to_player < 75 and emf_event.level > 2:
 		emf_level = 3
-	elif distance_to_player < 150:
+	elif distance_to_player < 100:
 		emf_level = 2
-	elif distance_to_player < 200:
+	elif distance_to_player < 150:
 		emf_level = 1
-	elif distance_to_player > 200:
+	elif distance_to_player > 150:
 		emf_level = 0
 
 	Global.sound.play_emf_sound(emf_level)
