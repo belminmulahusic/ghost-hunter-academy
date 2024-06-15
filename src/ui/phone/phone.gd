@@ -28,7 +28,8 @@ func _ready() -> void:
 	evidence_app.hide()
 	homescreen.show()
 	current_app = homescreen
-	var file : FileAccess = FileAccess.open("res://ui/phone/assets/ghost_histories.txt", FileAccess.READ)
+	var file : FileAccess = FileAccess.open("res://ui/phone/assets/ghost_histories.txt",
+		FileAccess.READ)
 	ghost_descriptions = file.get_as_text().strip_edges().split("\n")
 
 
