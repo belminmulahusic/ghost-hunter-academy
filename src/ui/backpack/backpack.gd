@@ -12,66 +12,84 @@ var hotbar_active := false
 	$Background/MarginContainer/HBoxContainer/ScrollContainer/ItemSlotContainer)
 @onready var scroll: ScrollContainer = $Background/MarginContainer/HBoxContainer/ScrollContainer
 @onready var hotbar_container: HBoxContainer = $Hotbar/HBoxContainer
+@onready var input_cooldown: Timer = $InputCooldown
 
 func _ready() -> void:
 	ItemManager.storage_updated.connect(_update)
 	set_process_input(false)
 
 func _input(event: InputEvent) -> void:
+	if not input_cooldown.is_stopped():
+		return
+
 	if not hotbar_active:
 		process_backpack(event)
 	else:
 		process_hotbar(event)
 
 	if event.is_action_pressed("assign_hotbar_1"):
+		input_cooldown.start()
 		assign_item_to_hotbar(0)
 	if event.is_action_pressed("assign_hotbar_2"):
+		input_cooldown.start()
 		assign_item_to_hotbar(1)
 	if event.is_action_pressed("assign_hotbar_3"):
+		input_cooldown.start()
 		assign_item_to_hotbar(2)
 	if event.is_action_pressed("assign_hotbar_4"):
+		input_cooldown.start()
 		assign_item_to_hotbar(3)
 
 func process_backpack(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_down") or event.is_action_pressed("move_down"):
+		input_cooldown.start()
 		ItemManager.active_backpack_slot_index = (ItemManager.active_backpack_slot_index + 4) % (
 				ItemManager.storage.size())
 		_update()
 	if event.is_action_pressed("ui_up") or event.is_action_pressed("move_up"):
+		input_cooldown.start()
 		ItemManager.active_backpack_slot_index = (ItemManager.storage.size() \
 				+ ItemManager.active_backpack_slot_index - 4) % ItemManager.storage.size()
 		_update()
 	if event.is_action_pressed("ui_left") or event.is_action_pressed("move_left"):
+		input_cooldown.start()
 		ItemManager.active_backpack_slot_index = (ItemManager.storage.size() \
 				+ ItemManager.active_backpack_slot_index - 1) % ItemManager.storage.size()
 		_update()
 	if event.is_action_pressed("ui_right") or event.is_action_pressed("move_right"):
+		input_cooldown.start()
 		ItemManager.active_backpack_slot_index = (ItemManager.active_backpack_slot_index + 1) % (
 				ItemManager.storage.size())
 		_update()
 
 	if event.is_action_pressed("ui_cancel"):
+		input_cooldown.start()
 		closed.emit()
 
 	if event.is_action_pressed("ui_accept"):
+		input_cooldown.start()
 		hotbar_active = true
 		_update()
 
 func process_hotbar(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_left") or event.is_action_pressed("move_left"):
+		input_cooldown.start()
 		ItemManager.active_slot_index = (ItemManager.inventory.size() \
 				+ ItemManager.active_slot_index - 1) % ItemManager.inventory.size()
 		_update()
 	if event.is_action_pressed("ui_right") or event.is_action_pressed("move_right"):
+		input_cooldown.start()
 		ItemManager.active_slot_index = (ItemManager.active_slot_index + 1) % (
 				ItemManager.inventory.size())
 		_update()
 
 	if event.is_action_pressed("ui_cancel"):
+		input_cooldown.start()
 		hotbar_active = false
 		_update()
 
 	if event.is_action_pressed("ui_accept"):
+		input_cooldown.start()
 		hotbar_active = false
 		assign_item_to_hotbar(ItemManager.active_slot_index)
 
