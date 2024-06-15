@@ -52,7 +52,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if wants_running && Global.endurance_status.value > 0 && direction.length() > 0.99:
+	if wants_running && Global.endurance_status.value > 0:
 		is_running = true
 		#line below could be used to fix endurance refill if player has no endurance but wants to run
 		#endurance_refill_cooldown = ENDURANCE_REFILL_DELAY
@@ -87,28 +87,37 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("move_run"):
-		wants_running = true
-	elif event.is_action_released("move_run"):
+	if not Global.player_controls_enabled:
+		return
+	if event.is_action_released("move_down") && event.is_action_released("move_down")\
+			&& event.is_action_released("move_right") && event.is_action_released("move_left"):
 		wants_running = false
+	if event.is_action("move_run") && event is InputEventKey:
+		if event.is_action_pressed("move_run"):
+			wants_running = true
+		elif event.is_action_released("move_run"):
+			wants_running = false
+	elif event.is_action("move_run") && event is InputEventJoypadMotion:
+		if event.get_action_strength("move_run") > 0.1:
+			wants_running = true
+		else:
+			wants_running = false
 
 
 func hiding(state: bool) -> void:
 	Global.hud.fade_to_black()
 	await Global.hud.fading_animation_finished
 	player_skeleton.visible = state
-	Global.hud.update_hotbar()
 	if state:
 		Global.is_hiding = false
 		Global.items_enabled = true
+		Global.hud.update_hotbar()
 		moving_allowed = true
 		camera.zoom = Vector2(4,4)
 		flashlight.texture_scale = 0.5
 		Global.hud.hiding_timer.stop()
 		Global.hud.hiding_cooldown.start(Global.hud.hide_cooldown_time)
 		Global.is_hiding_possible = false
-
-
 	else:
 		Global.is_hiding = true
 		Global.items_enabled = false
@@ -137,7 +146,7 @@ func hiding(state: bool) -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	if not Global.player_controles_enabled:
+	if not Global.player_controls_enabled:
 		return
 	# Get the input direction and handle the movement/deceleration.
 	if !moving_allowed:
