@@ -10,6 +10,7 @@ var master_bedroom: Room
 var bathroom: Room
 var kids_room: Room
 var storage_room: Room
+var interaction_timer: Timer
 
 @onready var spawn: Marker2D = $Player_spawn
 @onready var ghost_barriers: StaticBody2D = $Rooms/Ghost_barriers
@@ -23,8 +24,10 @@ var storage_room: Room
 @onready var kidsroom_item_spots: Node2D = $ItemSpots/Kidsroom
 @onready var storage_item_spots: Node2D = $ItemSpots/Storage
 @onready var bedroom_item_spots: Node2D = $ItemSpots/Bedroom
-
-
+@onready var kitchen_sink: Sprite2D  = $interactions/kitchen_sink/kitchen_sink_sprite
+@onready var kitchen_sink_animation: AnimationPlayer = $interactions/kitchen_sink/ \
+														kitchen_sink_sprite/AnimationPlayer
+@onready var toilet_collision: CollisionShape2D = $interactions/toilet/Area2D/CollisionShape2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Global.player.position = spawn.position
@@ -228,3 +231,29 @@ func _on_backpack_body_entered(body: Node2D) -> void:
 func _on_backpack_body_exited(body: Node2D) -> void:
 	if body.is_in_group("Player"):
 		Global.is_at_backpack = false
+
+func create_interaction_timer(duration: int = 15) -> void:
+	interaction_timer = Timer.new()
+	interaction_timer.wait_time = duration
+	interaction_timer.one_shot = true
+	interaction_timer.timeout.connect(_on_interaction_timer_timeout)
+	add_child(interaction_timer)
+	interaction_timer.start()
+
+func _on_interaction_timer_timeout() -> void:
+	kitchen_sink.visible = false
+	kitchen_sink_animation.stop()
+	interaction_timer.queue_free()
+
+
+func _on_kitchen_sink_area_body_entered(body: Node2D) -> void:
+	if body.is_in_group("Player"):
+		kitchen_sink.visible = true
+		kitchen_sink_animation.play("water_running")
+		Global.sound.play_water_running_sound(kitchen_sink.position)
+		create_interaction_timer(14)
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+		if body.is_in_group("Player"):
+			Global.sound.play_toilet_flush_sound(toilet_collision.position)
