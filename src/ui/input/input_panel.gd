@@ -16,8 +16,15 @@ func _ready() -> void:
 	move_blendout.start(10)
 
 
+func _process(_delta: float) -> void:
+	if hint_container.get_children().is_empty() && self.visible:
+		hide()
+	else:
+		show()
+
+
 func add_input_hint(action: StringName, label: String) -> void:
-	if _has_child(action + "[^_]*") != null:
+	if _has_child(action + "[^_]?*") != null:
 		return
 	var action_icon := ActionIcon.new()
 	action_icon.name = action + "Icon"
@@ -85,3 +92,8 @@ func _on_move_blendout_timeout() -> void:
 		add_input_hint("move_run", "Run")
 		add_input_hint("item_next", "Next Item")
 		add_input_hint("item_prev", "Previous Item")
+		move_blendout.start(10.0)
+	else:
+		remove_input_hint("move_run")
+		remove_input_hint("item_next")
+		remove_input_hint("item_prev")

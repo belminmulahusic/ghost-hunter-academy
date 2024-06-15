@@ -65,7 +65,7 @@ func _ready() -> void:
 	if Global.is_joy_connected:
 		button_container.hide()
 		input_panel.show()
-	
+
 
 func _process(_delta: float) -> void:
 	if(Global.in_hiding_area && Global.is_hiding_possible):
