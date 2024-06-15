@@ -87,7 +87,7 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not Global.player_controles_enabled:
+	if not Global.player_controls_enabled:
 		return
 	if event.is_action_released("move_down") && event.is_action_released("move_down")\
 			&& event.is_action_released("move_right") && event.is_action_released("move_left"):

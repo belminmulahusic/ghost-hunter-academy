@@ -27,19 +27,6 @@ func _input(event: InputEvent) -> void:
 	else:
 		process_hotbar(event)
 
-	if event.is_action_pressed("assign_hotbar_1"):
-		input_cooldown.start()
-		assign_item_to_hotbar(0)
-	if event.is_action_pressed("assign_hotbar_2"):
-		input_cooldown.start()
-		assign_item_to_hotbar(1)
-	if event.is_action_pressed("assign_hotbar_3"):
-		input_cooldown.start()
-		assign_item_to_hotbar(2)
-	if event.is_action_pressed("assign_hotbar_4"):
-		input_cooldown.start()
-		assign_item_to_hotbar(3)
-
 func process_backpack(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_down") or event.is_action_pressed("move_down"):
 		input_cooldown.start()
