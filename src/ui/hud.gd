@@ -278,9 +278,10 @@ func open_backpack() -> void:
 		button_container.hide()
 	hotbar.hide()
 	Global.items_enabled = false
-	Global.player_controles_enabled = false
+	Global.player_controls_enabled = false
 	is_backpack_open = true
 	update_hotbar()
+	backpack.hotbar_active = false
 	ItemManager.active_backpack_slot_index = 0
 	backpack.set_process_input(true)
 	backpack_overlay.show()
@@ -310,7 +311,7 @@ func close_backpack() -> void:
 	hotbar.show()
 	hp_bar.show()
 	Global.items_enabled = true
-	Global.player_controles_enabled = true
+	Global.player_controls_enabled = true
 	is_backpack_open = false
 	update_hotbar()
 

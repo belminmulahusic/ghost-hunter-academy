@@ -146,7 +146,7 @@ func hiding(state: bool) -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	if not Global.player_controles_enabled:
+	if not Global.player_controls_enabled:
 		return
 	# Get the input direction and handle the movement/deceleration.
 	if !moving_allowed:
