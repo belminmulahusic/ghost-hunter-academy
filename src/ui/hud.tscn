@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://dulsm6qm72hv2"]
+[gd_scene load_steps=21 format=3 uid="uid://dulsm6qm72hv2"]
 
 [ext_resource type="Script" path="res://ui/hud.gd" id="1_8b1dv"]
 [ext_resource type="PackedScene" uid="uid://cqt1i4en1ib6h" path="res://ui/joystick/virtual_joystick.tscn" id="1_edw65"]
@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://0mu65sjcls7h" path="res://ui/backpack/Backpack.tscn" id="8_dug7s"]
 [ext_resource type="Texture2D" uid="uid://brvein5kvspe4" path="res://ui/assets/hp_empty.png" id="10_6nv4c"]
 [ext_resource type="Texture2D" uid="uid://dja8odf0xxw27" path="res://ui/assets/hp_full.png" id="10_jhxjn"]
+[ext_resource type="PackedScene" uid="uid://dt2of1bxlvu8t" path="res://ui/input/input_panel.tscn" id="14_c3exe"]
 
 [sub_resource type="Gradient" id="Gradient_1ok7a"]
 offsets = PackedFloat32Array(0, 0.5, 1)
@@ -104,6 +105,7 @@ grow_vertical = 0
 scale = Vector2(0.6, 0.6)
 
 [node name="ButtonContainer" type="Control" parent="."]
+visible = false
 layout_mode = 3
 anchors_preset = 2
 anchor_top = 1.0
@@ -113,7 +115,6 @@ offset_top = -130.0
 offset_right = 204.0
 offset_bottom = -130.0
 grow_vertical = 0
-scale = Vector2(1.25, 1.25)
 
 [node name="UseButton" type="TouchScreenButton" parent="ButtonContainer"]
 position = Vector2(0, -80)
@@ -249,6 +250,15 @@ stretch_margin_right = 36
 stretch_margin_bottom = 16
 texture_under = ExtResource("10_6nv4c")
 texture_progress = ExtResource("10_jhxjn")
+
+[node name="InputPanel" parent="." instance=ExtResource("14_c3exe")]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -50.0
+offset_right = 60.0
+offset_bottom = -40.0
 
 [connection signal="on_action" from="ButtonContainer/UseButton" to="." method="_on_use_button_pressed"]
 [connection signal="on_action" from="ButtonContainer/BackpackButton" to="." method="_on_backpack_button_on_action"]
