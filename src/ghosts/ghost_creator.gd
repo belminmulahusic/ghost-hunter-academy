@@ -28,10 +28,10 @@ func _init() -> void:
 	kitsune.exorcism_item = "Talisman"
 
 	ghosts.append(demon)
-	#ghosts.append(bloody_mary)
-	#ghosts.append(poltergeist)
+	ghosts.append(bloody_mary)
+	ghosts.append(poltergeist)
 	ghosts.append(banshee)
-	#ghosts.append(kitsune)
+	ghosts.append(kitsune)
 
 
 # Picks random ghost from list
