@@ -16,6 +16,8 @@ func _init() -> void:
 	var ghost_creator := GhostCreator.new()
 	ghost_list = ghost_creator.ghosts.duplicate(true)
 
+
+
 func update_filter() -> void:
 	filtered_ghosts_changed.emit(_get_ghosts_filtered())
 

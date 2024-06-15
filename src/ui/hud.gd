@@ -16,11 +16,9 @@ var pickup_texture_pressed := preload("res://ui/hotbar/assets/buttons/pickup_but
 var hide_toggled: bool = false
 var last_slot := 0
 var is_backpack_open := false
-
 var pickup_item: Array[PlaceItem] = []
-
-#temp
 var evidence_helper: EvidenceHelper
+var phone_animation_finished : bool = true
 
 @onready var button_container: Control = $ButtonContainer
 @onready var container := $Hotbar/ItemSlotContainer
@@ -41,7 +39,8 @@ var evidence_helper: EvidenceHelper
 @onready var backpack: Backpack = $BackpackOverlay/Backpack
 @onready var backpack_button: BetterButton = $ButtonContainer/BackpackButton
 @onready var hp_bar: TextureProgressBar = $HPBar
-@onready var phone : Control = $Phone
+@onready var phone_control : Control = $Phone
+@onready var phone : Phone = $Phone/Phone
 
 
 # Called when the node enters the scene tree for the first time.
@@ -58,8 +57,9 @@ func _ready() -> void:
 	transition_rect.visible = false
 	Global.items_enabled = true
 	evidence_helper.update_filter()
-	phone.hide()
-	show_ui()
+	phone.hud_node = self
+	phone_control.hide()
+	show_common_ui_elements()
 
 func _process(_delta: float) -> void:
 	if(Global.in_hiding_area && Global.is_hiding_possible):
@@ -112,8 +112,8 @@ func _input(event: InputEvent) -> void:
 		else:
 			open_backpack()
 
-	if (event.is_action_pressed("phone")):
-		if !phone.visible:
+	if (event.is_action_pressed("phone") && phone_animation_finished):
+		if !phone_control.visible:
 			open_phone()
 		else:
 			close_phone()
@@ -238,7 +238,7 @@ func _on_hide_button_pressed() -> void:
 		hide_button.texture_normal = load("res://ui/assets/hide_button.png")
 	Global.player.hiding(!hide_toggled)
 
-func open_backpack() -> void:
+func hide_common_ui_elements() -> void:
 	hp_bar.hide()
 	virtual_joystick.hide()
 	endurance_status.hide()
@@ -247,6 +247,19 @@ func open_backpack() -> void:
 	hotbar.hide()
 	Global.items_enabled = false
 	Global.player_controles_enabled = false
+
+func show_common_ui_elements() -> void:
+	hp_bar.show()
+	virtual_joystick.show()
+	endurance_status.show()
+	ingame_menu.show()
+	button_container.show()
+	hotbar.show()
+	Global.items_enabled = true
+	Global.player_controles_enabled = true
+
+func open_backpack() -> void:
+	hide_common_ui_elements()
 	is_backpack_open = true
 	update_hotbar()
 	ItemManager.active_backpack_slot_index = 0
@@ -255,56 +268,21 @@ func open_backpack() -> void:
 	ItemManager.storage_updated.emit()
 
 func close_backpack() -> void:
-	virtual_joystick.show()
-	endurance_status.show()
-	ingame_menu.show()
-	button_container.show()
-	backpack.set_process_input(false)
-	backpack_overlay.hide()
-	hotbar.show()
-	hp_bar.show()
-	Global.items_enabled = true
-	Global.player_controles_enabled = true
+	show_common_ui_elements()
 	is_backpack_open = false
 	update_hotbar()
-
-func hide_ui() -> void:
-	hp_bar.hide()
-	virtual_joystick.hide()
-	endurance_status.hide()
-	ingame_menu.hide()
-	button_container.hide()
-	hotbar.hide()
-	Global.items_enabled = false
-	Global.player_controles_enabled = false
-	#is_backpack_open = true
-	update_hotbar()
-	#ItemManager.active_backpack_slot_index = 0
-	#backpack.set_process_input(true)
-	#backpack_overlay.show()
-	#ItemManager.storage_updated.emit()
-
-
-func show_ui() -> void:
-	hp_bar.show()
-	virtual_joystick.show()
-	endurance_status.show()
-	ingame_menu.show()
-	button_container.show()
-	hotbar.show()
-	Global.items_enabled = true
-	Global.player_controles_enabled = true
-	#is_backpack_open = true
-	update_hotbar()
+	backpack.set_process_input(false)
+	backpack_overlay.hide()
 
 
 func open_phone() -> void:
-	phone.show()
-	hide_ui()
+	phone_control.show()
+	phone.animations.play("open")
+	hide_common_ui_elements()
 
 func close_phone() -> void:
-	phone.hide()
-	show_ui()
+	phone.animations.play("close")
+	show_common_ui_elements()
 
 func _on_backpack_button_on_action() -> void:
 	open_backpack()
@@ -314,3 +292,5 @@ func _on_backpack_closed() -> void:
 	close_backpack()
 
 
+func hide_phone() -> void:
+	phone_control.hide()

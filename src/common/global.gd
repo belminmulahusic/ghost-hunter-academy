@@ -2,6 +2,7 @@ extends Node
 
 signal player_could_pickup(can_pickup: bool, placed_item: PlaceItem)
 
+
 var main_scene: MainScene
 var item_slot := preload("res://ui/hotbar/item_slot.tscn")
 var hud: GameHud

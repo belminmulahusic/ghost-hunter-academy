@@ -6,7 +6,7 @@ var ghosts: Array[Ghost] = []
 
 # Creates all the ghosts
 func _init() -> void:
-	var demon := Ghost.new("Dämon", 2, 1.3, Vector2(-8, -1))
+	var demon := Ghost.new("Demon", 2, 1.3, Vector2(-8, -1))
 	demon.is_emf5 = true
 	demon.is_writing = true
 	demon.exorcism_item = "Weihwasser"
