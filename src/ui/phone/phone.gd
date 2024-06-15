@@ -118,34 +118,34 @@ func ghost_page(text : String, texture : Resource) -> void:
 	item.global_scale = Vector2(3, 3)
 
 func _on_demon_pressed() -> void:
-	ghost_page("The Demon lowers the room's temperature, enveloping the air with an "
-		+"unsettling chill that whispers of his presence. "
-		+"With a spectral hand, the Demon inscribes ominous messages in the ghost book, revealing his malevolent intentions.", 
-		load("res://items/exorcism_items/assets/holy_water_32.png"))
+	ghost_page("The Demon lowers the room's temperature, enveloping the air with an unsettling chill. "
+			   +"With a spectral hand, the Demon inscribes ominous messages in the ghost book, revealing his malevolent intentions.",
+			   load("res://items/exorcism_items/assets/holy_water_32.png"))
 
 func _on_kitsune_pressed() -> void:
 	ghost_page("Legends whisper of a playful spirit that traverses realms with mischievous intent, "
-		+"casting a vibrant aura wherever she roams. "
-		+"Her mystical presence brings an otherworldly warmth that envelops the air, a testament to her supernatural abilities.",
-		load("res://items/exorcism_items/assets/talisman_32.png"))
+			   +"casting a vibrant aura wherever she roams. Her mystical presence brings an otherworldly warmth "
+			   +"that envelops the air, a testament to her supernatural abilities.",
+			   load("res://items/exorcism_items/assets/talisman_32.png"))
 
 func _on_poltergeist_pressed() -> void:
 	ghost_page("An ancient soul twisted by unrest, the Poltergeist exists between worlds, "
-		+"a spectral enigma shrouded in mystery and malevolence. "
-		+"The very air crackles with unseen energy when it is near, hinting at the powerful disturbances it causes.", 
-		load("res://items/exorcism_items/assets/holy_cross_32.png"))
+			   +"a spectral enigma shrouded in mystery and malevolence. The very air crackles with unseen "
+			   +"energy when it is near, hinting at the powerful disturbances it causes.",
+			   load("res://items/exorcism_items/assets/holy_cross_32.png"))
 
 func _on_bloody_mary_pressed() -> void:
 	ghost_page("Once a vengeful spirit bound by a tragic past, Bloody Mary now roams the cold shadows, "
-		+"her icy presence a testament to her sorrow and rage. "
-		+"Emerging from the darkness, Bloody Mary’s visage is a haunting reminder of the tormented soul seeking retribution for her tragic end.", 
-		load("res://items/exorcism_items/assets/mirror_32.png"))
+			   +"her icy presence a testament to her sorrow and rage. Emerging from the darkness, Bloody "
+			   +"Mary’s visage is a haunting reminder of the tormented soul seeking retribution for her tragic end.",
+			   load("res://items/exorcism_items/assets/mirror_32.png"))
 
 func _on_banshee_pressed() -> void:
 	ghost_page("The Banshee, a spectral harbinger of sorrow, drifts through realms with a mournful cry "
-		+"that bridges the divide between life and death. "
-		+"Known for her eerie presence, the Banshee writes names into the ghost book, her mournful cries echoing tales of impending doom.", 
-		load("res://items/exorcism_items/assets/silver_bullet_32.png"))
+			   +"that bridges the divide between life and death. Known for her eerie presence, the Banshee "
+			   +"writes names into the ghost book, her mournful cries echoing tales of impending doom.",
+			   load("res://items/exorcism_items/assets/silver_bullet_32.png"))
+
 
 
 func _on_animations_animation_finished(anim_name: StringName) -> void:
