@@ -77,7 +77,11 @@ func change_action_label(action: StringName, label: String) -> void:
 
 
 func _on_move_blendout_timeout() -> void:
-	remove_input_hint("move_up")
-	remove_input_hint("move_down")
-	remove_input_hint("move_left")
-	remove_input_hint("move_right")
+	if _has_child("move_upIcon"):
+		remove_input_hint("move_up")
+		remove_input_hint("move_down")
+		remove_input_hint("move_left")
+		remove_input_hint("move_right")
+		add_input_hint("move_run", "Run")
+		add_input_hint("item_next", "Next Item")
+		add_input_hint("item_prev", "Previous Item")
