@@ -7,6 +7,8 @@ signal game_paused(paused: bool)
 
 
 func _input(event: InputEvent) -> void:
+	if not Global.player_controls_enabled:
+		return
 	if menu_container.visible && event.is_action_pressed("ui_menu_close"):
 		menu_btn.emit_signal("toggled", false)
 	elif !menu_container.visible && event.is_action_pressed("ui_menu_open"):
