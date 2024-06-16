@@ -13,7 +13,6 @@ var place_texture_pressed := preload("res://ui/hotbar/assets/buttons/place_butto
 var pickup_texture := preload("res://ui/hotbar/assets/buttons/pickup_button.png")
 var pickup_texture_pressed := preload("res://ui/hotbar/assets/buttons/pickup_button_pressed.png")
 
-var is_hotbar_active := true
 var hide_toggled: bool = false
 var last_slot := 0
 var is_backpack_open := false
@@ -67,7 +66,7 @@ func _process(_delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if Global.items_enabled && is_hotbar_active:
+	if Global.items_enabled:
 		if event.is_action_pressed("hotbar_1"):
 			ItemManager.active_slot_index = 0
 			update_hotbar()

@@ -12,6 +12,7 @@ func _ready() -> void:
 	item_loadout()
 	ItemManager.inventory_updated.emit()
 	load_level()
+	OuijaAsk.set_questions()
 
 
 func load_level() -> void:

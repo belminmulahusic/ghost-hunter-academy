@@ -14,24 +14,25 @@ static var questions: Array[Question]
 static var possible_questions : Array[Question]
 
 static func set_questions() -> void:
-	var question_age := Question.new("Wie alt bist du ?",
+	possible_questions = []
+	var question_age := Question.new("How old are you ?",
 		13,
-		["... " + str(randi() % (150 - 90 + 1) + 90) + " Jahre"
+		["... " + str(randi() % (150 - 90 + 1) + 90) + " Years"
 		])
-	var question_death_cause := Question.new("Wie bist du gestorben ?",24,
-		["Ein Stich ... in den nacken ...",
-		"Es vielen Schüsse ... und da lag ich"])
-	var question_grudge := Question.new("Hegst du einen Groll ?", 10,
-		["Jeder der in mien Haus kommt wird ihn spüre",
-		"Du ... du wirst mein leid kennen lernen"])
-	var question_desire := Question.new("Was willst du ?", 17,
-		["Ich ... will ... Frieden finden",
-		"Mein leiden soll aufhören",
-		"Ich werde dich leiden lassen"])
-	var question_moved_on := Question.new("Wieso ziehst du nicht Weiter?", 13,
-		["Dieser Fluch ... er hält mich hier fest",
-		"Ich werde meine Familie rechen",
-		"Der Ort ... er hält mich hier fest",])
+	var question_death_cause := Question.new("How did you die ?",24,
+		["A stab ... in the neck ...",
+		"There were many shots ... and there I lay."])
+	var question_grudge := Question.new("Do you harbor resentment ?", 10,
+		["Anyone who enters my house will feel it.",
+		"You... you will come to know my suffering."])
+	var question_desire := Question.new("What do you want?", 17,
+		["I... want... to find peace.",
+		"My suffering should stop.",
+		"I will make you suffer."])
+	var question_moved_on := Question.new("Why don't you move on ?", 13,
+		["This curse... it keeps me trapped here.",
+		"I will avenge my family.",
+		"The place... it keeps me trapped here."])
 	possible_questions.append(question_age)
 	possible_questions.append(question_death_cause)
 	possible_questions.append(question_grudge)
@@ -50,13 +51,15 @@ func _ready() -> void :
 	questions[2].label.text = questions[2].question
 	heading.modulate = Color(0.255, 0.180, 0.122, 1)
 	_set_active_ask(0)
-	Global.hud.is_hotbar_active = false
+	Global.items_enabled = false
 
 static func get_random_items(array: Array[Question], count: int) -> Array[Question]:
+	print("\n\n\n\n\n\n\n\n")
 	randomize()
 	var array_copy: Array[Question] = array.duplicate()
 	var random_items: Array[Question] = []
-
+	for it in array:
+		print(it.question)
 	# Get random items
 	for i in range(count):
 		if array_copy.size() == 0:
@@ -64,6 +67,8 @@ static func get_random_items(array: Array[Question], count: int) -> Array[Questi
 		var random_index := randi() % array_copy.size()
 		random_items.append(array_copy[random_index])
 		array_copy.remove_at(random_index)
+	for it in random_items:
+		print(it.question)
 	return random_items
 
 func _set_active_ask(n: int) -> void :
@@ -80,7 +85,7 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("item_prev"):
 		_set_active_ask(active-1)
 	if event.is_action_pressed("use_item"):
-		Global.hud.is_hotbar_active = true
+		Global.items_enabled = true
 		self.room = Global.player_room
 		effect.place(active)
 		effect.answer_scene.is_placed = true
