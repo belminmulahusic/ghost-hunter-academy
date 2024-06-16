@@ -18,7 +18,7 @@ var last_slot := 0
 var is_backpack_open := false
 var pickup_item: Array[PlaceItem] = []
 var evidence_helper: EvidenceHelper
-var phone_animation_finished : bool = true
+var phone_animation_finished: bool = true
 
 var active_button_container: ButtonContainer
 var active_virtual_joystick: VirtualJoystick
@@ -38,8 +38,8 @@ var active_virtual_joystick: VirtualJoystick
 @onready var backpack_overlay: ColorRect = $BackpackOverlay
 @onready var backpack: Backpack = $BackpackOverlay/Backpack
 @onready var hp_bar: TextureProgressBar = $HPBar
-@onready var phone_control : Control = $Phone
-@onready var phone : Phone = $Phone/Phone
+@onready var phone_control: Control = $Phone
+@onready var phone: Phone = $Phone/Phone
 @onready var input_panel: InputPanel = $InputPanel
 
 
@@ -57,10 +57,12 @@ func _ready() -> void:
 		virtual_joystick_left if Settings.left_oriented else virtual_joystick_right
 	)
 
-	if Settings.left_oriented:
-		virtual_joystick_right.hide()
-	else:
-		virtual_joystick_left.hide()
+	if (
+		DisplayServer.is_touchscreen_available()
+		and not active_virtual_joystick.check_connected_devices()
+	):
+		active_virtual_joystick.show()
+		active_virtual_joystick.set_process_input(true)
 
 	Settings.left_oriented_setting_changed.connect(_on_orientation_changed)
 	ItemManager.clear_inventory()
@@ -87,7 +89,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	if(Global.in_hiding_area && Global.is_hiding_possible):
+	if Global.in_hiding_area && Global.is_hiding_possible:
 		input_panel.change_action_label("hide_key", "Hide")
 		if !Global.is_joy_connected:
 			active_button_container.hide_button.show()
@@ -141,15 +143,17 @@ func _input(event: InputEvent) -> void:
 	):
 		_on_hide_button_pressed()
 
-	if (OS.has_feature("editor") or Global.is_at_backpack) and (
-			event.is_action_pressed("open_backpack")):
+	if (
+		(OS.has_feature("editor") or Global.is_at_backpack)
+		and (event.is_action_pressed("open_backpack"))
+	):
 		if !Global.is_phone_open:
 			if is_backpack_open:
 				close_backpack()
 			else:
 				open_backpack()
 
-	if (event.is_action_pressed("phone") && phone_animation_finished):
+	if event.is_action_pressed("phone") && phone_animation_finished:
 		if !Global.is_phone_open:
 			open_phone()
 		else:
@@ -354,6 +358,7 @@ func hide_common_ui_elements() -> void:
 	Global.items_enabled = false
 	Global.player_controls_enabled = false
 
+
 func show_common_ui_elements() -> void:
 	hp_bar.show()
 	endurance_status.show()
@@ -391,10 +396,12 @@ func open_phone() -> void:
 	phone.animations.play("open")
 	hide_common_ui_elements()
 
+
 func close_phone() -> void:
 	Global.is_phone_open = false
 	phone.animations.play("close")
 	show_common_ui_elements()
+
 
 func _on_backpack_button_on_action() -> void:
 	open_backpack()
@@ -415,17 +422,24 @@ func _on_open_phone_released() -> void:
 		else:
 			close_phone()
 
+
 func _on_joy_connection_changed(_device: int, _connected: bool) -> void:
-	if active_virtual_joystick.check_connected_devices():
+	if (
+		active_virtual_joystick.check_connected_devices()
+		or not DisplayServer.is_touchscreen_available()
+	):
 		active_button_container.hide()
+		active_virtual_joystick.hide()
+		active_virtual_joystick.set_process_input(false)
 		input_panel.show()
 	else:
 		active_button_container.show()
+		active_virtual_joystick.show()
+		active_virtual_joystick.set_process_input(true)
 		input_panel.hide()
 
 
 func _on_orientation_changed() -> void:
-
 	if Settings.left_oriented:
 		active_button_container = button_container_right
 		active_button_container.visible = button_container_left.visible
@@ -433,7 +447,9 @@ func _on_orientation_changed() -> void:
 
 		active_virtual_joystick = virtual_joystick_left
 		active_virtual_joystick.visible = virtual_joystick_right.visible
+		active_virtual_joystick.set_process_input(virtual_joystick_right.is_processing_input())
 		virtual_joystick_right.hide()
+		virtual_joystick_right.set_process_input(false)
 
 		active_button_container.use_button.texture_normal = (
 			button_container_left.use_button.texture_normal
@@ -467,7 +483,9 @@ func _on_orientation_changed() -> void:
 
 		active_virtual_joystick = virtual_joystick_right
 		active_virtual_joystick.visible = virtual_joystick_left.visible
+		active_virtual_joystick.set_process_input(virtual_joystick_left.is_processing_input())
 		virtual_joystick_left.hide()
+		virtual_joystick_left.set_process_input(false)
 
 		active_button_container.use_button.texture_normal = (
 			button_container_right.use_button.texture_normal
