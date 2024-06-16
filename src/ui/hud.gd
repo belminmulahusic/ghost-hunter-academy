@@ -143,7 +143,7 @@ func _input(event: InputEvent) -> void:
 
 	if (OS.has_feature("editor") or Global.is_at_backpack) and (
 			event.is_action_pressed("open_backpack")):
-		if !Global.phone_open:
+		if !Global.is_phone_open:
 			if is_backpack_open:
 				close_backpack()
 			else:
@@ -386,13 +386,13 @@ func close_backpack() -> void:
 func open_phone() -> void:
 	if is_backpack_open:
 		close_backpack()
-	Global.phone_open = true
+	Global.is_phone_open = true
 	phone_control.show()
 	phone.animations.play("open")
 	hide_common_ui_elements()
 
 func close_phone() -> void:
-	Global.phone_open = false
+	Global.is_phone_open = false
 	phone.animations.play("close")
 	show_common_ui_elements()
 
