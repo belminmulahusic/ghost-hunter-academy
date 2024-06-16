@@ -52,7 +52,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if wants_running && Global.endurance_status.value > 0:
+	if wants_running && Global.endurance_status.value > 0 && direction.length() > 0.0:
 		is_running = true
 		#line below could be used to fix endurance refill if player has no endurance but wants to run
 		#endurance_refill_cooldown = ENDURANCE_REFILL_DELAY
@@ -99,6 +99,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			wants_running = false
 	elif event.is_action("move_run") && event is InputEventJoypadMotion:
 		if event.get_action_strength("move_run") > 0.1:
+			wants_running = true
+		else:
+			wants_running = false
+	elif event.is_action("move_run") && event is InputEventAction:
+		if event.is_pressed():
 			wants_running = true
 		else:
 			wants_running = false
