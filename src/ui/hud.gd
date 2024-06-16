@@ -150,7 +150,7 @@ func _input(event: InputEvent) -> void:
 				open_backpack()
 
 	if (event.is_action_pressed("phone") && phone_animation_finished):
-		if !phone_control.visible:
+		if !Global.is_phone_open:
 			open_phone()
 		else:
 			close_phone()
