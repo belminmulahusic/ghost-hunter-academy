@@ -16,6 +16,8 @@ func _ready() -> void:
 	set_process_input(false)
 
 func _input(event: InputEvent) -> void:
+	if Global.phone_open:
+		return
 	if event.is_action_pressed("ui_down"):
 		ItemManager.active_backpack_slot_index = (ItemManager.active_backpack_slot_index + 4) % (
 				ItemManager.storage.size())

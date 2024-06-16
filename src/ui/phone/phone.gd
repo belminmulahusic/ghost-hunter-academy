@@ -44,6 +44,19 @@ func _ready() -> void:
 	ghost_descriptions = file.get_as_text().strip_edges().split("\n")
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action("ui_cancel") && self.visible && Input.is_action_just_pressed("ui_cancel"):
+		if !home_button.has_focus():
+			home_button.grab_focus()
+		elif current_app != homescreen:
+			_on_homebutton_pressed()
+		else:
+			var action := InputEventAction.new()
+			action.action = "phone"
+			action.pressed = true
+			Input.parse_input_event(action)
+
+
 func _process(delta: float) -> void:
 	if wiki_overview.visible && ghost_text.has_focus():
 		if scroll_delta > SCROLL_DELTA_THRESHOLT && Input.get_action_strength("text_scroll_down") > 0.1:
@@ -200,7 +213,16 @@ func _on_animations_animation_started(_anim_name: StringName) -> void:
 func _on_settings_pressed() -> void:
 	current_app = settings_app
 	homescreen.hide()
+	home_button.focus_neighbor_top = NodePath("")
+	home_button.focus_neighbor_bottom = NodePath("")
+	home_button.focus_neighbor_right = NodePath("")
+	home_button.focus_neighbor_left =\
+			$settings/ScrollContainer/VBoxContainer/sounds/setting_slider/master.get_path()
+	home_button.focus_next =\
+			$settings/ScrollContainer/VBoxContainer/sounds/setting_slider/master.get_path()
+	home_button.focus_previous = NodePath("")
 	current_app.show()
+	home_button.grab_focus()
 
 
 func _on_visibility_changed() -> void:

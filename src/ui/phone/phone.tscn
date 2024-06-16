@@ -575,6 +575,8 @@ offset_left = -120.0
 offset_top = -49.0
 offset_right = 94.0
 offset_bottom = 62.0
+follow_focus = true
+horizontal_scroll_mode = 0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="settings/ScrollContainer"]
 layout_mode = 2
@@ -614,34 +616,65 @@ size_flags_horizontal = 3
 [node name="master" type="HSlider" parent="settings/ScrollContainer/VBoxContainer/sounds/setting_slider"]
 layout_mode = 2
 size_flags_vertical = 1
+focus_neighbor_top = NodePath("../../../controls/CheckButton3")
+focus_neighbor_bottom = NodePath("../sfx")
+focus_next = NodePath("../sfx")
+focus_previous = NodePath("../../../controls/CheckButton3")
 ticks_on_borders = true
 
 [node name="sfx" type="HSlider" parent="settings/ScrollContainer/VBoxContainer/sounds/setting_slider"]
 layout_mode = 2
+focus_neighbor_top = NodePath("../master")
+focus_neighbor_bottom = NodePath("../ambient")
+focus_next = NodePath("../ambient")
+focus_previous = NodePath("../master")
 
 [node name="ambient" type="HSlider" parent="settings/ScrollContainer/VBoxContainer/sounds/setting_slider"]
 layout_mode = 2
+focus_neighbor_top = NodePath("../sfx")
+focus_neighbor_bottom = NodePath("../music")
+focus_next = NodePath("../music")
+focus_previous = NodePath("../sfx")
 
 [node name="music" type="HSlider" parent="settings/ScrollContainer/VBoxContainer/sounds/setting_slider"]
 layout_mode = 2
+focus_neighbor_top = NodePath("../ambient")
+focus_neighbor_bottom = NodePath("../../../controls/CheckButton")
+focus_next = NodePath("../../../controls/CheckButton")
+focus_previous = NodePath("../ambient")
 
 [node name="controls" type="VBoxContainer" parent="settings/ScrollContainer/VBoxContainer"]
 layout_mode = 2
 
 [node name="CheckButton" type="CheckButton" parent="settings/ScrollContainer/VBoxContainer/controls"]
 layout_mode = 2
+focus_neighbor_top = NodePath("../../sounds/setting_slider/music")
+focus_neighbor_right = NodePath("../../../../../homebutton")
+focus_neighbor_bottom = NodePath("../CheckButton2")
+focus_next = NodePath("../CheckButton2")
+focus_previous = NodePath("../../sounds/setting_slider/music")
 text = "show player help"
 
 [node name="CheckButton2" type="CheckButton" parent="settings/ScrollContainer/VBoxContainer/controls"]
 layout_mode = 2
+focus_neighbor_top = NodePath("../CheckButton")
+focus_neighbor_right = NodePath("../../../../../homebutton")
+focus_neighbor_bottom = NodePath("../CheckButton3")
+focus_next = NodePath("../CheckButton3")
+focus_previous = NodePath("../CheckButton")
 text = "show input hints"
 
 [node name="CheckButton3" type="CheckButton" parent="settings/ScrollContainer/VBoxContainer/controls"]
 layout_mode = 2
+focus_neighbor_top = NodePath("../CheckButton2")
+focus_neighbor_right = NodePath("../../../../../homebutton")
+focus_neighbor_bottom = NodePath("../../sounds/setting_slider/master")
+focus_next = NodePath("../../sounds/setting_slider/master")
+focus_previous = NodePath("../CheckButton2")
 text = "joystick left"
 
-[connection signal="pressed" from="homescreen/settings" to="." method="_on_settings_pressed"]
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="pressed" from="homescreen/settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="homescreen/restart" to="." method="_on_restart_pressed"]
 [connection signal="pressed" from="homescreen/evidence" to="." method="_on_evidence_pressed"]
 [connection signal="pressed" from="homescreen/wiki" to="." method="_on_wiki_pressed"]

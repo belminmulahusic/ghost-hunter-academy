@@ -23,6 +23,7 @@ var is_at_backpack: bool
 var items_enabled : bool
 var player_controles_enabled := true
 var hide_button : BetterButton
+var phone_open: bool = false
 
 var current_scene: Node
 var current_level: Level
