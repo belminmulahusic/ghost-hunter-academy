@@ -22,7 +22,7 @@ var is_hiding_possible : bool
 var is_hiding : bool
 var is_at_backpack: bool
 var items_enabled : bool
-var phone_open: bool = false
+var is_phone_open: bool = false
 var player_controls_enabled: bool
 
 var current_scene: Node

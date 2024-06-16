@@ -410,7 +410,7 @@ func hide_phone() -> void:
 
 func _on_open_phone_released() -> void:
 	if phone_animation_finished:
-		if !phone_control.visible:
+		if !Global.is_phone_open:
 			open_phone()
 		else:
 			close_phone()

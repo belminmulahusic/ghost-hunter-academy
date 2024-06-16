@@ -19,7 +19,7 @@ func _ready() -> void:
 	set_process_input(false)
 
 func _input(event: InputEvent) -> void:
-	if Global.phone_open:
+	if Global.is_phone_open:
 		return
 
 	if not input_cooldown.is_stopped():
