@@ -99,6 +99,7 @@ position = Vector2(-84, 19)
 scale = Vector2(1.44615, 1.35938)
 texture_normal = ExtResource("15_l1077")
 texture_pressed = ExtResource("16_6b7bh")
+visibility_mode = 1
 
 [node name="ActiveItemHud" type="Control" parent="."]
 layout_mode = 3
