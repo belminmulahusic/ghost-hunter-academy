@@ -357,13 +357,12 @@ func hide_common_ui_elements() -> void:
 func show_common_ui_elements() -> void:
 	hp_bar.show()
 	endurance_status.show()
-	if !Global.is_joy_connected:
-		active_button_container.show()
 	hotbar.show()
 	Global.items_enabled = true
 	Global.player_controls_enabled = true
-	if Global.is_joy_connected:
+	if !Global.is_joy_connected && DisplayServer.is_touchscreen_available():
 		active_virtual_joystick.show()
+		active_button_container.show()
 
 
 func close_backpack() -> void:
