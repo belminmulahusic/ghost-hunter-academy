@@ -120,12 +120,14 @@ func _on_last_position_timer_timeout() -> void:
 
 func damage() -> bool:
 	hitpoints -= 1
+	return hitpoints <= 0
+
+func start_damage_anim() -> void:
 	(ghost_sprite.material as ShaderMaterial).set_shader_parameter("mix_color", 0.65)
 	hit_timer.start(1)
 	damaged_timer.start(0.5)
 	await damaged_timer.timeout
 	(ghost_sprite.material as ShaderMaterial).set_shader_parameter("mix_color", 0.0)
-	return hitpoints <= 0
 
 func interaction(is_book: bool) -> bool:
 	if(ghost_aggro >= randi_range(1,100) && 2 > randi_range(0,9) && state == State.ROAMING):

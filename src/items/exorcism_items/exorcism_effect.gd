@@ -7,7 +7,8 @@ func execute() -> bool:
 		Global.ghost.start_hunt()
 
 	if can_ghost_be_damaged():
-		if await Global.ghost.damage():
+		await Global.ghost.start_damage_anim()
+		if Global.ghost.damage():
 			Global.main_scene.load_win_scene()
 		Global.ghost.stop_hunt()
 		return true
