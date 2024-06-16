@@ -24,7 +24,6 @@ var phone_animation_finished : bool = true
 @onready var container := $Hotbar/ItemSlotContainer
 @onready var use_button: BetterButton = $ButtonContainer/UseButton
 @onready var run_button: BetterButton = $ButtonContainer/RunButton
-@onready var color_rect: ColorRect = $ColorRect
 @onready var hiding_timer: Timer = $ButtonContainer/HideButton/HidingTimer
 @onready var hiding_cooldown: Timer = $ButtonContainer/HideButton/HidingCooldown
 @onready var hide_button: BetterButton = $ButtonContainer/HideButton
@@ -34,7 +33,6 @@ var phone_animation_finished : bool = true
 @onready var virtual_joystick: VirtualJoystick = $VirtualJoystick
 @onready var hotbar: Control = $Hotbar
 @onready var endurance_status: TextureProgressBar = $EnduranceStatus
-@onready var ingame_menu: MarginContainer = $IngameMenu
 @onready var backpack_overlay: ColorRect = $BackpackOverlay
 @onready var backpack: Backpack = $BackpackOverlay/Backpack
 @onready var backpack_button: BetterButton = $ButtonContainer/BackpackButton
@@ -176,13 +174,6 @@ func _on_use_button_pressed() -> void:
 	elif !pickup_item.is_empty():
 		if (pickup_item.front() as PlaceItem).pickup():
 			pickup_item.pop_front()
-
-
-func _on_ingame_menu_game_paused(paused: bool) -> void:
-	if paused:
-		color_rect.show()
-	else:
-		color_rect.hide()
 
 
 func _on_run_button_toggled(is_toggled: bool) -> void:

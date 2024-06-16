@@ -107,9 +107,15 @@ offset_top = 63.0
 offset_right = 120.0
 offset_bottom = 103.0
 scale = Vector2(1.25676, 1.25676)
+focus_neighbor_left = NodePath("../shop")
+focus_neighbor_top = NodePath("../wiki")
+focus_neighbor_right = NodePath("../restart")
+focus_next = NodePath("../shop")
+focus_previous = NodePath(".")
 texture_normal = ExtResource("4_vrnej")
 texture_pressed = ExtResource("7_32kbe")
 texture_hover = ExtResource("8_5mqlx")
+texture_focused = ExtResource("8_5mqlx")
 stretch_mode = 0
 
 [node name="shop" type="TextureButton" parent="homescreen"]
@@ -119,9 +125,15 @@ offset_top = 63.0
 offset_right = 66.0
 offset_bottom = 103.0
 scale = Vector2(1.25513, 1.25513)
+focus_neighbor_left = NodePath("../../homebutton")
+focus_neighbor_top = NodePath("../evidence")
+focus_neighbor_right = NodePath("../settings")
+focus_next = NodePath("../../homebutton")
+focus_previous = NodePath("../settings")
 texture_normal = ExtResource("5_77mwm")
 texture_pressed = ExtResource("10_b8oxy")
 texture_hover = ExtResource("11_1ix4u")
+texture_focused = ExtResource("11_1ix4u")
 stretch_mode = 0
 
 [node name="mainmenu" type="TextureButton" parent="homescreen"]
@@ -131,9 +143,15 @@ offset_top = 9.0
 offset_right = 206.0
 offset_bottom = 49.0
 scale = Vector2(1.25604, 1.25604)
+focus_neighbor_left = NodePath("../wiki")
+focus_neighbor_right = NodePath("../../homebutton")
+focus_neighbor_bottom = NodePath("../restart")
+focus_next = NodePath("../../homebutton")
+focus_previous = NodePath("../wiki")
 texture_normal = ExtResource("6_g5u2r")
 texture_pressed = ExtResource("13_oketv")
 texture_hover = ExtResource("14_foguj")
+texture_focused = ExtResource("14_foguj")
 stretch_mode = 0
 
 [node name="restart" type="TextureButton" parent="homescreen"]
@@ -143,9 +161,15 @@ offset_top = 62.0
 offset_right = 206.0
 offset_bottom = 102.0
 scale = Vector2(1.25643, 1.25643)
+focus_neighbor_left = NodePath("../settings")
+focus_neighbor_top = NodePath("../mainmenu")
+focus_neighbor_right = NodePath("../../homebutton")
+focus_next = NodePath("../settings")
+focus_previous = NodePath("../../homebutton")
 texture_normal = ExtResource("7_hf7cn")
 texture_pressed = ExtResource("16_32sem")
 texture_hover = ExtResource("17_kbep6")
+texture_focused = ExtResource("17_kbep6")
 stretch_mode = 0
 
 [node name="evidence" type="TextureButton" parent="homescreen"]
@@ -155,9 +179,15 @@ offset_top = 11.0
 offset_right = 66.0
 offset_bottom = 51.0
 scale = Vector2(1.2559, 1.2559)
+focus_neighbor_left = NodePath("../../homebutton")
+focus_neighbor_right = NodePath("../wiki")
+focus_neighbor_bottom = NodePath("../shop")
+focus_next = NodePath("../wiki")
+focus_previous = NodePath("../../homebutton")
 texture_normal = ExtResource("3_q75tl")
 texture_pressed = ExtResource("4_vbh3h")
 texture_hover = ExtResource("5_33d2y")
+texture_focused = ExtResource("5_33d2y")
 stretch_mode = 0
 
 [node name="wiki" type="TextureButton" parent="homescreen"]
@@ -167,9 +197,15 @@ offset_top = 11.0
 offset_right = 120.0
 offset_bottom = 51.0
 scale = Vector2(1.2439, 1.2439)
+focus_neighbor_left = NodePath("../evidence")
+focus_neighbor_right = NodePath("../mainmenu")
+focus_neighbor_bottom = NodePath("../settings")
+focus_next = NodePath("../mainmenu")
+focus_previous = NodePath("../evidence")
 texture_normal = ExtResource("17_q1ati")
 texture_pressed = ExtResource("18_448w1")
 texture_hover = ExtResource("19_1qa5l")
+texture_focused = ExtResource("19_1qa5l")
 stretch_mode = 0
 
 [node name="notes" type="Control" parent="."]
@@ -187,37 +223,68 @@ offset_left = 1.0
 offset_top = 13.0
 offset_right = 129.0
 offset_bottom = 128.0
+follow_focus = true
+horizontal_scroll_mode = 0
 
 [node name="EvidenceChecker" type="VBoxContainer" parent="notes/evidences"]
 layout_mode = 2
 
 [node name="IsEMF5" type="CheckBox" parent="notes/evidences/EvidenceChecker"]
 layout_mode = 2
+focus_neighbor_right = NodePath("../../../../homebutton")
+focus_neighbor_bottom = NodePath("../IsFreezing")
+focus_next = NodePath("../IsFreezing")
+focus_previous = NodePath("../IsQuija")
 theme_override_fonts/font = ExtResource("19_fs16u")
 text = "EMF5"
 
 [node name="IsFreezing" type="CheckBox" parent="notes/evidences/EvidenceChecker"]
 layout_mode = 2
+focus_neighbor_top = NodePath("../IsEMF5")
+focus_neighbor_right = NodePath("../../../../homebutton")
+focus_neighbor_bottom = NodePath("../IsHeating")
+focus_next = NodePath("../IsHeating")
+focus_previous = NodePath("../IsEMF5")
 theme_override_fonts/font = ExtResource("19_fs16u")
 text = "Freezing"
 
 [node name="IsHeating" type="CheckBox" parent="notes/evidences/EvidenceChecker"]
 layout_mode = 2
+focus_neighbor_top = NodePath("../IsFreezing")
+focus_neighbor_right = NodePath("../../../../homebutton")
+focus_neighbor_bottom = NodePath("../IsWriting")
+focus_next = NodePath("../IsWriting")
+focus_previous = NodePath("../IsFreezing")
 theme_override_fonts/font = ExtResource("19_fs16u")
 text = "Heating"
 
 [node name="IsWriting" type="CheckBox" parent="notes/evidences/EvidenceChecker"]
 layout_mode = 2
+focus_neighbor_top = NodePath("../IsHeating")
+focus_neighbor_right = NodePath("../../../../homebutton")
+focus_neighbor_bottom = NodePath("../IsUV")
+focus_next = NodePath("../IsUV")
+focus_previous = NodePath("../IsHeating")
 theme_override_fonts/font = ExtResource("19_fs16u")
 text = "Writing"
 
 [node name="IsUV" type="CheckBox" parent="notes/evidences/EvidenceChecker"]
 layout_mode = 2
+focus_neighbor_top = NodePath("../IsWriting")
+focus_neighbor_right = NodePath("../../../../homebutton")
+focus_neighbor_bottom = NodePath("../IsQuija")
+focus_next = NodePath("../IsQuija")
+focus_previous = NodePath("../IsWriting")
 theme_override_fonts/font = ExtResource("19_fs16u")
 text = "UV"
 
 [node name="IsQuija" type="CheckBox" parent="notes/evidences/EvidenceChecker"]
 layout_mode = 2
+focus_neighbor_top = NodePath("../IsUV")
+focus_neighbor_right = NodePath("../../../../homebutton")
+focus_neighbor_bottom = NodePath("../IsEMF5")
+focus_next = NodePath("../IsEMF5")
+focus_previous = NodePath("../IsUV")
 theme_override_fonts/font = ExtResource("19_fs16u")
 text = "Quija"
 
@@ -300,6 +367,7 @@ offset_left = 70.0
 offset_top = 21.0
 offset_right = 199.0
 offset_bottom = 129.0
+follow_focus = true
 
 [node name="GhostList" type="VBoxContainer" parent="wiki/menu/ScrollContainer"]
 layout_mode = 2
@@ -308,26 +376,51 @@ theme = SubResource("Theme_r3sio")
 
 [node name="kitsune" type="Button" parent="wiki/menu/ScrollContainer/GhostList"]
 layout_mode = 2
+focus_neighbor_top = NodePath("../banshee")
+focus_neighbor_right = NodePath("../../../../../homebutton")
+focus_neighbor_bottom = NodePath("../demon")
+focus_next = NodePath("../demon")
+focus_previous = NodePath("../banshee")
 text = "Kitsune"
 flat = true
 
 [node name="demon" type="Button" parent="wiki/menu/ScrollContainer/GhostList"]
 layout_mode = 2
+focus_neighbor_top = NodePath("../kitsune")
+focus_neighbor_right = NodePath("../../../../../homebutton")
+focus_neighbor_bottom = NodePath("../poltergeist")
+focus_next = NodePath("../poltergeist")
+focus_previous = NodePath("../kitsune")
 text = "Demon"
 flat = true
 
 [node name="poltergeist" type="Button" parent="wiki/menu/ScrollContainer/GhostList"]
 layout_mode = 2
+focus_neighbor_top = NodePath("../demon")
+focus_neighbor_right = NodePath("../../../../../homebutton")
+focus_neighbor_bottom = NodePath("../bloody_mary")
+focus_next = NodePath("../bloody_mary")
+focus_previous = NodePath("../demon")
 text = "Poltergeist"
 flat = true
 
 [node name="bloody_mary" type="Button" parent="wiki/menu/ScrollContainer/GhostList"]
 layout_mode = 2
+focus_neighbor_top = NodePath("../poltergeist")
+focus_neighbor_right = NodePath("../../../../../homebutton")
+focus_neighbor_bottom = NodePath("../banshee")
+focus_next = NodePath("../banshee")
+focus_previous = NodePath("../poltergeist")
 text = "Bloody Mary"
 flat = true
 
 [node name="banshee" type="Button" parent="wiki/menu/ScrollContainer/GhostList"]
 layout_mode = 2
+focus_neighbor_top = NodePath("../bloody_mary")
+focus_neighbor_right = NodePath("../../../../../homebutton")
+focus_neighbor_bottom = NodePath("../kitsune")
+focus_next = NodePath("../kitsune")
+focus_previous = NodePath("../bloody_mary")
 text = "Banshee"
 flat = true
 
@@ -410,6 +503,10 @@ offset_left = 11.0
 offset_top = 2.0
 offset_right = 169.0
 offset_bottom = 98.0
+focus_neighbor_top = NodePath("../back")
+focus_neighbor_right = NodePath("../../../homebutton")
+focus_previous = NodePath("../../../homebutton")
+focus_mode = 2
 theme_override_fonts/normal_font = ExtResource("19_fs16u")
 theme_override_font_sizes/normal_font_size = 14
 
@@ -420,9 +517,12 @@ offset_top = -22.0
 offset_right = 42.0
 offset_bottom = 18.0
 scale = Vector2(0.456386, 0.456386)
+focus_neighbor_right = NodePath("../../../homebutton")
+focus_neighbor_bottom = NodePath("../text")
 texture_normal = ExtResource("22_iv8x2")
 texture_pressed = ExtResource("23_k30qd")
 texture_hover = ExtResource("24_qhiyk")
+texture_focused = ExtResource("24_qhiyk")
 stretch_mode = 0
 
 [node name="background" type="Sprite2D" parent="wiki/overview"]
@@ -445,6 +545,7 @@ scale = Vector2(0.751932, 0.751932)
 texture_normal = ExtResource("3_bk1dl")
 texture_pressed = ExtResource("20_b64k0")
 texture_hover = ExtResource("21_rkmj3")
+texture_focused = ExtResource("21_rkmj3")
 stretch_mode = 0
 
 [node name="animations" type="AnimationPlayer" parent="."]
@@ -452,6 +553,7 @@ libraries = {
 "": SubResource("AnimationLibrary_j8ta7")
 }
 
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
 [connection signal="pressed" from="homescreen/restart" to="." method="_on_restart_pressed"]
 [connection signal="pressed" from="homescreen/evidence" to="." method="_on_evidence_pressed"]
 [connection signal="pressed" from="homescreen/wiki" to="." method="_on_wiki_pressed"]
@@ -466,6 +568,7 @@ libraries = {
 [connection signal="pressed" from="wiki/menu/ScrollContainer/GhostList/poltergeist" to="." method="_on_poltergeist_pressed"]
 [connection signal="pressed" from="wiki/menu/ScrollContainer/GhostList/bloody_mary" to="." method="_on_bloody_mary_pressed"]
 [connection signal="pressed" from="wiki/menu/ScrollContainer/GhostList/banshee" to="." method="_on_banshee_pressed"]
+[connection signal="visibility_changed" from="wiki/overview" to="." method="_on_overview_visibility_changed"]
 [connection signal="pressed" from="wiki/overview/back" to="." method="_on_back_pressed"]
 [connection signal="pressed" from="homebutton" to="." method="_on_homebutton_pressed"]
 [connection signal="animation_finished" from="animations" to="." method="_on_animations_animation_finished"]
