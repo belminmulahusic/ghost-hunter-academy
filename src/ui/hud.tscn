@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://dulsm6qm72hv2"]
+[gd_scene load_steps=23 format=3 uid="uid://dulsm6qm72hv2"]
 
 [ext_resource type="Script" path="res://ui/hud.gd" id="1_8b1dv"]
 [ext_resource type="PackedScene" uid="uid://cqt1i4en1ib6h" path="res://ui/joystick/virtual_joystick.tscn" id="1_edw65"]
@@ -14,6 +14,8 @@
 [ext_resource type="Texture2D" uid="uid://brvein5kvspe4" path="res://ui/assets/hp_empty.png" id="10_6nv4c"]
 [ext_resource type="Texture2D" uid="uid://dja8odf0xxw27" path="res://ui/assets/hp_full.png" id="10_jhxjn"]
 [ext_resource type="PackedScene" uid="uid://b4kbv4omsdhyo" path="res://ui/phone/phone.tscn" id="14_0c38d"]
+[ext_resource type="Texture2D" uid="uid://dyedndfxlwv80" path="res://ui/assets/phone_button.png" id="15_l1077"]
+[ext_resource type="Texture2D" uid="uid://c7iqghnnmi2vf" path="res://ui/assets/phone_button_pressed.png" id="16_6b7bh"]
 
 [sub_resource type="Gradient" id="Gradient_1ok7a"]
 offsets = PackedFloat32Array(0, 0.5, 1)
@@ -83,6 +85,21 @@ script = ExtResource("1_8b1dv")
 hide_time = 30
 hide_cooldown_time = 10
 metadata/_edit_vertical_guides_ = [1231.0, 1122.0, 1116.0]
+
+[node name="phone_menu" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="open_phone" type="TouchScreenButton" parent="phone_menu"]
+position = Vector2(-84, 19)
+scale = Vector2(1.44615, 1.35938)
+texture_normal = ExtResource("15_l1077")
+texture_pressed = ExtResource("16_6b7bh")
 
 [node name="ActiveItemHud" type="Control" parent="."]
 layout_mode = 3
@@ -215,6 +232,7 @@ grow_vertical = 2
 color = Color(0, 0, 0, 0.615686)
 
 [node name="IngameMenu" parent="." instance=ExtResource("3_p7f4c")]
+visible = false
 offset_left = -130.0
 offset_right = -104.0
 scale = Vector2(5, 5)
@@ -268,6 +286,7 @@ grow_vertical = 2
 [node name="Phone" parent="Phone" instance=ExtResource("14_0c38d")]
 scale = Vector2(3, 3)
 
+[connection signal="released" from="phone_menu/open_phone" to="." method="_on_open_phone_released"]
 [connection signal="on_action" from="ButtonContainer/UseButton" to="." method="_on_use_button_pressed"]
 [connection signal="on_action" from="ButtonContainer/BackpackButton" to="." method="_on_backpack_button_on_action"]
 [connection signal="toggled" from="ButtonContainer/RunButton" to="." method="_on_run_button_toggled"]

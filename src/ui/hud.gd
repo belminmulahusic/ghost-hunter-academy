@@ -242,7 +242,7 @@ func hide_common_ui_elements() -> void:
 	hp_bar.hide()
 	virtual_joystick.hide()
 	endurance_status.hide()
-	ingame_menu.hide()
+	#ingame_menu.hide()
 	button_container.hide()
 	hotbar.hide()
 	Global.items_enabled = false
@@ -252,7 +252,7 @@ func show_common_ui_elements() -> void:
 	hp_bar.show()
 	virtual_joystick.show()
 	endurance_status.show()
-	ingame_menu.show()
+	#ingame_menu.show()
 	button_container.show()
 	hotbar.show()
 	Global.items_enabled = true
@@ -294,3 +294,11 @@ func _on_backpack_closed() -> void:
 
 func hide_phone() -> void:
 	phone_control.hide()
+
+
+func _on_open_phone_released() -> void:
+	if phone_animation_finished:
+		if !phone_control.visible:
+			open_phone()
+		else:
+			close_phone()
