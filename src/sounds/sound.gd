@@ -1,12 +1,14 @@
 class_name GameSounds
 extends AudioStreamPlayer
 
+enum AudioBusChannels { MASTER, BGM, SFX, AMBIENT }
+
 @export var footstep_volume: float
-@export var background_music_volume : int
+@export var background_music_volume: int
 @export var rain_volume: float
 @export var hide_volume: float
-@export var flashlight_volume : float
-@export var emf_volume : float
+@export var flashlight_volume: float
+@export var emf_volume: float
 @export var writing_volume: float
 @export var hit_volume: float
 
@@ -25,25 +27,54 @@ var emf_player: AudioStreamPlayer = AudioStreamPlayer.new()
 
 
 func _ready() -> void:
+	Settings.volume_master_setting_changed.connect(_on_master_volume_changed)
+	Settings.volume_bgm_setting_changed.connect(_on_bgm_volume_changed)
+	Settings.volume_sfx_setting_changed.connect(_on_sfx_volume_changed)
+	Settings.volume_ambient_setting_changed.connect(_on_ambient_volume_changed)
+
+	AudioServer.set_bus_volume_db(AudioBusChannels.MASTER, linear_to_db(Settings.master_volume))
+	AudioServer.set_bus_volume_db(AudioBusChannels.BGM, linear_to_db(Settings.bgm_volume))
+	AudioServer.set_bus_volume_db(AudioBusChannels.SFX, linear_to_db(Settings.sfx_volume))
+	AudioServer.set_bus_volume_db(AudioBusChannels.AMBIENT, linear_to_db(Settings.ambient_volume))
+
 	footstep_player.stream = preload("res://sounds/assets/footsteps.ogg")
 	footstep_player.name = "FOOTSTEP_PLAYER"
 	footstep_player.volume_db = footstep_volume
+	footstep_player.bus = "Ambient"
 	add_child(footstep_player)
 
 	rain_player.stream = preload("res://sounds/assets/light_rain.mp3")
 	rain_player.name = "Rain_PLAYER"
 	rain_player.volume_db = rain_volume
+	rain_player.bus = "Ambient"
 	add_child(rain_player)
 	rain_player.play()
 
 	emf_player.stream = preload("res://sounds/assets/emf_sound.mp3")
 	emf_player.name = "EMF_PLAYER"
 	emf_player.volume_db = emf_volume
+	emf_player.bus = "SFX"
 	add_child(emf_player)
 
 	Global.sound = self
 	play_background_music()
 	connect("finished", play_background_music)
+
+
+func _on_master_volume_changed() -> void:
+	AudioServer.set_bus_volume_db(AudioBusChannels.MASTER, linear_to_db(Settings.master_volume))
+
+
+func _on_bgm_volume_changed() -> void:
+	AudioServer.set_bus_volume_db(AudioBusChannels.BGM, linear_to_db(Settings.bgm_volume))
+
+
+func _on_sfx_volume_changed() -> void:
+	AudioServer.set_bus_volume_db(AudioBusChannels.SFX, linear_to_db(Settings.sfx_volume))
+
+
+func _on_ambient_volume_changed() -> void:
+	AudioServer.set_bus_volume_db(AudioBusChannels.AMBIENT, linear_to_db(Settings.ambient_volume))
 
 
 func _play_music(music: AudioStream) -> void:
@@ -57,10 +88,11 @@ func play_background_music(audio: AudioStream = background_music_randomizer()) -
 	_play_music(audio)
 
 
-func play_fx(audio: AudioStream, volume:float = -10) -> void:
+func play_fx(audio: AudioStream, volume: float = -10) -> void:
 	var fx_player: AudioStreamPlayer = AudioStreamPlayer.new()
 	fx_player.stream = audio
 	fx_player.name = "FX_PLAYER"
+	fx_player.bus = "SFX"
 	fx_player.volume_db = volume
 
 	add_child(fx_player)
@@ -69,10 +101,11 @@ func play_fx(audio: AudioStream, volume:float = -10) -> void:
 	fx_player.queue_free()
 
 
-func play_fx_2d(audio: AudioStream, position: Vector2,  volume: float = 0.0) -> void:
+func play_fx_2d(audio: AudioStream, position: Vector2, volume: float = 0.0) -> void:
 	var fx_2d_player: AudioStreamPlayer2D = AudioStreamPlayer2D.new()
 	fx_2d_player.stream = audio
 	fx_2d_player.name = "FX_2D_PLAYER"
+	fx_2d_player.bus = "SFX"
 	fx_2d_player.volume_db = volume
 	fx_2d_player.position = position
 
@@ -81,8 +114,9 @@ func play_fx_2d(audio: AudioStream, position: Vector2,  volume: float = 0.0) -> 
 	await fx_2d_player.finished
 	fx_2d_player.queue_free()
 
+
 func background_music_randomizer() -> AudioStream:
-	var nmbr: int = randi_range(1,3)
+	var nmbr: int = randi_range(1, 3)
 	match nmbr:
 		1:
 			return preload("res://sounds/assets/Background_roaming_1.mp3")
@@ -93,14 +127,13 @@ func background_music_randomizer() -> AudioStream:
 
 
 func footsteps_start() -> void:
-
 	if !footstep_player.playing:
 		footstep_player.play()
 	if Global.player.is_running:
 		footstep_player.pitch_scale = 1.5
 	else:
 		footstep_player.pitch_scale = 1
-		if Global.virtual_joystick.is_pressed :
+		if Global.virtual_joystick.is_pressed:
 			if is_greater_or_less(Global.virtual_joystick.output, 0.5):
 				footstep_player.pitch_scale = 1
 			else:
@@ -117,7 +150,6 @@ func start_hunt_music() -> void:
 
 func stop_hunt_music() -> void:
 	fade_out.start()
-
 
 
 func _on_fade_in_timeout() -> void:
@@ -146,15 +178,20 @@ func play_flashlight_sound() -> void:
 
 
 func play_emf_sound(level: int) -> void:
-	if(level > 0):
+	if level > 0:
 		if !emf_player.playing:
 			emf_player.play()
 		match level:
-			1: emf_player.pitch_scale = 0.8
-			2: emf_player.pitch_scale = 0.9
-			3: emf_player.pitch_scale = 1
-			4: emf_player.pitch_scale = 1.1
-			_: emf_player.pitch_scale = 1.2
+			1:
+				emf_player.pitch_scale = 0.8
+			2:
+				emf_player.pitch_scale = 0.9
+			3:
+				emf_player.pitch_scale = 1
+			4:
+				emf_player.pitch_scale = 1.1
+			_:
+				emf_player.pitch_scale = 1.2
 
 
 func play_damage_sound() -> void:

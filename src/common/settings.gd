@@ -1,0 +1,55 @@
+extends Node
+
+signal volume_master_setting_changed
+signal volume_bgm_setting_changed
+signal volume_sfx_setting_changed
+signal volume_ambient_setting_changed
+
+const SETTINGS_FILE_PATH := "user://settings.cfg"
+var config := ConfigFile.new()
+
+var master_volume: float
+var bgm_volume: float
+var sfx_volume: float
+var ambient_volume: float
+
+var left_oriented: bool
+
+var show_keybindings: bool
+var show_player_help: bool
+
+func _ready() -> void:
+	volume_master_setting_changed.connect(_on_settings_changed)
+	volume_bgm_setting_changed.connect(_on_settings_changed)
+	volume_sfx_setting_changed.connect(_on_settings_changed)
+	volume_ambient_setting_changed.connect(_on_settings_changed)
+
+	if !FileAccess.file_exists(SETTINGS_FILE_PATH):
+		config.set_value("volume", "master", 1)
+		config.set_value("volume", "bgm", 1)
+		config.set_value("volume", "sfx", 1)
+		config.set_value("volume", "ambient", 1)
+
+		config.save(SETTINGS_FILE_PATH)
+	else:
+		load_data()
+
+func _on_settings_changed() -> void:
+	save_data()
+
+func load_data() -> void:
+	var status := config.load(SETTINGS_FILE_PATH)
+
+	if status == OK:
+		master_volume = config.get_value("volume", "master", 1)
+		bgm_volume = config.get_value("volume", "bgm", 1)
+		sfx_volume = config.get_value("volume", "sfx", 1)
+		ambient_volume = config.get_value("volume", "ambient", 1)
+
+func save_data() -> void:
+	config.set_value("volume", "master", master_volume)
+	config.set_value("volume", "bgm", bgm_volume)
+	config.set_value("volume", "sfx", sfx_volume)
+	config.set_value("volume", "ambient", ambient_volume)
+
+	config.save(SETTINGS_FILE_PATH)
