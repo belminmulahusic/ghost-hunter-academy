@@ -126,18 +126,16 @@ func background_music_randomizer() -> AudioStream:
 			return preload("res://sounds/assets/Background_roaming_3.mp3")
 
 
-func footsteps_start() -> void:
+func footsteps_start(output: Vector2) -> void:
 	if !footstep_player.playing:
 		footstep_player.play()
 	if Global.player.is_running:
 		footstep_player.pitch_scale = 1.5
 	else:
-		footstep_player.pitch_scale = 1
-		if Global.virtual_joystick.is_pressed:
-			if is_greater_or_less(Global.virtual_joystick.output, 0.5):
-				footstep_player.pitch_scale = 1
-			else:
-				footstep_player.pitch_scale = 0.5
+		if is_greater_or_less(output, 0.5):
+			footstep_player.pitch_scale = 1
+		else:
+			footstep_player.pitch_scale = 0.5
 
 
 func footsteps_stop() -> void:
