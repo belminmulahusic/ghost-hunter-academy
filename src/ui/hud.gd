@@ -319,7 +319,8 @@ func _leaving_hiding() -> void:
 	Global.items_enabled = true
 	Global.player_controls_enabled = true
 	active_item_hud.show()
-	active_virtual_joystick.show()
+	if !Global.is_joy_connected && DisplayServer.is_touchscreen_available():
+		active_virtual_joystick.show()
 	active_button_container.use_button.show()
 	active_button_container.run_button.show()
 	hotbar.show()
@@ -350,9 +351,9 @@ func open_backpack() -> void:
 
 func hide_common_ui_elements() -> void:
 	hp_bar.hide()
-	active_virtual_joystick.hide()
 	endurance_status.hide()
-	if !Global.is_joy_connected:
+	if !Global.is_joy_connected && DisplayServer.is_touchscreen_available():
+		active_virtual_joystick.hide()
 		active_button_container.hide()
 	hotbar.hide()
 	Global.items_enabled = false
