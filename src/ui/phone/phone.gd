@@ -24,6 +24,11 @@ var scroll_delta: float = 0.0
 @onready var wiki_menu_scroll_con : RichTextLabel = $wiki/overview/text
 @onready var animations : AnimationPlayer = $animations
 @onready var settings_app : Control = $settings
+@onready var master_slider := $settings/ScrollContainer/VBoxContainer/sounds/setting_slider/master
+@onready var sfx_slider := $settings/ScrollContainer/VBoxContainer/sounds/setting_slider/sfx
+@onready var music_slider := $settings/ScrollContainer/VBoxContainer/sounds/setting_slider/music
+@onready var ambient_slider := $settings/ScrollContainer/VBoxContainer/sounds/setting_slider/ambient
+
 
 
 func _ready() -> void:
@@ -42,6 +47,11 @@ func _ready() -> void:
 	var file : FileAccess = FileAccess.open("res://ui/phone/assets/ghost_histories.txt",
 		FileAccess.READ)
 	ghost_descriptions = file.get_as_text().strip_edges().split("\n")
+
+	master_slider.value = Settings.master_volume
+	sfx_slider.value = Settings.sfx_volume
+	music_slider.value = Settings.bgm_volume
+	ambient_slider.value = Settings.ambient_volume
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -239,3 +249,37 @@ func _on_overview_visibility_changed() -> void:
 		home_button.focus_next = ghost_text.get_path()
 		home_button.focus_previous = NodePath("")
 		home_button.grab_focus()
+
+
+func _on_master_value_changed(value: float) -> void:
+	Settings.master_volume = value
+	Settings.volume_master_setting_changed.emit()
+
+
+func _on_sfx_value_changed(value: float) -> void:
+	Settings.sfx_volume = value
+	Settings.volume_sfx_setting_changed.emit()
+
+
+func _on_ambient_value_changed(value: float) -> void:
+	Settings.ambient_volume = value
+	Settings.volume_ambient_setting_changed.emit()
+
+
+func _on_music_value_changed(value: float) -> void:
+	Settings.bgm_volume = value
+	Settings.volume_bgm_setting_changed.emit()
+
+
+func _on_joystick_left_toggled(toggled_on: bool) -> void:
+	Settings.left_oriented = toggled_on
+	Settings.left_oriented_setting_changed.emit()
+
+
+func _on_input_hints_toggled(toggled_on: bool) -> void:
+	pass # Replace with function body.
+
+
+func _on_player_help_toggled(toggled_on: bool) -> void:
+	Settings.left_oriented = toggled_on
+	Settings.left_oriented_setting_changed.emit()
