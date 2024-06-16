@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://duc8ugt8bo3ey"]
+[gd_scene load_steps=12 format=3 uid="uid://duc8ugt8bo3ey"]
 
 [ext_resource type="Script" path="res://main_menu/main_menu.gd" id="1_ratkl"]
 [ext_resource type="Texture2D" uid="uid://ncrfqdsqq2xy" path="res://main_menu/assets/background.png" id="2_86d3a"]
@@ -7,6 +7,10 @@
 [ext_resource type="Texture2D" uid="uid://cim3rdgsocky3" path="res://main_menu/assets/play_button_highlighted.png" id="5_4cqvf"]
 [ext_resource type="Texture2D" uid="uid://dhwqifuymmcou" path="res://main_menu/assets/options_button.png" id="6_pfpbt"]
 [ext_resource type="Texture2D" uid="uid://dvuehsm74pt4u" path="res://main_menu/assets/options_button_highlighted.png" id="7_5wq5m"]
+[ext_resource type="Texture2D" uid="uid://coibbpduijkrk" path="res://ui/assets/volume_label.png" id="8_tyivp"]
+[ext_resource type="Texture2D" uid="uid://c2vomk2qurxib" path="res://ui/assets/sfx_label.png" id="9_563tg"]
+[ext_resource type="Texture2D" uid="uid://c8tl7nmle2r7c" path="res://ui/assets/ambient_label.png" id="10_kqdyj"]
+[ext_resource type="Texture2D" uid="uid://pvnm11qw2d00" path="res://ui/assets/music_label.png" id="11_120pc"]
 
 [node name="Main-menu" type="CanvasLayer"]
 script = ExtResource("1_ratkl")
@@ -20,34 +24,89 @@ grow_vertical = 2
 texture = ExtResource("2_86d3a")
 expand_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="."]
+[node name="main" type="HBoxContainer" parent="."]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Logo" type="TextureRect" parent="HBoxContainer"]
+[node name="Logo" type="TextureRect" parent="main"]
 layout_mode = 2
 texture = ExtResource("3_a2e23")
 stretch_mode = 3
 
-[node name="MenuButtons" type="VBoxContainer" parent="HBoxContainer"]
+[node name="MenuButtons" type="VBoxContainer" parent="main"]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="PlayButton" type="TextureButton" parent="HBoxContainer/MenuButtons"]
+[node name="PlayButton" type="TextureButton" parent="main/MenuButtons"]
 layout_mode = 2
 texture_normal = ExtResource("4_xx3hg")
 texture_pressed = ExtResource("5_4cqvf")
 stretch_mode = 3
 
-[node name="OptionButton" type="TextureButton" parent="HBoxContainer/MenuButtons"]
+[node name="OptionButton" type="TextureButton" parent="main/MenuButtons"]
 layout_mode = 2
 texture_normal = ExtResource("6_pfpbt")
 texture_pressed = ExtResource("7_5wq5m")
 stretch_mode = 3
 
-[connection signal="pressed" from="HBoxContainer/MenuButtons/PlayButton" to="." method="_on_play_button_pressed"]
-[connection signal="pressed" from="HBoxContainer/MenuButtons/OptionButton" to="." method="_on_option_button_pressed"]
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+offset_left = 169.0
+offset_top = 53.0
+offset_right = 1126.0
+offset_bottom = 695.0
+
+[node name="settings" type="VBoxContainer" parent="ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+alignment = 1
+
+[node name="sounds" type="HBoxContainer" parent="ScrollContainer/settings"]
+layout_mode = 2
+alignment = 1
+
+[node name="label" type="VBoxContainer" parent="ScrollContainer/settings/sounds"]
+layout_mode = 2
+
+[node name="master" type="TextureRect" parent="ScrollContainer/settings/sounds/label"]
+layout_mode = 2
+texture = ExtResource("8_tyivp")
+
+[node name="sfx" type="TextureRect" parent="ScrollContainer/settings/sounds/label"]
+layout_mode = 2
+texture = ExtResource("9_563tg")
+
+[node name="ambient" type="TextureRect" parent="ScrollContainer/settings/sounds/label"]
+layout_mode = 2
+texture = ExtResource("10_kqdyj")
+
+[node name="music" type="TextureRect" parent="ScrollContainer/settings/sounds/label"]
+layout_mode = 2
+texture = ExtResource("11_120pc")
+
+[node name="slider" type="VBoxContainer" parent="ScrollContainer/settings/sounds"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+alignment = 1
+
+[node name="master" type="HSlider" parent="ScrollContainer/settings/sounds/slider"]
+layout_mode = 2
+size_flags_vertical = 1
+
+[node name="sfx" type="HSlider" parent="ScrollContainer/settings/sounds/slider"]
+layout_mode = 2
+
+[node name="ambient" type="HSlider" parent="ScrollContainer/settings/sounds/slider"]
+layout_mode = 2
+
+[node name="music" type="HSlider" parent="ScrollContainer/settings/sounds/slider"]
+layout_mode = 2
+
+[connection signal="pressed" from="main/MenuButtons/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="main/MenuButtons/OptionButton" to="." method="_on_option_button_pressed"]
