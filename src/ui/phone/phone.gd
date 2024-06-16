@@ -23,6 +23,7 @@ var scroll_delta: float = 0.0
 @onready var item : Sprite2D = $wiki/overview/exorcism/item
 @onready var wiki_menu_scroll_con : RichTextLabel = $wiki/overview/text
 @onready var animations : AnimationPlayer = $animations
+@onready var settings_app : Control = $settings
 
 
 func _ready() -> void:
@@ -194,6 +195,12 @@ func _on_animations_animation_finished(anim_name: StringName) -> void:
 
 func _on_animations_animation_started(_anim_name: StringName) -> void:
 	hud_node.phone_animation_finished = false
+
+
+func _on_settings_pressed() -> void:
+	current_app = settings_app
+	homescreen.hide()
+	current_app.show()
 
 
 func _on_visibility_changed() -> void:
