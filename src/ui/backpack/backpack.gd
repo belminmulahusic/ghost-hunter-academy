@@ -19,6 +19,9 @@ func _ready() -> void:
 	set_process_input(false)
 
 func _input(event: InputEvent) -> void:
+	if Global.is_phone_open:
+		return
+
 	if not input_cooldown.is_stopped():
 		return
 
@@ -30,6 +33,7 @@ func _input(event: InputEvent) -> void:
 func process_backpack(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_down") or event.is_action_pressed("move_down"):
 		input_cooldown.start()
+
 		ItemManager.active_backpack_slot_index = (ItemManager.active_backpack_slot_index + 4) % (
 				ItemManager.storage.size())
 		_update()
