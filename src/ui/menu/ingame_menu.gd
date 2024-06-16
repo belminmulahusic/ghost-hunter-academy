@@ -23,7 +23,7 @@ func _on_menu_btn_toggled(toggled_on: bool) -> void:
 
 func _on_restart_btn_pressed() -> void:
 	menu_btn.emit_signal("toggled", false)
-	get_tree().reload_current_scene()
+	Global.main_scene.load_level()
 
 
 func _on_settings_btn_pressed() -> void:

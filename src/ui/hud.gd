@@ -24,7 +24,6 @@ var phone_animation_finished : bool = true
 @onready var container := $Hotbar/ItemSlotContainer
 @onready var use_button: BetterButton = $ButtonContainer/UseButton
 @onready var run_button: BetterButton = $ButtonContainer/RunButton
-@onready var color_rect: ColorRect = $ColorRect
 @onready var hiding_timer: Timer = $ButtonContainer/HideButton/HidingTimer
 @onready var hiding_cooldown: Timer = $ButtonContainer/HideButton/HidingCooldown
 @onready var hide_button: BetterButton = $ButtonContainer/HideButton
@@ -34,7 +33,6 @@ var phone_animation_finished : bool = true
 @onready var virtual_joystick: VirtualJoystick = $VirtualJoystick
 @onready var hotbar: Control = $Hotbar
 @onready var endurance_status: TextureProgressBar = $EnduranceStatus
-@onready var ingame_menu: MarginContainer = $IngameMenu
 @onready var backpack_overlay: ColorRect = $BackpackOverlay
 @onready var backpack: Backpack = $BackpackOverlay/Backpack
 @onready var backpack_button: BetterButton = $ButtonContainer/BackpackButton
@@ -107,10 +105,11 @@ func _input(event: InputEvent) -> void:
 
 	if (OS.has_feature("editor") or Global.is_at_backpack) and (
 			event.is_action_pressed("open_backpack")):
-		if is_backpack_open:
-			close_backpack()
-		else:
-			open_backpack()
+		if !Global.phone_open:
+			if is_backpack_open:
+				close_backpack()
+			else:
+				open_backpack()
 
 	if (event.is_action_pressed("phone") && phone_animation_finished):
 		if !phone_control.visible:
@@ -176,13 +175,6 @@ func _on_use_button_pressed() -> void:
 	elif !pickup_item.is_empty():
 		if (pickup_item.front() as PlaceItem).pickup():
 			pickup_item.pop_front()
-
-
-func _on_ingame_menu_game_paused(paused: bool) -> void:
-	if paused:
-		color_rect.show()
-	else:
-		color_rect.hide()
 
 
 func _on_run_button_toggled(is_toggled: bool) -> void:
@@ -276,11 +268,15 @@ func close_backpack() -> void:
 
 
 func open_phone() -> void:
+	if is_backpack_open:
+		close_backpack()
+	Global.phone_open = true
 	phone_control.show()
 	phone.animations.play("open")
 	hide_common_ui_elements()
 
 func close_phone() -> void:
+	Global.phone_open = false
 	phone.animations.play("close")
 	show_common_ui_elements()
 

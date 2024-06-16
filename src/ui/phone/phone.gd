@@ -1,14 +1,19 @@
 class_name Phone
 extends Node2D
 
+
+const SCROLL_DELTA_THRESHOLT: float = 0.01
+
 var current_app : Control
 var evidence_helper: EvidenceHelper
 var font_style : FontFile
 var hud_node : GameHud
 var ghost_descriptions : PackedStringArray
+var scroll_delta: float = 0.0
 
 
 @onready var homescreen : Control = $homescreen
+@onready var home_button: TextureButton = $homebutton
 @onready var evidence_app : Control = $notes
 @onready var filtered_ghosts_con: VBoxContainer = $notes/ghosts/FilteredGhosts
 @onready var wiki_app : Control = $wiki
@@ -27,6 +32,11 @@ func _ready() -> void:
 	evidence_helper.filtered_ghosts_changed.connect(_on_filtered_ghosts_changed)
 	evidence_helper.update_filter()
 	evidence_app.hide()
+	home_button.focus_neighbor_top = $homescreen/mainmenu.get_path()
+	home_button.focus_neighbor_bottom = $homescreen/restart.get_path()
+	home_button.focus_neighbor_left = $homescreen/mainmenu.get_path()
+	home_button.focus_next = $homescreen/restart.get_path()
+	home_button.focus_previous = $homescreen/mainmenu.get_path()
 	homescreen.show()
 	current_app = homescreen
 	var file : FileAccess = FileAccess.open("res://ui/phone/assets/ghost_histories.txt",
@@ -34,8 +44,33 @@ func _ready() -> void:
 	ghost_descriptions = file.get_as_text().strip_edges().split("\n")
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action("ui_cancel") && self.visible && Input.is_action_just_pressed("ui_cancel"):
+		if !home_button.has_focus():
+			home_button.grab_focus()
+		elif current_app != homescreen:
+			_on_homebutton_pressed()
+		else:
+			var action := InputEventAction.new()
+			action.action = "phone"
+			action.pressed = true
+			Input.parse_input_event(action)
+
+
+func _process(delta: float) -> void:
+	if wiki_overview.visible && ghost_text.has_focus():
+		if scroll_delta > SCROLL_DELTA_THRESHOLT && Input.get_action_strength("text_scroll_down") > 0.1:
+			ghost_text.get_v_scroll_bar().value += 2
+			scroll_delta = 0.0
+		elif scroll_delta > SCROLL_DELTA_THRESHOLT && Input.get_action_strength("text_scroll_up") > 0.1:
+			ghost_text.get_v_scroll_bar().value -= 2
+			scroll_delta = 0.0
+		else:
+			scroll_delta += delta
+
+
 func _on_restart_pressed() -> void:
-	get_tree().reload_current_scene()
+	Global.main_scene.load_level()
 
 
 func _on_filtered_ghosts_changed(filtered_ghosts: Array[EvidenceHelper.GhostPossibility]) -> void:
@@ -90,21 +125,43 @@ func _on_is_quija_toggled(toggled_on: bool) -> void:
 
 
 func _on_homebutton_pressed() -> void:
-	if current_app != homescreen:
+	if current_app && current_app != homescreen:
 		current_app.hide()
+		current_app = homescreen
+	home_button.focus_neighbor_top = $homescreen/mainmenu.get_path()
+	home_button.focus_neighbor_bottom = $homescreen/restart.get_path()
+	home_button.focus_neighbor_right = NodePath("")
+	home_button.focus_neighbor_left = $homescreen/mainmenu.get_path()
+	home_button.focus_next = $homescreen/restart.get_path()
+	home_button.focus_previous = $homescreen/mainmenu.get_path()
 	homescreen.show()
+	home_button.grab_focus()
 
 
 func _on_evidence_pressed() -> void:
 	current_app = evidence_app
 	homescreen.hide()
+	home_button.focus_neighbor_top = NodePath("")
+	home_button.focus_neighbor_bottom = NodePath("")
+	home_button.focus_neighbor_right = NodePath("")
+	home_button.focus_neighbor_left = $notes/evidences/EvidenceChecker/IsEMF5.get_path()
+	home_button.focus_next = $notes/evidences/EvidenceChecker/IsEMF5.get_path()
+	home_button.focus_previous = NodePath("")
 	current_app.show()
+	home_button.grab_focus()
 
 
 func _on_wiki_pressed() -> void:
 	current_app = wiki_app
 	homescreen.hide()
+	home_button.focus_neighbor_top = NodePath("")
+	home_button.focus_neighbor_bottom = NodePath("")
+	home_button.focus_neighbor_right = NodePath("")
+	home_button.focus_neighbor_left = $wiki/menu/ScrollContainer/GhostList/kitsune.get_path()
+	home_button.focus_next = $wiki/menu/ScrollContainer/GhostList/kitsune.get_path()
+	home_button.focus_previous = NodePath("")
 	current_app.show()
+	home_button.grab_focus()
 
 
 func _on_back_pressed() -> void:
@@ -156,4 +213,29 @@ func _on_animations_animation_started(_anim_name: StringName) -> void:
 func _on_settings_pressed() -> void:
 	current_app = settings_app
 	homescreen.hide()
+	home_button.focus_neighbor_top = NodePath("")
+	home_button.focus_neighbor_bottom = NodePath("")
+	home_button.focus_neighbor_right = NodePath("")
+	home_button.focus_neighbor_left =\
+			$settings/ScrollContainer/VBoxContainer/sounds/setting_slider/master.get_path()
+	home_button.focus_next =\
+			$settings/ScrollContainer/VBoxContainer/sounds/setting_slider/master.get_path()
+	home_button.focus_previous = NodePath("")
 	current_app.show()
+	home_button.grab_focus()
+
+
+func _on_visibility_changed() -> void:
+	if home_button && self.visible:
+		home_button.grab_focus()
+
+
+func _on_overview_visibility_changed() -> void:
+	if home_button && wiki_overview.visible:
+		home_button.focus_neighbor_top = NodePath("")
+		home_button.focus_neighbor_bottom = NodePath("")
+		home_button.focus_neighbor_right = NodePath("")
+		home_button.focus_neighbor_left = ghost_text.get_path()
+		home_button.focus_next = ghost_text.get_path()
+		home_button.focus_previous = NodePath("")
+		home_button.grab_focus()
