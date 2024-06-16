@@ -20,87 +20,125 @@ var pickup_item: Array[PlaceItem] = []
 var evidence_helper: EvidenceHelper
 var phone_animation_finished : bool = true
 
-@onready var button_container: Control = $ButtonContainer
+var active_button_container: ButtonContainer
+var active_virtual_joystick: VirtualJoystick
+
+@onready var button_container_left: ButtonContainer = $ButtonContainerLeft
+@onready var button_container_right: ButtonContainer = $ButtonContainerRight
+
+@onready var virtual_joystick_right: VirtualJoystick = $VirtualJoystickRight
+@onready var virtual_joystick_left: VirtualJoystick = $VirtualJoystickLeft
+
 @onready var container := $Hotbar/ItemSlotContainer
-@onready var use_button: BetterButton = $ButtonContainer/UseButton
-@onready var run_button: BetterButton = $ButtonContainer/RunButton
-@onready var hiding_timer: Timer = $ButtonContainer/HideButton/HidingTimer
-@onready var hiding_cooldown: Timer = $ButtonContainer/HideButton/HidingCooldown
-@onready var hide_button: BetterButton = $ButtonContainer/HideButton
 @onready var transition_rect: ColorRect = $TransitionRect
 @onready var transition_player: AnimationPlayer = $TransitionPlayer
 @onready var active_item_hud: Control = $ActiveItemHud
-@onready var virtual_joystick: VirtualJoystick = $VirtualJoystick
 @onready var hotbar: Control = $Hotbar
 @onready var endurance_status: TextureProgressBar = $EnduranceStatus
 @onready var backpack_overlay: ColorRect = $BackpackOverlay
 @onready var backpack: Backpack = $BackpackOverlay/Backpack
-@onready var backpack_button: BetterButton = $ButtonContainer/BackpackButton
 @onready var hp_bar: TextureProgressBar = $HPBar
 @onready var phone_control : Control = $Phone
 @onready var phone : Phone = $Phone/Phone
+@onready var input_panel: InputPanel = $InputPanel
+
+
+func _init() -> void:
+	Input.connect("joy_connection_changed", _on_joy_connection_changed)
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	evidence_helper = EvidenceHelper.new()
-	Global.virtual_joystick = $VirtualJoystick
+	active_button_container = (
+		button_container_right if Settings.left_oriented else button_container_left
+	)
+	active_virtual_joystick = (
+		virtual_joystick_left if Settings.left_oriented else virtual_joystick_right
+	)
+
+	if Settings.left_oriented:
+		virtual_joystick_right.hide()
+	else:
+		virtual_joystick_left.hide()
+
+	Settings.left_oriented_setting_changed.connect(_on_orientation_changed)
 	ItemManager.clear_inventory()
 	Global.player_could_pickup.connect(_on_player_could_pickup)
 	Global.endurance_status = $EnduranceStatus
 	Global.player_hp = $HPBar
 	Global.item_hud = $ActiveItemHud
-	ItemManager.inventory_updated.connect(update_hotbar)
-	update_hotbar()
+	ItemManager.inventory_updated.connect(_update_hotbar)
+	_update_hotbar()
 	transition_rect.visible = false
 	Global.items_enabled = true
 	evidence_helper.update_filter()
 	phone.hud_node = self
 	phone_control.hide()
 	show_common_ui_elements()
+	Global.input_panel = input_panel
+# show input hints or buttons when needed
+	if DisplayServer.is_touchscreen_available():
+		active_button_container.show()
+		input_panel.hide()
+	if Global.is_joy_connected:
+		active_button_container.hide()
+		input_panel.show()
+
 
 func _process(_delta: float) -> void:
 	if(Global.in_hiding_area && Global.is_hiding_possible):
-		hide_button.visible = true
+		input_panel.change_action_label("hide_key", "Hide")
+		if !Global.is_joy_connected:
+			active_button_container.hide_button.show()
 	else:
-		hide_button.visible = false
+		input_panel.remove_input_hint("hide_key")
+		if !Global.is_joy_connected:
+			active_button_container.hide_button.hide()
 
 	if Global.is_at_backpack:
-		backpack_button.show()
+		input_panel.change_action_label("open_backpack", "Open backpack")
+		if !Global.is_joy_connected:
+			active_button_container.backpack_button.show()
 	else:
-		backpack_button.hide()
+		input_panel.remove_input_hint("open_backpack")
+		if !Global.is_joy_connected:
+			active_button_container.backpack_button.hide()
 
 
 func _input(event: InputEvent) -> void:
 	if Global.items_enabled:
 		if event.is_action_pressed("hotbar_1"):
 			ItemManager.active_slot_index = 0
-			update_hotbar()
+			_update_hotbar()
 		if event.is_action_pressed("hotbar_2"):
 			ItemManager.active_slot_index = 1
-			update_hotbar()
+			_update_hotbar()
 		if event.is_action_pressed("hotbar_3"):
 			ItemManager.active_slot_index = 2
-			update_hotbar()
+			_update_hotbar()
 		if event.is_action_pressed("hotbar_4"):
 			ItemManager.active_slot_index = 3
-			update_hotbar()
+			_update_hotbar()
 		if event.is_action_pressed("item_next"):
 			ItemManager.active_slot_index = (ItemManager.active_slot_index + 1) % 4
-			update_hotbar()
+			_update_hotbar()
 		if event.is_action_pressed("item_prev"):
 			ItemManager.active_slot_index = (ItemManager.active_slot_index + 4 - 1) % 4
-			update_hotbar()
+			_update_hotbar()
 		if event.is_action_pressed("use_item"):
 			var item := ItemManager.inventory[ItemManager.active_slot_index]
 			if item:
 				item.activate()
-				update_hotbar()
+				_update_hotbar()
 			elif !pickup_item.is_empty():
 				if (pickup_item.front() as PlaceItem).pickup():
 					pickup_item.pop_front()
-	if (event.is_action_pressed("hide_key") && Global.is_hiding_possible && (
-			Global.in_hiding_area && !Global.ghost.line_of_sight)):
+	if (
+		event.is_action_pressed("hide_key")
+		&& Global.is_hiding_possible
+		&& (Global.in_hiding_area && !Global.ghost.line_of_sight)
+	):
 		_on_hide_button_pressed()
 
 	if (OS.has_feature("editor") or Global.is_at_backpack) and (
@@ -117,8 +155,9 @@ func _input(event: InputEvent) -> void:
 		else:
 			close_phone()
 
+
 # empty and rebuild hotbar
-func update_hotbar() -> void:
+func _update_hotbar() -> void:
 	# remove ui scene of last active item
 	if ItemManager.inventory[last_slot]:
 		ItemManager.inventory[last_slot].teardown()
@@ -139,28 +178,38 @@ func update_hotbar() -> void:
 				item.setup()
 				if (
 					item.type == ItemManager.ItemType.USEABLE
-					and (not item.effect is ExorcismEffect or
-					not ItemManager.exorcism_cooldown_time or
-					ItemManager.exorcism_cooldown_time.time_left <= 0)
+					and (
+						not item.effect is ExorcismEffect
+						or not ItemManager.exorcism_cooldown_time
+						or ItemManager.exorcism_cooldown_time.time_left <= 0
+					)
 				):
-					use_button.texture_normal = use_texture
-					use_button.texture_pressed = use_texture_pressed
-					use_button.show()
+					if !Global.is_hiding:
+						input_panel.change_action_label("use_item", "Use")
+					active_button_container.use_button.texture_normal = use_texture
+					active_button_container.use_button.texture_pressed = use_texture_pressed
+					active_button_container.use_button.show()
 				elif item.type == ItemManager.ItemType.PLACEABLE:
-					use_button.texture_normal = place_texture
-					use_button.texture_pressed = place_texture_pressed
-					use_button.show()
+					if !Global.is_hiding:
+						input_panel.change_action_label("use_item", "Place")
+					active_button_container.use_button.texture_normal = place_texture
+					active_button_container.use_button.texture_pressed = place_texture_pressed
+					active_button_container.use_button.show()
+				elif item.type == ItemManager.ItemType.UIONLY:
+					input_panel.remove_input_hint("use_item")
 			else:
-				if !pickup_item.is_empty():
-					use_button.texture_normal = pickup_texture
-					use_button.texture_pressed = pickup_texture_pressed
-					use_button.show()
+				if !pickup_item.is_empty() && !Global.is_hiding:
+					input_panel.change_action_label("use_item", "Pick up")
+					active_button_container.use_button.texture_normal = pickup_texture
+					active_button_container.use_button.texture_pressed = pickup_texture_pressed
+					active_button_container.use_button.show()
 				else:
-					use_button.hide()
+					input_panel.remove_input_hint("use_item")
+					active_button_container.use_button.hide()
 
 
 func _clear_hotbar() -> void:
-	use_button.hide()
+	active_button_container.use_button.hide()
 	while container.get_child_count() > 0:
 		var child := container.get_child(0)
 		container.remove_child(child)
@@ -171,9 +220,9 @@ func _on_use_button_pressed() -> void:
 	var item: Item = ItemManager.inventory[ItemManager.active_slot_index]
 	if item:
 		item.activate()
-		update_hotbar()
+		_update_hotbar()
 	elif !pickup_item.is_empty():
-		if (pickup_item.front() as PlaceItem).pickup():
+		if !Global.is_hiding && (pickup_item.front() as PlaceItem).pickup():
 			pickup_item.pop_front()
 
 
@@ -191,25 +240,27 @@ func _on_player_could_pickup(can_pickup: bool, placed_item: PlaceItem) -> void:
 		var item := pickup_item.find(placed_item)
 		if item >= 0:
 			pickup_item.remove_at(item)
-	update_hotbar()
+	_update_hotbar()
 
 
 func _on_player_running_ended() -> void:
-	if run_button.button_pressed:
-		run_button.emit_action()
+	if active_button_container.run_button.button_pressed:
+		active_button_container.run_button.emit_action()
 
 
 func fade_to_black() -> void:
 	transition_rect.visible = true
 	transition_player.play("fade_to_black")
 
+
 func fade_from_black() -> void:
 	transition_rect.visible = true
 	transition_player.play("fade_from_black")
 
+
 func _on_transition_player_animation_finished(anim_name: String) -> void:
 	transition_rect.visible = false
-	if(anim_name == "fade_to_black" || "fade_from_black"):
+	if anim_name == "fade_to_black" || "fade_from_black":
 		fading_animation_finished.emit()
 
 
@@ -224,47 +275,113 @@ func _on_hiding_timer_timeout() -> void:
 
 func _on_hide_button_pressed() -> void:
 	hide_toggled = !hide_toggled
+	fade_to_black()
+	await fading_animation_finished
+
 	if hide_toggled:
-		hide_button.texture_normal = load("res://ui/assets/leave_button.png")
+		input_panel.hide_all()
+		input_panel.change_action_label("hide_key", "Leave")
+		active_button_container.hide_button.texture_normal = load(
+			"res://ui/assets/leave_button.png"
+		)
+		_entering_hiding()
+
 	else:
-		hide_button.texture_normal = load("res://ui/assets/hide_button.png")
-	Global.player.hiding(!hide_toggled)
+		_leaving_hiding()
+		input_panel.remove_input_hint("hide_key")
+		input_panel.show_all()
+		active_button_container.hide_button.texture_normal = load("res://ui/assets/hide_button.png")
 
-func hide_common_ui_elements() -> void:
-	hp_bar.hide()
-	virtual_joystick.hide()
-	endurance_status.hide()
-	#ingame_menu.hide()
-	button_container.hide()
-	hotbar.hide()
+	Global.player.toggle_hiding(hide_toggled)
+	fade_from_black()
+	await fading_animation_finished
+
+
+func _entering_hiding() -> void:
+	Global.is_hiding = true
 	Global.items_enabled = false
-	Global.player_controles_enabled = false
+	Global.player_controls_enabled = false
+	active_item_hud.hide()
+	active_virtual_joystick.hide()
+	active_button_container.use_button.hide()
+	active_button_container.run_button.hide()
+	hotbar.hide()
+	endurance_status.hide()
+	active_button_container.hiding_timer.start(hide_time)
 
-func show_common_ui_elements() -> void:
-	hp_bar.show()
-	virtual_joystick.show()
-	endurance_status.show()
-	#ingame_menu.show()
-	button_container.show()
-	hotbar.show()
+
+func _leaving_hiding() -> void:
+	Global.is_hiding = false
 	Global.items_enabled = true
-	Global.player_controles_enabled = true
+	Global.player_controls_enabled = true
+	active_item_hud.show()
+	active_virtual_joystick.show()
+	active_button_container.use_button.show()
+	active_button_container.run_button.show()
+	hotbar.show()
+	endurance_status.show()
+	active_button_container.hiding_timer.stop()
+	Global.is_hiding_possible = false
+	active_button_container.hiding_cooldown.start(hide_cooldown_time)
+	_update_hotbar()
+
 
 func open_backpack() -> void:
 	hide_common_ui_elements()
+	input_panel.hide_all()
+	input_panel.change_action_label("open_backpack", "Close backpack")
+	input_panel.add_input_hint("ui_up", "Item Up")
+	input_panel.add_input_hint("ui_down", "Item Down")
+	input_panel.add_input_hint("ui_right", "Item Right")
+	input_panel.add_input_hint("ui_left", "Item Left")
+	input_panel.add_input_hint("ui_accept", "Select Item")
 	is_backpack_open = true
-	update_hotbar()
+	_update_hotbar()
+	backpack.hotbar_active = false
 	ItemManager.active_backpack_slot_index = 0
 	backpack.set_process_input(true)
 	backpack_overlay.show()
 	ItemManager.storage_updated.emit()
 
+
+func hide_common_ui_elements() -> void:
+	hp_bar.hide()
+	active_virtual_joystick.hide()
+	endurance_status.hide()
+	if !Global.is_joy_connected:
+		active_button_container.hide()
+	hotbar.hide()
+	Global.items_enabled = false
+	Global.player_controls_enabled = false
+
+func show_common_ui_elements() -> void:
+	hp_bar.show()
+	endurance_status.show()
+	if !Global.is_joy_connected:
+		active_button_container.show()
+	hotbar.show()
+	Global.items_enabled = true
+	Global.player_controls_enabled = true
+	if Global.is_joy_connected:
+		active_virtual_joystick.show()
+
+
 func close_backpack() -> void:
 	show_common_ui_elements()
 	is_backpack_open = false
-	update_hotbar()
 	backpack.set_process_input(false)
 	backpack_overlay.hide()
+	if Global.is_joy_connected || !DisplayServer.is_touchscreen_available():
+		input_panel.show()
+	input_panel.change_action_label("open_backpack", "Open backpack")
+	input_panel.remove_input_hint("ui_up")
+	input_panel.remove_input_hint("ui_down")
+	input_panel.remove_input_hint("ui_right")
+	input_panel.remove_input_hint("ui_left")
+	input_panel.remove_input_hint("ui_accept")
+	input_panel.show_all()
+	is_backpack_open = false
+	_update_hotbar()
 
 
 func open_phone() -> void:
@@ -298,3 +415,82 @@ func _on_open_phone_released() -> void:
 			open_phone()
 		else:
 			close_phone()
+
+func _on_joy_connection_changed(_device: int, _connected: bool) -> void:
+	if active_virtual_joystick.check_connected_devices():
+		active_button_container.hide()
+		input_panel.show()
+	else:
+		active_button_container.show()
+		input_panel.hide()
+
+
+func _on_orientation_changed() -> void:
+
+	if Settings.left_oriented:
+		active_button_container = button_container_right
+		active_button_container.visible = button_container_left.visible
+		button_container_left.hide()
+
+		active_virtual_joystick = virtual_joystick_left
+		active_virtual_joystick.visible = virtual_joystick_right.visible
+		virtual_joystick_right.hide()
+
+		active_button_container.use_button.texture_normal = (
+			button_container_left.use_button.texture_normal
+		)
+		active_button_container.use_button.texture_pressed = (
+			button_container_left.use_button.texture_pressed
+		)
+		active_button_container.run_button.texture_normal = (
+			button_container_left.run_button.texture_normal
+		)
+		active_button_container.hide_button.texture_normal = (
+			button_container_left.hide_button.texture_normal
+		)
+		active_button_container.run_button.texture_pressed = (
+			button_container_left.run_button.texture_pressed
+		)
+		active_button_container.hide_button.texture_pressed = (
+			button_container_left.hide_button.texture_pressed
+		)
+
+		active_button_container.use_button.visible = button_container_left.use_button.visible
+		active_button_container.hide_button.visible = button_container_left.hide_button.visible
+		active_button_container.run_button.visible = button_container_left.run_button.visible
+		active_button_container.backpack_button.visible = (
+			button_container_left.backpack_button.visible
+		)
+	else:
+		active_button_container = button_container_left
+		active_button_container.visible = button_container_right.visible
+		button_container_right.hide()
+
+		active_virtual_joystick = virtual_joystick_right
+		active_virtual_joystick.visible = virtual_joystick_left.visible
+		virtual_joystick_left.hide()
+
+		active_button_container.use_button.texture_normal = (
+			button_container_right.use_button.texture_normal
+		)
+		active_button_container.use_button.texture_pressed = (
+			button_container_right.use_button.texture_pressed
+		)
+		active_button_container.run_button.texture_normal = (
+			button_container_right.run_button.texture_normal
+		)
+		active_button_container.hide_button.texture_normal = (
+			button_container_right.hide_button.texture_normal
+		)
+		active_button_container.run_button.texture_pressed = (
+			button_container_right.run_button.texture_pressed
+		)
+		active_button_container.hide_button.texture_pressed = (
+			button_container_right.hide_button.texture_pressed
+		)
+		active_button_container.use_button.visible = button_container_right.use_button.visible
+		active_button_container.hide_button.visible = button_container_right.hide_button.visible
+		active_button_container.run_button.visible = button_container_right.run_button.visible
+		active_button_container.backpack_button.visible = (
+			button_container_right.backpack_button.visible
+		)

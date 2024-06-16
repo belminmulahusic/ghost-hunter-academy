@@ -91,6 +91,7 @@ func clear_inventory() -> void:
 	for i in storage.size():
 		remove_item_from_backpack(i)
 	active_slot_index = 0
+	exorcism_cooldown_time = null
 
 func is_on_exorcism_cooldown() -> bool:
 	return exorcism_cooldown_time and exorcism_cooldown_time.time_left > 0

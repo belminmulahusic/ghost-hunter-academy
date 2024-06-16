@@ -52,7 +52,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if wants_running && Global.endurance_status.value > 0 && direction.length() > 0.99:
+	if wants_running && Global.endurance_status.value > 0:
 		is_running = true
 		#line below could be used to fix endurance refill if player has no endurance but wants to run
 		#endurance_refill_cooldown = ENDURANCE_REFILL_DELAY
@@ -87,68 +87,44 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("move_run"):
-		wants_running = true
-	elif event.is_action_released("move_run"):
+	if not Global.player_controls_enabled:
+		return
+	if event.is_action_released("move_down") && event.is_action_released("move_down")\
+			&& event.is_action_released("move_right") && event.is_action_released("move_left"):
 		wants_running = false
+	if event.is_action("move_run") && event is InputEventKey:
+		if event.is_action_pressed("move_run"):
+			wants_running = true
+		elif event.is_action_released("move_run"):
+			wants_running = false
+	elif event.is_action("move_run") && event is InputEventJoypadMotion:
+		if event.get_action_strength("move_run") > 0.1:
+			wants_running = true
+		else:
+			wants_running = false
 
 
-func hiding(state: bool) -> void:
-	Global.hud.fade_to_black()
-	await Global.hud.fading_animation_finished
-	player_skeleton.visible = state
-	Global.hud.update_hotbar()
-	if state:
-		Global.is_hiding = false
-		Global.items_enabled = true
-		moving_allowed = true
-		camera.zoom = Vector2(4,4)
-		flashlight.texture_scale = 0.5
-		Global.hud.hiding_timer.stop()
-		Global.hud.hiding_cooldown.start(Global.hud.hide_cooldown_time)
-		Global.is_hiding_possible = false
-
-
-	else:
-		Global.is_hiding = true
-		Global.items_enabled = false
-		moving_allowed = false
+func toggle_hiding(_hidden: bool) -> void:
+	if _hidden:
+		player_skeleton.hide()
 		camera.zoom = Vector2(5, 5)
 		flashlight.texture_scale = 0.2
-		Global.hud.hiding_timer.start(Global.hud.hide_time)
-
-	Global.hud.active_item_hud.visible = state
-
-	Global.hud.virtual_joystick.visible = state
-
-	Global.hud.use_button.visible = state
-
-	Global.hud.run_button.visible = state
-
-	Global.hud.hotbar.visible = state
-
-	Global.hud.endurance_status.visible = state
-
-	#Global.current_level.canvas.color = Color(0.2, 1, 0, 0.5)
-
-	Global.hud.fade_from_black()
-	await Global.hud.fading_animation_finished
-
-
+	else:
+		player_skeleton.show()
+		camera.zoom = Vector2(4,4)
+		flashlight.texture_scale = 0.5
 
 func _physics_process(_delta: float) -> void:
-	if not Global.player_controles_enabled:
-		return
 	# Get the input direction and handle the movement/deceleration.
-	if !moving_allowed:
+	if !moving_allowed or not Global.player_controls_enabled:
 		direction = Vector2.ZERO
 		wants_running = false
 		running_ended.emit()
 	else:
 		direction = Input.get_vector("move_left", "move_right", "move_up", "move_down", 0.1)
 
-	if direction.length() > 0 && moving_allowed:
-		Global.sound.footsteps_start()
+	if direction.length() > 0 && moving_allowed && Global.player_controls_enabled:
+		Global.sound.footsteps_start(direction)
 		velocity = velocity.move_toward(direction * current_speed, ACCELERATION)
 		animation_tree["parameters/Run/BlendSpaceRun/blend_position"] = direction
 		animation_tree["parameters/Idle/blend_position"] = direction
@@ -169,7 +145,7 @@ func _physics_process(_delta: float) -> void:
 		else:
 			flashlight.texture_scale = 0.2
 
-#returns true when colliding
+	#returns true when colliding
 	move_and_slide()
 
 
