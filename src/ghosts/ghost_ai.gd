@@ -39,6 +39,8 @@ var line_of_sight : bool = false
 @onready var hit_timer : Timer = $Hit_Timer
 @onready var last_position_timer : Timer = $Last_position_Timer
 @onready var damage_cast: RayCast2D = $DamageCast
+@onready var ghost_sprite: Sprite2D = $GhostSprite
+@onready var damaged_timer: Timer = $DamagedTimer
 
 
 func _ready() -> void:
@@ -67,8 +69,10 @@ func _process(_delta: float) -> void:
 			stop_hunt()
 
 func _physics_process(_delta: float) -> void:
-	if current_state_script:
+	if current_state_script && damaged_timer.is_stopped():
 		current_state_script.update()
+	else:
+		state_machine.travel("Idle")
 
 func switch_state(new_state: State) -> void:
 	state = new_state
@@ -118,10 +122,18 @@ func damage() -> bool:
 	hitpoints -= 1
 	return hitpoints <= 0
 
+func start_damage_anim() -> void:
+	(ghost_sprite.material as ShaderMaterial).set_shader_parameter("mix_color", 0.65)
+	hit_timer.start(1)
+	damaged_timer.start(0.5)
+	await damaged_timer.timeout
+	(ghost_sprite.material as ShaderMaterial).set_shader_parameter("mix_color", 0.0)
+
 func interaction() -> bool:
 	if ghost_aggro >= randi_range(1, 100) && 2 > randi_range(0, 9):
 		return true
 	return false
+
 
 func start_hunt() -> void:
 	Global.sound.start_hunt_music()
@@ -138,3 +150,7 @@ func stop_hunt() -> void:
 	switch_state(State.ROAMING)
 	ghost_aggro = randi_range(10, 30)
 	hunt_timer.stop()
+
+
+func _on_damaged_timer_timeout() -> void:
+	pass # Replace with function body.
