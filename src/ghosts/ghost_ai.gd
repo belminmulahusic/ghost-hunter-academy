@@ -71,6 +71,8 @@ func _process(_delta: float) -> void:
 func _physics_process(_delta: float) -> void:
 	if current_state_script && damaged_timer.is_stopped():
 		current_state_script.update()
+	else:
+		state_machine.travel("Idle")
 
 func switch_state(new_state: State) -> void:
 	state = new_state
