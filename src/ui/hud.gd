@@ -16,8 +16,9 @@ var pickup_texture_pressed := preload("res://ui/hotbar/assets/buttons/pickup_but
 var hide_toggled: bool = false
 var last_slot := 0
 var is_backpack_open := false
-
 var pickup_item: Array[PlaceItem] = []
+var evidence_helper: EvidenceHelper
+var phone_animation_finished : bool = true
 
 var active_button_container: ButtonContainer
 var active_virtual_joystick: VirtualJoystick
@@ -29,16 +30,16 @@ var active_virtual_joystick: VirtualJoystick
 @onready var virtual_joystick_left: VirtualJoystick = $VirtualJoystickLeft
 
 @onready var container := $Hotbar/ItemSlotContainer
-@onready var color_rect: ColorRect = $ColorRect
 @onready var transition_rect: ColorRect = $TransitionRect
 @onready var transition_player: AnimationPlayer = $TransitionPlayer
 @onready var active_item_hud: Control = $ActiveItemHud
 @onready var hotbar: Control = $Hotbar
 @onready var endurance_status: TextureProgressBar = $EnduranceStatus
-@onready var ingame_menu: MarginContainer = $IngameMenu
 @onready var backpack_overlay: ColorRect = $BackpackOverlay
 @onready var backpack: Backpack = $BackpackOverlay/Backpack
 @onready var hp_bar: TextureProgressBar = $HPBar
+@onready var phone_control : Control = $Phone
+@onready var phone : Phone = $Phone/Phone
 @onready var input_panel: InputPanel = $InputPanel
 
 
@@ -48,6 +49,7 @@ func _init() -> void:
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	evidence_helper = EvidenceHelper.new()
 	active_button_container = (
 		button_container_right if Settings.left_oriented else button_container_left
 	)
@@ -70,6 +72,10 @@ func _ready() -> void:
 	_update_hotbar()
 	transition_rect.visible = false
 	Global.items_enabled = true
+	evidence_helper.update_filter()
+	phone.hud_node = self
+	phone_control.hide()
+	show_common_ui_elements()
 	Global.input_panel = input_panel
 # show input hints or buttons when needed
 	if DisplayServer.is_touchscreen_available():
@@ -135,14 +141,19 @@ func _input(event: InputEvent) -> void:
 	):
 		_on_hide_button_pressed()
 
-	if (
-		(OS.has_feature("editor") or Global.is_at_backpack)
-		and (event.is_action_pressed("open_backpack"))
-	):
-		if is_backpack_open:
-			close_backpack()
+	if (OS.has_feature("editor") or Global.is_at_backpack) and (
+			event.is_action_pressed("open_backpack")):
+		if !Global.is_phone_open:
+			if is_backpack_open:
+				close_backpack()
+			else:
+				open_backpack()
+
+	if (event.is_action_pressed("phone") && phone_animation_finished):
+		if !Global.is_phone_open:
+			open_phone()
 		else:
-			open_backpack()
+			close_phone()
 
 
 # empty and rebuild hotbar
@@ -213,13 +224,6 @@ func _on_use_button_pressed() -> void:
 	elif !pickup_item.is_empty():
 		if !Global.is_hiding && (pickup_item.front() as PlaceItem).pickup():
 			pickup_item.pop_front()
-
-
-func _on_ingame_menu_game_paused(paused: bool) -> void:
-	if paused:
-		color_rect.show()
-	else:
-		color_rect.hide()
 
 
 func _on_run_button_toggled(is_toggled: bool) -> void:
@@ -323,6 +327,7 @@ func _leaving_hiding() -> void:
 
 
 func open_backpack() -> void:
+	hide_common_ui_elements()
 	input_panel.hide_all()
 	input_panel.change_action_label("open_backpack", "Close backpack")
 	input_panel.add_input_hint("ui_up", "Item Up")
@@ -330,15 +335,6 @@ func open_backpack() -> void:
 	input_panel.add_input_hint("ui_right", "Item Right")
 	input_panel.add_input_hint("ui_left", "Item Left")
 	input_panel.add_input_hint("ui_accept", "Select Item")
-	hp_bar.hide()
-	active_virtual_joystick.hide()
-	endurance_status.hide()
-	ingame_menu.hide()
-	if !Global.is_joy_connected:
-		active_button_container.hide()
-	hotbar.hide()
-	Global.items_enabled = false
-	Global.player_controls_enabled = false
 	is_backpack_open = true
 	_update_hotbar()
 	backpack.hotbar_active = false
@@ -348,7 +344,32 @@ func open_backpack() -> void:
 	ItemManager.storage_updated.emit()
 
 
+func hide_common_ui_elements() -> void:
+	hp_bar.hide()
+	active_virtual_joystick.hide()
+	endurance_status.hide()
+	if !Global.is_joy_connected:
+		active_button_container.hide()
+	hotbar.hide()
+	Global.items_enabled = false
+	Global.player_controls_enabled = false
+
+func show_common_ui_elements() -> void:
+	hp_bar.show()
+	endurance_status.show()
+	hotbar.show()
+	Global.items_enabled = true
+	Global.player_controls_enabled = true
+	if !Global.is_joy_connected && DisplayServer.is_touchscreen_available():
+		active_virtual_joystick.show()
+		active_button_container.show()
+
+
 func close_backpack() -> void:
+	show_common_ui_elements()
+	is_backpack_open = false
+	backpack.set_process_input(false)
+	backpack_overlay.hide()
 	if Global.is_joy_connected || !DisplayServer.is_touchscreen_available():
 		input_panel.show()
 	input_panel.change_action_label("open_backpack", "Open backpack")
@@ -358,21 +379,22 @@ func close_backpack() -> void:
 	input_panel.remove_input_hint("ui_left")
 	input_panel.remove_input_hint("ui_accept")
 	input_panel.show_all()
-	if Global.is_joy_connected:
-		active_virtual_joystick.show()
-	endurance_status.show()
-	ingame_menu.show()
-	if !Global.is_joy_connected:
-		active_button_container.show()
-	backpack.set_process_input(false)
-	backpack_overlay.hide()
-	hotbar.show()
-	hp_bar.show()
-	Global.items_enabled = true
-	Global.player_controls_enabled = true
 	is_backpack_open = false
 	_update_hotbar()
 
+
+func open_phone() -> void:
+	if is_backpack_open:
+		close_backpack()
+	Global.is_phone_open = true
+	phone_control.show()
+	phone.animations.play("open")
+	hide_common_ui_elements()
+
+func close_phone() -> void:
+	Global.is_phone_open = false
+	phone.animations.play("close")
+	show_common_ui_elements()
 
 func _on_backpack_button_on_action() -> void:
 	open_backpack()
@@ -381,6 +403,17 @@ func _on_backpack_button_on_action() -> void:
 func _on_backpack_closed() -> void:
 	close_backpack()
 
+
+func hide_phone() -> void:
+	phone_control.hide()
+
+
+func _on_open_phone_released() -> void:
+	if phone_animation_finished:
+		if !Global.is_phone_open:
+			open_phone()
+		else:
+			close_phone()
 
 func _on_joy_connection_changed(_device: int, _connected: bool) -> void:
 	if active_virtual_joystick.check_connected_devices():
