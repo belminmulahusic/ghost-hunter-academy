@@ -1,4 +1,4 @@
-[gd_scene load_steps=38 format=3 uid="uid://b4kbv4omsdhyo"]
+[gd_scene load_steps=40 format=3 uid="uid://b4kbv4omsdhyo"]
 
 [ext_resource type="Script" path="res://ui/phone/phone.gd" id="1_ug52c"]
 [ext_resource type="Texture2D" uid="uid://bcsefmn58f4p3" path="res://ui/phone/assets/phone.png" id="2_e7waa"]
@@ -32,6 +32,7 @@
 [ext_resource type="Texture2D" uid="uid://bn155pkih8v10" path="res://ui/phone/assets/back_p.png" id="23_k30qd"]
 [ext_resource type="Texture2D" uid="uid://d2ldcj2xxnj28" path="res://ui/phone/assets/back_h.png" id="24_qhiyk"]
 [ext_resource type="Texture2D" uid="uid://cerc508lcbuvl" path="res://ui/phone/assets/phone_background_wiki_page.png" id="26_06e1c"]
+[ext_resource type="Texture2D" uid="uid://cvbjtm3wxdsv6" path="res://ui/phone/assets/phone_background_settings.png" id="33_n5oiu"]
 
 [sub_resource type="Theme" id="Theme_r3sio"]
 default_font = ExtResource("19_fs16u")
@@ -78,8 +79,10 @@ _data = {
 "open": SubResource("Animation_iucqu")
 }
 
+[sub_resource type="Theme" id="Theme_f6sgd"]
+default_font = ExtResource("19_fs16u")
+
 [node name="Phone" type="Node2D"]
-position = Vector2(1400, 0)
 script = ExtResource("1_ug52c")
 
 [node name="homescreen" type="Control" parent="."]
@@ -452,6 +455,91 @@ libraries = {
 "": SubResource("AnimationLibrary_j8ta7")
 }
 
+[node name="settings" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="background" type="Sprite2D" parent="settings"]
+z_index = -1
+position = Vector2(0, 4)
+rotation = -1.5708
+texture = ExtResource("33_n5oiu")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="settings"]
+layout_mode = 0
+offset_left = -120.0
+offset_top = -49.0
+offset_right = 94.0
+offset_bottom = 62.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="settings/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = SubResource("Theme_f6sgd")
+
+[node name="sounds" type="HBoxContainer" parent="settings/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="setting_name" type="VBoxContainer" parent="settings/ScrollContainer/VBoxContainer/sounds"]
+layout_mode = 2
+
+[node name="master_vol" type="Label" parent="settings/ScrollContainer/VBoxContainer/sounds/setting_name"]
+layout_mode = 2
+text = "Master Volume"
+horizontal_alignment = 1
+
+[node name="sfx" type="Label" parent="settings/ScrollContainer/VBoxContainer/sounds/setting_name"]
+layout_mode = 2
+text = "Sound effects"
+horizontal_alignment = 1
+
+[node name="ambient" type="Label" parent="settings/ScrollContainer/VBoxContainer/sounds/setting_name"]
+layout_mode = 2
+text = "ambient"
+horizontal_alignment = 1
+
+[node name="music" type="Label" parent="settings/ScrollContainer/VBoxContainer/sounds/setting_name"]
+layout_mode = 2
+text = "Music"
+horizontal_alignment = 1
+
+[node name="setting_slider" type="VBoxContainer" parent="settings/ScrollContainer/VBoxContainer/sounds"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="master" type="HSlider" parent="settings/ScrollContainer/VBoxContainer/sounds/setting_slider"]
+layout_mode = 2
+size_flags_vertical = 1
+ticks_on_borders = true
+
+[node name="sfx" type="HSlider" parent="settings/ScrollContainer/VBoxContainer/sounds/setting_slider"]
+layout_mode = 2
+
+[node name="ambient" type="HSlider" parent="settings/ScrollContainer/VBoxContainer/sounds/setting_slider"]
+layout_mode = 2
+
+[node name="music" type="HSlider" parent="settings/ScrollContainer/VBoxContainer/sounds/setting_slider"]
+layout_mode = 2
+
+[node name="controls" type="VBoxContainer" parent="settings/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="CheckButton" type="CheckButton" parent="settings/ScrollContainer/VBoxContainer/controls"]
+layout_mode = 2
+text = "show player help"
+
+[node name="CheckButton2" type="CheckButton" parent="settings/ScrollContainer/VBoxContainer/controls"]
+layout_mode = 2
+text = "show input hints"
+
+[node name="CheckButton3" type="CheckButton" parent="settings/ScrollContainer/VBoxContainer/controls"]
+layout_mode = 2
+text = "joystick left"
+
+[connection signal="pressed" from="homescreen/settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="homescreen/restart" to="." method="_on_restart_pressed"]
 [connection signal="pressed" from="homescreen/evidence" to="." method="_on_evidence_pressed"]
 [connection signal="pressed" from="homescreen/wiki" to="." method="_on_wiki_pressed"]

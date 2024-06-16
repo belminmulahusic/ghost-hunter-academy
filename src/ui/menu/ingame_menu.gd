@@ -6,11 +6,6 @@ signal game_paused(paused: bool)
 @onready var menu_btn: TextureButton = %MenuBtn
 
 
-func _input(event: InputEvent) -> void:
-	if menu_container.visible && event.is_action_pressed("ui_menu_close"):
-		menu_btn.emit_signal("toggled", false)
-	elif !menu_container.visible && event.is_action_pressed("ui_menu_open"):
-		menu_btn.emit_signal("toggled", true)
 
 
 func _on_menu_btn_toggled(toggled_on: bool) -> void:
