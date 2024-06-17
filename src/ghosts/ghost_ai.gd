@@ -109,7 +109,6 @@ func change_aggro(multiplier: float) -> void:
 	new_aggro = ghost_aggro + ghost_object.base_aggro * ghost_object.aggro_multiplier * multiplier
 	if new_aggro < 100:
 		ghost_aggro = new_aggro
-	print(ghost_aggro)
 
 func _on_aggro_timer_timeout() -> void:
 	var multiplier: float = 1.0
@@ -148,14 +147,11 @@ func start_damage_anim() -> void:
 	await damaged_timer.timeout
 	(ghost_sprite.material as ShaderMaterial).set_shader_parameter("mix_color", 0.0)
 
-func interaction(interaction_object: String) -> bool:
-	var rndm := randi_range(1,100)
-	if(ghost_aggro >= rndm && 2 > randi_range(0,9) && state == State.ROAMING):
-		if interaction_object == "book" && ghost_object.is_writing:
-			return true
-	if interaction_object == "map" && ghost_aggro >= rndm:
+func interaction() -> bool:
+	if ghost_aggro >= randi_range(1, 100) && 2 > randi_range(0, 9):
 		return true
 	return false
+
 
 func start_hunt() -> void:
 	Global.hud.add_child(getting_hunted_text.instantiate())

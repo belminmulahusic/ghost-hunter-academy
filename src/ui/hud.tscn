@@ -324,6 +324,9 @@ stretch_margin_bottom = 16
 texture_under = ExtResource("10_6nv4c")
 texture_progress = ExtResource("10_jhxjn")
 
+[node name="Phone" parent="." instance=ExtResource("14_0c38d")]
+scale = Vector2(3, 3)
+
 [node name="InputPanel" parent="." instance=ExtResource("14_c3exe")]
 anchors_preset = 2
 anchor_top = 1.0
@@ -332,9 +335,6 @@ offset_left = 40.0
 offset_top = -50.0
 offset_right = 60.0
 offset_bottom = -40.0
-
-[node name="Phone" parent="." instance=ExtResource("14_0c38d")]
-scale = Vector2(3, 3)
 
 [connection signal="released" from="phone_menu/open_phone" to="." method="_on_open_phone_released"]
 [connection signal="on_action" from="ButtonContainerLeft/UseButton" to="." method="_on_use_button_pressed"]

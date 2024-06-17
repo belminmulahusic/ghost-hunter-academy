@@ -264,7 +264,7 @@ func _on_animation_timer_timeout(timer_name: String) -> void:
 		bathroom_sink_animation.stop()
 
 func _on_kitchen_sink_area_body_entered(body: Node2D) -> void:
-	if body.is_in_group("Ghost") and Global.ghost.interaction("map") \
+	if body.is_in_group("Ghost") and Global.ghost.interaction() \
 	and not kitchen_sink_animation.is_playing():
 		kitchen_sink.visible = true
 		kitchen_sink_animation.play("water_running")
@@ -274,13 +274,13 @@ func _on_kitchen_sink_area_body_entered(body: Node2D) -> void:
 
 
 func _on_toilet_area_body_entered(body: Node2D) -> void:
-	if body.is_in_group("Ghost") and Global.ghost.interaction("map"):
+	if body.is_in_group("Ghost") and Global.ghost.interaction():
 		Global.sound.play_toilet_flush_sound(toilet_collision.position)
 		Global.ghost_interaction.new_emf_event(toilet_collision.position, 9)
 
 
 func _on_bathrrom_sink_area_body_entered(body: Node2D) -> void:
-	if body.is_in_group("Ghost") and Global.ghost.interaction("map") \
+	if body.is_in_group("Ghost") and Global.ghost.interaction() \
 		and not bathroom_sink_animation.is_playing():
 		bathroom_sink.visible = true
 		bathroom_sink_animation.play("faucet_dripping")
@@ -290,7 +290,7 @@ func _on_bathrrom_sink_area_body_entered(body: Node2D) -> void:
 
 
 func _on_storage_bookshelf_area_body_entered(body: Node2D) -> void:
-	if body.is_in_group("Ghost") and Global.ghost.interaction("map") \
+	if body.is_in_group("Ghost") and Global.ghost.interaction() \
 		and not bookshelf_animation_played:
 		storage_bookshelf.visible = true
 		storage_bookshelf_animation.play("falling_books")
@@ -300,7 +300,7 @@ func _on_storage_bookshelf_area_body_entered(body: Node2D) -> void:
 
 
 func _on_toy_area_body_entered(body: Node2D) -> void:
-	if body.is_in_group("Ghost") and Global.ghost.interaction("map") \
+	if body.is_in_group("Ghost") and Global.ghost.interaction() \
 		and not jack_in_the_box_animation.is_playing():
 		jack_in_the_box_animation.play("playing")
 		Global.sound.play_jack_in_the_box_sound(body.position)
