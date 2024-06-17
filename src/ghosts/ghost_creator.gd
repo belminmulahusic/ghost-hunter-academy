@@ -14,7 +14,7 @@ func _init() -> void:
 	bloody_mary.is_emf5 = true
 	bloody_mary.exorcism_item = "Magic Hand Mirror"
 
-	var poltergeist := Ghost.new("Poltergeist", 3, 1, Vector2(0.5, 11))
+	var poltergeist := Ghost.new("Poltergeist", 3, 1, Vector2(1, 11))
 	poltergeist.is_emf5 = true
 	poltergeist.exorcism_item = "Holy Cross"
 
@@ -37,12 +37,12 @@ func _init() -> void:
 	hell_rider.is_emf5 = true
 	hell_rider.exorcism_item = "Holy Water"
 
-	var gespenst := Ghost.new("Gespenst", 2 , 1.5, Vector2(-3, 4))
+	var gespenst := Ghost.new("Gespenst", 2 , 1.5, Vector2(-9, -4))
 	gespenst.is_ouija = true
 	gespenst.is_writing = true
 	gespenst.exorcism_item = "Talisman"
 
-	var schattengeist := Ghost.new("Shadow", 5, 1.3, Vector2(-5,2))
+	var schattengeist := Ghost.new("Shadow", 5, 1.3, Vector2(-5,-1))
 	schattengeist.is_writing = true
 	schattengeist.exorcism_item = "Holy Cross"
 
