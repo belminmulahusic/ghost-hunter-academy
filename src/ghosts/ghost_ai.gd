@@ -118,10 +118,13 @@ func damage() -> bool:
 	hitpoints -= 1
 	return hitpoints <= 0
 
-func interaction(is_book: bool) -> bool:
-	if(ghost_aggro >= randi_range(1,100) && 2 > randi_range(0,9) && state == State.ROAMING):
-		if is_book && ghost_object.is_writing:
+func interaction(interaction_object: String) -> bool:
+	var rndm := randi_range(1,100)
+	if(ghost_aggro >= rndm && 2 > randi_range(0,9) && state == State.ROAMING):
+		if interaction_object == "book" && ghost_object.is_writing:
 			return true
+	if interaction_object == "map" && ghost_aggro >= rndm:
+		return true
 	return false
 
 func start_hunt() -> void:
@@ -139,3 +142,8 @@ func stop_hunt() -> void:
 	switch_state(State.ROAMING)
 	ghost_aggro = randi_range(10, 30)
 	hunt_timer.stop()
+
+
+func _on_drop_emf_timer_timeout() -> void:
+	if state == State.ROAMING && ghost_aggro >= randi_range(0, 100):
+		roaming_state_script.drop_emf_event()

@@ -9,13 +9,13 @@ func _ready() -> void:
 	Global.ghost_interaction = self
 
 
-func new_emf_event(pos: Vector2) -> void:
+func new_emf_event(pos: Vector2, duration: float = 15) -> void:
 	var emf_level : int
 	if Global.ghost.ghost_object.is_emf5:
 		emf_level = 5
 	else:
 		emf_level = 4
-	var emf_event := EMFEvent.new(pos, emf_level)
+	var emf_event := EMFEvent.new(pos, emf_level, duration)
 	add_child(emf_event)
 	emf_events.append(emf_event)
 
@@ -60,5 +60,6 @@ func get_closest_emf_event() -> EMFEvent:
 	return closest_emf
 
 
-func remove_emf_event() -> void:
-	emf_events.pop_front()
+func remove_emf_event(event: EMFEvent) -> void:
+	emf_events.erase(event)
+	event.queue_free()

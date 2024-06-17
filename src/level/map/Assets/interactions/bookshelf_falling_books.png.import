@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bnn4qpcxstc57"
-path="res://.godot/imported/animated_kitchen_sink_2_32x32.png-39bd85a5de280b502ead24382d67c439.ctex"
+uid="uid://2abt33jbqbop"
+path="res://.godot/imported/bookshelf_falling_books.png-84e211de94fdf9d9d26a9fef415a27ae.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://level/map/Assets/interactions/animated_kitchen_sink_2_32x32.png"
-dest_files=["res://.godot/imported/animated_kitchen_sink_2_32x32.png-39bd85a5de280b502ead24382d67c439.ctex"]
+source_file="res://level/map/Assets/interactions/bookshelf_falling_books.png"
+dest_files=["res://.godot/imported/bookshelf_falling_books.png-84e211de94fdf9d9d26a9fef415a27ae.ctex"]
 
 [params]
 
