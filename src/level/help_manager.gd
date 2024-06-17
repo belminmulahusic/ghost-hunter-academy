@@ -1,27 +1,44 @@
 extends Node
 
-var start_help_messages: Array[TimedHelpMessage] = [
-	TimedHelpMessage.new(
-		HelpMessage.new("Identify the spirit to exorcise it with the correct item.", 10), 15
+var help_messages: Array[TimedHelpMessage] = [
+	(
+		TimedHelpMessage
+		. new((
+				HelpMessage.new( "Identify the spirit using the evidence collection and \
+					GhostWiki to find the correct exorcism item.", 15 )
+			), 20 )
 	),
 	TimedHelpMessage.new(
 		HelpMessage.new("You'll find your remaining items in your backpack.", 5), 10
 	),
 	TimedHelpMessage.new(
-		HelpMessage.new("Find the ghost room using an EMF meter or a thermometer.", 10), 0
+		HelpMessage.new("Find the ghost room using an EMF meter or a thermometer.", 10), 40
+	),
+	TimedHelpMessage.new(
+		HelpMessage.new("Investigate the ghost room and determine the type of spirit.", 10), 30
+	),
+	TimedHelpMessage.new(
+		HelpMessage.new(
+			"Warning: If the spirit grows tired of your presence, it will start hunting you.", 20
+		),
+		30
+	),
+	TimedHelpMessage.new(HelpMessage.new("There are spots on the map where you can hide.", 5), 20),
+	TimedHelpMessage.new(
+		HelpMessage.new(
+			"Use the correct item near the spirit to exorcise it. Check the evidence collection.",
+			15
+		),
+		60
 	)
-]
-
-var room_help_messages: Array[TimedHelpMessage] = [
-
 ]
 
 @onready var next_help: Timer = $NextHelp
 
 
 func _on_next_help_timeout() -> void:
-	var next_message: TimedHelpMessage = start_help_messages.pop_front() as TimedHelpMessage
+	var next_message: TimedHelpMessage = help_messages.pop_front() as TimedHelpMessage
 	Global.show_help_text.emit(next_message.message)
-	if !start_help_messages.is_empty():
+	if !help_messages.is_empty():
 		next_help.wait_time = next_message.next
 		next_help.start()

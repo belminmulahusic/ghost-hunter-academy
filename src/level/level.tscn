@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://chyyywnjytdm"]
+[gd_scene load_steps=8 format=3 uid="uid://chyyywnjytdm"]
 
 [ext_resource type="Script" path="res://level/level.gd" id="1_gwgvb"]
 [ext_resource type="PackedScene" uid="uid://b2wes0u8lpnes" path="res://sounds/sound.tscn" id="2_26xcx"]

@@ -17,7 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://dt2of1bxlvu8t" path="res://ui/input/input_panel.tscn" id="14_c3exe"]
 [ext_resource type="Texture2D" uid="uid://dyedndfxlwv80" path="res://ui/assets/phone_button.png" id="15_l1077"]
 [ext_resource type="Texture2D" uid="uid://c7iqghnnmi2vf" path="res://ui/assets/phone_button_pressed.png" id="16_6b7bh"]
-[ext_resource type="PackedScene" uid="uid://b2hwg8ehjqglu" path="res://ui/player_help/player_help.tscn" id="16_hwexs"]
+[ext_resource type="PackedScene" uid="uid://b2hwg8ehjqglu" path="res://ui/text_overlay/text_overlay.tscn" id="16_les41"]
 
 [sub_resource type="Gradient" id="Gradient_1ok7a"]
 offsets = PackedFloat32Array(0, 0.5, 1)
@@ -325,7 +325,7 @@ stretch_margin_bottom = 16
 texture_under = ExtResource("10_6nv4c")
 texture_progress = ExtResource("10_jhxjn")
 
-[node name="PlayerHelp" parent="." instance=ExtResource("16_hwexs")]
+[node name="text_overlay" parent="." instance=ExtResource("16_les41")]
 visible = false
 
 [node name="InputPanel" parent="." instance=ExtResource("14_c3exe")]

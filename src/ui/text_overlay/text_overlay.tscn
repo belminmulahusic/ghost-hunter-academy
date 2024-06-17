@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://b2hwg8ehjqglu"]
 
-[ext_resource type="FontFile" uid="uid://cb8lj0f2kjjm3" path="res://items/thermometer/assets/superstar_memesbruh03.ttf" id="1_gc1ug"]
-[ext_resource type="Script" path="res://ui/player_help/player_help.gd" id="1_sviei"]
+[ext_resource type="Script" path="res://ui/text_overlay/text_overlay.gd" id="1_73qcr"]
+[ext_resource type="FontFile" uid="uid://cb8lj0f2kjjm3" path="res://items/thermometer/assets/superstar_memesbruh03.ttf" id="2_6r04v"]
 
 [node name="PlayerHelp" type="Control"]
 layout_mode = 3
@@ -12,7 +12,7 @@ offset_left = -20.0
 offset_right = 20.0
 offset_bottom = 40.0
 grow_horizontal = 2
-script = ExtResource("1_sviei")
+script = ExtResource("1_73qcr")
 
 [node name="OuterMargin" type="MarginContainer" parent="."]
 layout_mode = 1
@@ -39,9 +39,9 @@ theme_override_constants/margin_bottom = 20
 [node name="Help" type="Label" parent="OuterMargin/Background/InnerMargin"]
 custom_minimum_size = Vector2(600, 0)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("1_gc1ug")
+theme_override_fonts/font = ExtResource("2_6r04v")
 theme_override_font_sizes/font_size = 25
-autowrap_mode = 1
+autowrap_mode = 2
 
 [node name="HideTimer" type="Timer" parent="."]
 one_shot = true
