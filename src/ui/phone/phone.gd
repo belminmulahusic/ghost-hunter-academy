@@ -1,0 +1,292 @@
+class_name Phone
+extends Control
+
+
+const SCROLL_DELTA_THRESHOLT: float = 0.01
+
+var current_app : Control
+var evidence_helper: EvidenceHelper
+var font_style : FontFile
+var hud_node : GameHud
+var ghost_descriptions : PackedStringArray
+var scroll_delta: float = 0.0
+
+
+@onready var homescreen : Control = $homescreen
+@onready var home_button: TextureButton = $homebutton
+@onready var evidence_app : Control = $notes
+@onready var filtered_ghosts_con: VBoxContainer = $notes/ghosts/FilteredGhosts
+@onready var wiki_app : Control = $wiki
+@onready var wiki_menu : Control = $wiki/menu
+@onready var wiki_overview : Control = $wiki/overview
+@onready var ghost_text : RichTextLabel = $wiki/overview/text
+@onready var item : Sprite2D = $wiki/overview/exorcism/item
+@onready var wiki_menu_scroll_con : RichTextLabel = $wiki/overview/text
+@onready var animations : AnimationPlayer = $animations
+@onready var settings_app : Control = $settings
+@onready var master_slider : HSlider = (
+	$settings/ScrollContainer/VBoxContainer/sounds/setting_slider/master)
+@onready var sfx_slider : HSlider = (
+	$settings/ScrollContainer/VBoxContainer/sounds/setting_slider/sfx)
+@onready var music_slider : HSlider = (
+	$settings/ScrollContainer/VBoxContainer/sounds/setting_slider/music)
+@onready var ambient_slider : HSlider = (
+	$settings/ScrollContainer/VBoxContainer/sounds/setting_slider/ambient)
+
+
+
+func _ready() -> void:
+	font_style = preload("res://items/thermometer/assets/superstar_memesbruh03.ttf")
+	evidence_helper = EvidenceHelper.new()
+	evidence_helper.filtered_ghosts_changed.connect(_on_filtered_ghosts_changed)
+	evidence_helper.update_filter()
+	evidence_app.hide()
+	home_button.focus_neighbor_top = $homescreen/mainmenu.get_path()
+	home_button.focus_neighbor_bottom = $homescreen/restart.get_path()
+	home_button.focus_neighbor_left = $homescreen/mainmenu.get_path()
+	home_button.focus_next = $homescreen/restart.get_path()
+	home_button.focus_previous = $homescreen/mainmenu.get_path()
+	homescreen.show()
+	current_app = homescreen
+	var file : FileAccess = FileAccess.open("res://ui/phone/assets/ghost_histories.txt",
+		FileAccess.READ)
+	ghost_descriptions = file.get_as_text().strip_edges().split("\n")
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action("ui_cancel") && self.visible && Input.is_action_just_pressed("ui_cancel"):
+		if !home_button.has_focus():
+			home_button.grab_focus()
+		elif current_app != homescreen:
+			_on_homebutton_pressed()
+		else:
+			var action := InputEventAction.new()
+			action.action = "phone"
+			action.pressed = true
+			Input.parse_input_event(action)
+
+
+func _process(delta: float) -> void:
+	if wiki_overview.visible && ghost_text.has_focus():
+		if scroll_delta > SCROLL_DELTA_THRESHOLT && Input.get_action_strength("text_scroll_down") > 0.1:
+			ghost_text.get_v_scroll_bar().value += 2
+			scroll_delta = 0.0
+		elif scroll_delta > SCROLL_DELTA_THRESHOLT && Input.get_action_strength("text_scroll_up") > 0.1:
+			ghost_text.get_v_scroll_bar().value -= 2
+			scroll_delta = 0.0
+		else:
+			scroll_delta += delta
+
+
+func _on_restart_pressed() -> void:
+	Global.main_scene.load_level()
+
+
+func _on_filtered_ghosts_changed(filtered_ghosts: Array[EvidenceHelper.GhostPossibility]) -> void:
+	for child in filtered_ghosts_con.get_children():
+		filtered_ghosts_con.remove_child(child)
+		child.queue_free()
+	for filter_ghost: EvidenceHelper.GhostPossibility in filtered_ghosts:
+		var ghost_label := Label.new()
+		ghost_label.name = filter_ghost.name + "Label"
+		ghost_label.text = filter_ghost.name
+		ghost_label.add_theme_font_override("font",\
+				font_style)
+		ghost_label.add_theme_font_size_override("font", 16)
+		if filter_ghost.is_possible:
+			ghost_label.add_theme_color_override("font_color", Color(233, 233, 233))
+			ghost_label.show()
+		else:
+			ghost_label.hide()
+		filtered_ghosts_con.add_child(ghost_label)
+
+
+func _on_is_emf_5_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		evidence_helper.add_evidence(EvidenceHelper.Evidence.IS_EMF5)
+	else:
+		evidence_helper.remove_evidence(EvidenceHelper.Evidence.IS_EMF5)
+func _on_is_freezing_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		evidence_helper.add_evidence(EvidenceHelper.Evidence.IS_FREEZING)
+	else:
+		evidence_helper.remove_evidence(EvidenceHelper.Evidence.IS_FREEZING)
+func _on_is_heating_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		evidence_helper.add_evidence(EvidenceHelper.Evidence.IS_HEATING)
+	else:
+		evidence_helper.remove_evidence(EvidenceHelper.Evidence.IS_HEATING)
+func _on_is_writing_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		evidence_helper.add_evidence(EvidenceHelper.Evidence.IS_WRITING)
+	else:
+		evidence_helper.remove_evidence(EvidenceHelper.Evidence.IS_WRITING)
+func _on_is_uv_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		evidence_helper.add_evidence(EvidenceHelper.Evidence.IS_UV)
+	else:
+		evidence_helper.remove_evidence(EvidenceHelper.Evidence.IS_UV)
+func _on_is_quija_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		evidence_helper.add_evidence(EvidenceHelper.Evidence.IS_OUIJA)
+	else:
+		evidence_helper.remove_evidence(EvidenceHelper.Evidence.IS_OUIJA)
+
+
+func _on_homebutton_pressed() -> void:
+	if current_app && current_app != homescreen:
+		current_app.hide()
+		current_app = homescreen
+	home_button.focus_neighbor_top = $homescreen/mainmenu.get_path()
+	home_button.focus_neighbor_bottom = $homescreen/restart.get_path()
+	home_button.focus_neighbor_right = NodePath("")
+	home_button.focus_neighbor_left = $homescreen/mainmenu.get_path()
+	home_button.focus_next = $homescreen/restart.get_path()
+	home_button.focus_previous = $homescreen/mainmenu.get_path()
+	homescreen.show()
+	home_button.grab_focus()
+
+
+func _on_evidence_pressed() -> void:
+	current_app = evidence_app
+	homescreen.hide()
+	home_button.focus_neighbor_top = NodePath("")
+	home_button.focus_neighbor_bottom = NodePath("")
+	home_button.focus_neighbor_right = NodePath("")
+	home_button.focus_neighbor_left = $notes/evidences/EvidenceChecker/IsEMF5.get_path()
+	home_button.focus_next = $notes/evidences/EvidenceChecker/IsEMF5.get_path()
+	home_button.focus_previous = NodePath("")
+	current_app.show()
+	home_button.grab_focus()
+
+
+func _on_wiki_pressed() -> void:
+	current_app = wiki_app
+	homescreen.hide()
+	home_button.focus_neighbor_top = NodePath("")
+	home_button.focus_neighbor_bottom = NodePath("")
+	home_button.focus_neighbor_right = NodePath("")
+	home_button.focus_neighbor_left = $wiki/menu/ScrollContainer/GhostList/kitsune.get_path()
+	home_button.focus_next = $wiki/menu/ScrollContainer/GhostList/kitsune.get_path()
+	home_button.focus_previous = NodePath("")
+	current_app.show()
+	home_button.grab_focus()
+
+
+func _on_back_pressed() -> void:
+	wiki_overview.hide()
+	wiki_menu.show()
+
+
+func ghost_page(text : String, texture : Resource) -> void:
+	wiki_menu_scroll_con.scroll_to_line(0)
+	wiki_menu.hide()
+	wiki_overview.show()
+	ghost_text.clear()
+	ghost_text.add_text(text)
+	item.texture = texture
+	item.global_scale = Vector2(3, 3)
+
+func _on_demon_pressed() -> void:
+	ghost_page(ghost_descriptions[0],
+	load("res://items/exorcism_items/assets/holy_water_32.png"))
+
+func _on_kitsune_pressed() -> void:
+	ghost_page(ghost_descriptions[1],
+	load("res://items/exorcism_items/assets/talisman_32.png"))
+
+func _on_poltergeist_pressed() -> void:
+	ghost_page(ghost_descriptions[2],
+	load("res://items/exorcism_items/assets/holy_cross_32.png"))
+
+func _on_bloody_mary_pressed() -> void:
+	ghost_page(ghost_descriptions[3],
+	load("res://items/exorcism_items/assets/mirror_32.png"))
+
+func _on_banshee_pressed() -> void:
+	ghost_page(ghost_descriptions[4],
+	load("res://items/exorcism_items/assets/silver_bullet_32.png"))
+
+
+
+func _on_animations_animation_finished(anim_name: StringName) -> void:
+	if anim_name == "close":
+		hud_node.hide_phone()
+	hud_node.phone_animation_finished = true
+
+
+func _on_animations_animation_started(_anim_name: StringName) -> void:
+	hud_node.phone_animation_finished = false
+
+
+func _on_settings_pressed() -> void:
+	current_app = settings_app
+	homescreen.hide()
+	home_button.focus_neighbor_top = NodePath("")
+	home_button.focus_neighbor_bottom = NodePath("")
+	home_button.focus_neighbor_right = NodePath("")
+	home_button.focus_neighbor_left =\
+			$settings/ScrollContainer/VBoxContainer/sounds/setting_slider/master.get_path()
+	home_button.focus_next =\
+			$settings/ScrollContainer/VBoxContainer/sounds/setting_slider/master.get_path()
+	home_button.focus_previous = NodePath("")
+	current_app.show()
+	home_button.grab_focus()
+
+
+func _on_visibility_changed() -> void:
+	if home_button && self.visible:
+		home_button.grab_focus()
+
+
+func _on_overview_visibility_changed() -> void:
+	if home_button && wiki_overview.visible:
+		home_button.focus_neighbor_top = NodePath("")
+		home_button.focus_neighbor_bottom = NodePath("")
+		home_button.focus_neighbor_right = NodePath("")
+		home_button.focus_neighbor_left = ghost_text.get_path()
+		home_button.focus_next = ghost_text.get_path()
+		home_button.focus_previous = NodePath("")
+		home_button.grab_focus()
+
+
+func _on_master_value_changed(value: float) -> void:
+	Settings.master_volume = value
+	Settings.volume_master_setting_changed.emit()
+
+
+func _on_sfx_value_changed(value: float) -> void:
+	Settings.sfx_volume = value
+	Settings.volume_sfx_setting_changed.emit()
+
+
+func _on_ambient_value_changed(value: float) -> void:
+	Settings.ambient_volume = value
+	Settings.volume_ambient_setting_changed.emit()
+
+
+func _on_music_value_changed(value: float) -> void:
+	Settings.bgm_volume = value
+	Settings.volume_bgm_setting_changed.emit()
+
+
+func _on_joystick_left_toggled(toggled_on: bool) -> void:
+	Settings.left_oriented = toggled_on
+	Settings.left_oriented_setting_changed.emit()
+
+
+func _on_input_hints_toggled(toggled_on: bool) -> void:
+	Settings.show_keybindings = toggled_on
+	Settings.player_hint_setting_changed.emit()
+
+
+func _on_player_help_toggled(toggled_on: bool) -> void:
+	Settings.show_player_help = toggled_on
+	Settings.player_help_setting_changed.emit()
+
+
+func _on_settings_visibility_changed() -> void:
+	master_slider.value = Settings.master_volume
+	sfx_slider.value = Settings.sfx_volume
+	music_slider.value = Settings.bgm_volume
+	ambient_slider.value = Settings.ambient_volume

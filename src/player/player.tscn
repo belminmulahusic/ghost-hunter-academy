@@ -13,7 +13,7 @@
 radius = 0.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_en2y7"]
-size = Vector2(12, 6.88889)
+size = Vector2(16, 6.88889)
 
 [sub_resource type="Animation" id="Animation_vbkyy"]
 length = 0.001
@@ -4632,7 +4632,7 @@ states/Run/node = SubResource("AnimationNodeBlendTree_slfft")
 states/Run/position = Vector2(627, 34)
 states/Start/position = Vector2(124, 34)
 transitions = ["Run", "End", SubResource("AnimationNodeStateMachineTransition_wgoo5"), "Start", "Idle", SubResource("AnimationNodeStateMachineTransition_jeapj"), "Idle", "End", SubResource("AnimationNodeStateMachineTransition_1b7ui"), "Idle", "Run", SubResource("AnimationNodeStateMachineTransition_ovfp2"), "Run", "Idle", SubResource("AnimationNodeStateMachineTransition_v3q3b"), "Idle", "Hurt", SubResource("AnimationNodeStateMachineTransition_afylj"), "Hurt", "Idle", SubResource("AnimationNodeStateMachineTransition_o1xvo"), "Hurt", "Run", SubResource("AnimationNodeStateMachineTransition_uww68"), "Run", "Hurt", SubResource("AnimationNodeStateMachineTransition_8nhy6")]
-graph_offset = Vector2(-120, -163)
+graph_offset = Vector2(-120, -10.3852)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_d1gie"]
 radius = 50.0
@@ -4721,9 +4721,9 @@ libraries = {
 }
 tree_root = SubResource("AnimationNodeStateMachine_umwb0")
 anim_player = NodePath("../PlayerAnimations")
-parameters/Hurt/blend_position = Vector2(-0.00719422, 0.00487804)
+parameters/Hurt/blend_position = Vector2(0, 1)
 parameters/Idle/blend_position = Vector2(0, 1)
-parameters/Run/BlendSpaceRun/blend_position = Vector2(0, 0)
+parameters/Run/BlendSpaceRun/blend_position = Vector2(0, 1)
 parameters/Run/TimeScale/scale = 1.0
 
 [node name="PlayerAnimations" type="AnimationPlayer" parent="."]

@@ -4,6 +4,7 @@
 
 [node name="Sound" type="AudioStreamPlayer"]
 volume_db = 1.0
+bus = &"BGM"
 script = ExtResource("1_a4bje")
 footstep_volume = -20.0
 background_music_volume = -35
