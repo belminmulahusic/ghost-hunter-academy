@@ -10,6 +10,7 @@ func _ready() -> void:
 	Global.is_flashlight_on = false
 	Global.player_controls_enabled = true
 	Global.is_hiding = false
+	Global.is_phone_open = false
 	item_loadout()
 	ItemManager.inventory_updated.emit()
 	load_level()
