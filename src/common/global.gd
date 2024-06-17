@@ -24,6 +24,7 @@ var is_at_backpack: bool
 var items_enabled : bool
 var is_phone_open: bool = false
 var player_controls_enabled: bool
+var ghost_interaction : GhostInteraction
 
 var current_scene: Node
 var current_level: Level

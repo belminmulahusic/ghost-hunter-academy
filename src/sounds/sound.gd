@@ -11,6 +11,10 @@ enum AudioBusChannels { MASTER, BGM, SFX, AMBIENT }
 @export var emf_volume: float
 @export var writing_volume: float
 @export var hit_volume: float
+@export var water_running_volume: float
+@export var toilet_flush_volume: float
+@export var falling_books_volume: float
+@export var jack_in_the_box_volume: float
 
 var background_music: AudioStream
 var footstep_player: AudioStreamPlayer = AudioStreamPlayer.new()
@@ -22,6 +26,11 @@ var emf_player: AudioStreamPlayer = AudioStreamPlayer.new()
 @onready var flashlight_sound: AudioStream = preload("res://sounds/assets/flashlight.mp3")
 @onready var writing_sound: AudioStream = preload("res://sounds/assets/writing_sound.mp3")
 @onready var hit_sound: AudioStream = preload("res://sounds/assets/hit_sound.mp3")
+@onready var water_running_sound: AudioStream = preload("res://sounds/assets/faucet_running.mp3")
+@onready var toilet_flush_sound: AudioStream = preload("res://sounds/assets/toilet_flush.mp3")
+@onready var falling_books_sound: AudioStream = preload("res://sounds/assets/falling_books.mp3")
+@onready var jack_in_the_box_sound: AudioStream = \
+				preload("res://sounds/assets/jack_in_the_box_sound.mp3")
 @onready var fade_in: Timer = $FadeIn
 @onready var fade_out: Timer = $FadeOut
 
@@ -108,6 +117,7 @@ func play_fx_2d(audio: AudioStream, position: Vector2, volume: float = 0.0) -> v
 	fx_2d_player.bus = "SFX"
 	fx_2d_player.volume_db = volume
 	fx_2d_player.position = position
+	fx_2d_player.max_distance = 200
 
 	add_child(fx_2d_player)
 	fx_2d_player.play()
@@ -199,6 +209,17 @@ func play_damage_sound() -> void:
 func play_writing_sound(position: Vector2) -> void:
 	play_fx_2d(writing_sound, position, writing_volume)
 
+func play_water_running_sound(position: Vector2) -> void:
+	play_fx_2d(water_running_sound, position, water_running_volume)
+
+func play_toilet_flush_sound(position: Vector2) -> void:
+	play_fx_2d(toilet_flush_sound, position, toilet_flush_volume)
+
+func play_falling_books_sound(position: Vector2) -> void:
+	play_fx_2d(falling_books_sound, position, falling_books_volume)
+
+func play_jack_in_the_box_sound(position: Vector2) -> void:
+	play_fx_2d(jack_in_the_box_sound, position, jack_in_the_box_volume)
 
 func is_greater_or_less(vector: Vector2, value: float) -> bool:
 	return vector.x > value or vector.x < -value or vector.y > value or vector.y < -value

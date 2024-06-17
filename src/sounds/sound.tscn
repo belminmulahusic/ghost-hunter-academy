@@ -13,6 +13,8 @@ hide_volume = -20.0
 flashlight_volume = -30.0
 emf_volume = -35.0
 hit_volume = -20.0
+water_running_volume = -10.0
+toilet_flush_volume = -10.0
 
 [node name="FadeIn" type="Timer" parent="."]
 wait_time = 0.05
