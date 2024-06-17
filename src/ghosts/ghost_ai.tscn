@@ -354,6 +354,9 @@ libraries = {
 }
 
 [node name="AnimationTree" type="AnimationTree" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_ciddo")
+}
 tree_root = SubResource("AnimationNodeStateMachine_wpvae")
 anim_player = NodePath("../AnimationPlayer")
 parameters/Idle/blend_position = Vector2(-0.00211638, 0.916274)
@@ -396,6 +399,10 @@ target_position = Vector2(0, 25)
 collision_mask = 4
 hit_from_inside = true
 
+[node name="Drop_EMF_Timer" type="Timer" parent="."]
+wait_time = 20.0
+autostart = true
+
 [node name="DamagedTimer" type="Timer" parent="."]
 one_shot = true
 
@@ -405,4 +412,5 @@ one_shot = true
 [connection signal="timeout" from="Hunt_Timer" to="." method="_on_hunt_timer_timeout"]
 [connection signal="timeout" from="Hit_Timer" to="." method="_on_hit_timer_timeout"]
 [connection signal="timeout" from="Last_position_Timer" to="." method="_on_last_position_timer_timeout"]
+[connection signal="timeout" from="Drop_EMF_Timer" to="." method="_on_drop_emf_timer_timeout"]
 [connection signal="timeout" from="DamagedTimer" to="." method="_on_damaged_timer_timeout"]
