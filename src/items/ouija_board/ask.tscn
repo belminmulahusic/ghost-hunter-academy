@@ -1,0 +1,125 @@
+[gd_scene load_steps=5 format=3 uid="uid://dckakj3l5qx6b"]
+
+[ext_resource type="Texture2D" uid="uid://cl7jemcra1xgv" path="res://items/ouija_board/assets/ouija_board.png" id="1_fbgc2"]
+[ext_resource type="Script" path="res://items/ouija_board/ask.gd" id="1_uuvsy"]
+[ext_resource type="FontFile" uid="uid://cb8lj0f2kjjm3" path="res://items/thermometer/assets/superstar_memesbruh03.ttf" id="3_xen5w"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_olmts"]
+font_size = 175
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Ask" type="Control"]
+layout_mode = 3
+anchor_left = 0.188
+anchor_top = 0.08
+anchor_right = 0.829
+anchor_bottom = 0.825
+offset_left = 399.36
+offset_top = 302.4
+offset_right = -421.12
+offset_bottom = -234.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+script = ExtResource("1_uuvsy")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0.7948, 0.329895)
+scale = Vector2(1.25076, 1.25208)
+texture = ExtResource("1_fbgc2")
+
+[node name="Heading" type="Label" parent="Sprite2D"]
+anchors_preset = -1
+anchor_left = 0.191
+anchor_top = 0.074
+anchor_right = 0.822
+anchor_bottom = 0.238
+offset_left = -634.879
+offset_top = -323.095
+offset_right = -105.559
+offset_bottom = -230.175
+scale = Vector2(0.598758, 0.574539)
+theme_override_fonts/font = ExtResource("3_xen5w")
+theme_override_font_sizes/font_size = 100
+text = "Ask the Ghost"
+label_settings = SubResource("LabelSettings_olmts")
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -182.0
+offset_right = 500.0
+offset_bottom = 182.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 35
+alignment = 1
+
+[node name="Ask1" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(900, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_neighbor_top = NodePath("../Ask3")
+focus_neighbor_bottom = NodePath("../Ask2")
+focus_next = NodePath("../Ask2")
+focus_previous = NodePath("../Ask3")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("3_xen5w")
+theme_override_font_sizes/font_size = 75
+disabled = true
+text = "Do you harbor resentment?"
+flat = true
+clip_text = true
+
+[node name="Ask2" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(900, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_neighbor_top = NodePath("../Ask1")
+focus_neighbor_bottom = NodePath("../Ask3")
+focus_next = NodePath("../Ask3")
+focus_previous = NodePath("../Ask1")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("3_xen5w")
+theme_override_font_sizes/font_size = 75
+disabled = true
+text = "Ask the Ghost"
+flat = true
+clip_text = true
+
+[node name="Ask3" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(900, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_neighbor_top = NodePath("../Ask2")
+focus_neighbor_bottom = NodePath("../Ask1")
+focus_next = NodePath("../Ask1")
+focus_previous = NodePath("../Ask2")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("3_xen5w")
+theme_override_font_sizes/font_size = 75
+disabled = true
+text = "Ask the Ghost"
+flat = true
+clip_text = true
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.05
+one_shot = true
+autostart = true
+
+[connection signal="pressed" from="VBoxContainer/Ask1" to="." method="_on_ask_1_pressed"]
+[connection signal="pressed" from="VBoxContainer/Ask2" to="." method="_on_ask_2_pressed"]
+[connection signal="pressed" from="VBoxContainer/Ask3" to="." method="_on_ask_3_pressed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

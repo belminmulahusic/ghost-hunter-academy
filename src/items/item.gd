@@ -8,7 +8,6 @@ var type: ItemManager.ItemType  # UIONLY, Place or Use Item
 var place_item_texture: Texture  # displayed when placed; can be null
 var item_room: Room
 var max_cooldown: int
-
 var place_item_scene := preload("res://items/place_item.tscn")
 
 
@@ -31,6 +30,9 @@ func _init(
 func set_place_texture(t: Texture) -> void:
 	place_item_texture = t
 
+func on_pickup() -> void:
+	if effect:
+		effect.on_pickup()
 
 func set_ui_scene(ui: PackedScene) -> void:
 	if ui && is_instance_valid(Global.item_hud):
@@ -43,7 +45,6 @@ func set_ui_scene(ui: PackedScene) -> void:
 func setup() -> void:
 	if ui_scene:
 		ui_scene.show()
-
 
 # called when the item button is clicked
 func activate() -> void:

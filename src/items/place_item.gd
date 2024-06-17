@@ -20,6 +20,7 @@ func _process(_delta: float) -> void:
 func pickup() -> bool:
 	if is_player_in_range and ItemManager.is_slot_free():
 		if item:
+			item.on_pickup()
 			ItemManager.add_item(item)
 		self.queue_free()
 		return true
