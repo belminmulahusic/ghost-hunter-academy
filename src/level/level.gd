@@ -1,9 +1,10 @@
 extends Node2D
 
+var ouija_texture: Texture
 @onready var map: Node2D = $Map
 
-
 func _ready() -> void:
+	ouija_texture = preload("res://items/ouija_board/assets/OijaboardUnused.png")
 	Global.player = $Player
 	Global.ghost = $Ghost
 	Global.hud = $Hud
@@ -15,14 +16,16 @@ func _ready() -> void:
 	item_loadout()
 	ItemManager.inventory_updated.emit()
 	load_level()
+	OuijaAsk.set_questions()
 
 
 func load_level() -> void:
 	var path := "res://level/map/map_2.tscn"  # later a random map can here be chosen instead
-	var map_scene: PackedScene = ResourceLoader.load(path)
-	if map_scene:
-		Global.current_level = map_scene.instantiate()
+	var scene: PackedScene = load(path)
+	if scene:
+		Global.current_level = scene.instantiate()
 		map.add_child(Global.current_level)
+
 
 
 func item_loadout() -> void:
@@ -50,16 +53,25 @@ func item_loadout() -> void:
 	var BookTexture := preload("res://items/book/assets/icon_book.tres")
 	var BookTextureUsed := preload("res://items/book/assets/place_book.tres")
 	var _book: Item = Item.new(
-		"Buch",
+		"Ghost Book",
 		BookTexture,
 		BookEffect.new(),
 		ItemManager.ItemType.PLACEABLE
 	)
 	_book.set_place_texture(BookTextureUsed)
 	ItemManager.add_item_to_backpack(_book)
+	# Ouijaboard
+	var _ouija: Item = Item.new(
+		"Ouijaboard",
+		ouija_texture,
+		OuijaBoardEffect.new(),
+		ItemManager.ItemType.USEABLE
+	)
+	_ouija.set_place_texture(ouija_texture)
+	ItemManager.add_item_to_backpack(_ouija)
 
 	var _book2: Item = Item.new(
-		"Buch",
+		"Ghost Book",
 		BookTexture,
 		BookEffect.new(),
 		ItemManager.ItemType.PLACEABLE
@@ -79,7 +91,7 @@ func item_loadout() -> void:
 
 	# Exorcism Items
 	var _holy_water: Item = Item.new(
-		"Weihwasser",
+		"Holy Water",
 		preload("res://items/exorcism_items/assets/holy_water_32.png"),
 		ExorcismEffect.new(),
 		ItemManager.ItemType.USEABLE,
@@ -87,7 +99,7 @@ func item_loadout() -> void:
 	)
 	ItemManager.add_item_to_backpack(_holy_water)
 	var _holy_cross: Item = Item.new(
-		"Heiliges Kreuz",
+		"Holy Cross",
 		preload("res://items/exorcism_items/assets/holy_cross_32.png"),
 		ExorcismEffect.new(),
 		ItemManager.ItemType.USEABLE,
@@ -95,7 +107,7 @@ func item_loadout() -> void:
 	)
 	ItemManager.add_item_to_backpack(_holy_cross)
 	var _silver_bullet: Item = Item.new(
-		"Silber Kugel",
+		"Silver Bullet",
 		preload("res://items/exorcism_items/assets/silver_bullet_32.png"),
 		ExorcismEffect.new(),
 		ItemManager.ItemType.USEABLE,

@@ -547,6 +547,7 @@ rotation = -1.5708
 texture = ExtResource("2_e7waa")
 
 [node name="homebutton" type="TextureButton" parent="."]
+layout_mode = 0
 offset_left = 126.0
 offset_top = 15.0
 offset_right = 166.0

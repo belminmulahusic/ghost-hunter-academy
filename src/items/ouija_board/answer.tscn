@@ -1,0 +1,30 @@
+[gd_scene load_steps=2 format=3 uid="uid://cbtq5uqsnkl02"]
+
+[ext_resource type="Script" path="res://items/ouija_board/answer.gd" id="1_knf43"]
+
+[node name="Answer" type="Control"]
+layout_mode = 3
+anchor_left = 0.354
+anchor_right = 0.648
+anchor_bottom = 0.141
+offset_left = 186.88
+offset_right = -189.44
+offset_bottom = -101.52
+grow_horizontal = 2
+script = ExtResource("1_knf43")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+offset_left = -640.0
+offset_top = 135.0
+offset_right = 640.0
+offset_bottom = 158.0
+text = "N/A"
+horizontal_alignment = 1
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -2,6 +2,8 @@ class_name InputPanel
 extends PanelContainer
 
 
+var hide_childs: bool = false
+
 @onready var hint_container: GridContainer = $MarginContainer/HintContainer
 @onready var move_blendout: Timer = $MoveBlendout
 
@@ -17,7 +19,9 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	if hint_container.get_children().is_empty() && self.visible:
+	if (hint_container.get_children().is_empty() || hide_childs)\
+			|| (DisplayServer.is_touchscreen_available() && !Global.is_joy_connected) \
+			|| !Settings.show_keybindings:
 		hide()
 	else:
 		show()
@@ -41,6 +45,7 @@ func add_input_hint(action: StringName, label: String) -> void:
 	action_label.name = action + "Label"
 	action_label.text = label
 	hint_container.add_child(action_label)
+	hide_childs = false
 
 
 func remove_input_hint(action: String) -> void:
@@ -55,11 +60,15 @@ func remove_input_hint(action: String) -> void:
 
 
 func hide_all() -> void:
+	hide_childs = true
+	move_blendout.paused = true
 	for child: Control in hint_container.get_children():
 		child.hide()
 
 
 func show_all() -> void:
+	hide_childs = false
+	move_blendout.paused = false
 	for child: Control in hint_container.get_children():
 		child.show()
 
@@ -72,6 +81,7 @@ func _has_child(action: String) -> Control:
 
 
 func change_action_label(action: StringName, label: String) -> void:
+	hide_childs = false
 	var action_icon: ActionIcon = _has_child(action + "Icon")
 	var action_label: Label = _has_child(action + "Label")
 	if action_label:
@@ -84,7 +94,7 @@ func change_action_label(action: StringName, label: String) -> void:
 
 
 func _on_move_blendout_timeout() -> void:
-	if _has_child("move_upIcon"):
+	if !hide_childs && _has_child("move_upIcon"):
 		remove_input_hint("move_up")
 		remove_input_hint("move_down")
 		remove_input_hint("move_left")
@@ -93,7 +103,7 @@ func _on_move_blendout_timeout() -> void:
 		add_input_hint("item_next", "Next Item")
 		add_input_hint("item_prev", "Previous Item")
 		move_blendout.start(10.0)
-	else:
+	elif !hide_childs:
 		remove_input_hint("move_run")
 		remove_input_hint("item_next")
 		remove_input_hint("item_prev")

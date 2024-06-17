@@ -40,9 +40,10 @@ var active_virtual_joystick: VirtualJoystick
 @onready var backpack_overlay: ColorRect = $BackpackOverlay
 @onready var backpack: Backpack = $BackpackOverlay/Backpack
 @onready var hp_bar: TextureProgressBar = $HPBar
-@onready var phone : Phone = $Phone
-@onready var phone_button : TouchScreenButton = $phone_menu/open_phone
+@onready var phone: Phone = $Phone
+@onready var phone_button: TouchScreenButton = $phone_menu/open_phone
 @onready var input_panel: InputPanel = $InputPanel
+@onready var item_name_display: Label = $ItemNameDisplay
 
 
 func _init() -> void:
@@ -67,6 +68,7 @@ func _ready() -> void:
 		active_virtual_joystick.set_process_input(true)
 
 	Settings.left_oriented_setting_changed.connect(_on_orientation_changed)
+	Settings.player_hint_setting_changed.connect(_on_input_hint_changed)
 	ItemManager.clear_inventory()
 	Global.player_could_pickup.connect(_on_player_could_pickup)
 	Global.endurance_status = $EnduranceStatus
@@ -82,18 +84,14 @@ func _ready() -> void:
 	show_common_ui_elements()
 	Global.input_panel = input_panel
 # show input hints or buttons when needed
-	if DisplayServer.is_touchscreen_available():
-		active_button_container.show()
-		input_panel.hide()
-	if Global.is_joy_connected:
-		active_button_container.hide()
-		input_panel.show()
+	_on_joy_connection_changed(0, false)
 
 
 func _process(_delta: float) -> void:
-	if Global.in_hiding_area && Global.is_hiding_possible:
-		input_panel.change_action_label("hide_key", "Hide")
-		if !Global.is_joy_connected:
+	if(Global.in_hiding_area && Global.is_hiding_possible):
+		if !Global.is_hiding:
+			input_panel.change_action_label("hide_key", "Hide")
+		if !Global.is_joy_connected && DisplayServer.is_touchscreen_available():
 			active_button_container.hide_button.show()
 	else:
 		input_panel.remove_input_hint("hide_key")
@@ -102,7 +100,7 @@ func _process(_delta: float) -> void:
 
 	if Global.is_at_backpack:
 		input_panel.change_action_label("open_backpack", "Open backpack")
-		if !Global.is_joy_connected:
+		if !Global.is_joy_connected && DisplayServer.is_touchscreen_available():
 			active_button_container.backpack_button.show()
 	else:
 		input_panel.remove_input_hint("open_backpack")
@@ -181,6 +179,8 @@ func _update_hotbar() -> void:
 		if not is_backpack_open and i == ItemManager.active_slot_index:
 			slot.set_active()
 			if item != null:
+				item_name_display.text = item.name
+				item_name_display.show()
 				item.setup()
 				if (
 					item.type == ItemManager.ItemType.USEABLE
@@ -204,6 +204,7 @@ func _update_hotbar() -> void:
 				elif item.type == ItemManager.ItemType.UIONLY:
 					input_panel.remove_input_hint("use_item")
 			else:
+				item_name_display.hide()
 				if !pickup_item.is_empty() && !Global.is_hiding:
 					input_panel.change_action_label("use_item", "Pick up")
 					active_button_container.use_button.texture_normal = pickup_texture
@@ -335,6 +336,8 @@ func _leaving_hiding() -> void:
 
 func open_backpack() -> void:
 	hide_common_ui_elements()
+	if Global.is_joy_connected || !DisplayServer.is_touchscreen_available():
+		input_panel.hide()
 	input_panel.hide_all()
 	input_panel.change_action_label("open_backpack", "Close backpack")
 	input_panel.add_input_hint("ui_up", "Item Up")
@@ -354,6 +357,7 @@ func open_backpack() -> void:
 func hide_common_ui_elements() -> void:
 	hp_bar.hide()
 	endurance_status.hide()
+	item_name_display.hide()
 	if !Global.is_joy_connected && DisplayServer.is_touchscreen_available():
 		active_virtual_joystick.hide()
 		active_button_container.hide()
@@ -366,6 +370,7 @@ func show_common_ui_elements() -> void:
 	hp_bar.show()
 	endurance_status.show()
 	hotbar.show()
+	item_name_display.show()
 	Global.items_enabled = true
 	Global.player_controls_enabled = true
 	if !Global.is_joy_connected && DisplayServer.is_touchscreen_available():
@@ -378,7 +383,10 @@ func close_backpack() -> void:
 	is_backpack_open = false
 	backpack.set_process_input(false)
 	backpack_overlay.hide()
-	if Global.is_joy_connected || !DisplayServer.is_touchscreen_available():
+	if (
+		Settings.show_keybindings
+		&& (Global.is_joy_connected || !DisplayServer.is_touchscreen_available())
+	):
 		input_panel.show()
 	input_panel.change_action_label("open_backpack", "Open backpack")
 	input_panel.remove_input_hint("ui_up")
@@ -392,6 +400,8 @@ func close_backpack() -> void:
 
 
 func open_phone() -> void:
+	if Global.is_hiding:
+		return
 	phone_button.texture_normal = phone_open_toggled
 	if is_backpack_open:
 		close_backpack()
@@ -399,6 +409,13 @@ func open_phone() -> void:
 	phone.show()
 	phone.animations.play("open")
 	hide_common_ui_elements()
+	input_panel.hide_all()
+	input_panel.add_input_hint("ui_up", "Up")
+	input_panel.add_input_hint("ui_down", "Down")
+	input_panel.add_input_hint("ui_left", "Left")
+	input_panel.add_input_hint("ui_right", "Right")
+	input_panel.add_input_hint("ui_accept", "Confirm")
+	input_panel.add_input_hint("ui_cancel", "Back")
 
 
 func close_phone() -> void:
@@ -406,6 +423,13 @@ func close_phone() -> void:
 	Global.is_phone_open = false
 	phone.animations.play("close")
 	show_common_ui_elements()
+	input_panel.remove_input_hint("ui_up")
+	input_panel.remove_input_hint("ui_down")
+	input_panel.remove_input_hint("ui_left")
+	input_panel.remove_input_hint("ui_right")
+	input_panel.remove_input_hint("ui_accept")
+	input_panel.remove_input_hint("ui_cancel")
+	input_panel.show_all()
 
 
 func _on_backpack_button_on_action() -> void:
@@ -435,13 +459,23 @@ func _on_joy_connection_changed(_device: int, _connected: bool) -> void:
 	):
 		active_button_container.hide()
 		active_virtual_joystick.hide()
+		phone_button.hide()
 		active_virtual_joystick.set_process_input(false)
-		input_panel.show()
+		if Settings.show_keybindings:
+			input_panel.show()
 	else:
 		active_button_container.show()
 		active_virtual_joystick.show()
+		phone_button.show()
 		active_virtual_joystick.set_process_input(true)
 		input_panel.hide()
+
+
+func _on_input_hint_changed() -> void:
+	input_panel.visible = (
+		(!DisplayServer.is_touchscreen_available() || Global.is_joy_connected)
+		&& Settings.show_keybindings
+	)
 
 
 func _on_orientation_changed() -> void:
