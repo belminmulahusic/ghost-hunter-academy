@@ -1,6 +1,10 @@
 class_name MainMenu
 extends CanvasLayer
 
+var slider := preload("res://ui/assets/slider.png")
+var slider_focused := preload("res://ui/assets/slider_highlighted.png")
+
+@onready var play_button : TextureButton = $main/MenuButtons/PlayButton
 @onready var options_menu : Control = $options
 @onready var main_menu : HBoxContainer = $main
 @onready var master_slider : HSlider = (
@@ -20,7 +24,7 @@ extends CanvasLayer
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	main_menu.show()
 
 
 func _on_play_button_pressed() -> void:
@@ -38,6 +42,7 @@ func _on_back_to_main_pressed() -> void:
 
 
 func _on_options_visibility_changed() -> void:
+	master_slider.grab_focus()
 	master_slider.value = Settings.master_volume
 	sfx_slider.value = Settings.sfx_volume
 	music_slider.value = Settings.bgm_volume
@@ -80,3 +85,15 @@ func _on_player_help_toggled(toggled_on: bool) -> void:
 func _on_joystick_left_toggled(toggled_on: bool) -> void:
 	Settings.left_oriented = toggled_on
 	Settings.left_oriented_setting_changed.emit()
+
+
+func _on_main_visibility_changed() -> void:
+	play_button.grab_focus()
+
+
+func _on_master_focus_entered() -> void:
+	pass
+
+
+func _on_master_focus_exited() -> void:
+	pass # Replace with function body.
