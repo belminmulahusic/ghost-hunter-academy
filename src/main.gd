@@ -29,18 +29,10 @@ func load_level() -> void:
 	var scene := packed_scene.instantiate()
 	load_scene(scene)
 
-func load_win_scene() -> void:
+func load_end_screen(won: bool) -> void:
 	var packed_scene: PackedScene = load(
 		"res://ui/game_over_scene/game_over_scene.tscn"
 	)
 	var scene: GameOverScreen = packed_scene.instantiate() as GameOverScreen
-	scene.is_game_won = true
-	load_scene(scene)
-
-func load_lose_scene() -> void:
-	var packed_scene: PackedScene = load(
-		"res://ui/game_over_scene/game_over_scene.tscn"
-	)
-	var scene: GameOverScreen = packed_scene.instantiate() as GameOverScreen
-	scene.is_game_won = false
+	scene.is_game_won = won
 	load_scene(scene)
