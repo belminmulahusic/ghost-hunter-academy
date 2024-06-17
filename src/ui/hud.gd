@@ -400,6 +400,8 @@ func close_backpack() -> void:
 
 
 func open_phone() -> void:
+	if Global.is_hiding:
+		return
 	phone_button.texture_normal = phone_open_toggled
 	if is_backpack_open:
 		close_backpack()
