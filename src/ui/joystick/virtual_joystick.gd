@@ -27,37 +27,17 @@ var _touch_index: int = -1
 @onready var _default_color: Color = _tip.modulate
 
 # FUNCTIONS
-
+func _ready() -> void:
+	set_process_input(false)
 
 # joypad detection
 func check_connected_devices() -> bool:
 	for joy in Input.get_connected_joypads():
 		if Input.is_joy_known(joy):
+			Global.is_joy_connected = true
 			return true
+	Global.is_joy_connected = false
 	return false
-
-
-func _on_joy_connection_changed(device: int, connected: bool) -> void:
-	if !connected && !Input.is_joy_known(device):
-		show()
-		set_process_input(true)
-	if check_connected_devices() or not DisplayServer.is_touchscreen_available():
-		hide()
-		set_process_input(false)
-
-
-func _init() -> void:
-	Input.connect("joy_connection_changed", _on_joy_connection_changed)
-
-
-func _ready() -> void:
-	if not DisplayServer.is_touchscreen_available():
-		hide()
-		set_process_input(false)
-	if check_connected_devices():
-		hide()
-		set_process_input(false)
-
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:

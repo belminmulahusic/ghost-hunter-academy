@@ -1,7 +1,12 @@
-[gd_scene load_steps=37 format=3 uid="uid://bkoie10trcogq"]
+[gd_scene load_steps=39 format=3 uid="uid://bkoie10trcogq"]
 
 [ext_resource type="Script" path="res://ghosts/ghost_ai.gd" id="1_juqc6"]
 [ext_resource type="Texture2D" uid="uid://c0bbrli0wvo7n" path="res://ghosts/Assets/ghost_sprite.png" id="2_ogf3b"]
+[ext_resource type="Shader" path="res://ghosts/ghost_damage.gdshader" id="2_tlgcw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ax1w3"]
+shader = ExtResource("2_tlgcw")
+shader_parameter/mix_color = 0.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gjw3o"]
 
@@ -10,7 +15,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/path = NodePath("GhostSprite:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -27,7 +32,7 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/path = NodePath("GhostSprite:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -44,7 +49,7 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/path = NodePath("GhostSprite:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -61,7 +66,7 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/path = NodePath("GhostSprite:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -78,7 +83,7 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/path = NodePath("GhostSprite:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -95,7 +100,7 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/path = NodePath("GhostSprite:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -112,7 +117,7 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/path = NodePath("GhostSprite:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -129,7 +134,7 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/path = NodePath("GhostSprite:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -146,7 +151,7 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/path = NodePath("GhostSprite:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -163,7 +168,7 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/path = NodePath("GhostSprite:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -180,7 +185,7 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/path = NodePath("GhostSprite:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -197,7 +202,7 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/path = NodePath("GhostSprite:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -323,7 +328,6 @@ graph_offset = Vector2(-300, 0)
 radius = 0.0
 
 [node name="Ghost" type="CharacterBody2D" groups=["Ghost"]]
-visible = false
 scale = Vector2(0.9, 0.9)
 collision_layer = 2
 collision_mask = 3
@@ -331,8 +335,9 @@ motion_mode = 1
 wall_min_slide_angle = 0.0
 script = ExtResource("1_juqc6")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="GhostSprite" type="Sprite2D" parent="."]
 texture_filter = 1
+material = SubResource("ShaderMaterial_ax1w3")
 position = Vector2(0, -18)
 texture = ExtResource("2_ogf3b")
 hframes = 24
@@ -349,6 +354,9 @@ libraries = {
 }
 
 [node name="AnimationTree" type="AnimationTree" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_ciddo")
+}
 tree_root = SubResource("AnimationNodeStateMachine_wpvae")
 anim_player = NodePath("../AnimationPlayer")
 parameters/Idle/blend_position = Vector2(-0.00211638, 0.916274)
@@ -391,9 +399,18 @@ target_position = Vector2(0, 25)
 collision_mask = 4
 hit_from_inside = true
 
+[node name="Drop_EMF_Timer" type="Timer" parent="."]
+wait_time = 20.0
+autostart = true
+
+[node name="DamagedTimer" type="Timer" parent="."]
+one_shot = true
+
 [connection signal="timeout" from="State_Timer" to="." method="_on_state_timer_timeout"]
 [connection signal="timeout" from="Room_change_timer" to="." method="_on_room_change_timer_timeout"]
 [connection signal="timeout" from="Aggro_Timer" to="." method="_on_aggro_timer_timeout"]
 [connection signal="timeout" from="Hunt_Timer" to="." method="_on_hunt_timer_timeout"]
 [connection signal="timeout" from="Hit_Timer" to="." method="_on_hit_timer_timeout"]
 [connection signal="timeout" from="Last_position_Timer" to="." method="_on_last_position_timer_timeout"]
+[connection signal="timeout" from="Drop_EMF_Timer" to="." method="_on_drop_emf_timer_timeout"]
+[connection signal="timeout" from="DamagedTimer" to="." method="_on_damaged_timer_timeout"]

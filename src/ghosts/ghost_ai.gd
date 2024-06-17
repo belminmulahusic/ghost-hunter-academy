@@ -8,6 +8,7 @@ enum State {
 
 const DAMAGE_RANGE: float = 25.0
 const DAMAGE_COOLDOWN: float = 1.0
+const SAME_ROOM_TRESHOLT: int = 60
 
 @export var idle_time: int = 2
 @export var walking_time: int = 4
@@ -28,6 +29,8 @@ var new_aggro: float
 var line_of_sight : bool = false
 var you_escaped := preload("res://ui/hunt_effect/you_escaped.tscn")
 var getting_hunted_text := preload("res://ui/hunt_effect/getting_hunted_text.tscn")
+var time_with_player_room: float = 0.0
+
 @onready var animation_tree := $AnimationTree
 @onready var state_machine: AnimationNodeStateMachinePlayback = (
 	animation_tree.get("parameters/playback"))
@@ -40,6 +43,8 @@ var getting_hunted_text := preload("res://ui/hunt_effect/getting_hunted_text.tsc
 @onready var hit_timer : Timer = $Hit_Timer
 @onready var last_position_timer : Timer = $Last_position_Timer
 @onready var damage_cast: RayCast2D = $DamageCast
+@onready var ghost_sprite: Sprite2D = $GhostSprite
+@onready var damaged_timer: Timer = $DamagedTimer
 
 
 func _ready() -> void:
@@ -58,7 +63,10 @@ func _ready() -> void:
 	switch_state(State.ROAMING)
 	aggro_timer.start(10)
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if state == State.ROAMING && Global.ghost_room == Global.player_room\
+			&& (SAME_ROOM_TRESHOLT) > (time_with_player_room + delta):
+		time_with_player_room += delta
 	if state == State.HUNTING && damage_cast.is_colliding()\
 			&& damage_cast.get_collider() is PlayerCharacter\
 			&& hit_timer.is_stopped() && !Global.is_hiding:
@@ -68,8 +76,10 @@ func _process(_delta: float) -> void:
 			stop_hunt()
 
 func _physics_process(_delta: float) -> void:
-	if current_state_script:
+	if current_state_script && damaged_timer.is_stopped():
 		current_state_script.update()
+	else:
+		state_machine.travel("Idle")
 
 func switch_state(new_state: State) -> void:
 	state = new_state
@@ -93,12 +103,23 @@ func change_room(room_list: Array[Vector2]) -> void:
 	if state == State.ROAMING:
 		roaming_state_script.change_room(room_list)
 
-func _on_aggro_timer_timeout() -> void:
+func change_aggro(multiplier: float) -> void:
 	if ghost_aggro >= 50 && ghost_aggro > randi_range(0, 100):
 		start_hunt()
-	new_aggro = ghost_aggro + ghost_object.base_aggro * ghost_object.aggro_multiplier
+	new_aggro = ghost_aggro + ghost_object.base_aggro * ghost_object.aggro_multiplier * multiplier
 	if new_aggro < 100:
 		ghost_aggro = new_aggro
+	print(ghost_aggro)
+
+func _on_aggro_timer_timeout() -> void:
+	var multiplier: float = 1.0
+	var test := randi_range(roundi(time_with_player_room), SAME_ROOM_TRESHOLT)
+	if test > (SAME_ROOM_TRESHOLT - 1) && Global.ghost_room == Global.player_room:
+		time_with_player_room = 0.0
+		multiplier = 5.0
+	if ghost_aggro >= 50 && ghost_aggro > randi_range(0, 100):
+		start_hunt()
+	change_aggro(multiplier)
 
 func _on_state_timer_timeout() -> void:
 	roaming_state_script.on_timer_timeout()
@@ -120,10 +141,20 @@ func damage() -> bool:
 	hitpoints -= 1
 	return hitpoints <= 0
 
-func interaction(is_book: bool) -> bool:
-	if(ghost_aggro >= randi_range(1,100) && 2 > randi_range(0,9) && state == State.ROAMING):
-		if is_book && ghost_object.is_writing:
+func start_damage_anim() -> void:
+	(ghost_sprite.material as ShaderMaterial).set_shader_parameter("mix_color", 0.65)
+	hit_timer.start(1)
+	damaged_timer.start(0.5)
+	await damaged_timer.timeout
+	(ghost_sprite.material as ShaderMaterial).set_shader_parameter("mix_color", 0.0)
+
+func interaction(interaction_object: String) -> bool:
+	var rndm := randi_range(1,100)
+	if(ghost_aggro >= rndm && 2 > randi_range(0,9) && state == State.ROAMING):
+		if interaction_object == "book" && ghost_object.is_writing:
 			return true
+	if interaction_object == "map" && ghost_aggro >= rndm:
+		return true
 	return false
 
 func start_hunt() -> void:
@@ -142,3 +173,12 @@ func stop_hunt() -> void:
 	switch_state(State.ROAMING)
 	ghost_aggro = randi_range(10, 30)
 	hunt_timer.stop()
+
+
+func _on_drop_emf_timer_timeout() -> void:
+	if state == State.ROAMING && ghost_aggro >= randi_range(0, 100):
+		roaming_state_script.drop_emf_event()
+
+
+func _on_damaged_timer_timeout() -> void:
+	pass # Replace with function body.
