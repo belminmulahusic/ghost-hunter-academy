@@ -313,6 +313,7 @@ func _entering_hiding() -> void:
 	active_button_container.use_button.hide()
 	active_button_container.run_button.hide()
 	hotbar.hide()
+	item_name_display.hide()
 	endurance_status.hide()
 	active_button_container.hiding_timer.start(hide_time)
 
