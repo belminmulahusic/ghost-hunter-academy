@@ -43,6 +43,7 @@ var active_virtual_joystick: VirtualJoystick
 @onready var phone : Phone = $Phone
 @onready var phone_button : TouchScreenButton = $phone_menu/open_phone
 @onready var input_panel: InputPanel = $InputPanel
+@onready var item_name_display: Label = $ItemNameDisplay
 
 
 func _init() -> void:
@@ -181,6 +182,8 @@ func _update_hotbar() -> void:
 		if not is_backpack_open and i == ItemManager.active_slot_index:
 			slot.set_active()
 			if item != null:
+				item_name_display.text = item.name
+				item_name_display.show()
 				item.setup()
 				if (
 					item.type == ItemManager.ItemType.USEABLE
@@ -204,6 +207,7 @@ func _update_hotbar() -> void:
 				elif item.type == ItemManager.ItemType.UIONLY:
 					input_panel.remove_input_hint("use_item")
 			else:
+				item_name_display.hide()
 				if !pickup_item.is_empty() && !Global.is_hiding:
 					input_panel.change_action_label("use_item", "Pick up")
 					active_button_container.use_button.texture_normal = pickup_texture
