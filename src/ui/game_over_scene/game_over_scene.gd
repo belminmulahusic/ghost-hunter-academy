@@ -19,4 +19,4 @@ func _on_play_again_pressed() -> void:
 
 
 func _on_main_menu_pressed() -> void:
-	pass  # Replace with function body.
+	Global.main_scene.load_main_menu()
