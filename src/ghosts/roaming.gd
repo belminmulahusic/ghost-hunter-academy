@@ -76,3 +76,5 @@ func update_state_machine(state_name: String, time: int) -> void:
 	ghost_ai.state_machine.travel(state_name)
 	ghost_ai.timer.start(time)
 
+func drop_emf_event() -> void:
+	Global.ghost_interaction.new_emf_event(ghost_ai.position, 15)
