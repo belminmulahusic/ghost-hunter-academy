@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3 uid="uid://dulsm6qm72hv2"]
+[gd_scene load_steps=27 format=3 uid="uid://dulsm6qm72hv2"]
 
 [ext_resource type="Script" path="res://ui/hud.gd" id="1_8b1dv"]
 [ext_resource type="PackedScene" uid="uid://cqt1i4en1ib6h" path="res://ui/joystick/virtual_joystick.tscn" id="1_edw65"]
@@ -19,6 +19,12 @@
 [ext_resource type="Texture2D" uid="uid://c7iqghnnmi2vf" path="res://ui/assets/phone_button_pressed.png" id="16_6b7bh"]
 [ext_resource type="PackedScene" uid="uid://b2hwg8ehjqglu" path="res://ui/text_overlay/text_overlay.tscn" id="16_les41"]
 [ext_resource type="FontFile" uid="uid://cb8lj0f2kjjm3" path="res://items/thermometer/assets/superstar_memesbruh03.ttf" id="17_lycsw"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1v8ck"]
+font = ExtResource("17_lycsw")
+font_size = 32
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="Gradient" id="Gradient_1ok7a"]
 offsets = PackedFloat32Array(0, 0.5, 1)
@@ -278,6 +284,26 @@ size_flags_horizontal = 10
 theme_override_constants/separation = 3
 alignment = 1
 
+[node name="ItemNameDisplay" type="Label" parent="."]
+custom_minimum_size = Vector2(250, 50)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -125.0
+offset_top = -220.0
+offset_right = 125.0
+offset_bottom = -170.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+label_settings = SubResource("LabelSettings_1v8ck")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+text_overrun_behavior = 1
+
 [node name="EnduranceStatus" type="TextureProgressBar" parent="."]
 anchors_preset = 7
 anchor_left = 0.5
@@ -328,28 +354,6 @@ texture_progress = ExtResource("10_jhxjn")
 
 [node name="text_overlay" parent="." instance=ExtResource("16_les41")]
 visible = false
-
-[node name="ItemNameDisplay" type="Label" parent="."]
-custom_minimum_size = Vector2(250, 50)
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -125.0
-offset_top = -220.0
-offset_right = 125.0
-offset_bottom = -170.0
-grow_horizontal = 2
-grow_vertical = 0
-size_flags_horizontal = 4
-theme_override_fonts/font = ExtResource("17_lycsw")
-theme_override_font_sizes/font_size = 25
-text = "ttttttt"
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 1
-text_overrun_behavior = 1
 
 [node name="InputPanel" parent="." instance=ExtResource("14_c3exe")]
 anchors_preset = 2

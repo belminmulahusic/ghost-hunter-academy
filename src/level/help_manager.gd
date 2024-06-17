@@ -42,7 +42,8 @@ func _on_next_help_timeout() -> void:
 	if not Settings.show_player_help:
 		return
 	var next_message: TimedHelpMessage = help_messages.pop_front() as TimedHelpMessage
-	Global.show_help_text.emit(next_message.message)
+	if next_message:
+		Global.show_help_text.emit(next_message.message)
 	if !help_messages.is_empty():
 		next_help.wait_time = next_message.next
 		next_help.start()

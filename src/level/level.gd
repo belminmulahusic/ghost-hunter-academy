@@ -50,7 +50,7 @@ func item_loadout() -> void:
 	var BookTexture := preload("res://items/book/assets/icon_book.tres")
 	var BookTextureUsed := preload("res://items/book/assets/place_book.tres")
 	var _book: Item = Item.new(
-		"Buch",
+		"Ghost Book",
 		BookTexture,
 		BookEffect.new(),
 		ItemManager.ItemType.PLACEABLE
@@ -59,7 +59,7 @@ func item_loadout() -> void:
 	ItemManager.add_item_to_backpack(_book)
 
 	var _book2: Item = Item.new(
-		"Buch",
+		"Ghost Book",
 		BookTexture,
 		BookEffect.new(),
 		ItemManager.ItemType.PLACEABLE
