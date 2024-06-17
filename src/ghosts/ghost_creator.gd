@@ -9,7 +9,7 @@ func _init() -> void:
 	var demon := Ghost.new("Demon", 2, 1.3, Vector2(-8, -1))
 	demon.is_emf5 = true
 	demon.is_writing = true
-	demon.exorcism_item = "Weihwasser"
+	demon.exorcism_item = "Holy Water"
 
 	var bloody_mary := Ghost.new("Bloody Mary", 5, 2, Vector2(-7, -2))
 	bloody_mary.is_emf5 = true
@@ -17,12 +17,12 @@ func _init() -> void:
 
 	var poltergeist := Ghost.new("Poltergeist", 3, 1, Vector2(0.5, 11))
 	poltergeist.is_emf5 = true
-	poltergeist.exorcism_item = "Heiliges Kreuz"
+	poltergeist.exorcism_item = "Holy Cross"
 
 	var banshee := Ghost.new("Banshee", 3, 1.4, Vector2(2, 9))
 	banshee.is_emf5 = true
 	banshee.is_writing = true
-	banshee.exorcism_item = "Silberkugel"
+	banshee.exorcism_item = "Silver Bullet"
 
 	var kitsune := Ghost.new("Kitsune", 1, 1.2, Vector2(38, 46))
 	kitsune.is_emf5 = true

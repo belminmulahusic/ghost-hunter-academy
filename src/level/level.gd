@@ -79,7 +79,7 @@ func item_loadout() -> void:
 
 	# Exorcism Items
 	var _holy_water: Item = Item.new(
-		"Weihwasser",
+		"Holy Water",
 		preload("res://items/exorcism_items/assets/holy_water_32.png"),
 		ExorcismEffect.new(),
 		ItemManager.ItemType.USEABLE,
@@ -87,7 +87,7 @@ func item_loadout() -> void:
 	)
 	ItemManager.add_item_to_backpack(_holy_water)
 	var _holy_cross: Item = Item.new(
-		"Heiliges Kreuz",
+		"Holy Cross",
 		preload("res://items/exorcism_items/assets/holy_cross_32.png"),
 		ExorcismEffect.new(),
 		ItemManager.ItemType.USEABLE,
@@ -95,7 +95,7 @@ func item_loadout() -> void:
 	)
 	ItemManager.add_item_to_backpack(_holy_cross)
 	var _silver_bullet: Item = Item.new(
-		"Silber Kugel",
+		"Silver Bullet",
 		preload("res://items/exorcism_items/assets/silver_bullet_32.png"),
 		ExorcismEffect.new(),
 		ItemManager.ItemType.USEABLE,
