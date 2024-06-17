@@ -397,6 +397,13 @@ func open_phone() -> void:
 	phone.show()
 	phone.animations.play("open")
 	hide_common_ui_elements()
+	input_panel.hide_all()
+	input_panel.add_input_hint("ui_up", "Up")
+	input_panel.add_input_hint("ui_down", "Down")
+	input_panel.add_input_hint("ui_left", "Left")
+	input_panel.add_input_hint("ui_right", "Right")
+	input_panel.add_input_hint("ui_accept", "Confirm")
+	input_panel.add_input_hint("ui_cancel", "Back")
 
 
 func close_phone() -> void:
@@ -404,6 +411,13 @@ func close_phone() -> void:
 	Global.is_phone_open = false
 	phone.animations.play("close")
 	show_common_ui_elements()
+	input_panel.remove_input_hint("ui_up")
+	input_panel.remove_input_hint("ui_down")
+	input_panel.remove_input_hint("ui_left")
+	input_panel.remove_input_hint("ui_right")
+	input_panel.remove_input_hint("ui_accept")
+	input_panel.remove_input_hint("ui_cancel")
+	input_panel.show_all()
 
 
 func _on_backpack_button_on_action() -> void:
