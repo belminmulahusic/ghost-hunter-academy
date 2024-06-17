@@ -65,8 +65,6 @@ func _process(delta: float) -> void:
 	if state == State.ROAMING && Global.ghost_room == Global.player_room\
 			&& (SAME_ROOM_TRESHOLT) > (time_with_player_room + delta):
 		time_with_player_room += delta
-	elif Global.ghost_room != Global.player_room:
-		time_with_player_room = 0.0
 	if state == State.HUNTING && damage_cast.is_colliding()\
 			&& damage_cast.get_collider() is PlayerCharacter\
 			&& hit_timer.is_stopped() && !Global.is_hiding:
@@ -109,11 +107,13 @@ func change_aggro(multiplier: float) -> void:
 	new_aggro = ghost_aggro + ghost_object.base_aggro * ghost_object.aggro_multiplier * multiplier
 	if new_aggro < 100:
 		ghost_aggro = new_aggro
+	print(ghost_aggro)
 
 func _on_aggro_timer_timeout() -> void:
 	var multiplier: float = 1.0
-	var test := randi_range((time_with_player_room as int), SAME_ROOM_TRESHOLT)
+	var test := randi_range(roundi(time_with_player_room), SAME_ROOM_TRESHOLT)
 	if test > (SAME_ROOM_TRESHOLT - 1) && Global.ghost_room == Global.player_room:
+		time_with_player_room = 0.0
 		multiplier = 5.0
 	if ghost_aggro >= 50 && ghost_aggro > randi_range(0, 100):
 		start_hunt()
