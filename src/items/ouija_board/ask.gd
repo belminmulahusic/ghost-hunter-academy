@@ -4,7 +4,7 @@ extends Control
 var effect : OuijaBoardEffect
 var active: int
 var room: Room
-@onready var heading: Label = $Sprite2D/Heading
+@onready var heading: Label = $CenterContainer/Sprite2D/Heading
 @onready var ask1: Button = $VBoxContainer/Ask1
 @onready var ask2: Button = $VBoxContainer/Ask2
 @onready var ask3: Button = $VBoxContainer/Ask3
