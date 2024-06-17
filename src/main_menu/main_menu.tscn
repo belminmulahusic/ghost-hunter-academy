@@ -192,4 +192,12 @@ icon = ExtResource("19_py8sc")
 
 [connection signal="pressed" from="main/MenuButtons/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="main/MenuButtons/OptionButton" to="." method="_on_option_button_pressed"]
+[connection signal="visibility_changed" from="options" to="." method="_on_options_visibility_changed"]
 [connection signal="pressed" from="options/back_to_main" to="." method="_on_back_to_main_pressed"]
+[connection signal="value_changed" from="options/settings/container/sounds/slider/master" to="." method="_on_master_value_changed"]
+[connection signal="value_changed" from="options/settings/container/sounds/slider/sfx" to="." method="_on_sfx_value_changed"]
+[connection signal="value_changed" from="options/settings/container/sounds/slider/ambient" to="." method="_on_ambient_value_changed"]
+[connection signal="value_changed" from="options/settings/container/sounds/slider/music" to="." method="_on_music_value_changed"]
+[connection signal="toggled" from="options/settings/container/controls/VBoxContainer/player_hints" to="." method="_on_player_hints_toggled"]
+[connection signal="toggled" from="options/settings/container/controls/VBoxContainer/player_help" to="." method="_on_player_help_toggled"]
+[connection signal="toggled" from="options/settings/container/controls/VBoxContainer/joystick_left" to="." method="_on_joystick_left_toggled"]
