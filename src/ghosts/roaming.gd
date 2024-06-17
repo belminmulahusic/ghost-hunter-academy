@@ -25,7 +25,6 @@ func enter() -> void:
 	ghost_ai.room_change_timer.start(randi_range(120, 180))
 
 func update() -> void:
-	
 	if state == State.WALKING:
 		ghost_ai.velocity = direction * walking_speed
 
