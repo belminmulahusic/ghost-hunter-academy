@@ -195,7 +195,7 @@ func _on_animation_tree_animation_finished(anim_name: StringName) -> void:
 			else:
 				animation_mode.travel("Idle")
 			if current_hp == 0:
-				Global.main_scene.load_lose_scene()
+				Global.main_scene.load_end_screen(false)
 		"hurt_back":
 			moving_allowed = true
 			if is_moving:
@@ -203,7 +203,7 @@ func _on_animation_tree_animation_finished(anim_name: StringName) -> void:
 			else:
 				animation_mode.travel("Idle")
 			if current_hp == 0:
-				Global.main_scene.load_lose_scene()
+				Global.main_scene.load_end_screen(false)
 		"hurt_left":
 			moving_allowed = true
 			if is_moving:
@@ -211,7 +211,7 @@ func _on_animation_tree_animation_finished(anim_name: StringName) -> void:
 			else:
 				animation_mode.travel("Idle")
 			if current_hp == 0:
-				Global.main_scene.load_lose_scene()
+				Global.main_scene.load_end_screen(false)
 		"hurt_right":
 			moving_allowed = true
 			if is_moving:
@@ -219,6 +219,6 @@ func _on_animation_tree_animation_finished(anim_name: StringName) -> void:
 			else:
 				animation_mode.travel("Idle")
 			if current_hp == 0:
-				Global.main_scene.load_lose_scene()
+				Global.main_scene.load_end_screen(false)
 		_:
 			return

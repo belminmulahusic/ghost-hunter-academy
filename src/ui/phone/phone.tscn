@@ -41,9 +41,9 @@ default_font_size = 17
 [sub_resource type="Theme" id="Theme_sdcdo"]
 default_font = ExtResource("19_fs16u")
 
-[sub_resource type="Animation" id="Animation_uqak2"]
+[sub_resource type="Animation" id="Animation_a80cq"]
 resource_name = "close"
-length = 0.4
+length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -51,15 +51,15 @@ tracks/0/path = NodePath(".:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.4),
+"times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(0, 0), Vector2(1400, 0)]
+"values": [Vector2(640, 360), Vector2(1840, 360)]
 }
 
-[sub_resource type="Animation" id="Animation_iucqu"]
+[sub_resource type="Animation" id="Animation_0piei"]
 resource_name = "open"
-length = 0.4
+length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -67,22 +67,30 @@ tracks/0/path = NodePath(".:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.4),
+"times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(1400, 0), Vector2(0, 0)]
+"values": [Vector2(1840, 360), Vector2(640, 360)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_j8ta7"]
 _data = {
-"close": SubResource("Animation_uqak2"),
-"open": SubResource("Animation_iucqu")
+"close": SubResource("Animation_a80cq"),
+"open": SubResource("Animation_0piei")
 }
 
 [sub_resource type="Theme" id="Theme_f6sgd"]
 default_font = ExtResource("19_fs16u")
 
-[node name="Phone" type="Node2D"]
+[node name="Phone" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_ug52c")
 
 [node name="homescreen" type="Control" parent="."]
@@ -539,6 +547,7 @@ rotation = -1.5708
 texture = ExtResource("2_e7waa")
 
 [node name="homebutton" type="TextureButton" parent="."]
+layout_mode = 0
 offset_left = 126.0
 offset_top = 15.0
 offset_right = 166.0
@@ -616,10 +625,12 @@ size_flags_horizontal = 3
 [node name="master" type="HSlider" parent="settings/ScrollContainer/VBoxContainer/sounds/setting_slider"]
 layout_mode = 2
 size_flags_vertical = 1
-focus_neighbor_top = NodePath("../../../controls/CheckButton3")
+focus_neighbor_top = NodePath("../../../controls/joystick_left")
 focus_neighbor_bottom = NodePath("../sfx")
 focus_next = NodePath("../sfx")
-focus_previous = NodePath("../../../controls/CheckButton3")
+focus_previous = NodePath("../../../controls/joystick_left")
+max_value = 1.0
+step = 0.1
 ticks_on_borders = true
 
 [node name="sfx" type="HSlider" parent="settings/ScrollContainer/VBoxContainer/sounds/setting_slider"]
@@ -628,6 +639,8 @@ focus_neighbor_top = NodePath("../master")
 focus_neighbor_bottom = NodePath("../ambient")
 focus_next = NodePath("../ambient")
 focus_previous = NodePath("../master")
+max_value = 1.0
+step = 0.1
 
 [node name="ambient" type="HSlider" parent="settings/ScrollContainer/VBoxContainer/sounds/setting_slider"]
 layout_mode = 2
@@ -635,42 +648,46 @@ focus_neighbor_top = NodePath("../sfx")
 focus_neighbor_bottom = NodePath("../music")
 focus_next = NodePath("../music")
 focus_previous = NodePath("../sfx")
+max_value = 1.0
+step = 0.1
 
 [node name="music" type="HSlider" parent="settings/ScrollContainer/VBoxContainer/sounds/setting_slider"]
 layout_mode = 2
 focus_neighbor_top = NodePath("../ambient")
-focus_neighbor_bottom = NodePath("../../../controls/CheckButton")
-focus_next = NodePath("../../../controls/CheckButton")
+focus_neighbor_bottom = NodePath("../../../controls/player_help")
+focus_next = NodePath("../../../controls/player_help")
 focus_previous = NodePath("../ambient")
+max_value = 1.0
+step = 0.1
 
 [node name="controls" type="VBoxContainer" parent="settings/ScrollContainer/VBoxContainer"]
 layout_mode = 2
 
-[node name="CheckButton" type="CheckButton" parent="settings/ScrollContainer/VBoxContainer/controls"]
+[node name="player_help" type="CheckButton" parent="settings/ScrollContainer/VBoxContainer/controls"]
 layout_mode = 2
 focus_neighbor_top = NodePath("../../sounds/setting_slider/music")
 focus_neighbor_right = NodePath("../../../../../homebutton")
-focus_neighbor_bottom = NodePath("../CheckButton2")
-focus_next = NodePath("../CheckButton2")
+focus_neighbor_bottom = NodePath("../input_hints")
+focus_next = NodePath("../input_hints")
 focus_previous = NodePath("../../sounds/setting_slider/music")
 text = "show player help"
 
-[node name="CheckButton2" type="CheckButton" parent="settings/ScrollContainer/VBoxContainer/controls"]
+[node name="input_hints" type="CheckButton" parent="settings/ScrollContainer/VBoxContainer/controls"]
 layout_mode = 2
-focus_neighbor_top = NodePath("../CheckButton")
+focus_neighbor_top = NodePath("../player_help")
 focus_neighbor_right = NodePath("../../../../../homebutton")
-focus_neighbor_bottom = NodePath("../CheckButton3")
-focus_next = NodePath("../CheckButton3")
-focus_previous = NodePath("../CheckButton")
+focus_neighbor_bottom = NodePath("../joystick_left")
+focus_next = NodePath("../joystick_left")
+focus_previous = NodePath("../player_help")
 text = "show input hints"
 
-[node name="CheckButton3" type="CheckButton" parent="settings/ScrollContainer/VBoxContainer/controls"]
+[node name="joystick_left" type="CheckButton" parent="settings/ScrollContainer/VBoxContainer/controls"]
 layout_mode = 2
-focus_neighbor_top = NodePath("../CheckButton2")
+focus_neighbor_top = NodePath("../input_hints")
 focus_neighbor_right = NodePath("../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../../sounds/setting_slider/master")
 focus_next = NodePath("../../sounds/setting_slider/master")
-focus_previous = NodePath("../CheckButton2")
+focus_previous = NodePath("../input_hints")
 text = "joystick left"
 
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
@@ -694,3 +711,11 @@ text = "joystick left"
 [connection signal="pressed" from="homebutton" to="." method="_on_homebutton_pressed"]
 [connection signal="animation_finished" from="animations" to="." method="_on_animations_animation_finished"]
 [connection signal="animation_started" from="animations" to="." method="_on_animations_animation_started"]
+[connection signal="visibility_changed" from="settings" to="." method="_on_settings_visibility_changed"]
+[connection signal="value_changed" from="settings/ScrollContainer/VBoxContainer/sounds/setting_slider/master" to="." method="_on_master_value_changed"]
+[connection signal="value_changed" from="settings/ScrollContainer/VBoxContainer/sounds/setting_slider/sfx" to="." method="_on_sfx_value_changed"]
+[connection signal="value_changed" from="settings/ScrollContainer/VBoxContainer/sounds/setting_slider/ambient" to="." method="_on_ambient_value_changed"]
+[connection signal="value_changed" from="settings/ScrollContainer/VBoxContainer/sounds/setting_slider/music" to="." method="_on_music_value_changed"]
+[connection signal="toggled" from="settings/ScrollContainer/VBoxContainer/controls/player_help" to="." method="_on_player_help_toggled"]
+[connection signal="toggled" from="settings/ScrollContainer/VBoxContainer/controls/input_hints" to="." method="_on_input_hints_toggled"]
+[connection signal="toggled" from="settings/ScrollContainer/VBoxContainer/controls/joystick_left" to="." method="_on_joystick_left_toggled"]
