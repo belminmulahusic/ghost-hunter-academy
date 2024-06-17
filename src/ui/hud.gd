@@ -12,6 +12,8 @@ var place_texture := preload("res://ui/hotbar/assets/buttons/place_button.png")
 var place_texture_pressed := preload("res://ui/hotbar/assets/buttons/place_button_pressed.png")
 var pickup_texture := preload("res://ui/hotbar/assets/buttons/pickup_button.png")
 var pickup_texture_pressed := preload("res://ui/hotbar/assets/buttons/pickup_button_pressed.png")
+var phone_open := preload("res://ui/assets/phone_button.png")
+var phone_open_toggled := preload("res://ui/assets/phone_button_toggled.png")
 
 var hide_toggled: bool = false
 var last_slot := 0
@@ -38,8 +40,8 @@ var active_virtual_joystick: VirtualJoystick
 @onready var backpack_overlay: ColorRect = $BackpackOverlay
 @onready var backpack: Backpack = $BackpackOverlay/Backpack
 @onready var hp_bar: TextureProgressBar = $HPBar
-@onready var phone_control: Control = $Phone
-@onready var phone: Phone = $Phone/Phone
+@onready var phone : Phone = $Phone
+@onready var phone_button : TouchScreenButton = $phone_menu/open_phone
 @onready var input_panel: InputPanel = $InputPanel
 
 
@@ -76,7 +78,7 @@ func _ready() -> void:
 	Global.items_enabled = true
 	evidence_helper.update_filter()
 	phone.hud_node = self
-	phone_control.hide()
+	phone.hide()
 	show_common_ui_elements()
 	Global.input_panel = input_panel
 # show input hints or buttons when needed
@@ -390,15 +392,17 @@ func close_backpack() -> void:
 
 
 func open_phone() -> void:
+	phone_button.texture_normal = phone_open_toggled
 	if is_backpack_open:
 		close_backpack()
 	Global.is_phone_open = true
-	phone_control.show()
+	phone.show()
 	phone.animations.play("open")
 	hide_common_ui_elements()
 
 
 func close_phone() -> void:
+	phone_button.texture_normal = phone_open
 	Global.is_phone_open = false
 	phone.animations.play("close")
 	show_common_ui_elements()
@@ -413,7 +417,7 @@ func _on_backpack_closed() -> void:
 
 
 func hide_phone() -> void:
-	phone_control.hide()
+	phone.hide()
 
 
 func _on_open_phone_released() -> void:

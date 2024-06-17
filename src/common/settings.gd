@@ -5,6 +5,8 @@ signal volume_bgm_setting_changed
 signal volume_sfx_setting_changed
 signal volume_ambient_setting_changed
 
+signal player_help_setting_changed
+signal player_hint_setting_changed
 signal left_oriented_setting_changed
 
 const SETTINGS_FILE_PATH := "user://settings.cfg"
@@ -26,17 +28,18 @@ func _ready() -> void:
 	volume_sfx_setting_changed.connect(_on_settings_changed)
 	volume_ambient_setting_changed.connect(_on_settings_changed)
 	left_oriented_setting_changed.connect(_on_settings_changed)
+	player_help_setting_changed.connect(_on_settings_changed)
+	player_hint_setting_changed.connect(_on_settings_changed)
 
 	if !FileAccess.file_exists(SETTINGS_FILE_PATH):
-		config.set_value("volume", "master", 1)
-		config.set_value("volume", "bgm", 1)
-		config.set_value("volume", "sfx", 1)
-		config.set_value("volume", "ambient", 1)
+		config.set_value("volume", "master", 0.5)
+		config.set_value("volume", "bgm", 0.5)
+		config.set_value("volume", "sfx", 0.5)
+		config.set_value("volume", "ambient", 0.5)
 		config.set_value("hud", "left_oriented", false)
 
 		config.save(SETTINGS_FILE_PATH)
-	else:
-		load_data()
+	load_data()
 
 func _on_settings_changed() -> void:
 	save_data()
@@ -45,10 +48,10 @@ func load_data() -> void:
 	var status := config.load(SETTINGS_FILE_PATH)
 
 	if status == OK:
-		master_volume = config.get_value("volume", "master", 1)
-		bgm_volume = config.get_value("volume", "bgm", 1)
-		sfx_volume = config.get_value("volume", "sfx", 1)
-		ambient_volume = config.get_value("volume", "ambient", 1)
+		master_volume = config.get_value("volume", "master", 0.5)
+		bgm_volume = config.get_value("volume", "bgm", 0.5)
+		sfx_volume = config.get_value("volume", "sfx", 0.5)
+		ambient_volume = config.get_value("volume", "ambient", 0.5)
 
 		left_oriented = config.get_value("hud", "left_oriented", false)
 
