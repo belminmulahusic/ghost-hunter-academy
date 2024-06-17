@@ -26,7 +26,7 @@ grow_horizontal = 2
 theme_override_constants/margin_top = 100
 
 [node name="Background" type="PanelContainer" parent="OuterMargin"]
-custom_minimum_size = Vector2(800, 30)
+custom_minimum_size = Vector2(800, 20)
 layout_mode = 2
 
 [node name="InnerMargin" type="MarginContainer" parent="OuterMargin/Background"]
@@ -37,11 +37,10 @@ theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
 [node name="Help" type="Label" parent="OuterMargin/Background/InnerMargin"]
-custom_minimum_size = Vector2(600, 100)
+custom_minimum_size = Vector2(600, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_gc1ug")
 theme_override_font_sizes/font_size = 25
-text = "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua."
 autowrap_mode = 1
 
 [node name="HideTimer" type="Timer" parent="."]
