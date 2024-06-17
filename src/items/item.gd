@@ -59,6 +59,7 @@ func activate() -> void:
 	if type == ItemManager.ItemType.PLACEABLE:
 		ItemManager.remove_item()
 		placeable_place(Global.player.global_position)
+	Global.ghost.change_aggro(1.0)
 
 
 func placeable_place(position: Vector2, adjust := true) -> void:

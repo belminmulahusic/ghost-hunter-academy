@@ -8,6 +8,7 @@ enum State {
 
 const DAMAGE_RANGE: float = 25.0
 const DAMAGE_COOLDOWN: float = 1.0
+const SAME_ROOM_TRESHOLT: int = 60
 
 @export var idle_time: int = 2
 @export var walking_time: int = 4
@@ -26,6 +27,7 @@ var old_position: Vector2
 var ghost_aggro : float = 1
 var new_aggro: float
 var line_of_sight : bool = false
+var time_with_player_room: float = 0.0
 
 @onready var animation_tree := $AnimationTree
 @onready var state_machine: AnimationNodeStateMachinePlayback = (
@@ -59,7 +61,12 @@ func _ready() -> void:
 	switch_state(State.ROAMING)
 	aggro_timer.start(10)
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if state == State.ROAMING && Global.ghost_room == Global.player_room\
+			&& (SAME_ROOM_TRESHOLT) > (time_with_player_room + delta):
+		time_with_player_room += delta
+	elif Global.ghost_room != Global.player_room:
+		time_with_player_room = 0.0
 	if state == State.HUNTING && damage_cast.is_colliding()\
 			&& damage_cast.get_collider() is PlayerCharacter\
 			&& hit_timer.is_stopped() && !Global.is_hiding:
@@ -96,12 +103,21 @@ func change_room(room_list: Array[Vector2]) -> void:
 	if state == State.ROAMING:
 		roaming_state_script.change_room(room_list)
 
-func _on_aggro_timer_timeout() -> void:
+func change_aggro(multiplier: float) -> void:
 	if ghost_aggro >= 50 && ghost_aggro > randi_range(0, 100):
 		start_hunt()
-	new_aggro = ghost_aggro + ghost_object.base_aggro * ghost_object.aggro_multiplier
+	new_aggro = ghost_aggro + ghost_object.base_aggro * ghost_object.aggro_multiplier * multiplier
 	if new_aggro < 100:
 		ghost_aggro = new_aggro
+
+func _on_aggro_timer_timeout() -> void:
+	var multiplier: float = 1.0
+	var test := randi_range((time_with_player_room as int), SAME_ROOM_TRESHOLT)
+	if test > (SAME_ROOM_TRESHOLT - 1) && Global.ghost_room == Global.player_room:
+		multiplier = 5.0
+	if ghost_aggro >= 50 && ghost_aggro > randi_range(0, 100):
+		start_hunt()
+	change_aggro(multiplier)
 
 func _on_state_timer_timeout() -> void:
 	roaming_state_script.on_timer_timeout()
