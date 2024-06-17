@@ -4,10 +4,10 @@ extends ItemEffect
 
 func execute() -> bool:
 	if Global.ghost_room == self.item.item_room \
-		&& Global.ghost.interaction() \
-		&& Global.ghost.ghost_object.is_writing:
+			&& Global.ghost.interaction() \
+			&& Global.ghost.ghost_object.is_writing:
 		Global.sound.play_writing_sound(placed_item.global_position)
-
+		Global.ghost_interaction.new_emf_event(placed_item.global_position)
 		var book_used: Item = Item.new(
 			"Buch",
 			preload("res://items/book/assets/icon_book_used.tres"),

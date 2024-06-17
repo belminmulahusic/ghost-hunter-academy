@@ -152,5 +152,10 @@ func stop_hunt() -> void:
 	hunt_timer.stop()
 
 
+func _on_drop_emf_timer_timeout() -> void:
+	if state == State.ROAMING && ghost_aggro >= randi_range(0, 100):
+		roaming_state_script.drop_emf_event()
+
+
 func _on_damaged_timer_timeout() -> void:
 	pass # Replace with function body.
