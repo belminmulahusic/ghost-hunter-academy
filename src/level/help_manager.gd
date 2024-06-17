@@ -35,8 +35,12 @@ var help_messages: Array[TimedHelpMessage] = [
 
 @onready var next_help: Timer = $NextHelp
 
+func _ready() -> void:
+	Settings.player_help_setting_changed.connect(_on_next_help_timeout)
 
 func _on_next_help_timeout() -> void:
+	if not Settings.show_player_help:
+		return
 	var next_message: TimedHelpMessage = help_messages.pop_front() as TimedHelpMessage
 	Global.show_help_text.emit(next_message.message)
 	if !help_messages.is_empty():
