@@ -12,6 +12,8 @@ var storage_size := 32
 var active_slot_index := 0
 var active_backpack_slot_index := 0
 
+var exorcism_cooldown_time: SceneTreeTimer
+
 
 func _ready() -> void:
 	inventory.resize(inventory_size)
@@ -89,3 +91,10 @@ func clear_inventory() -> void:
 	for i in storage.size():
 		remove_item_from_backpack(i)
 	active_slot_index = 0
+	exorcism_cooldown_time = null
+
+func is_on_exorcism_cooldown() -> bool:
+	return exorcism_cooldown_time and exorcism_cooldown_time.time_left > 0
+
+func start_exorcism_cooldown(initial: int) -> void:
+	exorcism_cooldown_time = Global.current_scene.get_tree().create_timer(initial)

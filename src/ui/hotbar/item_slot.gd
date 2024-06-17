@@ -13,7 +13,7 @@ func setup() -> void:
 	var item := ItemManager.inventory[slot_index]
 	if item:
 		icon.texture = item.texture
-		if item.cooldown_time and item.cooldown_time.time_left > 0:
+		if item.effect is ExorcismEffect and ItemManager.is_on_exorcism_cooldown():
 			start_cooldown()
 
 
@@ -28,17 +28,17 @@ func _button_pressed() -> void:
 
 func start_cooldown() -> void:
 	var item: Item = ItemManager.inventory[slot_index]
-	if item and item.cooldown_time:
+	if item and ItemManager.exorcism_cooldown_time:
 		texture_progress_bar.max_value = item.max_cooldown
-		texture_progress_bar.value = item.cooldown_time.time_left
+		texture_progress_bar.value = ItemManager.exorcism_cooldown_time.time_left
 		cooldown_checker.start()
 
 
 func _on_cooldown_checker_timeout() -> void:
 	var item: Item = ItemManager.inventory[slot_index]
-	if item and item.cooldown_time:
-		texture_progress_bar.value = item.cooldown_time.time_left
-		if item.cooldown_time.time_left > 0:
+	if item and ItemManager.exorcism_cooldown_time:
+		texture_progress_bar.value = ItemManager.exorcism_cooldown_time.time_left
+		if ItemManager.exorcism_cooldown_time.time_left > 0:
 			cooldown_checker.start()
 		else:
 			if !Global.is_hiding:

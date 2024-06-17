@@ -8,6 +8,8 @@ func _ready() -> void:
 	Global.hud = $Hud
 	Global.item_container = $Items
 	Global.is_flashlight_on = false
+	Global.player_controls_enabled = true
+	Global.is_hiding = false
 	item_loadout()
 	ItemManager.inventory_updated.emit()
 	load_level()
@@ -44,14 +46,25 @@ func item_loadout() -> void:
 	ItemManager.add_item_to_slot(_flashlight, 1)
 
 	# Book
+	var BookTexture := preload("res://items/book/assets/icon_book.tres")
+	var BookTextureUsed := preload("res://items/book/assets/place_book.tres")
 	var _book: Item = Item.new(
 		"Buch",
-		preload("res://items/book/assets/icon_book.tres"),
+		BookTexture,
 		BookEffect.new(),
 		ItemManager.ItemType.PLACEABLE
 	)
-	_book.set_place_texture(preload("res://items/book/assets/place_book.tres"))
+	_book.set_place_texture(BookTextureUsed)
 	ItemManager.add_item_to_backpack(_book)
+
+	var _book2: Item = Item.new(
+		"Buch",
+		BookTexture,
+		BookEffect.new(),
+		ItemManager.ItemType.PLACEABLE
+	)
+	_book2.set_place_texture(BookTextureUsed)
+	ItemManager.add_item_to_backpack(_book2)
 
 	# Thermometer
 	var _thermometer: Item = Item.new(

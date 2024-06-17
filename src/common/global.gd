@@ -2,6 +2,7 @@ extends Node
 
 signal player_could_pickup(can_pickup: bool, placed_item: PlaceItem)
 
+
 var main_scene: MainScene
 var item_slot := preload("res://ui/hotbar/item_slot.tscn")
 var hud: GameHud
@@ -9,10 +10,10 @@ var item_hud: Control
 var item_container: Node
 var player: PlayerCharacter
 var player_room: Room
-var virtual_joystick: VirtualJoystick
+var is_joy_connected: bool = false
+var input_panel: InputPanel
 var sound: GameSounds
 var is_walking: bool
-var book_position: Vector2
 var player_hp: TextureProgressBar
 var is_flashlight_on: bool
 var endurance_status: TextureProgressBar
@@ -21,8 +22,8 @@ var is_hiding_possible : bool
 var is_hiding : bool
 var is_at_backpack: bool
 var items_enabled : bool
-var player_controles_enabled := true
-var hide_button : BetterButton
+var is_phone_open: bool = false
+var player_controls_enabled: bool
 
 var current_scene: Node
 var current_level: Level

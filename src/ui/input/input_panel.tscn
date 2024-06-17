@@ -1,0 +1,27 @@
+[gd_scene load_steps=2 format=3 uid="uid://dt2of1bxlvu8t"]
+
+[ext_resource type="Script" path="res://ui/input/input_panel.gd" id="1_bim3n"]
+
+[node name="InputPanel" type="PanelContainer"]
+layout_direction = 2
+grow_vertical = 0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_bim3n")
+
+[node name="MoveBlendout" type="Timer" parent="."]
+wait_time = 10.0
+one_shot = true
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 5
+
+[node name="HintContainer" type="GridContainer" parent="MarginContainer"]
+layout_mode = 2
+columns = 2
+
+[connection signal="timeout" from="MoveBlendout" to="." method="_on_move_blendout_timeout"]
