@@ -10,7 +10,11 @@ var font_style : FontFile
 var hud_node : GameHud
 var ghost_descriptions : PackedStringArray
 var scroll_delta: float = 0.0
-
+var holy_cross := preload("res://items/exorcism_items/assets/holy_cross_32.png")
+var holy_water := preload("res://items/exorcism_items/assets/holy_water_32.png")
+var silver_bullet := preload("res://items/exorcism_items/assets/silver_bullet_32.png")
+var talisman := preload("res://items/exorcism_items/assets/talisman_32.png")
+var mirror := preload("res://items/exorcism_items/assets/mirror_32.png")
 
 @onready var homescreen : Control = $homescreen
 @onready var home_button: TextureButton = $homebutton
@@ -281,37 +285,28 @@ func _on_settings_visibility_changed() -> void:
 	player_hints.button_pressed = Settings.show_keybindings
 
 func _on_demon_pressed() -> void:
-	ghost_page(ghost_descriptions[0],
-	load("res://items/exorcism_items/assets/holy_water_32.png"))
+	ghost_page(ghost_descriptions[0], holy_water)
 
 func _on_kitsune_pressed() -> void:
-	ghost_page(ghost_descriptions[1],
-	load("res://items/exorcism_items/assets/talisman_32.png"))
+	ghost_page(ghost_descriptions[1], talisman)
 
 func _on_poltergeist_pressed() -> void:
-	ghost_page(ghost_descriptions[2],
-	load("res://items/exorcism_items/assets/holy_cross_32.png"))
+	ghost_page(ghost_descriptions[2], holy_cross)
 
 func _on_bloody_mary_pressed() -> void:
-	ghost_page(ghost_descriptions[3],
-	load("res://items/exorcism_items/assets/mirror_32.png"))
+	ghost_page(ghost_descriptions[3], mirror)
 
 func _on_banshee_pressed() -> void:
-	ghost_page(ghost_descriptions[4],
-	load("res://items/exorcism_items/assets/silver_bullet_32.png"))
+	ghost_page(ghost_descriptions[4], silver_bullet)
 
 func _on_wichtel_pressed() -> void:
-	ghost_page(ghost_descriptions[5],
-	load("res://items/exorcism_items/assets/silver_bullet_32.png"))
+	ghost_page(ghost_descriptions[5], silver_bullet)
 
 func _on_hellrider_pressed() -> void:
-	ghost_page(ghost_descriptions[6],
-	load("res://items/exorcism_items/assets/holy_water_32.png"))
+	ghost_page(ghost_descriptions[6], holy_water)
 
 func _on_gespenst_pressed() -> void:
-	ghost_page(ghost_descriptions[7],
-	load("res://items/exorcism_items/assets/talisman_32.png"))
+	ghost_page(ghost_descriptions[7], talisman)
 
 func _on_shadow_pressed() -> void:
-	ghost_page(ghost_descriptions[8],
-	load("res://items/exorcism_items/assets/holy_cross_32.png"))
+	ghost_page(ghost_descriptions[8], holy_cross)
