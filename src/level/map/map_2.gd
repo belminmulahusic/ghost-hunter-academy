@@ -36,8 +36,8 @@ var bookshelf_animation_played := false
 @onready var storage_bookshelf_animation: AnimationPlayer = $interactions/storage_bookshelf/ \
 											storage_bookshelf_sprite/AnimationPlayer
 @onready var storage_bookshelf_position: Vector2 = Vector2(150, -170)
-@onready var jack_in_the_box_animation: AnimationPlayer = $interactions/kids_room_toy/jack_in_the_box \
-											/AnimationPlayer
+@onready var jack_in_the_box_animation: AnimationPlayer = $interactions/kids_room_toy \
+															/jack_in_the_box/AnimationPlayer
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -264,7 +264,7 @@ func _on_animation_timer_timeout(timer_name: String) -> void:
 
 func _on_kitchen_sink_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Ghost") and Global.ghost.interaction("map") \
-		 and not kitchen_sink_animation.is_playing():
+	and not kitchen_sink_animation.is_playing():
 		kitchen_sink.visible = true
 		kitchen_sink_animation.play("water_running")
 		Global.sound.play_water_running_sound(kitchen_sink.position)
@@ -280,7 +280,7 @@ func _on_toilet_area_body_entered(body: Node2D) -> void:
 
 func _on_bathrrom_sink_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Ghost") and Global.ghost.interaction("map") \
-		 and not bathroom_sink_animation.is_playing():
+		and not bathroom_sink_animation.is_playing():
 		bathroom_sink.visible = true
 		bathroom_sink_animation.play("faucet_dripping")
 		Global.sound.play_water_running_sound(bathroom_sink.position)
@@ -300,7 +300,7 @@ func _on_storage_bookshelf_area_body_entered(body: Node2D) -> void:
 
 func _on_toy_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Ghost") and Global.ghost.interaction("map") \
-		 and not jack_in_the_box_animation.is_playing():
+		and not jack_in_the_box_animation.is_playing():
 		jack_in_the_box_animation.play("playing")
 		Global.sound.play_jack_in_the_box_sound(body.position)
 		Global.ghost_interaction.new_emf_event(body.position, 15)
