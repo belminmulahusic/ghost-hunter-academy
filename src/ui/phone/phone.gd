@@ -24,10 +24,14 @@ var scroll_delta: float = 0.0
 @onready var wiki_menu_scroll_con : RichTextLabel = $wiki/overview/text
 @onready var animations : AnimationPlayer = $animations
 @onready var settings_app : Control = $settings
-@onready var master_slider := $settings/ScrollContainer/VBoxContainer/sounds/setting_slider/master
-@onready var sfx_slider := $settings/ScrollContainer/VBoxContainer/sounds/setting_slider/sfx
-@onready var music_slider := $settings/ScrollContainer/VBoxContainer/sounds/setting_slider/music
-@onready var ambient_slider := $settings/ScrollContainer/VBoxContainer/sounds/setting_slider/ambient
+@onready var master_slider : HSlider = (
+	$settings/ScrollContainer/VBoxContainer/sounds/setting_slider/master)
+@onready var sfx_slider : HSlider = (
+	$settings/ScrollContainer/VBoxContainer/sounds/setting_slider/sfx)
+@onready var music_slider : HSlider = (
+	$settings/ScrollContainer/VBoxContainer/sounds/setting_slider/music)
+@onready var ambient_slider : HSlider = (
+	$settings/ScrollContainer/VBoxContainer/sounds/setting_slider/ambient)
 
 
 
@@ -47,11 +51,6 @@ func _ready() -> void:
 	var file : FileAccess = FileAccess.open("res://ui/phone/assets/ghost_histories.txt",
 		FileAccess.READ)
 	ghost_descriptions = file.get_as_text().strip_edges().split("\n")
-
-	master_slider.value = Settings.master_volume
-	sfx_slider.value = Settings.sfx_volume
-	music_slider.value = Settings.bgm_volume
-	ambient_slider.value = Settings.ambient_volume
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -277,9 +276,17 @@ func _on_joystick_left_toggled(toggled_on: bool) -> void:
 
 
 func _on_input_hints_toggled(toggled_on: bool) -> void:
-	pass # Replace with function body.
+	Settings.show_keybindings = toggled_on
+	Settings.player_hint_setting_changed.emit()
 
 
 func _on_player_help_toggled(toggled_on: bool) -> void:
-	Settings.left_oriented = toggled_on
-	Settings.left_oriented_setting_changed.emit()
+	Settings.show_player_help = toggled_on
+	Settings.player_help_setting_changed.emit()
+
+
+func _on_settings_visibility_changed() -> void:
+	master_slider.value = Settings.master_volume
+	sfx_slider.value = Settings.sfx_volume
+	music_slider.value = Settings.bgm_volume
+	ambient_slider.value = Settings.ambient_volume
