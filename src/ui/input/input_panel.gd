@@ -20,7 +20,8 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if (hint_container.get_children().is_empty() || hide_childs)\
-			|| (DisplayServer.is_touchscreen_available() && !Global.is_joy_connected):
+			|| (DisplayServer.is_touchscreen_available() && !Global.is_joy_connected) \
+			|| !Settings.show_keybindings:
 		hide()
 	else:
 		show()

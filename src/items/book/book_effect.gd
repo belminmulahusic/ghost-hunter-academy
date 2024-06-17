@@ -9,7 +9,7 @@ func execute() -> bool:
 		Global.sound.play_writing_sound(placed_item.global_position)
 		Global.ghost_interaction.new_emf_event(placed_item.global_position)
 		var book_used: Item = Item.new(
-			"Buch",
+			"Ghost Book",
 			preload("res://items/book/assets/icon_book_used.tres"),
 			null,
 			ItemManager.ItemType.PLACEABLE
