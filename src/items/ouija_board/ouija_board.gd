@@ -6,7 +6,7 @@ var is_placed : bool
 var selected_question : int
 var ask := preload("res://items/ouija_board/ask.tscn")
 var answer := preload("res://items/ouija_board/answer.tscn")
-var answer_scene:= answer.instantiate()
+var answer_scene: Answer= answer.instantiate()
 var has_interacted := false
 func on_pickup() -> void:
 	has_interacted = false
@@ -25,6 +25,7 @@ func execute() -> bool:
 		ask_scene = ask.instantiate()
 		ask_scene.effect = self
 		Global.hud.add_child(ask_scene)
+		Global.player_controls_enabled = false
 	else:
 		if Global.ghost_room == self.item.item_room \
 		&& Global.ghost.interaction() \

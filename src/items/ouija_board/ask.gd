@@ -79,6 +79,7 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("item_prev"):
 		_set_active_ask(active-1)
 	if event.is_action_pressed("use_item"):
+		Global.player_controls_enabled = true
 		Global.items_enabled = true
 		self.room = Global.player_room
 		effect.place(active)
