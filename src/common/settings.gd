@@ -37,6 +37,8 @@ func _ready() -> void:
 		config.set_value("volume", "sfx", 0.5)
 		config.set_value("volume", "ambient", 0.5)
 		config.set_value("hud", "left_oriented", false)
+		config.set_value("help", "show_player_help", true)
+		config.set_value("help", "show_keybindings", true)
 
 		config.save(SETTINGS_FILE_PATH)
 	load_data()
@@ -54,6 +56,8 @@ func load_data() -> void:
 		ambient_volume = config.get_value("volume", "ambient", 0.5)
 
 		left_oriented = config.get_value("hud", "left_oriented", false)
+		show_player_help = config.get_value("help", "show_player_help", true)
+		show_keybindings = config.get_value("help", "show_keybindings", true)
 
 func save_data() -> void:
 	config.set_value("volume", "master", master_volume)
@@ -62,5 +66,7 @@ func save_data() -> void:
 	config.set_value("volume", "ambient", ambient_volume)
 
 	config.set_value("hud", "left_oriented", left_oriented)
+	config.set_value("help", "show_player_help", show_player_help)
+	config.set_value("help", "show_keybindings", show_keybindings)
 
 	config.save(SETTINGS_FILE_PATH)
