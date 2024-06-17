@@ -6,6 +6,7 @@ var is_placed : bool
 var selected_question : int
 var ask := preload("res://items/ouija_board/ask.tscn")
 var answer := preload("res://items/ouija_board/answer.tscn")
+var ouija := preload("res://items/ouija_board/assets/Oijaboard.png")
 var answer_scene: Answer= answer.instantiate()
 var has_interacted := false
 func on_pickup() -> void:
@@ -37,11 +38,11 @@ func execute() -> bool:
 				has_interacted = true
 				var ouija_used: Item = Item.new(
 						"Ouija",
-						preload("res://items/ouija_board/assets/Oijaboard.png"),
+						ouija,
 						self,
 						ItemManager.ItemType.USEABLE
 						)
-				ouija_used.set_place_texture(preload("res://items/ouija_board/assets/Oijaboard.png"))
+				ouija_used.set_place_texture(ouija)
 				ouija_used.placeable_place(self.placed_item.position, false)
 				if Global.ghost.ghost_aggro + ask_scene.questions[ask_scene.active].increas_aggro < 100:
 					Global.ghost.ghost_aggro += ask_scene.questions[ask_scene.active].increas_aggro

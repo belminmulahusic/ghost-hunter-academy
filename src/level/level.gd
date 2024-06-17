@@ -1,9 +1,10 @@
 extends Node2D
 
+var ouija_texture: Texture
 @onready var map: Node2D = $Map
 
-
 func _ready() -> void:
+	ouija_texture = preload("res://items/ouija_board/assets/OijaboardUnused.png")
 	Global.player = $Player
 	Global.ghost = $Ghost
 	Global.hud = $Hud
@@ -59,14 +60,13 @@ func item_loadout() -> void:
 	_book.set_place_texture(BookTextureUsed)
 	ItemManager.add_item_to_backpack(_book)
 	# Ouijaboard
-
 	var _ouija: Item = Item.new(
 		"Ouijaboard",
-		preload("res://items/ouija_board/assets/OijaboardUnused.png"),
+		ouija_texture,
 		OuijaBoardEffect.new(),
 		ItemManager.ItemType.USEABLE
 	)
-	_ouija.set_place_texture(preload("res://items/ouija_board/assets/OijaboardUnused.png"))
+	_ouija.set_place_texture(ouija_texture)
 	ItemManager.add_item_to_backpack(_ouija)
 
 	var _book2: Item = Item.new(
