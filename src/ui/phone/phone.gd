@@ -32,6 +32,10 @@ var scroll_delta: float = 0.0
 	$settings/ScrollContainer/VBoxContainer/sounds/setting_slider/music)
 @onready var ambient_slider : HSlider = (
 	$settings/ScrollContainer/VBoxContainer/sounds/setting_slider/ambient)
+@onready var player_help: CheckButton = $settings/ScrollContainer/VBoxContainer/controls/player_help
+@onready var input_hints: CheckButton = $settings/ScrollContainer/VBoxContainer/controls/input_hints
+@onready var joystick_left: CheckButton = (
+		$settings/ScrollContainer/VBoxContainer/controls/joystick_left)
 
 
 
@@ -290,3 +294,7 @@ func _on_settings_visibility_changed() -> void:
 	sfx_slider.value = Settings.sfx_volume
 	music_slider.value = Settings.bgm_volume
 	ambient_slider.value = Settings.ambient_volume
+
+	joystick_left.button_pressed = Settings.left_oriented
+	input_hints.button_pressed = Settings.show_keybindings
+	player_help.button_pressed = Settings.show_player_help
