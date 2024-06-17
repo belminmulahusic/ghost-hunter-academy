@@ -1,0 +1,45 @@
+[gd_scene load_steps=3 format=3 uid="uid://b2hwg8ehjqglu"]
+
+[ext_resource type="FontFile" uid="uid://cb8lj0f2kjjm3" path="res://items/thermometer/assets/superstar_memesbruh03.ttf" id="1_gc1ug"]
+[ext_resource type="Script" path="res://ui/player_help/player_help.gd" id="1_sviei"]
+
+[node name="PlayerHelp" type="Control"]
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+script = ExtResource("1_sviei")
+
+[node name="OuterMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 123.0
+grow_horizontal = 2
+theme_override_constants/margin_top = 100
+
+[node name="Background" type="PanelContainer" parent="OuterMargin"]
+custom_minimum_size = Vector2(800, 30)
+layout_mode = 2
+
+[node name="InnerMargin" type="MarginContainer" parent="OuterMargin/Background"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Help" type="Label" parent="OuterMargin/Background/InnerMargin"]
+custom_minimum_size = Vector2(600, 100)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_gc1ug")
+theme_override_font_sizes/font_size = 25
+text = "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua."
+autowrap_mode = 1
