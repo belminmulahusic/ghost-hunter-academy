@@ -1,0 +1,40 @@
+[gd_scene load_steps=4 format=3 uid="uid://coui0deps1c32"]
+
+[ext_resource type="Texture2D" uid="uid://cvp54fhcx03un" path="res://ui/hunt_effect/assets/you_are_being_hunted.png" id="1_spmhu"]
+[ext_resource type="Script" path="res://ui/hunt_effect/getting_hunted.gd" id="2_ohmf5"]
+[ext_resource type="Texture2D" uid="uid://cnow82evud571" path="res://ui/hunt_effect/assets/try_to_hide.png" id="2_u43hc"]
+
+[node name="GettingHunted" type="Control"]
+layout_direction = 1
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -0.179993
+offset_right = 0.179993
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BeingHunted" type="Sprite2D" parent="."]
+position = Vector2(0, 80)
+scale = Vector2(0.708487, 0.660494)
+texture = ExtResource("1_spmhu")
+script = ExtResource("2_ohmf5")
+
+[node name="TTHTimer" type="Timer" parent="BeingHunted"]
+one_shot = true
+autostart = true
+
+[node name="HideTimer" type="Timer" parent="BeingHunted"]
+wait_time = 5.0
+one_shot = true
+autostart = true
+
+[node name="TryToHide" type="Sprite2D" parent="BeingHunted"]
+position = Vector2(0, 18.5422)
+texture = ExtResource("2_u43hc")
+
+[connection signal="timeout" from="BeingHunted/TTHTimer" to="BeingHunted" method="_on_timer_timeout"]
+[connection signal="timeout" from="BeingHunted/HideTimer" to="BeingHunted" method="_on_hide_timer_timeout"]
