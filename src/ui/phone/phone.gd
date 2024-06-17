@@ -1,5 +1,5 @@
 class_name Phone
-extends Node2D
+extends Control
 
 
 const SCROLL_DELTA_THRESHOLT: float = 0.01

@@ -38,8 +38,7 @@ var active_virtual_joystick: VirtualJoystick
 @onready var backpack_overlay: ColorRect = $BackpackOverlay
 @onready var backpack: Backpack = $BackpackOverlay/Backpack
 @onready var hp_bar: TextureProgressBar = $HPBar
-@onready var phone_control : Control = $Phone
-@onready var phone : Phone = $Phone/Phone
+@onready var phone : Phone = $Phone
 @onready var input_panel: InputPanel = $InputPanel
 
 
@@ -74,7 +73,7 @@ func _ready() -> void:
 	Global.items_enabled = true
 	evidence_helper.update_filter()
 	phone.hud_node = self
-	phone_control.hide()
+	phone.hide()
 	show_common_ui_elements()
 	Global.input_panel = input_panel
 # show input hints or buttons when needed
@@ -387,7 +386,7 @@ func open_phone() -> void:
 	if is_backpack_open:
 		close_backpack()
 	Global.is_phone_open = true
-	phone_control.show()
+	phone.show()
 	phone.animations.play("open")
 	hide_common_ui_elements()
 
@@ -405,7 +404,7 @@ func _on_backpack_closed() -> void:
 
 
 func hide_phone() -> void:
-	phone_control.hide()
+	phone.hide()
 
 
 func _on_open_phone_released() -> void:
