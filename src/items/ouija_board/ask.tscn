@@ -11,34 +11,45 @@ outline_color = Color(0, 0, 0, 1)
 
 [node name="Ask" type="Control"]
 layout_mode = 3
-anchor_left = 0.188
-anchor_top = 0.08
-anchor_right = 0.829
-anchor_bottom = 0.825
-offset_left = 399.36
-offset_top = 302.4
-offset_right = -421.12
-offset_bottom = -234.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.8, 0.8)
 script = ExtResource("1_uuvsy")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(0.7948, 0.329895)
-scale = Vector2(1.25076, 1.25208)
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sprite2D" type="TextureRect" parent="CenterContainer"]
+custom_minimum_size = Vector2(1000, 600)
+layout_mode = 2
 texture = ExtResource("1_fbgc2")
 
-[node name="Heading" type="Label" parent="Sprite2D"]
-anchors_preset = -1
-anchor_left = 0.191
-anchor_top = 0.074
-anchor_right = 0.822
-anchor_bottom = 0.238
-offset_left = -634.879
-offset_top = -323.095
-offset_right = -105.559
-offset_bottom = -230.175
+[node name="Heading" type="Label" parent="CenterContainer/Sprite2D"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -307.5
+offset_top = 78.75
+offset_right = 748.5
+offset_bottom = 254.75
+grow_horizontal = 2
 scale = Vector2(0.598758, 0.574539)
 theme_override_fonts/font = ExtResource("3_xen5w")
 theme_override_font_sizes/font_size = 100
@@ -64,9 +75,10 @@ theme_override_constants/separation = 35
 alignment = 1
 
 [node name="Ask1" type="Button" parent="VBoxContainer"]
-custom_minimum_size = Vector2(900, 0)
+custom_minimum_size = Vector2(700, 0)
 layout_mode = 2
 size_flags_horizontal = 4
+size_flags_vertical = 4
 focus_neighbor_top = NodePath("../Ask3")
 focus_neighbor_bottom = NodePath("../Ask2")
 focus_next = NodePath("../Ask2")
@@ -74,16 +86,17 @@ focus_previous = NodePath("../Ask3")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
 theme_override_fonts/font = ExtResource("3_xen5w")
-theme_override_font_sizes/font_size = 75
+theme_override_font_sizes/font_size = 55
 disabled = true
 text = "Do you harbor resentment?"
 flat = true
 clip_text = true
 
 [node name="Ask2" type="Button" parent="VBoxContainer"]
-custom_minimum_size = Vector2(900, 0)
+custom_minimum_size = Vector2(700, 0)
 layout_mode = 2
 size_flags_horizontal = 4
+size_flags_vertical = 4
 focus_neighbor_top = NodePath("../Ask1")
 focus_neighbor_bottom = NodePath("../Ask3")
 focus_next = NodePath("../Ask3")
@@ -91,16 +104,17 @@ focus_previous = NodePath("../Ask1")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
 theme_override_fonts/font = ExtResource("3_xen5w")
-theme_override_font_sizes/font_size = 75
+theme_override_font_sizes/font_size = 55
 disabled = true
 text = "Ask the Ghost"
 flat = true
 clip_text = true
 
 [node name="Ask3" type="Button" parent="VBoxContainer"]
-custom_minimum_size = Vector2(900, 0)
+custom_minimum_size = Vector2(700, 0)
 layout_mode = 2
 size_flags_horizontal = 4
+size_flags_vertical = 4
 focus_neighbor_top = NodePath("../Ask2")
 focus_neighbor_bottom = NodePath("../Ask1")
 focus_next = NodePath("../Ask1")
@@ -108,7 +122,7 @@ focus_previous = NodePath("../Ask2")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
 theme_override_fonts/font = ExtResource("3_xen5w")
-theme_override_font_sizes/font_size = 75
+theme_override_font_sizes/font_size = 55
 disabled = true
 text = "Ask the Ghost"
 flat = true

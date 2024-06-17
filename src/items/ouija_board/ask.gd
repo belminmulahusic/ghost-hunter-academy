@@ -43,12 +43,12 @@ static func set_questions() -> void:
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void :
 	# Set Labels
-	questions[0].label = ask1
-	questions[1].label = ask2
-	questions[2].label = ask3
-	questions[0].label.text = questions[0].question
-	questions[1].label.text = questions[1].question
-	questions[2].label.text = questions[2].question
+	#questions[0].label = ask1
+	#questions[1].label = ask2
+	#questions[2].label = ask3
+	#questions[0].label.text = questions[0].question
+	#questions[1].label.text = questions[1].question
+	#questions[2].label.text = questions[2].question
 	#heading.modulate = Color(0.255, 0.180, 0.122, 1)
 	#_set_active_ask(0)
 	Global.items_enabled = false
