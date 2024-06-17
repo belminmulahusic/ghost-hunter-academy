@@ -43,3 +43,8 @@ theme_override_fonts/font = ExtResource("1_gc1ug")
 theme_override_font_sizes/font_size = 25
 text = "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua."
 autowrap_mode = 1
+
+[node name="HideTimer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="timeout" from="HideTimer" to="." method="_on_hide_timer_timeout"]
