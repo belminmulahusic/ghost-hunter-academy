@@ -1,6 +1,8 @@
 class_name MainMenu
 extends CanvasLayer
 
+@onready var options_menu : Control = $options
+@onready var main_menu : HBoxContainer = $main
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -12,4 +14,10 @@ func _on_play_button_pressed() -> void:
 
 
 func _on_option_button_pressed() -> void:
-	pass # Replace with function body.
+	main_menu.hide()
+	options_menu.show()
+
+
+func _on_back_to_main_pressed() -> void:
+	options_menu.hide()
+	main_menu.show()
