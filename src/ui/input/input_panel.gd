@@ -19,7 +19,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if hint_container.get_children().is_empty() && self.visible:
 		hide()
-	else:
+	elif !DisplayServer.is_touchscreen_available():
 		show()
 
 

@@ -81,15 +81,16 @@ func _ready() -> void:
 	if DisplayServer.is_touchscreen_available():
 		active_button_container.show()
 		input_panel.hide()
-	if Global.is_joy_connected:
+	else:
 		active_button_container.hide()
 		input_panel.show()
 
 
 func _process(_delta: float) -> void:
 	if(Global.in_hiding_area && Global.is_hiding_possible):
-		input_panel.change_action_label("hide_key", "Hide")
-		if !Global.is_joy_connected:
+		if !Global.is_hiding:
+			input_panel.change_action_label("hide_key", "Hide")
+		if !Global.is_joy_connected && DisplayServer.is_touchscreen_available():
 			active_button_container.hide_button.show()
 	else:
 		input_panel.remove_input_hint("hide_key")
@@ -98,7 +99,7 @@ func _process(_delta: float) -> void:
 
 	if Global.is_at_backpack:
 		input_panel.change_action_label("open_backpack", "Open backpack")
-		if !Global.is_joy_connected:
+		if !Global.is_joy_connected && DisplayServer.is_touchscreen_available():
 			active_button_container.backpack_button.show()
 	else:
 		input_panel.remove_input_hint("open_backpack")
@@ -328,6 +329,8 @@ func _leaving_hiding() -> void:
 
 func open_backpack() -> void:
 	hide_common_ui_elements()
+	if Global.is_joy_connected || !DisplayServer.is_touchscreen_available():
+		input_panel.hide()
 	input_panel.hide_all()
 	input_panel.change_action_label("open_backpack", "Close backpack")
 	input_panel.add_input_hint("ui_up", "Item Up")
@@ -416,12 +419,12 @@ func _on_open_phone_released() -> void:
 			close_phone()
 
 func _on_joy_connection_changed(_device: int, _connected: bool) -> void:
-	if active_virtual_joystick.check_connected_devices():
-		active_button_container.hide()
-		input_panel.show()
-	else:
+	if DisplayServer.is_touchscreen_available() && !active_virtual_joystick.check_connected_devices():
 		active_button_container.show()
 		input_panel.hide()
+	else:
+		active_button_container.hide()
+		input_panel.show()
 
 
 func _on_orientation_changed() -> void:
