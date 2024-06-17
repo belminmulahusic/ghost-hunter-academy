@@ -107,7 +107,6 @@ func change_aggro(multiplier: float) -> void:
 	new_aggro = ghost_aggro + ghost_object.base_aggro * ghost_object.aggro_multiplier * multiplier
 	if new_aggro < 100:
 		ghost_aggro = new_aggro
-	print(ghost_aggro)
 
 func _on_aggro_timer_timeout() -> void:
 	var multiplier: float = 1.0

@@ -82,12 +82,7 @@ func _ready() -> void:
 	show_common_ui_elements()
 	Global.input_panel = input_panel
 # show input hints or buttons when needed
-	if DisplayServer.is_touchscreen_available():
-		active_button_container.show()
-		input_panel.hide()
-	else:
-		active_button_container.hide()
-		input_panel.show()
+	_on_joy_connection_changed(0, false)
 
 
 func _process(_delta: float) -> void:
@@ -438,11 +433,13 @@ func _on_joy_connection_changed(_device: int, _connected: bool) -> void:
 	):
 		active_button_container.hide()
 		active_virtual_joystick.hide()
+		phone_button.hide()
 		active_virtual_joystick.set_process_input(false)
 		input_panel.show()
 	else:
 		active_button_container.show()
 		active_virtual_joystick.show()
+		phone_button.show()
 		active_virtual_joystick.set_process_input(true)
 		input_panel.hide()
 
