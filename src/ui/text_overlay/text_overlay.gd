@@ -1,3 +1,4 @@
+class_name TextOverlay
 extends Control
 
 var message_queue: Array[HelpMessage] = []
@@ -22,6 +23,16 @@ func show_help_message(message: HelpMessage) -> void:
 	hide_timer.wait_time = message.time
 	hide_timer.start()
 
+func pause() -> void:
+	hide_timer.paused = true
+	Global.pause_help_pipeline.emit(true)
+	hide()
+
+func unpause() -> void:
+	hide_timer.paused = false
+	Global.pause_help_pipeline.emit(false)
+	if hide_timer.time_left > 0:
+		show()
 
 func _on_hide_timer_timeout() -> void:
 	hide()

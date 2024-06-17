@@ -44,6 +44,7 @@ var active_virtual_joystick: VirtualJoystick
 @onready var phone_button: TouchScreenButton = $phone_menu/open_phone
 @onready var input_panel: InputPanel = $InputPanel
 @onready var item_name_display: Label = $ItemNameDisplay
+@onready var text_overlay: TextOverlay = $text_overlay
 
 
 func _init() -> void:
@@ -363,6 +364,7 @@ func hide_common_ui_elements() -> void:
 		active_virtual_joystick.hide()
 		active_button_container.hide()
 	hotbar.hide()
+	text_overlay.pause()
 	Global.items_enabled = false
 	Global.player_controls_enabled = false
 
@@ -372,6 +374,7 @@ func show_common_ui_elements() -> void:
 	endurance_status.show()
 	hotbar.show()
 	item_name_display.show()
+	text_overlay.unpause()
 	Global.items_enabled = true
 	Global.player_controls_enabled = true
 	if !Global.is_joy_connected && DisplayServer.is_touchscreen_available():
