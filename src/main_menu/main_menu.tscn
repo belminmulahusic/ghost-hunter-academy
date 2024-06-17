@@ -75,6 +75,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="back_to_main" type="TextureButton" parent="options"]
+layout_mode = 0
 offset_left = 334.0
 offset_top = 56.0
 offset_right = 979.0
@@ -83,6 +84,7 @@ texture_normal = ExtResource("8_cn3wo")
 texture_pressed = ExtResource("9_ief4v")
 
 [node name="settings" type="ScrollContainer" parent="options"]
+layout_mode = 0
 offset_left = 216.0
 offset_top = 143.0
 offset_right = 1140.0
