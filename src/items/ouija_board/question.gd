@@ -1,7 +1,7 @@
 class_name Question
 extends Node
 
-var label : Label
+var label : Button
 var question : String
 var answer : String
 var increas_aggro := 0

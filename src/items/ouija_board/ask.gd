@@ -5,9 +5,9 @@ var effect : OuijaBoardEffect
 var active: int
 var room: Room
 @onready var heading: Label = $Sprite2D/Heading
-@onready var ask1: Label = $Sprite2D/Ask1
-@onready var ask2: Label = $Sprite2D/Ask2
-@onready var ask3: Label = $Sprite2D/Ask3
+@onready var ask1: Button = $VBoxContainer/Ask1
+@onready var ask2: Button = $VBoxContainer/Ask2
+@onready var ask3: Button = $VBoxContainer/Ask3
 
 static var is_init:= false
 static var questions: Array[Question]
@@ -49,8 +49,8 @@ func _ready() -> void :
 	questions[0].label.text = questions[0].question
 	questions[1].label.text = questions[1].question
 	questions[2].label.text = questions[2].question
-	heading.modulate = Color(0.255, 0.180, 0.122, 1)
-	_set_active_ask(0)
+	#heading.modulate = Color(0.255, 0.180, 0.122, 1)
+	#_set_active_ask(0)
 	Global.items_enabled = false
 
 static func get_random_items(array: Array[Question], count: int) -> Array[Question]:
@@ -73,22 +73,34 @@ func _set_active_ask(n: int) -> void :
 	questions[n%3].label.modulate =  Color(1, 1, 0, 1)
 	active = n%3
 
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("item_next"):
-		_set_active_ask(active+1)
-	if event.is_action_pressed("item_prev"):
-		_set_active_ask(active-1)
-	if event.is_action_pressed("use_item"):
-		Global.player_controls_enabled = true
-		Global.items_enabled = true
-		self.room = Global.player_room
-		effect.place(active)
-		effect.answer_scene.is_placed = true
-		effect.answer_scene.set_answer(questions[active].answer)
-		effect.answer_scene.item = effect.item
-		Global.hud.add_child(effect.answer_scene)
-		if Global.ghost.ghost_aggro + questions[active].increas_aggro < 100:
-			Global.ghost.ghost_aggro += questions[active].increas_aggro
-		else:
-			Global.ghost.ghost_aggro = 100
-		Global.hud.remove_child(self)
+
+
+func button_clicked(_active: int) -> void:
+	Global.player_controls_enabled = true
+	Global.items_enabled = true
+	self.room = Global.player_room
+	effect.place(_active)
+	effect.answer_scene.is_placed = true
+	effect.answer_scene.set_answer(questions[_active].answer)
+	effect.answer_scene.item = effect.item
+	Global.hud.add_child(effect.answer_scene)
+	Global.hud.remove_child(self)
+
+
+func _on_ask_1_pressed() -> void:
+	active = 0
+	button_clicked(0)
+
+func _on_ask_2_pressed() -> void:
+	active = 1
+	button_clicked(1)
+
+func _on_ask_3_pressed() -> void:
+	active = 2
+	button_clicked(2)
+
+
+func _on_timer_timeout() -> void:
+	ask1.disabled = false
+	ask2.disabled = false
+	ask3.disabled = false
