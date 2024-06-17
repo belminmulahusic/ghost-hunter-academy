@@ -4,8 +4,8 @@ var help_messages: Array[TimedHelpMessage] = [
 	(
 		TimedHelpMessage
 		. new((
-				HelpMessage.new( "Identify the spirit using the evidence collection and \
-					GhostWiki to find the correct exorcism item.", 15 )
+				HelpMessage.new( "Identify the spirit using the evidence collection and "
+					+ "GhostWiki to find the correct exorcism item.", 15 )
 			), 20 )
 	),
 	TimedHelpMessage.new(
