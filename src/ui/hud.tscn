@@ -357,6 +357,10 @@ texture_progress = ExtResource("10_jhxjn")
 visible = false
 
 [node name="Phone" parent="." instance=ExtResource("14_0c38d")]
+offset_left = 8.0
+offset_top = 1.0
+offset_right = 8.0
+offset_bottom = 1.0
 scale = Vector2(3, 3)
 
 [node name="InputPanel" parent="." instance=ExtResource("14_c3exe")]

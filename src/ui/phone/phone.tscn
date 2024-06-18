@@ -787,6 +787,7 @@ text = "joystick left"
 
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
 [connection signal="pressed" from="homescreen/settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="homescreen/mainmenu" to="." method="_on_mainmenu_pressed"]
 [connection signal="pressed" from="homescreen/restart" to="." method="_on_restart_pressed"]
 [connection signal="pressed" from="homescreen/evidence" to="." method="_on_evidence_pressed"]
 [connection signal="pressed" from="homescreen/wiki" to="." method="_on_wiki_pressed"]

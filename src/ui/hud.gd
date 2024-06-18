@@ -411,7 +411,7 @@ func open_phone() -> void:
 		close_backpack()
 	Global.is_phone_open = true
 	phone.show()
-	phone.animations.play("open")
+	#phone.animations.play("open")
 	hide_common_ui_elements()
 	input_panel.hide_all()
 	input_panel.add_input_hint("ui_up", "Up")
@@ -425,7 +425,8 @@ func open_phone() -> void:
 func close_phone() -> void:
 	phone_button.texture_normal = phone_open
 	Global.is_phone_open = false
-	phone.animations.play("close")
+	#phone.animations.play("close")
+	phone.hide()
 	show_common_ui_elements()
 	input_panel.remove_input_hint("ui_up")
 	input_panel.remove_input_hint("ui_down")

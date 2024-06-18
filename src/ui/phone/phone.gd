@@ -310,3 +310,6 @@ func _on_gespenst_pressed() -> void:
 
 func _on_shadow_pressed() -> void:
 	ghost_page(ghost_descriptions[8], holy_cross)
+
+func _on_mainmenu_pressed() -> void:
+	Global.main_scene.load_main_menu()

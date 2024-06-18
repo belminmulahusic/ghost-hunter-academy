@@ -152,15 +152,15 @@ func interaction() -> bool:
 		return true
 	return false
 
-
 func start_hunt() -> void:
-	Global.hud.add_child(getting_hunted_text.instantiate())
-	Global.sound.start_hunt_music()
-	aggro_timer.stop()
-	hunt_timer.start(randi_range(60, 120))
-	switch_state(State.HUNTING)
-	damage_cast.enabled = true
-	hit_timer.start(DAMAGE_COOLDOWN)
+	if hitpoints > 0:
+		Global.hud.add_child(getting_hunted_text.instantiate())
+		Global.sound.start_hunt_music()
+		aggro_timer.stop()
+		hunt_timer.start(randi_range(60, 120))
+		switch_state(State.HUNTING)
+		damage_cast.enabled = true
+		hit_timer.start(DAMAGE_COOLDOWN)
 
 func stop_hunt() -> void:
 	Global.sound.stop_hunt_music()
