@@ -18,7 +18,7 @@ func set_ghost(ghost_instance: CharacterBody2D) -> void:
 	ghost_ai.pathfinder.max_speed = hunting_speed
 
 func enter() -> void:
-	ghost_ai.position = Global.ghost_room.ghost_spawnpoint
+	check_if_same_room()
 	ghost_ai.state_machine.travel("Run")
 	Global.current_level.ghost_barriers.set_collision_layer_value(2, false)
 	Global.current_level.ghost_barriers.set_collision_mask_value(2, false)
@@ -62,6 +62,14 @@ func search_rooms() -> void:
 		current_room = Global.ghost_spawnpoints[random_index]
 	ghost_ai.pathfinder.target_position = current_room
 	previous_room = current_room
+
+#Prevent the ghost from spawning in the same room as the player
+func check_if_same_room() -> void:
+	var other_room : Vector2 = Global.player_room.ghost_spawnpoint
+	while Global.ghost_room.ghost_spawnpoint == other_room:
+		var random_index := randi_range(0, Global.ghost_spawnpoints.size() - 1)
+		other_room = Global.ghost_spawnpoints[random_index]
+	ghost_ai.position = other_room
 
 func exit() -> void:
 	ghost_ai.hunt_timer.stop()
