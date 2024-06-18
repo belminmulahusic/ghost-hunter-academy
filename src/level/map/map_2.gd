@@ -98,7 +98,7 @@ func _ready() -> void:
 		$Rooms/Kids_room as Area2D,
 		kidsroom_item_spots.get_children()
 	)
-	add_room_ghost_spawns(hallway)
+	add_room_ghost_spawns(kids_room)
 
 	storage_room = Room.new(
 		20.1,
