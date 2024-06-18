@@ -39,6 +39,7 @@ var bookshelf_animation_played := false
 @onready var jack_in_the_box_animation: AnimationPlayer = $interactions/kids_room_toy \
 															/jack_in_the_box/AnimationPlayer
 
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Global.player.position = spawn.position
@@ -110,7 +111,6 @@ func _ready() -> void:
 
 	Global.ghost.change_room(Global.ghost_spawnpoints)
 	Global.is_hiding_possible = true
-
 
 func add_room_ghost_spawns(room: Room) -> void:
 	var spawnpoint := room.ghost_spawnpoint
