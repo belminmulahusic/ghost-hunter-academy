@@ -94,6 +94,7 @@ script = ExtResource("1_8b1dv")
 hide_time = 30
 hide_cooldown_time = 10
 metadata/_edit_vertical_guides_ = [1231.0, 1122.0, 1116.0]
+metadata/_edit_horizontal_guides_ = [809.0, 18.0]
 
 [node name="phone_menu" type="Control" parent="."]
 layout_mode = 3
