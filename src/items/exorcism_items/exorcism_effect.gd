@@ -3,7 +3,7 @@ extends ItemEffect
 
 
 func execute() -> bool:
-	if (Global.ghost.state == Global.ghost.State.ROAMING 
+	if (Global.ghost.state == Global.ghost.State.ROAMING
 	&& item.name != Global.ghost.ghost_object.exorcism_item):
 		Global.ghost.start_hunt()
 
