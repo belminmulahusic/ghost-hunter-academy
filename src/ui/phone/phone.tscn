@@ -403,11 +403,11 @@ alignment = 1
 
 [node name="kitsune" type="Button" parent="wiki/menu/ScrollContainer/GhostList"]
 layout_mode = 2
-focus_neighbor_top = NodePath("../banshee")
+focus_neighbor_top = NodePath("../shadow")
 focus_neighbor_right = NodePath("../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../demon")
 focus_next = NodePath("../demon")
-focus_previous = NodePath("../banshee")
+focus_previous = NodePath("../shadow")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(0.803922, 0.803922, 0.803922, 1)
 theme_override_colors/font_focus_color = Color(0.804743, 0.804743, 0.804743, 1)
@@ -461,8 +461,8 @@ flat = true
 layout_mode = 2
 focus_neighbor_top = NodePath("../bloody_mary")
 focus_neighbor_right = NodePath("../../../../../homebutton")
-focus_neighbor_bottom = NodePath("../kitsune")
-focus_next = NodePath("../kitsune")
+focus_neighbor_bottom = NodePath("../wichtel")
+focus_next = NodePath("../wichtel")
 focus_previous = NodePath("../bloody_mary")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(0.803922, 0.803922, 0.803922, 1)
@@ -473,11 +473,11 @@ flat = true
 
 [node name="wichtel" type="Button" parent="wiki/menu/ScrollContainer/GhostList"]
 layout_mode = 2
-focus_neighbor_top = NodePath("../bloody_mary")
+focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../../../../../homebutton")
-focus_neighbor_bottom = NodePath("../kitsune")
-focus_next = NodePath("../kitsune")
-focus_previous = NodePath("../bloody_mary")
+focus_neighbor_bottom = NodePath("../hellrider")
+focus_next = NodePath("../hellrider")
+focus_previous = NodePath(".")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(0.803922, 0.803922, 0.803922, 1)
 theme_override_colors/font_focus_color = Color(0.804743, 0.804743, 0.804743, 1)
@@ -487,11 +487,11 @@ flat = true
 
 [node name="hellrider" type="Button" parent="wiki/menu/ScrollContainer/GhostList"]
 layout_mode = 2
-focus_neighbor_top = NodePath("../bloody_mary")
+focus_neighbor_top = NodePath("../wichtel")
 focus_neighbor_right = NodePath("../../../../../homebutton")
-focus_neighbor_bottom = NodePath("../kitsune")
-focus_next = NodePath("../kitsune")
-focus_previous = NodePath("../bloody_mary")
+focus_neighbor_bottom = NodePath("../gespenst")
+focus_next = NodePath("../gespenst")
+focus_previous = NodePath("../wichtel")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(0.803922, 0.803922, 0.803922, 1)
 theme_override_colors/font_focus_color = Color(0.804743, 0.804743, 0.804743, 1)
@@ -501,11 +501,11 @@ flat = true
 
 [node name="gespenst" type="Button" parent="wiki/menu/ScrollContainer/GhostList"]
 layout_mode = 2
-focus_neighbor_top = NodePath("../bloody_mary")
+focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../../../../../homebutton")
-focus_neighbor_bottom = NodePath("../kitsune")
-focus_next = NodePath("../kitsune")
-focus_previous = NodePath("../bloody_mary")
+focus_neighbor_bottom = NodePath("../shadow")
+focus_next = NodePath("../shadow")
+focus_previous = NodePath(".")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(0.803922, 0.803922, 0.803922, 1)
 theme_override_colors/font_focus_color = Color(0.804743, 0.804743, 0.804743, 1)
@@ -515,11 +515,11 @@ flat = true
 
 [node name="shadow" type="Button" parent="wiki/menu/ScrollContainer/GhostList"]
 layout_mode = 2
-focus_neighbor_top = NodePath("../bloody_mary")
+focus_neighbor_top = NodePath("../gespenst")
 focus_neighbor_right = NodePath("../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../kitsune")
 focus_next = NodePath("../kitsune")
-focus_previous = NodePath("../bloody_mary")
+focus_previous = NodePath("../gespenst")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(0.803922, 0.803922, 0.803922, 1)
 theme_override_colors/font_focus_color = Color(0.804743, 0.804743, 0.804743, 1)
