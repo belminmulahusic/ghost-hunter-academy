@@ -75,7 +75,9 @@ func _ready() -> void:
 	Global.endurance_status = $EnduranceStatus
 	Global.player_hp = $HPBar
 	Global.item_hud = $ActiveItemHud
+	Global.disable_ui = false
 	ItemManager.inventory_updated.connect(_update_hotbar)
+	Global.hide_ui.connect(_on_hide_ui)
 	_update_hotbar()
 	transition_rect.visible = false
 	Global.items_enabled = true
@@ -110,6 +112,8 @@ func _process(_delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if Global.disable_ui:
+		return
 	if Global.items_enabled:
 		if event.is_action_pressed("hotbar_1"):
 			ItemManager.active_slot_index = 0
@@ -223,6 +227,14 @@ func _clear_hotbar() -> void:
 		container.remove_child(child)
 		child.queue_free()
 
+func _on_hide_ui(_hide: bool) -> void:
+	Global.disable_ui = _hide
+	if _hide:
+		hide_common_ui_elements()
+		phone_button.hide()
+	else:
+		show_common_ui_elements()
+		phone_button.show()
 
 func _on_use_button_pressed() -> void:
 	var item: Item = ItemManager.inventory[ItemManager.active_slot_index]

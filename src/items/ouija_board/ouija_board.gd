@@ -27,6 +27,7 @@ func place(_selected_question: int) -> void:
 
 func execute() -> bool:
 	if not is_placed:
+		Global.hide_ui.emit(true)
 		ask_scene = ask.instantiate()
 		ask_scene.effect = self
 		Global.hud.add_child(ask_scene)

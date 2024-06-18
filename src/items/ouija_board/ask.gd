@@ -78,6 +78,7 @@ func _set_active_ask(n: int) -> void :
 func button_clicked(_active: int) -> void:
 	Global.player_controls_enabled = true
 	Global.items_enabled = true
+	Global.hide_ui.emit(false)
 	self.room = Global.player_room
 	effect.place(_active)
 	effect.answer_scene.is_placed = true
