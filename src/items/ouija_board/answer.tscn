@@ -1,6 +1,11 @@
-[gd_scene load_steps=2 format=3 uid="uid://cbtq5uqsnkl02"]
+[gd_scene load_steps=4 format=3 uid="uid://cbtq5uqsnkl02"]
 
 [ext_resource type="Script" path="res://items/ouija_board/answer.gd" id="1_knf43"]
+[ext_resource type="FontFile" uid="uid://cb8lj0f2kjjm3" path="res://items/thermometer/assets/superstar_memesbruh03.ttf" id="2_ofywg"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_20xhk"]
+font = ExtResource("2_ofywg")
+font_size = 32
 
 [node name="Answer" type="Control"]
 layout_mode = 3
@@ -17,10 +22,11 @@ script = ExtResource("1_knf43")
 layout_mode = 1
 anchors_preset = -1
 offset_left = -640.0
-offset_top = 135.0
+offset_top = 198.0
 offset_right = 640.0
-offset_bottom = 158.0
+offset_bottom = 221.0
 text = "N/A"
+label_settings = SubResource("LabelSettings_20xhk")
 horizontal_alignment = 1
 
 [node name="Timer" type="Timer" parent="."]
