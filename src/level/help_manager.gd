@@ -37,6 +37,10 @@ var help_messages: Array[TimedHelpMessage] = [
 
 func _ready() -> void:
 	Settings.player_help_setting_changed.connect(_on_next_help_timeout)
+	Global.pause_help_pipeline.connect(_on_pause)
+
+func _on_pause(paused: bool) -> void:
+	next_help.paused = paused
 
 func _on_next_help_timeout() -> void:
 	if not Settings.show_player_help:
