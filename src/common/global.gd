@@ -3,6 +3,7 @@ extends Node
 signal player_could_pickup(can_pickup: bool, placed_item: PlaceItem)
 signal show_help_text(message: HelpMessage)
 signal pause_help_pipeline(paused: bool)
+signal hide_ui(hide: bool)
 
 var main_scene: MainScene
 var item_slot := preload("res://ui/hotbar/item_slot.tscn")
@@ -26,6 +27,7 @@ var items_enabled : bool
 var is_phone_open: bool = false
 var player_controls_enabled: bool
 var ghost_interaction : GhostInteraction
+var disable_ui: bool
 
 var current_scene: Node
 var current_level: Level
