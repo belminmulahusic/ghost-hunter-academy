@@ -12,7 +12,6 @@ const SAME_ROOM_TRESHOLT: int = 60
 
 @export var idle_time: int = 2
 @export var walking_time: int = 4
-@export var room_change_time: int
 
 var state: State
 var roaming_state_script: Roaming = null
