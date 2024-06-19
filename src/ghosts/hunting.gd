@@ -30,9 +30,14 @@ func update() -> void:
 	var space_state := ghost_ai.get_world_2d().direct_space_state
 	var physicsray_query := PhysicsRayQueryParameters2D.create(
 		ghost_ai.position, Global.player.position, ghost_ai.collision_mask, [ghost_ai])
-	var result := space_state.intersect_ray(physicsray_query)
+	var line_of_sight := space_state.intersect_ray(physicsray_query)
 
-	if !result and !has_hit and !Global.is_hiding:
+	if ghost_ai.global_position.distance_to(Global.player.global_position) <= 150:
+		Global.hud.play_pulse_anim()
+	else:
+		Global.hud.stop_effects_anim()
+
+	if !line_of_sight and !has_hit and !Global.is_hiding:
 		hunting_speed += 0.013
 		ghost_ai.line_of_sight = true
 		chasing = true
@@ -76,6 +81,7 @@ func exit() -> void:
 	Global.current_level.ghost_barriers.set_collision_layer_value(2, true)
 	Global.current_level.ghost_barriers.set_collision_mask_value(2, true)
 	ghost_ai.line_of_sight = false
+	Global.hud.stop_effects_anim()
 
 func on_hit_timer_timeout() -> void:
 	ghost_ai.hit_timer.stop()

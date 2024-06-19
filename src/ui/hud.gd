@@ -89,7 +89,7 @@ func _ready() -> void:
 	Global.input_panel = input_panel
 # show input hints or buttons when needed
 	_on_joy_connection_changed(0, false)
-	effects_player.play("pulsate")
+
 
 
 func _process(_delta: float) -> void:
@@ -569,3 +569,11 @@ func _on_orientation_changed() -> void:
 		active_button_container.backpack_button.visible = (
 			button_container_right.backpack_button.visible
 		)
+
+func play_pulse_anim() -> void:
+	$pulse_effect.show()
+	effects_player.play("pulsate")
+
+func stop_effects_anim() -> void:
+	effects_player.stop()
+	$pulse_effect.hide()
