@@ -575,6 +575,6 @@ func play_pulse_anim() -> void:
 	pulse_effect.show()
 	effects_player.play("pulsate")
 
-func stop_effects_anim() -> void:
+func stop_pulse_anim() -> void:
 	effects_player.stop()
 	pulse_effect.hide()

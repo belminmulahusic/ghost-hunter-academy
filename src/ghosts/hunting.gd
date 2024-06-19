@@ -36,7 +36,7 @@ func update() -> void:
 		Global.hud.play_pulse_anim()
 		Global.sound.play_heartbeat_sound()
 	else:
-		Global.hud.stop_effects_anim()
+		Global.hud.stop_pulse_anim()
 		Global.sound.stop_heartbeat_sound()
 
 	if !line_of_sight and !has_hit and !Global.is_hiding:
@@ -83,7 +83,7 @@ func exit() -> void:
 	Global.current_level.ghost_barriers.set_collision_layer_value(2, true)
 	Global.current_level.ghost_barriers.set_collision_mask_value(2, true)
 	ghost_ai.line_of_sight = false
-	Global.hud.stop_effects_anim()
+	Global.hud.stop_pulse_anim()
 	Global.sound.stop_heartbeat_sound()
 
 func on_hit_timer_timeout() -> void:
