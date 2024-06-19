@@ -66,7 +66,7 @@ func _ready() -> void:
 	emf_player.volume_db = emf_volume
 	emf_player.bus = "SFX"
 	add_child(emf_player)
-	
+
 	heartbeat_player.stream = preload("res://sounds/assets/fast_heart_beat.mp3")
 	heartbeat_player.name = "HEARTBEAT_PLAYER"
 	heartbeat_player.volume_db = heart_beat_volume
