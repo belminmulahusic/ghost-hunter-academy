@@ -10,23 +10,25 @@ var item_slot := preload("res://ui/hotbar/item_slot.tscn")
 var hud: GameHud
 var item_hud: Control
 var item_container: Node
-var player: PlayerCharacter
-var player_room: Room
-var is_joy_connected: bool = false
 var input_panel: InputPanel
 var sound: GameSounds
-var is_walking: bool
-var player_hp: TextureProgressBar
-var is_flashlight_on: bool
+
 var endurance_status: TextureProgressBar
+var player_hp: TextureProgressBar
+var player: PlayerCharacter
+var player_room: Room
+
+var is_joy_connected: bool = false
+var is_walking: bool
+var is_flashlight_on: bool
 var in_hiding_area : bool
 var is_hiding_possible : bool
 var is_hiding : bool
 var is_at_backpack: bool
-var items_enabled : bool
 var is_phone_open: bool = false
+
+var items_enabled : bool
 var player_controls_enabled: bool
-var ghost_interaction : GhostInteraction
 var disable_ui: bool
 
 var current_scene: Node
@@ -35,3 +37,4 @@ var current_level: Mansion
 var ghost: GhostMain
 var ghost_spawnpoints: Array[Vector2]
 var ghost_room: Room
+var ghost_interaction : GhostInteraction
