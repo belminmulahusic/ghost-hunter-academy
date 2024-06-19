@@ -45,6 +45,7 @@ var active_virtual_joystick: VirtualJoystick
 @onready var input_panel: InputPanel = $InputPanel
 @onready var item_name_display: Label = $ItemNameDisplay
 @onready var text_overlay: TextOverlay = $text_overlay
+@onready var effects_player : AnimationPlayer = $EffectPlayer
 
 
 func _init() -> void:
@@ -88,6 +89,7 @@ func _ready() -> void:
 	Global.input_panel = input_panel
 # show input hints or buttons when needed
 	_on_joy_connection_changed(0, false)
+	effects_player.play("pulsate")
 
 
 func _process(_delta: float) -> void:
