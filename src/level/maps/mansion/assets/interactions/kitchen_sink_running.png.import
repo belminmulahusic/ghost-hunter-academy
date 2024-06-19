@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bfanrlepd75qb"
-path="res://.godot/imported/Grass.png-76de74ee3399262026569133a9606fee.ctex"
+uid="uid://i12ehtsetwvv"
+path="res://.godot/imported/kitchen_sink_running.png-36d9360b8192b8074882656058e663b3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://level/maps/mansion/Assets/Außen/Grass.png"
-dest_files=["res://.godot/imported/Grass.png-76de74ee3399262026569133a9606fee.ctex"]
+source_file="res://level/maps/mansion/assets/interactions/kitchen_sink_running.png"
+dest_files=["res://.godot/imported/kitchen_sink_running.png-36d9360b8192b8074882656058e663b3.ctex"]
 
 [params]
 

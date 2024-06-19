@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://brsv65fce8m76"
-path="res://.godot/imported/dripping_bathroom_sink.png-a27fd93f22bd8c1c37a7de061d60403a.ctex"
+uid="uid://d17l7jxl1a1e6"
+path="res://.godot/imported/14_Basement_Black_Shadow_32x32.png-8faabccac9dd8ea89cfacfdbccad2391.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://level/maps/mansion/Assets/interactions/dripping_bathroom_sink.png"
-dest_files=["res://.godot/imported/dripping_bathroom_sink.png-a27fd93f22bd8c1c37a7de061d60403a.ctex"]
+source_file="res://level/maps/mansion/assets/Möbel/14_Basement_Black_Shadow_32x32.png"
+dest_files=["res://.godot/imported/14_Basement_Black_Shadow_32x32.png-8faabccac9dd8ea89cfacfdbccad2391.ctex"]
 
 [params]
 

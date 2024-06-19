@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c63lacqfr60w2"
-path="res://.godot/imported/hiding_carpet.png-95a96a456f2b2a6e274a0bc8f1ed5e5d.ctex"
+uid="uid://dcgn2jaxp6iyt"
+path="res://.godot/imported/4_Bedroom_Black_Shadow_32x32.png-0e402724fdcb43cd2db9291e70b8fecb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://level/maps/mansion/Assets/Möbel/hiding_carpet.png"
-dest_files=["res://.godot/imported/hiding_carpet.png-95a96a456f2b2a6e274a0bc8f1ed5e5d.ctex"]
+source_file="res://level/maps/mansion/assets/Möbel/4_Bedroom_Black_Shadow_32x32.png"
+dest_files=["res://.godot/imported/4_Bedroom_Black_Shadow_32x32.png-0e402724fdcb43cd2db9291e70b8fecb.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bfbicr4vka78"
-path="res://.godot/imported/3_Bathroom_Black_Shadow_32x32.png-5972982cc41814e2670d00637148e9a2.ctex"
+uid="uid://cj33l8xs0uj2u"
+path="res://.godot/imported/Walls and Arches fix.png-4ffcaf34b7f00b488a018295ab9948f8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://level/maps/mansion/Assets/Möbel/3_Bathroom_Black_Shadow_32x32.png"
-dest_files=["res://.godot/imported/3_Bathroom_Black_Shadow_32x32.png-5972982cc41814e2670d00637148e9a2.ctex"]
+source_file="res://level/maps/mansion/assets/Wände und Boden/Walls and Arches fix.png"
+dest_files=["res://.godot/imported/Walls and Arches fix.png-4ffcaf34b7f00b488a018295ab9948f8.ctex"]
 
 [params]
 

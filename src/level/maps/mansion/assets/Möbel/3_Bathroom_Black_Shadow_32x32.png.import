@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dcgn2jaxp6iyt"
-path="res://.godot/imported/4_Bedroom_Black_Shadow_32x32.png-fce9ff010d39a24e1210dab2a6478f3e.ctex"
+uid="uid://bfbicr4vka78"
+path="res://.godot/imported/3_Bathroom_Black_Shadow_32x32.png-d0ea27a9aea819019ec87b2206ec1777.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://level/maps/mansion/Assets/Möbel/4_Bedroom_Black_Shadow_32x32.png"
-dest_files=["res://.godot/imported/4_Bedroom_Black_Shadow_32x32.png-fce9ff010d39a24e1210dab2a6478f3e.ctex"]
+source_file="res://level/maps/mansion/assets/Möbel/3_Bathroom_Black_Shadow_32x32.png"
+dest_files=["res://.godot/imported/3_Bathroom_Black_Shadow_32x32.png-d0ea27a9aea819019ec87b2206ec1777.ctex"]
 
 [params]
 

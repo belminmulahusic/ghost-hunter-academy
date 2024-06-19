@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cj33l8xs0uj2u"
-path="res://.godot/imported/Walls and Arches fix.png-cdeb7a43d18010df1725fe34e64c932b.ctex"
+uid="uid://b0tr3hulbsply"
+path="res://.godot/imported/Fences.png-add393449ef422aa8617b92fa5af4dea.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://level/maps/mansion/Assets/Wände und Boden/Walls and Arches fix.png"
-dest_files=["res://.godot/imported/Walls and Arches fix.png-cdeb7a43d18010df1725fe34e64c932b.ctex"]
+source_file="res://level/maps/mansion/assets/Außen/Fences.png"
+dest_files=["res://.godot/imported/Fences.png-add393449ef422aa8617b92fa5af4dea.ctex"]
 
 [params]
 

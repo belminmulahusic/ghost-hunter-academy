@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cqpgyxhmearl2"
-path="res://.godot/imported/Room_Builder_3d_walls_32x32.png-cb629f415ddea47147001522d8028187.ctex"
+uid="uid://2abt33jbqbop"
+path="res://.godot/imported/bookshelf_falling_books.png-b83a4b157b1d25acacd5e23714a77157.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://level/maps/mansion/Assets/Wände und Boden/Room_Builder_3d_walls_32x32.png"
-dest_files=["res://.godot/imported/Room_Builder_3d_walls_32x32.png-cb629f415ddea47147001522d8028187.ctex"]
+source_file="res://level/maps/mansion/assets/interactions/bookshelf_falling_books.png"
+dest_files=["res://.godot/imported/bookshelf_falling_books.png-b83a4b157b1d25acacd5e23714a77157.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://i12ehtsetwvv"
-path="res://.godot/imported/kitchen_sink_running.png-ff4d2891dba5c066df58162c0e5e25e3.ctex"
+uid="uid://c63lacqfr60w2"
+path="res://.godot/imported/hiding_carpet.png-e9dfd61f1cd774f36902054348ca6918.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://level/maps/mansion/Assets/interactions/kitchen_sink_running.png"
-dest_files=["res://.godot/imported/kitchen_sink_running.png-ff4d2891dba5c066df58162c0e5e25e3.ctex"]
+source_file="res://level/maps/mansion/assets/Möbel/hiding_carpet.png"
+dest_files=["res://.godot/imported/hiding_carpet.png-e9dfd61f1cd774f36902054348ca6918.ctex"]
 
 [params]
 

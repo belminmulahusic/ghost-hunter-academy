@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://q11684b82f6h"
-path="res://.godot/imported/1_Generic_Black_Shadow_32x32.png-d921f1ddcb172a1f059017f51c55bc03.ctex"
+uid="uid://bhbltq7b07yqg"
+path="res://.godot/imported/jack_in_the_box.png-cf403cad19c403b9b0827361d41d0ced.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://level/maps/mansion/Assets/Möbel/1_Generic_Black_Shadow_32x32.png"
-dest_files=["res://.godot/imported/1_Generic_Black_Shadow_32x32.png-d921f1ddcb172a1f059017f51c55bc03.ctex"]
+source_file="res://level/maps/mansion/assets/interactions/jack_in_the_box.png"
+dest_files=["res://.godot/imported/jack_in_the_box.png-cf403cad19c403b9b0827361d41d0ced.ctex"]
 
 [params]
 

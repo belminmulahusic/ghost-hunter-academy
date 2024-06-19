@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://clb7dy1kf1ief"
-path="res://.godot/imported/11_Halloween_Black_Shadow_32x32.png-421f4e38629e973c992d18fae6a080a7.ctex"
+uid="uid://f4omhclfmqg4"
+path="res://.godot/imported/Room_Builder_Floors_32x32.png-a7338068d01ec7527f135d0c10166f0b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://level/maps/mansion/Assets/Möbel/11_Halloween_Black_Shadow_32x32.png"
-dest_files=["res://.godot/imported/11_Halloween_Black_Shadow_32x32.png-421f4e38629e973c992d18fae6a080a7.ctex"]
+source_file="res://level/maps/mansion/assets/Wände und Boden/Room_Builder_Floors_32x32.png"
+dest_files=["res://.godot/imported/Room_Builder_Floors_32x32.png-a7338068d01ec7527f135d0c10166f0b.ctex"]
 
 [params]
 
