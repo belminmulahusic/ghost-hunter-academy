@@ -42,6 +42,7 @@ var bookshelf_animation_played := false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Global.current_level = self
 	Global.player.position = spawn.position
 	Global.player.show()
 
