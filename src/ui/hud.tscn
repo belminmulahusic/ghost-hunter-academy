@@ -11,11 +11,11 @@
 [ext_resource type="Texture2D" uid="uid://dqthtbbmygyf8" path="res://ui/assets/hide_button.png" id="6_5cow2"]
 [ext_resource type="Texture2D" uid="uid://dj21kvs1sukfn" path="res://ui/assets/leave_button.png" id="7_u6mpx"]
 [ext_resource type="PackedScene" uid="uid://0mu65sjcls7h" path="res://ui/backpack/Backpack.tscn" id="8_dug7s"]
-[ext_resource type="Texture2D" uid="uid://brvein5kvspe4" path="res://ui/assets/hp_empty.png" id="10_6nv4c"]
-[ext_resource type="Texture2D" uid="uid://dja8odf0xxw27" path="res://ui/assets/hp_full.png" id="10_jhxjn"]
 [ext_resource type="PackedScene" uid="uid://b4kbv4omsdhyo" path="res://ui/phone/phone.tscn" id="14_0c38d"]
 [ext_resource type="PackedScene" uid="uid://dt2of1bxlvu8t" path="res://ui/input/input_panel.tscn" id="14_c3exe"]
+[ext_resource type="Texture2D" uid="uid://w0qvmlub1ajh" path="res://ui/assets/heart_border.png" id="15_6jgu8"]
 [ext_resource type="Texture2D" uid="uid://dyedndfxlwv80" path="res://ui/assets/phone_button.png" id="15_l1077"]
+[ext_resource type="Texture2D" uid="uid://c57q437aad8uk" path="res://ui/assets/heart_filled.png" id="16_3nvte"]
 [ext_resource type="Texture2D" uid="uid://c7iqghnnmi2vf" path="res://ui/assets/phone_button_pressed.png" id="16_6b7bh"]
 [ext_resource type="PackedScene" uid="uid://b2hwg8ehjqglu" path="res://ui/text_overlay/text_overlay.tscn" id="16_les41"]
 [ext_resource type="FontFile" uid="uid://cb8lj0f2kjjm3" path="res://items/thermometer/assets/superstar_memesbruh03.ttf" id="17_lycsw"]
@@ -337,21 +337,17 @@ libraries = {
 
 [node name="HPBar" type="TextureProgressBar" parent="."]
 texture_repeat = 2
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_top = 20.0
-offset_right = 36.0
-offset_bottom = 36.0
-grow_horizontal = 2
+offset_left = 148.0
+offset_top = 38.0
+offset_right = 196.0
+offset_bottom = 54.0
 scale = Vector2(4, 4)
-max_value = 2.0
+max_value = 3.0
 value = 1.0
 nine_patch_stretch = true
-stretch_margin_right = 36
-stretch_margin_bottom = 16
-texture_under = ExtResource("10_6nv4c")
-texture_progress = ExtResource("10_jhxjn")
+stretch_margin_right = 48
+texture_under = ExtResource("15_6jgu8")
+texture_progress = ExtResource("16_3nvte")
 
 [node name="text_overlay" parent="." instance=ExtResource("16_les41")]
 visible = false

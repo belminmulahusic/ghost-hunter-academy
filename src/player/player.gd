@@ -3,7 +3,7 @@ extends CharacterBody2D
 
 signal running_ended
 
-const HP_MAX: int = 2
+const HP_MAX: int = 3
 
 const SPEED: float = 60.0
 const ACCELERATION: float = 20.0
