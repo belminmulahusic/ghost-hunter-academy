@@ -34,8 +34,10 @@ func update() -> void:
 
 	if ghost_ai.global_position.distance_to(Global.player.global_position) <= 150:
 		Global.hud.play_pulse_anim()
+		Global.sound.play_heartbeat_sound()
 	else:
 		Global.hud.stop_effects_anim()
+		Global.sound.stop_heartbeat_sound()
 
 	if !line_of_sight and !has_hit and !Global.is_hiding:
 		hunting_speed += 0.013
@@ -82,6 +84,7 @@ func exit() -> void:
 	Global.current_level.ghost_barriers.set_collision_mask_value(2, true)
 	ghost_ai.line_of_sight = false
 	Global.hud.stop_effects_anim()
+	Global.sound.stop_heartbeat_sound()
 
 func on_hit_timer_timeout() -> void:
 	ghost_ai.hit_timer.stop()
