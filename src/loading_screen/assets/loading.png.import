@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bfanrlepd75qb"
-path="res://.godot/imported/Grass.png-844f91e9f41b6d524d9ed203d4b1ea69.ctex"
+uid="uid://bcjak2m5oce1i"
+path="res://.godot/imported/loading.png-c8c6da7ca525c47704012593530588ee.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://level/map/Assets/Außen/Grass.png"
-dest_files=["res://.godot/imported/Grass.png-844f91e9f41b6d524d9ed203d4b1ea69.ctex"]
+source_file="res://loading_screen/assets/loading.png"
+dest_files=["res://.godot/imported/loading.png-c8c6da7ca525c47704012593530588ee.ctex"]
 
 [params]
 

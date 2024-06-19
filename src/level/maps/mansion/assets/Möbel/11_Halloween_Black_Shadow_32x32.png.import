@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0tr3hulbsply"
-path="res://.godot/imported/Fences.png-74775ee2372c9d54c5b51c272b9a2758.ctex"
+uid="uid://clb7dy1kf1ief"
+path="res://.godot/imported/11_Halloween_Black_Shadow_32x32.png-6d9e98849bdf4b6b9426e60d85c82211.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://level/map/Assets/Außen/Fences.png"
-dest_files=["res://.godot/imported/Fences.png-74775ee2372c9d54c5b51c272b9a2758.ctex"]
+source_file="res://level/maps/mansion/assets/Möbel/11_Halloween_Black_Shadow_32x32.png"
+dest_files=["res://.godot/imported/11_Halloween_Black_Shadow_32x32.png-6d9e98849bdf4b6b9426e60d85c82211.ctex"]
 
 [params]
 

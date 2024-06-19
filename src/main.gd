@@ -14,8 +14,7 @@ func _unload_current_scene() -> void:
 func load_scene(scene: Node) -> void:
 	_unload_current_scene()
 	Global.current_scene = scene
-	# Warum von global? Ist man hier nicht schon in der main scene?
-	Global.main_scene.add_child(scene)
+	add_child(scene)
 
 
 func load_main_menu() -> void:
@@ -23,11 +22,14 @@ func load_main_menu() -> void:
 	var scene := packed_scene.instantiate()
 	load_scene(scene)
 
-
 func load_level() -> void:
+	load_with_loadscreen("level/level.tscn")
+
+func load_with_loadscreen(path: String, parent: Node = null) -> void:
 	var packed_scene: PackedScene = load("res://loading_screen/loading_screen.tscn")
-	var scene := packed_scene.instantiate()
-	load_scene(scene)
+	var scene: LoadingScreen = packed_scene.instantiate()
+	add_sibling(scene)
+	scene.load(path, parent)
 
 func load_end_screen(won: bool) -> void:
 	var packed_scene: PackedScene = load(

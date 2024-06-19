@@ -1,10 +1,17 @@
 extends Node2D
 
-var ouija_texture: Texture
 @onready var map: Node2D = $Map
 
 func _ready() -> void:
-	ouija_texture = preload("res://items/ouija_board/assets/OijaboardUnused.png")
+	init_global()
+	item_loadout()
+	ItemManager.inventory_updated.emit()
+	OuijaAsk.set_questions()
+
+	load_level()
+
+
+func init_global() -> void:
 	Global.player = $Player
 	Global.ghost = $Ghost
 	Global.hud = $Hud
@@ -13,18 +20,10 @@ func _ready() -> void:
 	Global.player_controls_enabled = true
 	Global.is_hiding = false
 	Global.is_phone_open = false
-	item_loadout()
-	ItemManager.inventory_updated.emit()
-	load_level()
-	OuijaAsk.set_questions()
 
 
 func load_level() -> void:
-	var path := "res://level/map/map_2.tscn"  # later a random map can here be chosen instead
-	var scene: PackedScene = load(path)
-	if scene:
-		Global.current_level = scene.instantiate()
-		map.add_child(Global.current_level)
+	Global.main_scene.load_with_loadscreen("res://level/maps/mansion/mansion.tscn", map)
 
 
 
@@ -50,34 +49,24 @@ func item_loadout() -> void:
 	ItemManager.add_item_to_slot(_flashlight, 1)
 
 	# Book
-	var BookTexture := preload("res://items/book/assets/icon_book.tres")
-	var BookTextureUsed := preload("res://items/book/assets/place_book.tres")
 	var _book: Item = Item.new(
 		"Ghost Book",
-		BookTexture,
+		preload("res://items/book/assets/icon_book.tres"),
 		BookEffect.new(),
 		ItemManager.ItemType.PLACEABLE
 	)
-	_book.set_place_texture(BookTextureUsed)
+	_book.set_place_texture(preload("res://items/book/assets/place_book.tres"))
 	ItemManager.add_item_to_backpack(_book)
 	# Ouijaboard
+	var OuijaTexture: Texture = preload("res://items/ouija_board/assets/OijaboardUnused.png")
 	var _ouija: Item = Item.new(
 		"Ouijaboard",
-		ouija_texture,
+		OuijaTexture,
 		OuijaBoardEffect.new(),
 		ItemManager.ItemType.USEABLE
 	)
-	_ouija.set_place_texture(ouija_texture)
+	_ouija.set_place_texture(OuijaTexture)
 	ItemManager.add_item_to_backpack(_ouija)
-
-	var _book2: Item = Item.new(
-		"Ghost Book",
-		BookTexture,
-		BookEffect.new(),
-		ItemManager.ItemType.PLACEABLE
-	)
-	_book2.set_place_texture(BookTextureUsed)
-	ItemManager.add_item_to_backpack(_book2)
 
 	# Thermometer
 	var _thermometer: Item = Item.new(

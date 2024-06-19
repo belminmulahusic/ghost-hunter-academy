@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bhbltq7b07yqg"
-path="res://.godot/imported/jack_in_the_box.png-24c68bfdf0734de94d1ca29dacbc0067.ctex"
+uid="uid://i12ehtsetwvv"
+path="res://.godot/imported/kitchen_sink_running.png-36d9360b8192b8074882656058e663b3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://level/map/Assets/interactions/jack_in_the_box.png"
-dest_files=["res://.godot/imported/jack_in_the_box.png-24c68bfdf0734de94d1ca29dacbc0067.ctex"]
+source_file="res://level/maps/mansion/assets/interactions/kitchen_sink_running.png"
+dest_files=["res://.godot/imported/kitchen_sink_running.png-36d9360b8192b8074882656058e663b3.ctex"]
 
 [params]
 

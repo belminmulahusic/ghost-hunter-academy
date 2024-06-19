@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://clb7dy1kf1ief"
-path="res://.godot/imported/11_Halloween_Black_Shadow_32x32.png-f9e6efd4bad227d3317f56123637b101.ctex"
+uid="uid://brsv65fce8m76"
+path="res://.godot/imported/dripping_bathroom_sink.png-d5fcf147940afb1dabcb2637527a28b0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://level/map/Assets/Möbel/11_Halloween_Black_Shadow_32x32.png"
-dest_files=["res://.godot/imported/11_Halloween_Black_Shadow_32x32.png-f9e6efd4bad227d3317f56123637b101.ctex"]
+source_file="res://level/maps/mansion/assets/interactions/dripping_bathroom_sink.png"
+dest_files=["res://.godot/imported/dripping_bathroom_sink.png-d5fcf147940afb1dabcb2637527a28b0.ctex"]
 
 [params]
 

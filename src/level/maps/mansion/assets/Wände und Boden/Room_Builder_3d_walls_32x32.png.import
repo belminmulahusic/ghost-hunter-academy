@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dcgn2jaxp6iyt"
-path="res://.godot/imported/4_Bedroom_Black_Shadow_32x32.png-d93e815618ce1aabf198bc7b36b0daa8.ctex"
+uid="uid://cqpgyxhmearl2"
+path="res://.godot/imported/Room_Builder_3d_walls_32x32.png-11c958970016f21958d870db90a1d85f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://level/map/Assets/Möbel/4_Bedroom_Black_Shadow_32x32.png"
-dest_files=["res://.godot/imported/4_Bedroom_Black_Shadow_32x32.png-d93e815618ce1aabf198bc7b36b0daa8.ctex"]
+source_file="res://level/maps/mansion/assets/Wände und Boden/Room_Builder_3d_walls_32x32.png"
+dest_files=["res://.godot/imported/Room_Builder_3d_walls_32x32.png-11c958970016f21958d870db90a1d85f.ctex"]
 
 [params]
 

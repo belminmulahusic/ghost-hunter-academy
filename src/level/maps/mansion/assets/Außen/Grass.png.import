@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c63lacqfr60w2"
-path="res://.godot/imported/hiding_carpet.png-29093ab1e1fb85f360840f9c2d939074.ctex"
+uid="uid://bfanrlepd75qb"
+path="res://.godot/imported/Grass.png-b9b67dee0c768efbe2b0fe74053f64c9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://level/map/Assets/Möbel/hiding_carpet.png"
-dest_files=["res://.godot/imported/hiding_carpet.png-29093ab1e1fb85f360840f9c2d939074.ctex"]
+source_file="res://level/maps/mansion/assets/Außen/Grass.png"
+dest_files=["res://.godot/imported/Grass.png-b9b67dee0c768efbe2b0fe74053f64c9.ctex"]
 
 [params]
 

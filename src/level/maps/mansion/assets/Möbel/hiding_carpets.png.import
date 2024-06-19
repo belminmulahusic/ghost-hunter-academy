@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://2abt33jbqbop"
-path="res://.godot/imported/bookshelf_falling_books.png-84e211de94fdf9d9d26a9fef415a27ae.ctex"
+uid="uid://clvc48praa8hg"
+path="res://.godot/imported/hiding_carpets.png-6fbd37249800198f0215d71b6c9dc657.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://level/map/Assets/interactions/bookshelf_falling_books.png"
-dest_files=["res://.godot/imported/bookshelf_falling_books.png-84e211de94fdf9d9d26a9fef415a27ae.ctex"]
+source_file="res://level/maps/mansion/assets/Möbel/hiding_carpets.png"
+dest_files=["res://.godot/imported/hiding_carpets.png-6fbd37249800198f0215d71b6c9dc657.ctex"]
 
 [params]
 

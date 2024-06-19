@@ -1,24 +1,24 @@
 [gd_scene load_steps=63 format=3 uid="uid://b0ly6gnbk12v8"]
 
-[ext_resource type="Texture2D" uid="uid://cqpgyxhmearl2" path="res://level/map/Assets/Wände und Boden/Room_Builder_3d_walls_32x32.png" id="1_bsajo"]
-[ext_resource type="Script" path="res://level/map/map_2.gd" id="1_uruy2"]
-[ext_resource type="Texture2D" uid="uid://f4omhclfmqg4" path="res://level/map/Assets/Wände und Boden/Room_Builder_Floors_32x32.png" id="2_hs4le"]
-[ext_resource type="Texture2D" uid="uid://c63lacqfr60w2" path="res://level/map/Assets/Möbel/hiding_carpet.png" id="2_utrpt"]
-[ext_resource type="Texture2D" uid="uid://b0tr3hulbsply" path="res://level/map/Assets/Außen/Fences.png" id="3_3sasx"]
-[ext_resource type="Texture2D" uid="uid://d17l7jxl1a1e6" path="res://level/map/Assets/Möbel/14_Basement_Black_Shadow_32x32.png" id="3_mfe0f"]
-[ext_resource type="Texture2D" uid="uid://q11684b82f6h" path="res://level/map/Assets/Möbel/1_Generic_Black_Shadow_32x32.png" id="4_spys7"]
-[ext_resource type="Texture2D" uid="uid://3f30ybu1daap" path="res://level/map/Assets/Möbel/2_LivingRoom_Black_Shadow_32x32.png" id="5_3hk84"]
-[ext_resource type="Texture2D" uid="uid://doe4d55rib25o" path="res://level/map/Assets/Außen/Tilled_Dirt.png" id="6_jqjbj"]
-[ext_resource type="Texture2D" uid="uid://bfbicr4vka78" path="res://level/map/Assets/Möbel/3_Bathroom_Black_Shadow_32x32.png" id="7_15gik"]
-[ext_resource type="Texture2D" uid="uid://cj33l8xs0uj2u" path="res://level/map/Assets/Wände und Boden/Walls and Arches fix.png" id="7_k2x1t"]
-[ext_resource type="Texture2D" uid="uid://dcgn2jaxp6iyt" path="res://level/map/Assets/Möbel/4_Bedroom_Black_Shadow_32x32.png" id="8_7vmwd"]
-[ext_resource type="Texture2D" uid="uid://bfanrlepd75qb" path="res://level/map/Assets/Außen/Grass.png" id="8_en7qm"]
-[ext_resource type="Texture2D" uid="uid://clb7dy1kf1ief" path="res://level/map/Assets/Möbel/11_Halloween_Black_Shadow_32x32.png" id="9_e4i3w"]
-[ext_resource type="Texture2D" uid="uid://csskhciesiiqn" path="res://level/map/Assets/Möbel/12_Kitchen_Black_Shadow_32x32.png" id="10_eycwj"]
-[ext_resource type="Texture2D" uid="uid://i12ehtsetwvv" path="res://level/map/Assets/interactions/kitchen_sink_running.png" id="15_447t4"]
-[ext_resource type="Texture2D" uid="uid://brsv65fce8m76" path="res://level/map/Assets/interactions/dripping_bathroom_sink.png" id="16_u8hke"]
-[ext_resource type="Texture2D" uid="uid://2abt33jbqbop" path="res://level/map/Assets/interactions/bookshelf_falling_books.png" id="17_2kfrt"]
-[ext_resource type="Texture2D" uid="uid://bhbltq7b07yqg" path="res://level/map/Assets/interactions/jack_in_the_box.png" id="18_05v8l"]
+[ext_resource type="Script" path="res://level/maps/mansion/mansion.gd" id="1_02csn"]
+[ext_resource type="Texture2D" uid="uid://c63lacqfr60w2" path="res://level/maps/mansion/assets/Möbel/hiding_carpet.png" id="2_2ciwk"]
+[ext_resource type="Texture2D" uid="uid://cqpgyxhmearl2" path="res://level/maps/mansion/assets/Wände und Boden/Room_Builder_3d_walls_32x32.png" id="3_asfed"]
+[ext_resource type="Texture2D" uid="uid://f4omhclfmqg4" path="res://level/maps/mansion/assets/Wände und Boden/Room_Builder_Floors_32x32.png" id="4_kb7p1"]
+[ext_resource type="Texture2D" uid="uid://b0tr3hulbsply" path="res://level/maps/mansion/assets/Außen/Fences.png" id="5_86k1b"]
+[ext_resource type="Texture2D" uid="uid://d17l7jxl1a1e6" path="res://level/maps/mansion/assets/Möbel/14_Basement_Black_Shadow_32x32.png" id="6_8v8qy"]
+[ext_resource type="Texture2D" uid="uid://doe4d55rib25o" path="res://level/maps/mansion/assets/Außen/Tilled_Dirt.png" id="7_b7q1l"]
+[ext_resource type="Texture2D" uid="uid://cj33l8xs0uj2u" path="res://level/maps/mansion/assets/Wände und Boden/Walls and Arches fix.png" id="8_jeqty"]
+[ext_resource type="Texture2D" uid="uid://q11684b82f6h" path="res://level/maps/mansion/assets/Möbel/1_Generic_Black_Shadow_32x32.png" id="9_drncn"]
+[ext_resource type="Texture2D" uid="uid://3f30ybu1daap" path="res://level/maps/mansion/assets/Möbel/2_LivingRoom_Black_Shadow_32x32.png" id="10_42bar"]
+[ext_resource type="Texture2D" uid="uid://bfanrlepd75qb" path="res://level/maps/mansion/assets/Außen/Grass.png" id="11_tj3db"]
+[ext_resource type="Texture2D" uid="uid://bfbicr4vka78" path="res://level/maps/mansion/assets/Möbel/3_Bathroom_Black_Shadow_32x32.png" id="12_ilusm"]
+[ext_resource type="Texture2D" uid="uid://dcgn2jaxp6iyt" path="res://level/maps/mansion/assets/Möbel/4_Bedroom_Black_Shadow_32x32.png" id="13_ueckl"]
+[ext_resource type="Texture2D" uid="uid://clb7dy1kf1ief" path="res://level/maps/mansion/assets/Möbel/11_Halloween_Black_Shadow_32x32.png" id="14_hkk8s"]
+[ext_resource type="Texture2D" uid="uid://csskhciesiiqn" path="res://level/maps/mansion/assets/Möbel/12_Kitchen_Black_Shadow_32x32.png" id="15_ecx3r"]
+[ext_resource type="Texture2D" uid="uid://i12ehtsetwvv" path="res://level/maps/mansion/assets/interactions/kitchen_sink_running.png" id="16_05m8w"]
+[ext_resource type="Texture2D" uid="uid://brsv65fce8m76" path="res://level/maps/mansion/assets/interactions/dripping_bathroom_sink.png" id="17_nqlvj"]
+[ext_resource type="Texture2D" uid="uid://2abt33jbqbop" path="res://level/maps/mansion/assets/interactions/bookshelf_falling_books.png" id="18_4rvw8"]
+[ext_resource type="Texture2D" uid="uid://bhbltq7b07yqg" path="res://level/maps/mansion/assets/interactions/jack_in_the_box.png" id="19_svqix"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i8x33"]
 size = Vector2(324, 96)
@@ -54,7 +54,7 @@ size = Vector2(12, 48)
 size = Vector2(12, 48)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vpjod"]
-texture = ExtResource("1_bsajo")
+texture = ExtResource("3_asfed")
 0:0/0 = 0
 0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 0:0/0/physics_layer_0/angular_velocity = 0.0
@@ -13610,7 +13610,7 @@ texture = ExtResource("1_bsajo")
 47:109/0/physics_layer_0/angular_velocity = 0.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_p1bmh"]
-texture = ExtResource("2_hs4le")
+texture = ExtResource("4_kb7p1")
 0:4/0 = 0
 0:4/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 0:4/0/physics_layer_0/angular_velocity = 0.0
@@ -18797,7 +18797,7 @@ texture = ExtResource("2_hs4le")
 29:75/0/physics_layer_0/angular_velocity = 0.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w4ucr"]
-texture = ExtResource("3_3sasx")
+texture = ExtResource("5_86k1b")
 0:0/0 = 0
 0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 0:0/0/physics_layer_0/angular_velocity = 0.0
@@ -18848,7 +18848,7 @@ texture = ExtResource("3_3sasx")
 3:3/0/physics_layer_0/angular_velocity = 0.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_in10g"]
-texture = ExtResource("3_mfe0f")
+texture = ExtResource("6_8v8qy")
 6:0/0 = 0
 6:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 6:0/0/physics_layer_0/angular_velocity = 0.0
@@ -25004,7 +25004,7 @@ texture = ExtResource("3_mfe0f")
 19:99/0/physics_layer_0/angular_velocity = 0.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dvyj0"]
-texture = ExtResource("6_jqjbj")
+texture = ExtResource("7_b7q1l")
 0:0/0 = 0
 0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 0:0/0/physics_layer_0/angular_velocity = 0.0
@@ -25217,7 +25217,7 @@ texture = ExtResource("6_jqjbj")
 9:6/0/physics_layer_0/angular_velocity = 0.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_g4o60"]
-texture = ExtResource("7_k2x1t")
+texture = ExtResource("8_jeqty")
 0:0/0 = 0
 0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 0:0/0/physics_layer_0/angular_velocity = 0.0
@@ -25396,7 +25396,7 @@ texture = ExtResource("7_k2x1t")
 6:19/0/physics_layer_0/angular_velocity = 0.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ftg16"]
-texture = ExtResource("4_spys7")
+texture = ExtResource("9_drncn")
 6:0/0 = 0
 6:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 6:0/0/physics_layer_0/angular_velocity = 0.0
@@ -36007,7 +36007,7 @@ texture = ExtResource("4_spys7")
 21:151/0/physics_layer_0/angular_velocity = 0.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jewy1"]
-texture = ExtResource("5_3hk84")
+texture = ExtResource("10_42bar")
 10:0/0 = 0
 10:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 10:0/0/physics_layer_0/angular_velocity = 0.0
@@ -41902,7 +41902,7 @@ texture = ExtResource("5_3hk84")
 31:88/0/physics_layer_0/angular_velocity = 0.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_f6orv"]
-texture = ExtResource("8_en7qm")
+texture = ExtResource("11_tj3db")
 0:0/0 = 0
 0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 0:0/0/physics_layer_0/angular_velocity = 0.0
@@ -42118,7 +42118,7 @@ texture = ExtResource("8_en7qm")
 8:6/0/physics_layer_0/angular_velocity = 0.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lrqj5"]
-texture = ExtResource("7_15gik")
+texture = ExtResource("12_ilusm")
 6:0/0 = 0
 6:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 6:0/0/physics_layer_0/angular_velocity = 0.0
@@ -49467,7 +49467,7 @@ texture = ExtResource("7_15gik")
 13:109/0/physics_layer_0/angular_velocity = 0.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_h7ul4"]
-texture = ExtResource("8_7vmwd")
+texture = ExtResource("13_ueckl")
 18:0/0 = 0
 18:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 18:0/0/physics_layer_0/angular_velocity = 0.0
@@ -62411,7 +62411,7 @@ texture = ExtResource("8_7vmwd")
 15:213/0/physics_layer_0/angular_velocity = 0.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3qk81"]
-texture = ExtResource("9_e4i3w")
+texture = ExtResource("14_hkk8s")
 3:0/0 = 0
 3:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 3:0/0/physics_layer_0/angular_velocity = 0.0
@@ -70767,7 +70767,7 @@ texture = ExtResource("9_e4i3w")
 21:120/0/physics_layer_0/angular_velocity = 0.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_eljn3"]
-texture = ExtResource("10_eycwj")
+texture = ExtResource("15_ecx3r")
 2:0/0 = 0
 2:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 2:0/0/physics_layer_0/angular_velocity = 0.0
@@ -77855,8 +77855,8 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_emked"]
 size = Vector2(29.9998, 24.8755)
 
-[node name="Map2" type="Node2D"]
-script = ExtResource("1_uruy2")
+[node name="Mansion" type="Node2D"]
+script = ExtResource("1_02csn")
 metadata/_edit_vertical_guides_ = [190.0]
 
 [node name="Hidingspots" type="Area2D" parent="."]
@@ -77877,15 +77877,15 @@ polygon = PackedVector2Array(2, 59, 32, 59, 32, 91, 2, 91)
 
 [node name="storage_carpet" type="Sprite2D" parent="Hidingspots/hiding_carpets"]
 position = Vector2(-35, -188)
-texture = ExtResource("2_utrpt")
+texture = ExtResource("2_2ciwk")
 
 [node name="livingroom_carpet" type="Sprite2D" parent="Hidingspots/hiding_carpets"]
 position = Vector2(-255, 282)
-texture = ExtResource("2_utrpt")
+texture = ExtResource("2_2ciwk")
 
 [node name="masterbedroom_carpet" type="Sprite2D" parent="Hidingspots/hiding_carpets"]
 position = Vector2(273, 116)
-texture = ExtResource("2_utrpt")
+texture = ExtResource("2_2ciwk")
 
 [node name="Rooms" type="Node2D" parent="."]
 visible = false
@@ -78316,7 +78316,7 @@ position = Vector2(75, -144)
 visible = false
 texture_filter = 1
 position = Vector2(-64, 46)
-texture = ExtResource("15_447t4")
+texture = ExtResource("16_05m8w")
 hframes = 3
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="interactions/kitchen_sink/kitchen_sink_sprite"]
@@ -78347,7 +78347,7 @@ shape = SubResource("RectangleShape2D_suhrc")
 [node name="bathroom_sink_sprite" type="Sprite2D" parent="interactions/bathroom_sink"]
 visible = false
 position = Vector2(400, -80)
-texture = ExtResource("16_u8hke")
+texture = ExtResource("17_nqlvj")
 hframes = 14
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="interactions/bathroom_sink/bathroom_sink_sprite"]
@@ -78369,7 +78369,7 @@ shape = SubResource("RectangleShape2D_csaq1")
 visible = false
 z_index = -1
 position = Vector2(112, -224)
-texture = ExtResource("17_2kfrt")
+texture = ExtResource("18_4rvw8")
 hframes = 24
 frame = 12
 
@@ -78391,7 +78391,7 @@ shape = SubResource("RectangleShape2D_m14et")
 [node name="jack_in_the_box" type="Sprite2D" parent="interactions/kids_room_toy"]
 position = Vector2(449, -255)
 scale = Vector2(0.84375, 0.890624)
-texture = ExtResource("18_05v8l")
+texture = ExtResource("19_svqix")
 hframes = 12
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="interactions/kids_room_toy/jack_in_the_box"]
