@@ -6,11 +6,15 @@
 [node name="EmfreaderUi" type="Control"]
 layout_mode = 3
 anchors_preset = 0
+offset_left = -133.0
+offset_top = 69.0
+offset_right = -133.0
+offset_bottom = 69.0
 script = ExtResource("1_t5qop")
 
 [node name="EmfValue" type="Sprite2D" parent="."]
 unique_name_in_owner = true
-position = Vector2(144, 96)
+position = Vector2(10, 0)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("1_8a8rn")
 vframes = 6

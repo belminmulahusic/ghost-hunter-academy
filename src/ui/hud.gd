@@ -83,7 +83,6 @@ func _ready() -> void:
 	Global.items_enabled = true
 	evidence_helper.update_filter()
 	phone.hud_node = self
-	phone.hide()
 	show_common_ui_elements()
 	Global.input_panel = input_panel
 # show input hints or buttons when needed

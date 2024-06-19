@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://dulsm6qm72hv2"]
+[gd_scene load_steps=29 format=3 uid="uid://dulsm6qm72hv2"]
 
 [ext_resource type="Script" path="res://ui/hud.gd" id="1_8b1dv"]
 [ext_resource type="PackedScene" uid="uid://cqt1i4en1ib6h" path="res://ui/joystick/virtual_joystick.tscn" id="1_edw65"]
@@ -12,10 +12,14 @@
 [ext_resource type="Texture2D" uid="uid://dj21kvs1sukfn" path="res://ui/assets/leave_button.png" id="7_u6mpx"]
 [ext_resource type="PackedScene" uid="uid://0mu65sjcls7h" path="res://ui/backpack/Backpack.tscn" id="8_dug7s"]
 [ext_resource type="PackedScene" uid="uid://b4kbv4omsdhyo" path="res://ui/phone/phone.tscn" id="14_0c38d"]
+[ext_resource type="Texture2D" uid="uid://71w4d2f7pas6" path="res://ui/hotbar/assets/hotbar_container.png" id="14_1pjyl"]
+[ext_resource type="PackedScene" uid="uid://d3fwkplpgh6kp" path="res://ui/hotbar/item_slot.tscn" id="14_1pqwb"]
 [ext_resource type="PackedScene" uid="uid://dt2of1bxlvu8t" path="res://ui/input/input_panel.tscn" id="14_c3exe"]
 [ext_resource type="Texture2D" uid="uid://w0qvmlub1ajh" path="res://ui/assets/heart_border.png" id="15_6jgu8"]
+[ext_resource type="Texture2D" uid="uid://dr0fbnukxsveh" path="res://ui/assets/stamina_empty.png" id="15_ksvak"]
 [ext_resource type="Texture2D" uid="uid://dyedndfxlwv80" path="res://ui/assets/phone_button.png" id="15_l1077"]
 [ext_resource type="Texture2D" uid="uid://c57q437aad8uk" path="res://ui/assets/heart_filled.png" id="16_3nvte"]
+[ext_resource type="Texture2D" uid="uid://1gdnrwwmjwq8" path="res://ui/assets/stamina_full.png" id="16_4exom"]
 [ext_resource type="Texture2D" uid="uid://c7iqghnnmi2vf" path="res://ui/assets/phone_button_pressed.png" id="16_6b7bh"]
 [ext_resource type="PackedScene" uid="uid://b2hwg8ehjqglu" path="res://ui/text_overlay/text_overlay.tscn" id="16_les41"]
 [ext_resource type="FontFile" uid="uid://cb8lj0f2kjjm3" path="res://items/thermometer/assets/superstar_memesbruh03.ttf" id="17_lycsw"]
@@ -25,15 +29,6 @@ font = ExtResource("17_lycsw")
 font_size = 32
 outline_size = 5
 outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="Gradient" id="Gradient_1ok7a"]
-offsets = PackedFloat32Array(0, 0.5, 1)
-colors = PackedColorArray(1, 1, 0, 1, 1, 1, 0.501961, 1, 1, 1, 0, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_qmcm6"]
-gradient = SubResource("Gradient_1ok7a")
-width = 500
-height = 5
 
 [sub_resource type="Animation" id="Animation_k0y8k"]
 length = 0.001
@@ -114,9 +109,12 @@ visibility_mode = 1
 
 [node name="ActiveItemHud" type="Control" parent="."]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
 offset_bottom = 40.0
+grow_horizontal = 0
 
 [node name="VirtualJoystickRight" parent="." instance=ExtResource("1_edw65")]
 visible = false
@@ -271,7 +269,23 @@ offset_top = -20.0
 offset_bottom = -20.0
 grow_horizontal = 2
 grow_vertical = 0
-scale = Vector2(10, 10)
+scale = Vector2(4, 4)
+
+[node name="background" type="TextureRect" parent="Hotbar"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -60.0
+offset_top = -25.0
+offset_right = 58.52
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("14_1pjyl")
+expand_mode = 1
 
 [node name="ItemSlotContainer" type="HBoxContainer" parent="Hotbar"]
 layout_mode = 1
@@ -285,6 +299,22 @@ size_flags_horizontal = 10
 theme_override_constants/separation = 3
 alignment = 1
 
+[node name="ItemSlot1" parent="Hotbar/ItemSlotContainer" instance=ExtResource("14_1pqwb")]
+visible = false
+layout_mode = 2
+
+[node name="ItemSlot2" parent="Hotbar/ItemSlotContainer" instance=ExtResource("14_1pqwb")]
+visible = false
+layout_mode = 2
+
+[node name="ItemSlot3" parent="Hotbar/ItemSlotContainer" instance=ExtResource("14_1pqwb")]
+visible = false
+layout_mode = 2
+
+[node name="ItemSlot4" parent="Hotbar/ItemSlotContainer" instance=ExtResource("14_1pqwb")]
+visible = false
+layout_mode = 2
+
 [node name="ItemNameDisplay" type="Label" parent="."]
 custom_minimum_size = Vector2(250, 50)
 anchors_preset = 7
@@ -293,9 +323,9 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -125.0
-offset_top = -220.0
+offset_top = -180.0
 offset_right = 125.0
-offset_bottom = -170.0
+offset_bottom = -130.0
 grow_horizontal = 2
 grow_vertical = 0
 size_flags_horizontal = 4
@@ -306,20 +336,15 @@ autowrap_mode = 1
 text_overrun_behavior = 1
 
 [node name="EnduranceStatus" type="TextureProgressBar" parent="."]
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -250.0
-offset_top = -170.0
-offset_right = 250.0
-offset_bottom = -165.0
-grow_horizontal = 2
-grow_vertical = 0
-value = 100.0
-fill_mode = 6
-texture_progress = SubResource("GradientTexture2D_qmcm6")
+offset_left = 60.0
+offset_top = 100.0
+offset_right = 104.0
+offset_bottom = 106.0
+scale = Vector2(4, 4)
+value = 10.0
+nine_patch_stretch = true
+texture_under = ExtResource("15_ksvak")
+texture_progress = ExtResource("16_4exom")
 
 [node name="TransitionRect" type="ColorRect" parent="."]
 visible = false
@@ -353,6 +378,7 @@ texture_progress = ExtResource("16_3nvte")
 visible = false
 
 [node name="Phone" parent="." instance=ExtResource("14_0c38d")]
+visible = false
 offset_left = 8.0
 offset_top = 1.0
 offset_right = 8.0
