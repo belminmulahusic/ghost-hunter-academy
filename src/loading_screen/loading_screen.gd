@@ -7,6 +7,7 @@ var scene_name : String
 var scene_load_status : int = 0
 
 @onready var progressbar : ProgressBar = $ProgressBar
+@onready var loading_circle : AnimatedSprite2D = $Control/loading_circle
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -14,6 +15,7 @@ func _ready() -> void:
 	var state := ResourceLoader.load_threaded_request(scene_name, "PackedScene")
 	if state == OK:
 		set_process(true)
+	loading_circle.play("loading")
 
 
 func _process(_delta: float) -> void:
@@ -21,18 +23,14 @@ func _process(_delta: float) -> void:
 	match scene_load_status:
 		ResourceLoader.ThreadLoadStatus.THREAD_LOAD_INVALID_RESOURCE:
 			set_process(false)
-			print("error")
+			print("error: Loading invalid file!")
 			return
 		ResourceLoader.ThreadLoadStatus.THREAD_LOAD_FAILED:
 			set_process(false)
-			print("error")
+			print("error: Loading failed!")
 			return
 		ResourceLoader.ThreadLoadStatus.THREAD_LOAD_LOADED:
 			set_process(false)
-			# *2 nur temporäre Lösung
-			progressbar.value = progress[0]*2
 			var scene: PackedScene = ResourceLoader.load_threaded_get(scene_name)
+			loading_circle.stop()
 			Global.main_scene.load_scene(scene.instantiate())
-		ResourceLoader.ThreadLoadStatus.THREAD_LOAD_IN_PROGRESS:
-			# *2 nur temporäre Lösung
-			progressbar.value = progress[0]*2
