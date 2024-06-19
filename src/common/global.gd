@@ -30,7 +30,7 @@ var ghost_interaction : GhostInteraction
 var disable_ui: bool
 
 var current_scene: Node
-var current_level: Level
+var current_level: Mansion
 
 var ghost: GhostMain
 var ghost_spawnpoints: Array[Vector2]

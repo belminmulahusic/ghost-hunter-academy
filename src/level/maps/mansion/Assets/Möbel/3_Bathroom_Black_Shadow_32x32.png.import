@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://doe4d55rib25o"
-path="res://.godot/imported/Tilled_Dirt.png-f371b9331f4dfdbda0798114c004f0bd.ctex"
+uid="uid://bfbicr4vka78"
+path="res://.godot/imported/3_Bathroom_Black_Shadow_32x32.png-5972982cc41814e2670d00637148e9a2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://level/map/Assets/Außen/Tilled_Dirt.png"
-dest_files=["res://.godot/imported/Tilled_Dirt.png-f371b9331f4dfdbda0798114c004f0bd.ctex"]
+source_file="res://level/maps/mansion/Assets/Möbel/3_Bathroom_Black_Shadow_32x32.png"
+dest_files=["res://.godot/imported/3_Bathroom_Black_Shadow_32x32.png-5972982cc41814e2670d00637148e9a2.ctex"]
 
 [params]
 

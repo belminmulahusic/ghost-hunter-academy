@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bfanrlepd75qb"
-path="res://.godot/imported/Grass.png-844f91e9f41b6d524d9ed203d4b1ea69.ctex"
+uid="uid://cj33l8xs0uj2u"
+path="res://.godot/imported/Walls and Arches fix.png-cdeb7a43d18010df1725fe34e64c932b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://level/map/Assets/Außen/Grass.png"
-dest_files=["res://.godot/imported/Grass.png-844f91e9f41b6d524d9ed203d4b1ea69.ctex"]
+source_file="res://level/maps/mansion/Assets/Wände und Boden/Walls and Arches fix.png"
+dest_files=["res://.godot/imported/Walls and Arches fix.png-cdeb7a43d18010df1725fe34e64c932b.ctex"]
 
 [params]
 

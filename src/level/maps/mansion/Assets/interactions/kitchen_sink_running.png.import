@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dvlpls1u4hxxy"
-path="res://.godot/imported/kitchen_drawer_open.png-bdcee6a3d1dcf66ef88a26851062e67f.ctex"
+uid="uid://i12ehtsetwvv"
+path="res://.godot/imported/kitchen_sink_running.png-ff4d2891dba5c066df58162c0e5e25e3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://level/map/Assets/interactions/kitchen_drawer_open.png"
-dest_files=["res://.godot/imported/kitchen_drawer_open.png-bdcee6a3d1dcf66ef88a26851062e67f.ctex"]
+source_file="res://level/maps/mansion/Assets/interactions/kitchen_sink_running.png"
+dest_files=["res://.godot/imported/kitchen_sink_running.png-ff4d2891dba5c066df58162c0e5e25e3.ctex"]
 
 [params]
 

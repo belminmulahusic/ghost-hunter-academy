@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://f4omhclfmqg4"
-path="res://.godot/imported/Room_Builder_Floors_32x32.png-851d637d7081c2d95c5ba9b39b725932.ctex"
+uid="uid://bhbltq7b07yqg"
+path="res://.godot/imported/jack_in_the_box.png-f46406840e3e5d5420fa0cfdaad5b7eb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://level/map/Assets/Wände und Boden/Room_Builder_Floors_32x32.png"
-dest_files=["res://.godot/imported/Room_Builder_Floors_32x32.png-851d637d7081c2d95c5ba9b39b725932.ctex"]
+source_file="res://level/maps/mansion/Assets/interactions/jack_in_the_box.png"
+dest_files=["res://.godot/imported/jack_in_the_box.png-f46406840e3e5d5420fa0cfdaad5b7eb.ctex"]
 
 [params]
 

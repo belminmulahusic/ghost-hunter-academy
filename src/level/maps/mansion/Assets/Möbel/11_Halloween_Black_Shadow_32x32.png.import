@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://i12ehtsetwvv"
-path="res://.godot/imported/kitchen_sink_running.png-dc26f062608b6426ff03af64443f2ecd.ctex"
+uid="uid://clb7dy1kf1ief"
+path="res://.godot/imported/11_Halloween_Black_Shadow_32x32.png-421f4e38629e973c992d18fae6a080a7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://level/map/Assets/interactions/kitchen_sink_running.png"
-dest_files=["res://.godot/imported/kitchen_sink_running.png-dc26f062608b6426ff03af64443f2ecd.ctex"]
+source_file="res://level/maps/mansion/Assets/Möbel/11_Halloween_Black_Shadow_32x32.png"
+dest_files=["res://.godot/imported/11_Halloween_Black_Shadow_32x32.png-421f4e38629e973c992d18fae6a080a7.ctex"]
 
 [params]
 

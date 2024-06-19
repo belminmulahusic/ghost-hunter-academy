@@ -1,4 +1,4 @@
-class_name Level
+class_name Mansion
 extends Node2D
 
 #Rooms

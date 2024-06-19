@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://2abt33jbqbop"
-path="res://.godot/imported/bookshelf_falling_books.png-84e211de94fdf9d9d26a9fef415a27ae.ctex"
+uid="uid://doe4d55rib25o"
+path="res://.godot/imported/Tilled_Dirt.png-0c75188a797380575d03c67d30d8977f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://level/map/Assets/interactions/bookshelf_falling_books.png"
-dest_files=["res://.godot/imported/bookshelf_falling_books.png-84e211de94fdf9d9d26a9fef415a27ae.ctex"]
+source_file="res://level/maps/mansion/Assets/Außen/Tilled_Dirt.png"
+dest_files=["res://.godot/imported/Tilled_Dirt.png-0c75188a797380575d03c67d30d8977f.ctex"]
 
 [params]
 

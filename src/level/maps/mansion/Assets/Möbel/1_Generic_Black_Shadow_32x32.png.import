@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://csskhciesiiqn"
-path="res://.godot/imported/12_Kitchen_Black_Shadow_32x32.png-1d3d5216ab1dd045513dd986adb7a902.ctex"
+uid="uid://q11684b82f6h"
+path="res://.godot/imported/1_Generic_Black_Shadow_32x32.png-d921f1ddcb172a1f059017f51c55bc03.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://level/map/Assets/Möbel/12_Kitchen_Black_Shadow_32x32.png"
-dest_files=["res://.godot/imported/12_Kitchen_Black_Shadow_32x32.png-1d3d5216ab1dd045513dd986adb7a902.ctex"]
+source_file="res://level/maps/mansion/Assets/Möbel/1_Generic_Black_Shadow_32x32.png"
+dest_files=["res://.godot/imported/1_Generic_Black_Shadow_32x32.png-d921f1ddcb172a1f059017f51c55bc03.ctex"]
 
 [params]
 

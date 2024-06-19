@@ -23,7 +23,7 @@ func init_global() -> void:
 
 
 func load_level() -> void:
-	Global.main_scene.load_with_loadscreen("res://level/map/map_2.tscn", map)
+	Global.main_scene.load_with_loadscreen("res://level/maps/mansion/mansion.tscn", map)
 
 
 

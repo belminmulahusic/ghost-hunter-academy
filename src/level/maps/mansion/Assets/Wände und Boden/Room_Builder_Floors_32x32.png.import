@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://clvc48praa8hg"
-path="res://.godot/imported/hiding_carpets.png-e157d3e9dcb59d3b7e7aacc0110f3c8f.ctex"
+uid="uid://f4omhclfmqg4"
+path="res://.godot/imported/Room_Builder_Floors_32x32.png-7a96f88cf9c6d16afc18ee9f60363e0b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://level/map/Assets/Möbel/hiding_carpets.png"
-dest_files=["res://.godot/imported/hiding_carpets.png-e157d3e9dcb59d3b7e7aacc0110f3c8f.ctex"]
+source_file="res://level/maps/mansion/Assets/Wände und Boden/Room_Builder_Floors_32x32.png"
+dest_files=["res://.godot/imported/Room_Builder_Floors_32x32.png-7a96f88cf9c6d16afc18ee9f60363e0b.ctex"]
 
 [params]
 
