@@ -3,8 +3,8 @@ extends CanvasLayer
 
 signal fading_animation_finished
 
-@export var hide_time: int 
-@export var hide_cooldown_time: int 
+@export var hiding_time: float
+@export var hiding_cooldown_time: float
 
 var use_texture := preload("res://ui/hotbar/assets/buttons/use_button.png")
 var use_texture_pressed := preload("res://ui/hotbar/assets/buttons/use_button_pressed.png")
@@ -21,10 +21,12 @@ var is_backpack_open := false
 var pickup_item: Array[PlaceItem] = []
 var evidence_helper: EvidenceHelper
 var phone_animation_finished: bool = true
+var carpets_loaded := true
+var hiding_recharge_speed: float
 
 var active_button_container: ButtonContainer
 var active_virtual_joystick: VirtualJoystick
-var remaining_hide_time: float
+var remaining_hiding_time: float
 
 @onready var button_container_left: ButtonContainer = $ButtonContainerLeft
 @onready var button_container_right: ButtonContainer = $ButtonContainerRight
@@ -91,9 +93,8 @@ func _ready() -> void:
 	Global.input_panel = input_panel
 # show input hints or buttons when needed
 	_on_joy_connection_changed(0, false)
-	remaining_hide_time = hide_time
-
-
+	remaining_hiding_time = hiding_time
+	hiding_recharge_speed = hiding_time / hiding_cooldown_time
 
 func _process(delta: float) -> void:
 	if(Global.in_hiding_area && Global.is_hiding_possible):
@@ -116,11 +117,15 @@ func _process(delta: float) -> void:
 			active_button_container.backpack_button.hide()
 
 	if Global.is_hiding:
-		remaining_hide_time = active_button_container.hiding_timer.time_left
-		Global.current_level.unload_hiding_carpets(delta)
-	if !Global.is_hiding:
-		#Global.current_level.load_hiding_carpets(delta)
-		pass
+		remaining_hiding_time = active_button_container.hiding_timer.time_left
+		Global.current_level.set_hiding_carpets(remaining_hiding_time / hiding_time)
+		
+	if !Global.is_hiding && !carpets_loaded:
+		if remaining_hiding_time != hiding_time:
+			remaining_hiding_time += delta * hiding_recharge_speed
+			if remaining_hiding_time > hiding_time:
+				remaining_hiding_time = hiding_time
+		Global.current_level.set_hiding_carpets(remaining_hiding_time / hiding_time)
 
 func _input(event: InputEvent) -> void:
 	if Global.disable_ui:
@@ -302,7 +307,7 @@ func _on_hiding_cooldown_timeout() -> void:
 func _on_hiding_timer_timeout() -> void:
 	_on_hide_button_pressed()
 	Global.is_hiding_possible = false
-	active_button_container.hiding_cooldown.start(hide_cooldown_time)
+	active_button_container.hiding_cooldown.start(hiding_cooldown_time)
 
 
 func _on_hide_button_pressed() -> void:
@@ -340,7 +345,7 @@ func _entering_hiding() -> void:
 	hotbar.hide()
 	item_name_display.hide()
 	endurance_status.hide()
-	active_button_container.hiding_timer.start(remaining_hide_time)
+	active_button_container.hiding_timer.start(remaining_hiding_time)
 
 
 func _leaving_hiding() -> void:
@@ -355,7 +360,7 @@ func _leaving_hiding() -> void:
 	hotbar.show()
 	endurance_status.show()
 	active_button_container.hiding_timer.stop()
-	Global.is_hiding_possible = false
+	carpets_loaded = false
 	#active_button_container.hiding_cooldown.start(hide_cooldown_time)
 	_update_hotbar()
 

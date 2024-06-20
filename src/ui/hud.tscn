@@ -114,8 +114,8 @@ _data = {
 
 [node name="Hud" type="CanvasLayer"]
 script = ExtResource("1_8b1dv")
-hide_time = 30
-hide_cooldown_time = 10
+hiding_time = 20.0
+hiding_cooldown_time = 10.0
 metadata/_edit_vertical_guides_ = [1231.0, 1122.0, 1116.0]
 metadata/_edit_horizontal_guides_ = [809.0, 18.0]
 
@@ -283,6 +283,7 @@ one_shot = true
 [node name="HidingCooldown" type="Timer" parent="ButtonContainerRight/HideButton"]
 wait_time = 10.0
 one_shot = true
+autostart = true
 
 [node name="BackpackOverlay" type="ColorRect" parent="."]
 visible = false

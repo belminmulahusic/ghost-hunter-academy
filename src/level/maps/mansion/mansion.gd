@@ -119,8 +119,7 @@ func _ready() -> void:
 	hiding_carpets.append($Hidingspots/hiding_carpets/storage_carpet)
 	
 	for carpet:TextureProgressBar in hiding_carpets:
-		carpet.max_value = Global.hud.hide_time
-		carpet.value = Global.hud.hide_time
+		carpet.value = 100
 
 
 func add_room_ghost_spawns(room: Room) -> void:
@@ -317,20 +316,29 @@ func _on_toy_area_body_entered(body: Node2D) -> void:
 		Global.sound.play_jack_in_the_box_sound(body.position)
 		Global.ghost_interaction.new_emf_event(body.position, 15)
 
-func unload_hiding_carpets(delta: float) -> void:
-	for carpet in hiding_carpets:
-		change_max_value(carpet, Global.hud.hide_time)
-		carpet.value = carpet.value - delta
+func set_hiding_carpets(loading_percentage: float) -> void:
+	for carpet: TextureProgressBar in hiding_carpets:
+		carpet.value = 100 * loading_percentage
 
-func load_hiding_carpets(delta: float) -> void:
+func unload_hiding_carpets(remaining_time: float) -> void:
 	for carpet in hiding_carpets:
-		change_max_value(carpet, Global.hud.hide_cooldown_time)
-		carpet.value = carpet.value - delta
+		change_max_value(carpet, Global.hud.hiding_time)
+		carpet.value = remaining_time
+
+func load_hiding_carpets(remaining_time: float) -> bool:
+	for carpet in hiding_carpets:
+		#change_max_value(carpet, Global.hud.hide_cooldown_time)
+		carpet.value = carpet.max_value - remaining_time
+	return hiding_carpets[0].value == hiding_carpets[0].max_value 
 
 func change_max_value(carpet: TextureProgressBar, new_max_value: float) -> void:
 	var loaded_percentage: float
 	if carpet.max_value != new_max_value:
 		print("unequals")
+		#print(carpet.max_value)
+		#print(new_max_value)
 		loaded_percentage = carpet.value / carpet.max_value
-		carpet.max_value = Global.hud.hide_cooldown_time
+		print("loaded percentage", loaded_percentage)
+		carpet.max_value = new_max_value
 		carpet.value = carpet.max_value * loaded_percentage
+		print("carpet value", carpet.value)
