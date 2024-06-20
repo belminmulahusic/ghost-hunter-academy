@@ -20,10 +20,10 @@ metadata/_edit_horizontal_guides_ = [70.0, 17.0]
 
 [node name="ThermometerHousing" type="TextureRect" parent="."]
 layout_mode = 0
-offset_left = -920.0
-offset_top = 600.0
-offset_right = 80.0
-offset_bottom = 1600.0
+offset_left = -520.0
+offset_top = -190.0
+offset_right = 480.0
+offset_bottom = 810.0
 texture = ExtResource("2_emhdb")
 metadata/_edit_use_anchors_ = true
 
