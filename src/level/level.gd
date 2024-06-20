@@ -38,7 +38,7 @@ func item_loadout() -> void:
 	)
 	_medikit.is_consumable = true
 	ItemManager.add_item_to_backpack(_medikit)
-	
+
 	## EMF
 	var _emf: Item = Item.new(
 		"EMF",
@@ -77,7 +77,7 @@ func item_loadout() -> void:
 		OuijaBoardEffect.new(),
 		ItemManager.ItemType.USEABLE
 	)
-	_ouija.set_place_texture(ouija_texture) 
+	_ouija.set_place_texture(ouija_texture)
 	ItemManager.add_item_to_backpack(_ouija)
 
 	var _book2: Item = Item.new(
