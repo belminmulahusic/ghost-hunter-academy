@@ -1,0 +1,11 @@
+class_name MedikitEffect
+extends ItemEffect
+var effect_sceen := preload("res://items/healing/heal.tscn").instantiate()
+
+func consume() -> bool:
+	if(Global.player.heal(1)):
+		Global.sound.play_heal_sound()
+		effect_sceen.get_children()[0].get_children()[0].emitting=true
+		Global.hud.add_child(effect_sceen)
+		return true
+	return false
