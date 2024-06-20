@@ -215,9 +215,6 @@ func play_emf_sound(level: int) -> void:
 func play_damage_sound() -> void:
 	play_fx(hit_sound, hit_volume)
 
-func play_heal_sound() -> void:
-	play_fx(heal_sound, heal_volume)
-
 func play_heartbeat_sound() -> void:
 	if !heartbeat_player.playing:
 		heartbeat_player.play()
