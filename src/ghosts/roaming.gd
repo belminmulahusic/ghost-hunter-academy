@@ -22,7 +22,7 @@ func set_ghost(ghost_instance: CharacterBody2D) -> void:
 func enter() -> void:
 	pick_random_state()
 	ghost_ai.visible = false
-	ghost_ai.room_change_timer.start(randi_range(120, 180))
+	ghost_ai.room_change_timer.start(randi_range(300, 480))
 
 func update() -> void:
 	if state == State.WALKING:

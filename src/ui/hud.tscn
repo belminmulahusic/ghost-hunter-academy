@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://dulsm6qm72hv2"]
+[gd_scene load_steps=30 format=3 uid="uid://dulsm6qm72hv2"]
 
 [ext_resource type="Script" path="res://ui/hud.gd" id="1_8b1dv"]
 [ext_resource type="PackedScene" uid="uid://cqt1i4en1ib6h" path="res://ui/joystick/virtual_joystick.tscn" id="1_edw65"]
@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://c7iqghnnmi2vf" path="res://ui/assets/phone_button_pressed.png" id="16_6b7bh"]
 [ext_resource type="PackedScene" uid="uid://b2hwg8ehjqglu" path="res://ui/text_overlay/text_overlay.tscn" id="16_les41"]
 [ext_resource type="FontFile" uid="uid://cb8lj0f2kjjm3" path="res://items/thermometer/assets/superstar_memesbruh03.ttf" id="17_lycsw"]
+[ext_resource type="Texture2D" uid="uid://7oxadtinbg7h" path="res://ui/assets/pulse.png" id="20_dlqd0"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1v8ck"]
 font = ExtResource("17_lycsw")
@@ -89,11 +90,45 @@ _data = {
 "fade_to_black": SubResource("Animation_1rvir")
 }
 
+[sub_resource type="Animation" id="Animation_0nu1n"]
+resource_name = "pulsate"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("pulse_effect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6foul"]
+_data = {
+"pulsate": SubResource("Animation_0nu1n")
+}
+
 [node name="Hud" type="CanvasLayer"]
 script = ExtResource("1_8b1dv")
 hide_time = 30
 hide_cooldown_time = 10
 metadata/_edit_vertical_guides_ = [1231.0, 1122.0, 1116.0]
+metadata/_edit_horizontal_guides_ = [809.0, 18.0]
+
+[node name="pulse_effect" type="TextureRect" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("20_dlqd0")
+expand_mode = 1
 
 [node name="phone_menu" type="Control" parent="."]
 layout_mode = 3
@@ -356,6 +391,10 @@ texture_progress = ExtResource("10_jhxjn")
 visible = false
 
 [node name="Phone" parent="." instance=ExtResource("14_0c38d")]
+offset_left = 8.0
+offset_top = 1.0
+offset_right = 8.0
+offset_bottom = 1.0
 scale = Vector2(3, 3)
 
 [node name="InputPanel" parent="." instance=ExtResource("14_c3exe")]
@@ -366,6 +405,11 @@ offset_left = 40.0
 offset_top = -50.0
 offset_right = 60.0
 offset_bottom = -40.0
+
+[node name="EffectPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_6foul")
+}
 
 [connection signal="released" from="phone_menu/open_phone" to="." method="_on_open_phone_released"]
 [connection signal="on_action" from="ButtonContainerLeft/UseButton" to="." method="_on_use_button_pressed"]

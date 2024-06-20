@@ -16,11 +16,13 @@ enum AudioBusChannels { MASTER, BGM, SFX, AMBIENT }
 @export var toilet_flush_volume: float
 @export var falling_books_volume: float
 @export var jack_in_the_box_volume: float
+@export var heart_beat_volume: float
 
 var background_music: AudioStream
 var footstep_player: AudioStreamPlayer = AudioStreamPlayer.new()
 var rain_player: AudioStreamPlayer = AudioStreamPlayer.new()
 var emf_player: AudioStreamPlayer = AudioStreamPlayer.new()
+var heartbeat_player: AudioStreamPlayer = AudioStreamPlayer.new()
 
 @onready var hunt_music: AudioStream = preload("res://sounds/assets/hunt_music.mp3")
 @onready var hide_sound: AudioStream = preload("res://sounds/assets/closet_door.mp3")
@@ -66,6 +68,12 @@ func _ready() -> void:
 	emf_player.volume_db = emf_volume
 	emf_player.bus = "SFX"
 	add_child(emf_player)
+
+	heartbeat_player.stream = preload("res://sounds/assets/fast_heart_beat.mp3")
+	heartbeat_player.name = "HEARTBEAT_PLAYER"
+	heartbeat_player.volume_db = heart_beat_volume
+	heartbeat_player.bus = "SFX"
+	add_child(heartbeat_player)
 
 	Global.sound = self
 	play_background_music()
@@ -209,6 +217,13 @@ func play_damage_sound() -> void:
 
 func play_heal_sound() -> void:
 	play_fx(heal_sound, heal_volume)
+
+func play_heartbeat_sound() -> void:
+	if !heartbeat_player.playing:
+		heartbeat_player.play()
+
+func stop_heartbeat_sound() -> void:
+	heartbeat_player.stop()
 
 func play_writing_sound(position: Vector2) -> void:
 	play_fx_2d(writing_sound, position, writing_volume)

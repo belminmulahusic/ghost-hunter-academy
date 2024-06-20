@@ -18,7 +18,7 @@ func set_ghost(ghost_instance: CharacterBody2D) -> void:
 	ghost_ai.pathfinder.max_speed = hunting_speed
 
 func enter() -> void:
-	ghost_ai.position = Global.ghost_room.ghost_spawnpoint
+	check_if_same_room()
 	ghost_ai.state_machine.travel("Run")
 	Global.current_level.ghost_barriers.set_collision_layer_value(2, false)
 	Global.current_level.ghost_barriers.set_collision_mask_value(2, false)
@@ -30,9 +30,16 @@ func update() -> void:
 	var space_state := ghost_ai.get_world_2d().direct_space_state
 	var physicsray_query := PhysicsRayQueryParameters2D.create(
 		ghost_ai.position, Global.player.position, ghost_ai.collision_mask, [ghost_ai])
-	var result := space_state.intersect_ray(physicsray_query)
+	var line_of_sight := space_state.intersect_ray(physicsray_query)
 
-	if !result and !has_hit and !Global.is_hiding:
+	if ghost_ai.global_position.distance_to(Global.player.global_position) <= 150:
+		Global.hud.play_pulse_anim()
+		Global.sound.play_heartbeat_sound()
+	else:
+		Global.hud.stop_pulse_anim()
+		Global.sound.stop_heartbeat_sound()
+
+	if !line_of_sight and !has_hit and !Global.is_hiding:
 		hunting_speed += 0.013
 		ghost_ai.line_of_sight = true
 		chasing = true
@@ -63,11 +70,21 @@ func search_rooms() -> void:
 	ghost_ai.pathfinder.target_position = current_room
 	previous_room = current_room
 
+#Prevent the ghost from spawning in the same room as the player
+func check_if_same_room() -> void:
+	var other_room : Vector2 = Global.player_room.ghost_spawnpoint
+	while Global.ghost_room.ghost_spawnpoint == other_room:
+		var random_index := randi_range(0, Global.ghost_spawnpoints.size() - 1)
+		other_room = Global.ghost_spawnpoints[random_index]
+	ghost_ai.position = other_room
+
 func exit() -> void:
 	ghost_ai.hunt_timer.stop()
 	Global.current_level.ghost_barriers.set_collision_layer_value(2, true)
 	Global.current_level.ghost_barriers.set_collision_mask_value(2, true)
 	ghost_ai.line_of_sight = false
+	Global.hud.stop_pulse_anim()
+	Global.sound.stop_heartbeat_sound()
 
 func on_hit_timer_timeout() -> void:
 	ghost_ai.hit_timer.stop()

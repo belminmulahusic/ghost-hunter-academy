@@ -45,6 +45,8 @@ var active_virtual_joystick: VirtualJoystick
 @onready var input_panel: InputPanel = $InputPanel
 @onready var item_name_display: Label = $ItemNameDisplay
 @onready var text_overlay: TextOverlay = $text_overlay
+@onready var effects_player : AnimationPlayer = $EffectPlayer
+@onready var pulse_effect : TextureRect = $pulse_effect
 
 
 func _init() -> void:
@@ -75,7 +77,9 @@ func _ready() -> void:
 	Global.endurance_status = $EnduranceStatus
 	Global.player_hp = $HPBar
 	Global.item_hud = $ActiveItemHud
+	Global.disable_ui = false
 	ItemManager.inventory_updated.connect(_update_hotbar)
+	Global.hide_ui.connect(_on_hide_ui)
 	_update_hotbar()
 	transition_rect.visible = false
 	Global.items_enabled = true
@@ -86,6 +90,7 @@ func _ready() -> void:
 	Global.input_panel = input_panel
 # show input hints or buttons when needed
 	_on_joy_connection_changed(0, false)
+
 
 
 func _process(_delta: float) -> void:
@@ -110,6 +115,8 @@ func _process(_delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if Global.disable_ui:
+		return
 	if Global.items_enabled:
 		if event.is_action_pressed("hotbar_1"):
 			ItemManager.active_slot_index = 0
@@ -223,6 +230,14 @@ func _clear_hotbar() -> void:
 		container.remove_child(child)
 		child.queue_free()
 
+func _on_hide_ui(_hide: bool) -> void:
+	Global.disable_ui = _hide
+	if _hide:
+		hide_common_ui_elements()
+		phone_button.hide()
+	else:
+		show_common_ui_elements()
+		phone_button.show()
 
 func _on_use_button_pressed() -> void:
 	var item: Item = ItemManager.inventory[ItemManager.active_slot_index]
@@ -411,7 +426,7 @@ func open_phone() -> void:
 		close_backpack()
 	Global.is_phone_open = true
 	phone.show()
-	phone.animations.play("open")
+	#phone.animations.play("open")
 	hide_common_ui_elements()
 	input_panel.hide_all()
 	input_panel.add_input_hint("ui_up", "Up")
@@ -425,7 +440,8 @@ func open_phone() -> void:
 func close_phone() -> void:
 	phone_button.texture_normal = phone_open
 	Global.is_phone_open = false
-	phone.animations.play("close")
+	#phone.animations.play("close")
+	phone.hide()
 	show_common_ui_elements()
 	input_panel.remove_input_hint("ui_up")
 	input_panel.remove_input_hint("ui_down")
@@ -554,3 +570,11 @@ func _on_orientation_changed() -> void:
 		active_button_container.backpack_button.visible = (
 			button_container_right.backpack_button.visible
 		)
+
+func play_pulse_anim() -> void:
+	pulse_effect.show()
+	effects_player.play("pulsate")
+
+func stop_pulse_anim() -> void:
+	effects_player.stop()
+	pulse_effect.hide()

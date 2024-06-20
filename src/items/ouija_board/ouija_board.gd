@@ -9,21 +9,25 @@ var answer := preload("res://items/ouija_board/answer.tscn")
 var ouija := preload("res://items/ouija_board/assets/Oijaboard.png")
 var answer_scene: Answer= answer.instantiate()
 var has_interacted := false
+var ouija_position: Vector2
 func on_pickup() -> void:
 	item.set_place_texture(preload("res://items/ouija_board/assets/OijaboardUnused.png"))
 	has_interacted = false
 	is_placed = false
 	Global.hud.remove_child(answer_scene)
 	answer_scene.hide()
+	ouija_position = Vector2(0,0)
 
 func place(_selected_question: int) -> void:
 	is_placed = true
 	ItemManager.remove_item()
-	item.placeable_place(Global.player.position)
+	ouija_position = Global.player.position
+	item.placeable_place(ouija_position)
 	selected_question = _selected_question
 
 func execute() -> bool:
 	if not is_placed:
+		Global.hide_ui.emit(true)
 		ask_scene = ask.instantiate()
 		ask_scene.effect = self
 		Global.hud.add_child(ask_scene)
@@ -34,6 +38,7 @@ func execute() -> bool:
 		&& Global.ghost.interaction() \
 		&& !has_interacted \
 		&& Global.ghost.ghost_object.is_ouija:
+			Global.ghost_interaction.new_emf_event(ouija_position, 15)
 			if answer_scene.is_placed:
 				has_interacted = true
 				var ouija_used: Item = Item.new(

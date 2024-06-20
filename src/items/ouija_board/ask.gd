@@ -4,7 +4,7 @@ extends Control
 var effect : OuijaBoardEffect
 var active: int
 var room: Room
-@onready var heading: Label = $Sprite2D/Heading
+@onready var heading: Label = $CenterContainer/Sprite2D/Heading
 @onready var ask1: Button = $VBoxContainer/Ask1
 @onready var ask2: Button = $VBoxContainer/Ask2
 @onready var ask3: Button = $VBoxContainer/Ask3
@@ -78,6 +78,7 @@ func _set_active_ask(n: int) -> void :
 func button_clicked(_active: int) -> void:
 	Global.player_controls_enabled = true
 	Global.items_enabled = true
+	Global.hide_ui.emit(false)
 	self.room = Global.player_room
 	effect.place(_active)
 	effect.answer_scene.is_placed = true

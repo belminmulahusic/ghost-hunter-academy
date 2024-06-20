@@ -3,6 +3,7 @@ class_name GhostCreator
 
 var ghosts: Array[Ghost] = []
 
+
 # Creates all the ghosts
 func _init() -> void:
 	var demon := Ghost.new("Demon", 2, 1.3, Vector2(-8, -1))
