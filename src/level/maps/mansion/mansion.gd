@@ -117,7 +117,7 @@ func _ready() -> void:
 	hiding_carpets.append($Hidingspots/hiding_carpets/livingroom_carpet)
 	hiding_carpets.append($Hidingspots/hiding_carpets/masterbedroom_carpet)
 	hiding_carpets.append($Hidingspots/hiding_carpets/storage_carpet)
-	
+
 	for carpet:TextureProgressBar in hiding_carpets:
 		carpet.value = 100
 
@@ -329,7 +329,7 @@ func load_hiding_carpets(remaining_time: float) -> bool:
 	for carpet in hiding_carpets:
 		#change_max_value(carpet, Global.hud.hide_cooldown_time)
 		carpet.value = carpet.max_value - remaining_time
-	return hiding_carpets[0].value == hiding_carpets[0].max_value 
+	return hiding_carpets[0].value == hiding_carpets[0].max_value
 
 func change_max_value(carpet: TextureProgressBar, new_max_value: float) -> void:
 	var loaded_percentage: float
