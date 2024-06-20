@@ -45,6 +45,8 @@ var active_virtual_joystick: VirtualJoystick
 @onready var input_panel: InputPanel = $InputPanel
 @onready var item_name_display: Label = $ItemNameDisplay
 @onready var text_overlay: TextOverlay = $text_overlay
+@onready var effects_player : AnimationPlayer = $EffectPlayer
+@onready var pulse_effect : TextureRect = $pulse_effect
 
 
 func _init() -> void:
@@ -87,6 +89,7 @@ func _ready() -> void:
 	Global.input_panel = input_panel
 # show input hints or buttons when needed
 	_on_joy_connection_changed(0, false)
+
 
 
 func _process(_delta: float) -> void:
@@ -570,3 +573,11 @@ func _on_orientation_changed() -> void:
 		active_button_container.backpack_button.visible = (
 			button_container_right.backpack_button.visible
 		)
+
+func play_pulse_anim() -> void:
+	pulse_effect.show()
+	effects_player.play("pulsate")
+
+func stop_pulse_anim() -> void:
+	effects_player.stop()
+	pulse_effect.hide()

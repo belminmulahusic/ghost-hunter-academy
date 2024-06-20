@@ -1,7 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://dqxvf3cp0s0au"]
+[gd_scene load_steps=5 format=3 uid="uid://dqxvf3cp0s0au"]
 
 [ext_resource type="Script" path="res://loading_screen/loading_screen.gd" id="1_e5asa"]
 [ext_resource type="Texture2D" uid="uid://ncrfqdsqq2xy" path="res://main_menu/assets/background.png" id="2_6y7s6"]
+[ext_resource type="SpriteFrames" uid="uid://e1x3w4facco0" path="res://loading_screen/assets/circle.tres" id="3_c1ojt"]
+[ext_resource type="Texture2D" uid="uid://bcjak2m5oce1i" path="res://loading_screen/assets/loading.png" id="4_fckf1"]
 
 [node name="LoadingScreen" type="CanvasLayer"]
 script = ExtResource("1_e5asa")
@@ -15,17 +17,27 @@ grow_vertical = 2
 texture = ExtResource("2_6y7s6")
 expand_mode = 2
 
-[node name="ProgressBar" type="ProgressBar" parent="."]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -463.0
-offset_top = -33.0
-offset_right = 463.0
-offset_bottom = 33.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/font_size = 35
-max_value = 1.0
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -278.0
+offset_top = -168.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="loading_circle" type="AnimatedSprite2D" parent="Control"]
+position = Vector2(170, 68)
+scale = Vector2(2.06339, 2.06339)
+sprite_frames = ExtResource("3_c1ojt")
+animation = &"loading"
+frame = 4
+frame_progress = 0.600833
+
+[node name="text" type="Sprite2D" parent="Control"]
+position = Vector2(-81, 69)
+scale = Vector2(1.22094, 1.22094)
+texture = ExtResource("4_fckf1")
