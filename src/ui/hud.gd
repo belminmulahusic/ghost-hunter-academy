@@ -85,7 +85,6 @@ func _ready() -> void:
 	Global.items_enabled = true
 	evidence_helper.update_filter()
 	phone.hud_node = self
-	phone.hide()
 	show_common_ui_elements()
 	Global.input_panel = input_panel
 # show input hints or buttons when needed
@@ -380,6 +379,8 @@ func hide_common_ui_elements() -> void:
 		active_button_container.hide()
 	hotbar.hide()
 	text_overlay.pause()
+	active_item_hud.hide()
+	phone_button.hide()
 	Global.items_enabled = false
 	Global.player_controls_enabled = false
 
@@ -390,6 +391,8 @@ func show_common_ui_elements() -> void:
 	hotbar.show()
 	item_name_display.show()
 	text_overlay.unpause()
+	active_item_hud.show()
+	phone_button.show()
 	Global.items_enabled = true
 	Global.player_controls_enabled = true
 	if !Global.is_joy_connected && DisplayServer.is_touchscreen_available():

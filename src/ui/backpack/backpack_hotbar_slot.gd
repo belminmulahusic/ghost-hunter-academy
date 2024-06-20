@@ -3,7 +3,7 @@ extends TextureButton
 
 signal hotbar_pressed(slot: int)
 @export var slot_index := -1  # identify hotbar location
-var texture_active := preload("res://ui/hotbar/assets/itemSlotActive.png")
+var texture_active := preload("res://ui/hotbar/assets/item_slot_active.png")
 
 @onready var icon: TextureRect = $Icon
 

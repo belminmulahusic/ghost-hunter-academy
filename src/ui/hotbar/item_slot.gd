@@ -1,7 +1,7 @@
 class_name ItemSlot
 extends TextureButton
 
-var texture_active := preload("res://ui/hotbar/assets/itemSlotActive.png")
+var texture_active := preload("res://ui/hotbar/assets/item_slot_active.png")
 var slot_index := -1  # identify hotbar location
 
 @onready var icon: TextureRect = $Icon
