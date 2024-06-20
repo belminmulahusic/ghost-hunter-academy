@@ -20,7 +20,7 @@ func on_pickup() -> void:
 
 func place(_selected_question: int) -> void:
 	is_placed = true
-	ItemManager.remove_item()
+	Global.player.inventory.remove_item()
 	ouija_position = Global.player.position
 	item.placeable_place(ouija_position)
 	selected_question = _selected_question
@@ -45,7 +45,7 @@ func execute() -> bool:
 						"Ouija",
 						ouija,
 						self,
-						ItemManager.ItemType.USEABLE
+						item.ItemType.USEABLE
 						)
 				ouija_used.set_place_texture(ouija)
 				ouija_used.placeable_place(self.placed_item.position, false)

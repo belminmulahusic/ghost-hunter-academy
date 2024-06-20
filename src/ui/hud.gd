@@ -72,15 +72,14 @@ func _ready() -> void:
 
 	Settings.left_oriented_setting_changed.connect(_on_orientation_changed)
 	Settings.player_hint_setting_changed.connect(_on_input_hint_changed)
-	ItemManager.clear_inventory()
+	# ItemManager.clear_inventory()
 	Global.player_could_pickup.connect(_on_player_could_pickup)
 	Global.endurance_status = $EnduranceStatus
 	Global.player_hp = $HPBar
 	Global.item_hud = $ActiveItemHud
 	Global.disable_ui = false
-	ItemManager.inventory_updated.connect(_update_hotbar)
+	Global.inventory_updated.connect(_update_hotbar)
 	Global.hide_ui.connect(_on_hide_ui)
-	_update_hotbar()
 	transition_rect.visible = false
 	Global.items_enabled = true
 	evidence_helper.update_filter()
@@ -119,25 +118,26 @@ func _input(event: InputEvent) -> void:
 		return
 	if Global.items_enabled:
 		if event.is_action_pressed("hotbar_1"):
-			ItemManager.active_slot_index = 0
+			Global.player.inventory.active_slot_index = 0
 			_update_hotbar()
 		if event.is_action_pressed("hotbar_2"):
-			ItemManager.active_slot_index = 1
+			Global.player.inventory.active_slot_index = 1
 			_update_hotbar()
 		if event.is_action_pressed("hotbar_3"):
-			ItemManager.active_slot_index = 2
+			Global.player.inventory.active_slot_index = 2
 			_update_hotbar()
 		if event.is_action_pressed("hotbar_4"):
-			ItemManager.active_slot_index = 3
+			Global.player.inventory.active_slot_index = 3
 			_update_hotbar()
 		if event.is_action_pressed("item_next"):
-			ItemManager.active_slot_index = (ItemManager.active_slot_index + 1) % 4
+			Global.player.inventory.active_slot_index = (Global.player.inventory.active_slot_index + 1) % 4
 			_update_hotbar()
 		if event.is_action_pressed("item_prev"):
-			ItemManager.active_slot_index = (ItemManager.active_slot_index + 4 - 1) % 4
+			Global.player.inventory.active_slot_index = (
+				Global.player.inventory.active_slot_index + 4 - 1) % 4
 			_update_hotbar()
 		if event.is_action_pressed("use_item"):
-			var item := ItemManager.inventory[ItemManager.active_slot_index]
+			var item := Global.player.inventory.inventory[Global.player.inventory.active_slot_index]
 			if item:
 				item.activate()
 				_update_hotbar()
@@ -171,31 +171,30 @@ func _input(event: InputEvent) -> void:
 # empty and rebuild hotbar
 func _update_hotbar() -> void:
 	# remove ui scene of last active item
-	if ItemManager.inventory[last_slot]:
-		ItemManager.inventory[last_slot].teardown()
-	last_slot = ItemManager.active_slot_index
+	if Global.player.inventory.inventory[last_slot]:
+		Global.player.inventory.inventory[last_slot].teardown()
+	last_slot = Global.player.inventory.active_slot_index
 
 	# remove all item slots
 	_clear_hotbar()
 	# add item slots
-	for i in range(ItemManager.inventory_size):
+	for i in range(Global.player.inventory.inventory.size()):
 		var slot: ItemSlot = Global.item_slot.instantiate()
 		slot.slot_index = i
 		container.add_child(slot)
 		slot.setup()
-		var item: Item = ItemManager.inventory[i]
-		if not is_backpack_open and i == ItemManager.active_slot_index:
+		var item: Item = Global.player.inventory.inventory[i]
+		if not is_backpack_open and i == Global.player.inventory.active_slot_index:
 			slot.set_active()
 			if item != null:
 				item_name_display.text = item.name
 				item_name_display.show()
 				item.setup()
 				if (
-					item.type == ItemManager.ItemType.USEABLE
+					item.type == Item.ItemType.USEABLE
 					and (
 						not item.effect is ExorcismEffect
-						or not ItemManager.exorcism_cooldown_time
-						or ItemManager.exorcism_cooldown_time.time_left <= 0
+						or Global.player.exorcism_timer.is_stopped()
 					)
 				):
 					if !Global.is_hiding:
@@ -203,13 +202,13 @@ func _update_hotbar() -> void:
 					active_button_container.use_button.texture_normal = use_texture
 					active_button_container.use_button.texture_pressed = use_texture_pressed
 					active_button_container.use_button.show()
-				elif item.type == ItemManager.ItemType.PLACEABLE:
+				elif item.type == Item.ItemType.PLACEABLE:
 					if !Global.is_hiding:
 						input_panel.change_action_label("use_item", "Place")
 					active_button_container.use_button.texture_normal = place_texture
 					active_button_container.use_button.texture_pressed = place_texture_pressed
 					active_button_container.use_button.show()
-				elif item.type == ItemManager.ItemType.UIONLY:
+				elif item.type == Item.ItemType.UIONLY:
 					input_panel.remove_input_hint("use_item")
 			else:
 				item_name_display.hide()
@@ -240,7 +239,7 @@ func _on_hide_ui(_hide: bool) -> void:
 		phone_button.show()
 
 func _on_use_button_pressed() -> void:
-	var item: Item = ItemManager.inventory[ItemManager.active_slot_index]
+	var item: Item = Global.player.inventory.inventory[Global.player.inventory.active_slot_index]
 	if item:
 		item.activate()
 		_update_hotbar()
@@ -365,10 +364,10 @@ func open_backpack() -> void:
 	is_backpack_open = true
 	_update_hotbar()
 	backpack.hotbar_active = false
-	ItemManager.active_backpack_slot_index = 0
+	Global.player.backpack.active_slot_index = 0
 	backpack.set_process_input(true)
 	backpack_overlay.show()
-	ItemManager.storage_updated.emit()
+	Global.storage_updated.emit()
 
 
 func hide_common_ui_elements() -> void:

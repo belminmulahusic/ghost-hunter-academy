@@ -8,7 +8,7 @@ var texture_active := preload("res://ui/hotbar/assets/itemSlotActive.png")
 @onready var icon: TextureRect = $Icon
 
 func _ready() -> void:
-	var item := ItemManager.inventory[slot_index]
+	var item := Global.player.inventory.inventory[slot_index]
 	if item:
 		icon.texture = item.texture
 

@@ -12,7 +12,7 @@ func execute() -> bool:
 			"Ghost Book",
 			preload("res://items/book/assets/icon_book_used.tres"),
 			null,
-			ItemManager.ItemType.PLACEABLE
+			item.ItemType.PLACEABLE
 		)
 		book_used.set_place_texture(preload("res://items/book/assets/place_book_used.tres"))
 

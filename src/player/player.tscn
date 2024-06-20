@@ -1,4 +1,4 @@
-[gd_scene load_steps=105 format=3 uid="uid://bt3lxsk7o7jsm"]
+[gd_scene load_steps=107 format=3 uid="uid://bt3lxsk7o7jsm"]
 
 [ext_resource type="Script" path="res://player/player.gd" id="1_1g58h"]
 [ext_resource type="Texture2D" uid="uid://ctk03qbsfd12r" path="res://player/assets/Light/circle_light.png" id="2_fqe32"]
@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://xx8sdkbnmyg3" path="res://player/assets/Hairstyles/Hairstyle_01_06.png" id="5_lxk3n"]
 [ext_resource type="Texture2D" uid="uid://bgyht2v0xrgtd" path="res://player/assets/Accessories/Accessory_19_Party_Cone_01.png" id="6_p6fa3"]
 [ext_resource type="Texture2D" uid="uid://cvdufgdrw658y" path="res://player/assets/Bodies/body_knife.png" id="7_q5uy6"]
+[ext_resource type="PackedScene" uid="uid://bx2evy6ek2gjw" path="res://items/inventory.tscn" id="9_0suup"]
+[ext_resource type="Script" path="res://player/academy_points.gd" id="11_756bm"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5ai4o"]
 radius = 0.0
@@ -4734,6 +4736,18 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExorcismRange"]
 shape = SubResource("CircleShape2D_d1gie")
 
+[node name="Inventory" parent="." instance=ExtResource("9_0suup")]
+
+[node name="Backpack" parent="." instance=ExtResource("9_0suup")]
+inventory_size = 32
+
+[node name="AcademyPoints" type="Node" parent="."]
+script = ExtResource("11_756bm")
+
+[node name="ExorcismTimer" type="Timer" parent="."]
+one_shot = true
+
 [connection signal="animation_finished" from="AnimationTree" to="." method="_on_animation_tree_animation_finished"]
 [connection signal="body_entered" from="ExorcismRange" to="." method="_on_exorcism_range_body_entered"]
 [connection signal="body_exited" from="ExorcismRange" to="." method="_on_exorcism_range_body_exited"]
+[connection signal="timeout" from="ExorcismTimer" to="." method="_on_exorcism_timer_timeout"]

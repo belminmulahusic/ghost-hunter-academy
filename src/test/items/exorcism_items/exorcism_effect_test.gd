@@ -24,7 +24,7 @@ func test_execute_does_not_hit_when_wrong_item() -> void:
 			"OtherTestItem",
 			null,
 			auto_free(ExorcismEffect.new()) as ItemEffect,
-			ItemManager.ItemType.USEABLE
+			Item.ItemType.USEABLE
 		)
 	)
 
@@ -47,7 +47,7 @@ func test_execute_does_not_hit_when_wrong_room() -> void:
 			"TestItem",
 			null,
 			auto_free(ExorcismEffect.new()) as ItemEffect,
-			ItemManager.ItemType.USEABLE
+			Item.ItemType.USEABLE
 		)
 	)
 
@@ -71,7 +71,7 @@ func test_execute_does_not_hit_when_out_of_range() -> void:
 			"TestItem",
 			null,
 			auto_free(ExorcismEffect.new()) as ItemEffect,
-			ItemManager.ItemType.USEABLE
+			Item.ItemType.USEABLE
 		)
 	)
 
@@ -95,7 +95,7 @@ func test_execute_does_hit_when_conditions_met() -> void:
 			"TestItem",
 			null,
 			auto_free(ExorcismEffect.new()) as ItemEffect,
-			ItemManager.ItemType.USEABLE
+			Item.ItemType.USEABLE
 		)
 	)
 

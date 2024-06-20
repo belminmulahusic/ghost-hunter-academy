@@ -1,5 +1,7 @@
 extends Node
 
+signal inventory_updated  # emit when inventory is changed
+signal storage_updated  # emit when inventory is changed
 signal player_could_pickup(can_pickup: bool, placed_item: PlaceItem)
 signal show_help_text(message: HelpMessage)
 signal pause_help_pipeline(paused: bool)

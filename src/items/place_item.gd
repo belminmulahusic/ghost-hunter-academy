@@ -10,7 +10,7 @@ var is_player_in_range := false  # is player inside area2d
 func _process(_delta: float) -> void:
 	if (
 		is_player_in_range
-		and ItemManager.is_slot_free()
+		and Global.player.inventory.is_slot_free()
 		and Input.is_action_just_pressed("add_item")
 	):
 		pickup()
@@ -18,10 +18,10 @@ func _process(_delta: float) -> void:
 
 # add item to hotbar and remove it from the map
 func pickup() -> bool:
-	if is_player_in_range and ItemManager.is_slot_free():
+	if is_player_in_range and Global.player.inventory.is_slot_free():
 		if item:
 			item.on_pickup()
-			ItemManager.add_item(item)
+			Global.player.inventory.add_item(item)
 		self.queue_free()
 		return true
 	return false

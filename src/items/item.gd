@@ -1,10 +1,12 @@
 class_name Item
 
+enum ItemType { USEABLE, PLACEABLE, UIONLY }
+
 var name: String
 var texture: Texture  # displayed in hotbar
 var ui_scene: Control  # ui element, displayed when selecting the item; can be null
 var effect: ItemEffect  # effect executed when using item button; can be null
-var type: ItemManager.ItemType  # UIONLY, Place or Use Item
+var type: ItemType  # UIONLY, Place or Use Item
 var place_item_texture: Texture  # displayed when placed; can be null
 var item_room: Room
 var max_cooldown: int
@@ -15,7 +17,7 @@ func _init(
 	_name: String,
 	_texture: Texture,
 	_effect: ItemEffect,
-	_type: ItemManager.ItemType,
+	_type: ItemType,
 	cooldown: int = 0
 ) -> void:
 	self.name = _name
@@ -49,16 +51,16 @@ func setup() -> void:
 # called when the item button is clicked
 func activate() -> void:
 	if (
-		type == ItemManager.ItemType.USEABLE
+		type == ItemType.USEABLE
 		and effect
 		and (not effect is ExorcismEffect
-		or not ItemManager.is_on_exorcism_cooldown())
+		or not Global.player.is_on_exorcism_cooldown)
 	):
 		if max_cooldown > 0:
-			ItemManager.start_exorcism_cooldown(max_cooldown)
+			Global.player.start_exorcism_cooldown(max_cooldown)
 		effect.execute()
-	if type == ItemManager.ItemType.PLACEABLE:
-		ItemManager.remove_item()
+	if type == ItemType.PLACEABLE:
+		Global.player.inventory.remove_item()
 		placeable_place(Global.player.global_position)
 	if Global.ghost.ghost_aggro < 25:
 		Global.ghost.change_aggro(0.1)

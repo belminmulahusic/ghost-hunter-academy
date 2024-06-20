@@ -5,7 +5,7 @@ extends Node2D
 func _ready() -> void:
 	init_global()
 	item_loadout()
-	ItemManager.inventory_updated.emit()
+	Global.inventory_updated.emit()
 	OuijaAsk.set_questions()
 
 	load_level()
@@ -33,10 +33,10 @@ func item_loadout() -> void:
 		"EMF",
 		preload("res://items/emf_reader/assets/EMF_32px.png"),
 		null,
-		ItemManager.ItemType.UIONLY
+		Item.ItemType.UIONLY
 	)
 	_emf.set_ui_scene(preload("res://items/emf_reader/emf_reader_ui.tscn"))
-	ItemManager.add_item_to_slot(_emf, 0)
+	Global.player.inventory.add_item_to_slot(_emf, 0)
 
 	# Flashlight
 	# Die Textur ist oversized, falls jemand nen Fix findet bitte hier auch xd
@@ -44,78 +44,78 @@ func item_loadout() -> void:
 		"Flashlight",
 		preload("res://items/flashlight/assets/flashlight_32.png"),
 		LightEffect.new(),
-		ItemManager.ItemType.USEABLE
+		Item.ItemType.USEABLE
 	)
-	ItemManager.add_item_to_slot(_flashlight, 1)
+	Global.player.inventory.add_item_to_slot(_flashlight, 1)
 
 	# Book
 	var _book: Item = Item.new(
 		"Ghost Book",
 		preload("res://items/book/assets/icon_book.tres"),
 		BookEffect.new(),
-		ItemManager.ItemType.PLACEABLE
+		Item.ItemType.PLACEABLE
 	)
 	_book.set_place_texture(preload("res://items/book/assets/place_book.tres"))
-	ItemManager.add_item_to_backpack(_book)
+	Global.player.backpack.add_item_to_first_free_slot(_book)
 	# Ouijaboard
 	var OuijaTexture: Texture = preload("res://items/ouija_board/assets/OijaboardUnused.png")
 	var _ouija: Item = Item.new(
 		"Ouijaboard",
 		OuijaTexture,
 		OuijaBoardEffect.new(),
-		ItemManager.ItemType.USEABLE
+		Item.ItemType.USEABLE
 	)
 	_ouija.set_place_texture(OuijaTexture)
-	ItemManager.add_item_to_backpack(_ouija)
+	Global.player.backpack.add_item_to_first_free_slot(_ouija)
 
 	# Thermometer
 	var _thermometer: Item = Item.new(
 		"Thermometer",
 		preload("res://items/thermometer/assets/thermometer_32.png"),
 		null,
-		ItemManager.ItemType.UIONLY
+		Item.ItemType.UIONLY
 	)
 	_thermometer.set_ui_scene(preload("res://items/thermometer/thermometer.tscn"))
-	ItemManager.add_item_to_backpack(_thermometer)
+	Global.player.backpack.add_item_to_first_free_slot(_thermometer)
 
 	# Exorcism Items
 	var _holy_water: Item = Item.new(
 		"Holy Water",
 		preload("res://items/exorcism_items/assets/holy_water_32.png"),
 		ExorcismEffect.new(),
-		ItemManager.ItemType.USEABLE,
+		Item.ItemType.USEABLE,
 		20
 	)
-	ItemManager.add_item_to_backpack(_holy_water)
+	Global.player.backpack.add_item_to_first_free_slot(_holy_water)
 	var _holy_cross: Item = Item.new(
 		"Holy Cross",
 		preload("res://items/exorcism_items/assets/holy_cross_32.png"),
 		ExorcismEffect.new(),
-		ItemManager.ItemType.USEABLE,
+		Item.ItemType.USEABLE,
 		20
 	)
-	ItemManager.add_item_to_backpack(_holy_cross)
+	Global.player.backpack.add_item_to_first_free_slot(_holy_cross)
 	var _silver_bullet: Item = Item.new(
 		"Silver Bullet",
 		preload("res://items/exorcism_items/assets/silver_bullet_32.png"),
 		ExorcismEffect.new(),
-		ItemManager.ItemType.USEABLE,
+		Item.ItemType.USEABLE,
 		20
 	)
-	ItemManager.add_item_to_backpack(_silver_bullet)
+	Global.player.backpack.add_item_to_first_free_slot(_silver_bullet)
 	var _talisman: Item = Item.new(
 		"Talisman",
 		preload("res://items/exorcism_items/assets/talisman_32.png"),
 		ExorcismEffect.new(),
-		ItemManager.ItemType.USEABLE,
+		Item.ItemType.USEABLE,
 		20
 	)
-	ItemManager.add_item_to_backpack(_talisman)
+	Global.player.backpack.add_item_to_first_free_slot(_talisman)
 	var _mirror: Item = Item.new(
 		"Magic Hand Mirror",
 		preload("res://items/exorcism_items/assets/mirror_32.png"),
 		ExorcismEffect.new(),
-		ItemManager.ItemType.USEABLE,
+		Item.ItemType.USEABLE,
 		20
 	)
-	ItemManager.add_item_to_backpack(_mirror)
+	Global.player.backpack.add_item_to_first_free_slot(_mirror)

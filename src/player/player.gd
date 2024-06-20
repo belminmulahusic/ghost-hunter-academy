@@ -29,6 +29,12 @@ var endurance_refill_cooldown: float = ENDURANCE_REFILL_COOLDOWN
 var untill_endurance_refill: float = ENDURANCE_REFILL_DELAY
 var untill_endurance_decay: float = ENDURANCE_DECAY_DELAY
 
+var is_on_exorcism_cooldown: bool
+
+@onready var inventory: PlayerInventory = $Inventory
+@onready var backpack: PlayerInventory = $Backpack
+@onready var exorcism_timer: Timer = $ExorcismTimer
+
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var animation_mode: AnimationNodeStateMachinePlayback = (
 	animation_tree.get("parameters/playback"))
@@ -45,6 +51,7 @@ func _ready() -> void:
 	Global.endurance_status.max_value = ENDURANCE_MAX
 	Global.endurance_status.step = 1
 	Global.endurance_status.value = ENDURANCE_MAX
+
 	hp_ui.max_value = HP_MAX
 	hp_ui.value = current_hp
 	hp_ui.stretch_margin_right = hp_ui.texture_under.get_width() * HP_MAX
@@ -222,3 +229,12 @@ func _on_animation_tree_animation_finished(anim_name: StringName) -> void:
 				Global.main_scene.load_end_screen(false)
 		_:
 			return
+
+func start_exorcism_cooldown(initial: int) -> void:
+	exorcism_timer.wait_time = initial
+	is_on_exorcism_cooldown = true
+	exorcism_timer.start()
+
+
+func _on_exorcism_timer_timeout() -> void:
+	is_on_exorcism_cooldown = false
