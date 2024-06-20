@@ -224,11 +224,12 @@ visibility_mode = 1
 script = ExtResource("5_ocm5j")
 
 [node name="HidingTimer" type="Timer" parent="ButtonContainerLeft/HideButton"]
-wait_time = 20.0
+wait_time = 15.0
 one_shot = true
 
 [node name="HidingCooldown" type="Timer" parent="ButtonContainerLeft/HideButton"]
 wait_time = 10.0
+one_shot = true
 
 [node name="ButtonContainerRight" type="Control" parent="."]
 visible = false
@@ -281,6 +282,7 @@ one_shot = true
 
 [node name="HidingCooldown" type="Timer" parent="ButtonContainerRight/HideButton"]
 wait_time = 10.0
+one_shot = true
 
 [node name="BackpackOverlay" type="ColorRect" parent="."]
 visible = false

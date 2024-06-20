@@ -11,6 +11,7 @@ var bathroom: Room
 var kids_room: Room
 var storage_room: Room
 var bookshelf_animation_played := false
+var hiding_carpets :Array[TextureProgressBar]= []
 
 @onready var spawn: Marker2D = $Player_spawn
 @onready var ghost_barriers: StaticBody2D = $Rooms/Ghost_barriers
@@ -112,6 +113,15 @@ func _ready() -> void:
 
 	Global.ghost.change_room(Global.ghost_spawnpoints)
 	Global.is_hiding_possible = true
+
+	hiding_carpets.append($Hidingspots/hiding_carpets/livingroom_carpet)
+	hiding_carpets.append($Hidingspots/hiding_carpets/masterbedroom_carpet)
+	hiding_carpets.append($Hidingspots/hiding_carpets/storage_carpet)
+	
+	for carpet:TextureProgressBar in hiding_carpets:
+		carpet.max_value = Global.hud.hide_time
+		carpet.value = Global.hud.hide_time
+
 
 func add_room_ghost_spawns(room: Room) -> void:
 	var spawnpoint := room.ghost_spawnpoint
@@ -306,3 +316,21 @@ func _on_toy_area_body_entered(body: Node2D) -> void:
 		jack_in_the_box_animation.play("playing")
 		Global.sound.play_jack_in_the_box_sound(body.position)
 		Global.ghost_interaction.new_emf_event(body.position, 15)
+
+func unload_hiding_carpets(delta: float) -> void:
+	for carpet in hiding_carpets:
+		change_max_value(carpet, Global.hud.hide_time)
+		carpet.value = carpet.value - delta
+
+func load_hiding_carpets(delta: float) -> void:
+	for carpet in hiding_carpets:
+		change_max_value(carpet, Global.hud.hide_cooldown_time)
+		carpet.value = carpet.value - delta
+
+func change_max_value(carpet: TextureProgressBar, new_max_value: float) -> void:
+	var loaded_percentage: float
+	if carpet.max_value != new_max_value:
+		print("unequals")
+		loaded_percentage = carpet.value / carpet.max_value
+		carpet.max_value = Global.hud.hide_cooldown_time
+		carpet.value = carpet.max_value * loaded_percentage
