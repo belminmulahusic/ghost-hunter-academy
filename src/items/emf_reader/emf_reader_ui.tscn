@@ -14,7 +14,7 @@ script = ExtResource("1_t5qop")
 
 [node name="EmfValue" type="Sprite2D" parent="."]
 unique_name_in_owner = true
-position = Vector2(10, 0)
+position = Vector2(58, 153)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("1_8a8rn")
 vframes = 6
