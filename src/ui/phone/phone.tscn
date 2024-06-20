@@ -1,4 +1,4 @@
-[gd_scene load_steps=44 format=3 uid="uid://b4kbv4omsdhyo"]
+[gd_scene load_steps=50 format=3 uid="uid://b4kbv4omsdhyo"]
 
 [ext_resource type="Script" path="res://ui/phone/phone.gd" id="1_ug52c"]
 [ext_resource type="Texture2D" uid="uid://bcsefmn58f4p3" path="res://ui/phone/assets/phone.png" id="2_e7waa"]
@@ -24,16 +24,29 @@
 [ext_resource type="Texture2D" uid="uid://bxxq1ubjqqthd" path="res://ui/phone/assets/ghost_wiki_h.png" id="19_1qa5l"]
 [ext_resource type="FontFile" uid="uid://cb8lj0f2kjjm3" path="res://items/thermometer/assets/superstar_memesbruh03.ttf" id="19_fs16u"]
 [ext_resource type="Texture2D" uid="uid://omn3c7m64knn" path="res://ui/phone/assets/homebutton_p.png" id="20_b64k0"]
+[ext_resource type="Texture2D" uid="uid://ojfapk7wnqwt" path="res://ui/phone/assets/stats.png" id="21_awt5k"]
 [ext_resource type="Texture2D" uid="uid://c3nrln5ai0u7j" path="res://ui/assets/focus.png" id="21_f66mo"]
 [ext_resource type="Texture2D" uid="uid://pi2abblq2ggn" path="res://ui/phone/assets/homebutton_h.png" id="21_rkmj3"]
 [ext_resource type="Texture2D" uid="uid://by6k6mrs3hun0" path="res://icon.svg" id="22_5n32p"]
 [ext_resource type="Texture2D" uid="uid://b4383gicacjtj" path="res://ui/phone/assets/back.png" id="22_iv8x2"]
 [ext_resource type="Texture2D" uid="uid://dh5qwvgekrmqr" path="res://ui/phone/assets/phone_background_evidences.png" id="22_qlr5x"]
+[ext_resource type="Texture2D" uid="uid://bcy4ttnwedpwh" path="res://ui/phone/assets/stats_p.png" id="22_uhvl5"]
 [ext_resource type="Texture2D" uid="uid://co38kkgkedn2l" path="res://ui/phone/assets/phone_background_wiki_menu.png" id="22_ykmds"]
+[ext_resource type="Texture2D" uid="uid://cwqam2sxvqx07" path="res://ui/phone/assets/stats_h.png" id="23_4uyfd"]
 [ext_resource type="Texture2D" uid="uid://bn155pkih8v10" path="res://ui/phone/assets/back_p.png" id="23_k30qd"]
 [ext_resource type="Texture2D" uid="uid://d2ldcj2xxnj28" path="res://ui/phone/assets/back_h.png" id="24_qhiyk"]
 [ext_resource type="Texture2D" uid="uid://cerc508lcbuvl" path="res://ui/phone/assets/phone_background_wiki_page.png" id="26_06e1c"]
 [ext_resource type="Texture2D" uid="uid://cvbjtm3wxdsv6" path="res://ui/phone/assets/phone_background_settings.png" id="33_n5oiu"]
+
+[sub_resource type="Theme" id="Theme_u01ix"]
+default_font = ExtResource("19_fs16u")
+
+[sub_resource type="Theme" id="Theme_bmic4"]
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/constants/outline_size = 4
+
+[sub_resource type="Theme" id="Theme_5wefa"]
+Button/fonts/font = null
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oqe6g"]
 texture = ExtResource("21_f66mo")
@@ -101,16 +114,17 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_u01ix")
 script = ExtResource("1_ug52c")
 
 [node name="homescreen" type="Control" parent="."]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = -140.0
 offset_top = -59.0
 offset_right = 119.0
 offset_bottom = 69.0
+theme = SubResource("Theme_bmic4")
 
 [node name="ColorRect" type="ColorRect" parent="homescreen"]
 show_behind_parent = true
@@ -123,11 +137,11 @@ color = Color(0.129412, 0.156863, 0.231373, 1)
 
 [node name="settings" type="TextureButton" parent="homescreen"]
 layout_mode = 0
-offset_left = 80.0
-offset_top = 63.0
-offset_right = 120.0
-offset_bottom = 103.0
-scale = Vector2(1.25676, 1.25676)
+offset_left = 162.0
+offset_top = 68.0
+offset_right = 202.0
+offset_bottom = 108.0
+scale = Vector2(1.2, 1.2)
 focus_neighbor_left = NodePath("../shop")
 focus_neighbor_top = NodePath("../wiki")
 focus_neighbor_right = NodePath("../restart")
@@ -139,13 +153,22 @@ texture_hover = ExtResource("8_5mqlx")
 texture_focused = ExtResource("8_5mqlx")
 stretch_mode = 0
 
+[node name="Label" type="Label" parent="homescreen/settings"]
+layout_mode = 0
+offset_left = 6.36556
+offset_top = 38.1934
+offset_right = 67.3656
+offset_bottom = 54.1934
+scale = Vector2(0.484, 0.5)
+text = "SETTINGS"
+
 [node name="shop" type="TextureButton" parent="homescreen"]
 layout_mode = 0
-offset_left = 26.0
-offset_top = 63.0
-offset_right = 66.0
-offset_bottom = 103.0
-scale = Vector2(1.25513, 1.25513)
+offset_left = 19.0
+offset_top = 10.0
+offset_right = 59.0
+offset_bottom = 50.0
+scale = Vector2(1.2, 1.2)
 focus_neighbor_left = NodePath("../../homebutton")
 focus_neighbor_top = NodePath("../evidence")
 focus_neighbor_right = NodePath("../settings")
@@ -157,13 +180,22 @@ texture_hover = ExtResource("11_1ix4u")
 texture_focused = ExtResource("11_1ix4u")
 stretch_mode = 0
 
+[node name="Label" type="Label" parent="homescreen/shop"]
+layout_mode = 0
+offset_left = 11.9509
+offset_top = 38.243
+offset_right = 43.9509
+offset_bottom = 54.243
+scale = Vector2(0.5, 0.5)
+text = "SHOP"
+
 [node name="mainmenu" type="TextureButton" parent="homescreen"]
 layout_mode = 0
-offset_left = 166.0
-offset_top = 9.0
-offset_right = 206.0
-offset_bottom = 49.0
-scale = Vector2(1.25604, 1.25604)
+offset_left = 44.0
+offset_top = 68.0
+offset_right = 84.0
+offset_bottom = 108.0
+scale = Vector2(1.2, 1.2)
 focus_neighbor_left = NodePath("../wiki")
 focus_neighbor_right = NodePath("../../homebutton")
 focus_neighbor_bottom = NodePath("../restart")
@@ -175,13 +207,21 @@ texture_hover = ExtResource("14_foguj")
 texture_focused = ExtResource("14_foguj")
 stretch_mode = 0
 
+[node name="Label" type="Label" parent="homescreen/mainmenu"]
+offset_left = 3.1846
+offset_top = 38.2153
+offset_right = 71.1846
+offset_bottom = 54.2153
+scale = Vector2(0.5, 0.5)
+text = "MAIN MENU"
+
 [node name="restart" type="TextureButton" parent="homescreen"]
 layout_mode = 0
-offset_left = 166.0
-offset_top = 62.0
-offset_right = 206.0
-offset_bottom = 102.0
-scale = Vector2(1.25643, 1.25643)
+offset_left = 103.0
+offset_top = 68.0
+offset_right = 143.0
+offset_bottom = 108.0
+scale = Vector2(1.2, 1.2)
 focus_neighbor_left = NodePath("../settings")
 focus_neighbor_top = NodePath("../mainmenu")
 focus_neighbor_right = NodePath("../../homebutton")
@@ -193,13 +233,21 @@ texture_hover = ExtResource("17_kbep6")
 texture_focused = ExtResource("17_kbep6")
 stretch_mode = 0
 
+[node name="Label" type="Label" parent="homescreen/restart"]
+offset_left = 6.92309
+offset_top = 38.4615
+offset_right = 61.9231
+offset_bottom = 54.4615
+scale = Vector2(0.484, 0.5)
+text = "RESTART"
+
 [node name="evidence" type="TextureButton" parent="homescreen"]
 layout_mode = 0
-offset_left = 26.0
-offset_top = 11.0
-offset_right = 66.0
-offset_bottom = 51.0
-scale = Vector2(1.2559, 1.2559)
+offset_left = 187.0
+offset_top = 10.0
+offset_right = 227.0
+offset_bottom = 50.0
+scale = Vector2(1.2, 1.2)
 focus_neighbor_left = NodePath("../../homebutton")
 focus_neighbor_right = NodePath("../wiki")
 focus_neighbor_bottom = NodePath("../shop")
@@ -211,13 +259,21 @@ texture_hover = ExtResource("5_33d2y")
 texture_focused = ExtResource("5_33d2y")
 stretch_mode = 0
 
+[node name="Label" type="Label" parent="homescreen/evidence"]
+offset_left = 5.38464
+offset_top = 38.4615
+offset_right = 68.3846
+offset_bottom = 54.4615
+scale = Vector2(0.484, 0.5)
+text = "EVIDENCE"
+
 [node name="wiki" type="TextureButton" parent="homescreen"]
 layout_mode = 0
-offset_left = 80.0
-offset_top = 11.0
-offset_right = 120.0
-offset_bottom = 51.0
-scale = Vector2(1.2439, 1.2439)
+offset_left = 131.0
+offset_top = 10.0
+offset_right = 171.0
+offset_bottom = 50.0
+scale = Vector2(1.2, 1.2)
 focus_neighbor_left = NodePath("../evidence")
 focus_neighbor_right = NodePath("../mainmenu")
 focus_neighbor_bottom = NodePath("../settings")
@@ -229,6 +285,40 @@ texture_hover = ExtResource("19_1qa5l")
 texture_focused = ExtResource("19_1qa5l")
 stretch_mode = 0
 
+[node name="Label" type="Label" parent="homescreen/wiki"]
+offset_left = 2.30771
+offset_top = 38.4615
+offset_right = 76.3077
+offset_bottom = 54.4615
+scale = Vector2(0.484, 0.5)
+text = "GHOST WIKI"
+
+[node name="stats" type="TextureButton" parent="homescreen"]
+layout_mode = 0
+offset_left = 75.0
+offset_top = 10.0
+offset_right = 115.0
+offset_bottom = 50.0
+scale = Vector2(1.2, 1.2)
+focus_neighbor_left = NodePath("../evidence")
+focus_neighbor_right = NodePath("../mainmenu")
+focus_neighbor_bottom = NodePath("../settings")
+focus_next = NodePath("../mainmenu")
+focus_previous = NodePath("../evidence")
+texture_normal = ExtResource("21_awt5k")
+texture_pressed = ExtResource("22_uhvl5")
+texture_hover = ExtResource("23_4uyfd")
+texture_focused = ExtResource("23_4uyfd")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="homescreen/stats"]
+offset_left = 10.7692
+offset_top = 38.4615
+offset_right = 52.7692
+offset_bottom = 54.4615
+scale = Vector2(0.484, 0.5)
+text = "STATS"
+
 [node name="notes" type="Control" parent="."]
 visible = false
 layout_mode = 3
@@ -237,6 +327,7 @@ offset_left = -122.0
 offset_top = -58.0
 offset_right = -2.0
 offset_bottom = 69.0
+theme = SubResource("Theme_5wefa")
 
 [node name="evidences" type="ScrollContainer" parent="notes"]
 layout_mode = 0
@@ -791,6 +882,7 @@ text = "joystick left"
 [connection signal="pressed" from="homescreen/restart" to="." method="_on_restart_pressed"]
 [connection signal="pressed" from="homescreen/evidence" to="." method="_on_evidence_pressed"]
 [connection signal="pressed" from="homescreen/wiki" to="." method="_on_wiki_pressed"]
+[connection signal="pressed" from="homescreen/stats" to="." method="_on_wiki_pressed"]
 [connection signal="toggled" from="notes/evidences/EvidenceChecker/IsEMF5" to="." method="_on_is_emf_5_toggled"]
 [connection signal="toggled" from="notes/evidences/EvidenceChecker/IsFreezing" to="." method="_on_is_freezing_toggled"]
 [connection signal="toggled" from="notes/evidences/EvidenceChecker/IsHeating" to="." method="_on_is_heating_toggled"]
