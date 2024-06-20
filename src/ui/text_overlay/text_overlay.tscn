@@ -25,9 +25,9 @@ anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -390.0
 offset_right = 410.0
-offset_bottom = 110.0
+offset_bottom = 106.0
 grow_horizontal = 2
-theme_override_constants/margin_top = 35
+theme_override_constants/margin_top = 40
 
 [node name="Background" type="PanelContainer" parent="OuterMargin"]
 custom_minimum_size = Vector2(800, 20)
@@ -42,7 +42,7 @@ theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
 [node name="Help" type="Label" parent="OuterMargin/Background/InnerMargin"]
-custom_minimum_size = Vector2(600, 0)
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0.192157, 0.192157, 0.192157, 1)
 theme_override_constants/outline_size = 4

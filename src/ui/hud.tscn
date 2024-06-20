@@ -335,10 +335,10 @@ autowrap_mode = 1
 text_overrun_behavior = 1
 
 [node name="EnduranceStatus" type="TextureProgressBar" parent="."]
-offset_left = 63.0
-offset_top = 101.0
-offset_right = 107.0
-offset_bottom = 107.0
+offset_left = 151.0
+offset_top = 102.0
+offset_right = 198.0
+offset_bottom = 108.0
 scale = Vector2(4, 4)
 value = 10.0
 nine_patch_stretch = true
