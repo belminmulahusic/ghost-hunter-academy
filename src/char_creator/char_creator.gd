@@ -1,33 +1,17 @@
 class_name CharacterCreator
 extends CanvasLayer
 
+# entries in enum have to be named after available animations in anim player
+enum AvailabelAnims {
+	IDLE_FRONT = 0, IDLE_RIGHT = 1, IDLE_BACK = 2, IDLE_LEFT = 3
+}
 
-enum SpriteType {BODY = 0, EYES = 1, OUTFIT = 2, HAIRSTYLE = 3, ACCESSORIES = 4, NONE = 5}
-
-# DON'T PUT MORE VALUES IN THIS ARRAY THAN THE ENUM HAS
-const TYPE_PATHS: Array[String] = [
-	"res://player/assets/Bodies/",
-	"res://player/assets/Eyes/",
-	"res://player/assets/Outfits/",
-	"res://player/assets/Hairstyles/",
-	"res://player/assets/Accessories/"
-]
-const TYPE_TEXTS: Array[String] = [
-	"Body: %d/%d",
-	"Eyes: %d/%d",
-	"Outfit: %d/%d",
-	"Hairstyle: %d/%d",
-	"Accessory: %d/%d"
-]
-
-var available_type_count: Array[int] = [0, 0, 0, 0, 0]
-var type_index: Array[int] = [0, 0, 0, 0, 0]
-var type_asset_path: Array[String] = ["", "", "", "", ""]
-
-var type_files: Array[PackedStringArray] = []
+var current_anim: AvailabelAnims = AvailabelAnims.IDLE_FRONT
 
 var type_lables: Array[Label] = []
 var type_sprites: Array[Sprite2D] = []
+
+var skin_helper := SkinHelper.new()
 
 # sprite elements
 @onready var player_body: Sprite2D =\
@@ -44,6 +28,9 @@ var type_sprites: Array[Sprite2D] = []
 @onready var anim_player: AnimationPlayer =\
 		$MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/Container/AnimPlayer
 
+# anim selection
+@onready var anim_label: Label =\
+		$MarginContainer/HBoxContainer/VBoxContainer/PanelContainer2/GridContainer/AnimLabel
 # selection ui body
 @onready var next_body_button: TextureButton =\
 		$MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/GridContainer/BodyNext
@@ -98,90 +85,35 @@ func _ready() -> void:
 	type_sprites.append(player_hairstyle)
 	type_sprites.append(player_accessories)
 
-	var type: SpriteType = SpriteType.BODY
-	while type != SpriteType.NONE:
-		if !DirAccess.dir_exists_absolute(TYPE_PATHS[type]):
-			continue
-		# better filtering through get_files()
-		var files := DirAccess.get_files_at(TYPE_PATHS[type])
-		type_files.append(files)
-		type = _next_sprite_type_value(type)
+	_sync_current_assets()
 
-	type = SpriteType.BODY
-	for dir in type_files:
-		for file in dir:
-			if file.ends_with(".import"):
-				dir.remove_at(dir.find(file))
-		available_type_count[type] = dir.size()
-		type_index[type] = 0
-		type = _next_sprite_type_value(type)
-	_set_current_assets()
 	save_button.grab_focus()
-	anim_player.play("idle_front")
+	var anim_name: String = AvailabelAnims.keys()[current_anim]
+	anim_label.text = anim_name.to_lower().replace("_"," ")
+	anim_player.play(anim_name.to_lower())
 
 
-func _next_sprite_type_value(value: SpriteType) -> SpriteType:
-	match value:
-		SpriteType.BODY:
-			return SpriteType.EYES
-		SpriteType.EYES:
-			return SpriteType.OUTFIT
-		SpriteType.OUTFIT:
-			return SpriteType.HAIRSTYLE
-		SpriteType.HAIRSTYLE:
-			return SpriteType.ACCESSORIES
-		_:
-			return SpriteType.NONE
-
-
-func _set_type_asset(type: SpriteType) -> void:
-	if type == SpriteType.ACCESSORIES:
-		if type_index[type] == 0:
-			type_asset_path[type] = ""
+func _sync_type_asset(type: SkinHelper.SpriteType) -> void:
+	skin_helper.set_type_asset(type)
+	if type == SkinHelper.SpriteType.ACCESSORIES:
+		if skin_helper.type_index[type] == 0:
 			type_sprites[type].texture = null
 		else:
-			type_asset_path[type] = type_files[type][type_index[type] - 1]
-			type_sprites[type].texture = load(TYPE_PATHS[type] + type_asset_path[type])
-		type_lables[type].text = TYPE_TEXTS[type] % [type_index[type], available_type_count[type]]
+			type_sprites[type].texture =\
+					load(skin_helper.TYPE_PATHS[type] + skin_helper.type_asset_path[type])
+		type_lables[type].text = skin_helper.TYPE_TEXTS[type] % [skin_helper.type_index[type],\
+				skin_helper.available_type_count[type]]
 		return
-	type_asset_path[type] = type_files[type][type_index[type]]
-	type_sprites[type].texture = load(TYPE_PATHS[type] + type_asset_path[type])
-	type_lables[type].text = TYPE_TEXTS[type] % [type_index[type] + 1, available_type_count[type]]
+	type_sprites[type].texture = load(skin_helper.TYPE_PATHS[type] + skin_helper.type_asset_path[type])
+	type_lables[type].text = skin_helper.TYPE_TEXTS[type] % [skin_helper.type_index[type] + 1,\
+			skin_helper.available_type_count[type]]
 
 
-func _set_current_assets() -> void:
-	var type: SpriteType = SpriteType.BODY
-	while type != SpriteType.NONE:
-		_set_type_asset(type)
-		type = _next_sprite_type_value(type)
-
-
-func type_next_asset(type: SpriteType) -> void:
-	if type == SpriteType.ACCESSORIES:
-		if type_index[type] < available_type_count[type]:
-			type_index[type] += 1
-		else:
-			type_index[type] = 0
-	else:
-		if type_index[type] + 1 < available_type_count[type]:
-			type_index[type] += 1
-		else:
-			type_index[type] = 0
-	_set_type_asset(type)
-
-
-func type_prev_asset(type: SpriteType) -> void:
-	if type == SpriteType.ACCESSORIES:
-		if type_index[type] > 0:
-			type_index[type] -= 1
-		else:
-			type_index[type] = available_type_count[type]
-	else:
-		if type_index[type] > 0:
-			type_index[type] -= 1
-		else:
-			type_index[type] = available_type_count[type] - 1
-	_set_type_asset(type)
+func _sync_current_assets() -> void:
+	var type: SkinHelper.SpriteType = SkinHelper.SpriteType.BODY
+	while type != SkinHelper.SpriteType.NONE:
+		_sync_type_asset(type)
+		type = SkinHelper.next_sprite_type_value(type)
 
 
 func _on_back_button_pressed() -> void:
@@ -189,44 +121,74 @@ func _on_back_button_pressed() -> void:
 
 
 func _on_save_button_pressed() -> void:
-	pass # Replace with function body.
+	skin_helper.save_to_file()
 
 
 func _on_body_prev_pressed() -> void:
-	type_prev_asset(SpriteType.BODY)
+	skin_helper.type_prev_asset(SkinHelper.SpriteType.BODY)
+	_sync_type_asset(SkinHelper.SpriteType.BODY)
 
 
 func _on_body_next_pressed() -> void:
-	type_next_asset(SpriteType.BODY)
+	skin_helper.type_next_asset(SkinHelper.SpriteType.BODY)
+	_sync_type_asset(SkinHelper.SpriteType.BODY)
 
 
 func _on_eyes_prev_pressed() -> void:
-	type_prev_asset(SpriteType.EYES)
+	skin_helper.type_prev_asset(SkinHelper.SpriteType.EYES)
+	_sync_type_asset(SkinHelper.SpriteType.EYES)
 
 
 func _on_eyes_next_pressed() -> void:
-	type_next_asset(SpriteType.EYES)
+	skin_helper.type_next_asset(SkinHelper.SpriteType.EYES)
+	_sync_type_asset(SkinHelper.SpriteType.EYES)
 
 
 func _on_outfit_prev_pressed() -> void:
-	type_prev_asset(SpriteType.OUTFIT)
+	skin_helper.type_prev_asset(SkinHelper.SpriteType.OUTFIT)
+	_sync_type_asset(SkinHelper.SpriteType.OUTFIT)
 
 
 func _on_outfit_next_pressed() -> void:
-	type_next_asset(SpriteType.OUTFIT)
+	skin_helper.type_next_asset(SkinHelper.SpriteType.OUTFIT)
+	_sync_type_asset(SkinHelper.SpriteType.OUTFIT)
 
 
 func _on_hairstyle_prev_pressed() -> void:
-	type_prev_asset(SpriteType.HAIRSTYLE)
+	skin_helper.type_prev_asset(SkinHelper.SpriteType.HAIRSTYLE)
+	_sync_type_asset(SkinHelper.SpriteType.HAIRSTYLE)
 
 
 func _on_hairstyle_next_pressed() -> void:
-	type_next_asset(SpriteType.HAIRSTYLE)
+	skin_helper.type_next_asset(SkinHelper.SpriteType.HAIRSTYLE)
+	_sync_type_asset(SkinHelper.SpriteType.HAIRSTYLE)
 
 
 func _on_accessories_prev_pressed() -> void:
-	type_prev_asset(SpriteType.ACCESSORIES)
+	skin_helper.type_prev_asset(SkinHelper.SpriteType.ACCESSORIES)
+	_sync_type_asset(SkinHelper.SpriteType.ACCESSORIES)
 
 
 func _on_accessories_next_pressed() -> void:
-	type_next_asset(SpriteType.ACCESSORIES)
+	skin_helper.type_next_asset(SkinHelper.SpriteType.ACCESSORIES)
+	_sync_type_asset(SkinHelper.SpriteType.ACCESSORIES)
+
+
+func _on_anim_prev_pressed() -> void:
+	if current_anim == AvailabelAnims.values().front():
+		current_anim = AvailabelAnims.values().back()
+	else:
+		current_anim = AvailabelAnims.values()[current_anim - 1]
+	var anim_name: String = AvailabelAnims.keys()[current_anim]
+	anim_label.text = anim_name.to_lower().replace("_"," ")
+	anim_player.play(anim_name.to_lower())
+
+
+func _on_anim_next_pressed() -> void:
+	if current_anim == AvailabelAnims.values().back():
+		current_anim = AvailabelAnims.values().front()
+	else:
+		current_anim = AvailabelAnims.values()[current_anim + 1]
+	var anim_name: String = AvailabelAnims.keys()[current_anim]
+	anim_label.text = anim_name.to_lower().replace("_"," ")
+	anim_player.play(anim_name.to_lower())
