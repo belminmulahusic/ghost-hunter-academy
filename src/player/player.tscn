@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://ww8617fx3sw8" path="res://player/assets/Outfits/Outfit_01_06.png" id="4_tlhw3"]
 [ext_resource type="Texture2D" uid="uid://xx8sdkbnmyg3" path="res://player/assets/Hairstyles/Hairstyle_01_06.png" id="5_lxk3n"]
 [ext_resource type="Texture2D" uid="uid://bgyht2v0xrgtd" path="res://player/assets/Accessories/Accessory_19_Party_Cone_01.png" id="6_p6fa3"]
-[ext_resource type="Texture2D" uid="uid://cvdufgdrw658y" path="res://player/assets/Bodies/body_knife.png" id="7_q5uy6"]
+[ext_resource type="Texture2D" uid="uid://cvdufgdrw658y" path="res://player/assets/body_knife.png" id="7_q5uy6"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5ai4o"]
 radius = 0.0

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cvdufgdrw658y"
-path="res://.godot/imported/body_knife.png-6157c835189a37172e57aa72f722e60d.ctex"
+uid="uid://j6qqt08ahyy5"
+path="res://.godot/imported/Hairstyle_05_04.png-5b2a1a854c7195ef1a17ba6929a46236.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://player/assets/Bodies/body_knife.png"
-dest_files=["res://.godot/imported/body_knife.png-6157c835189a37172e57aa72f722e60d.ctex"]
+source_file="res://player/assets/Hairstyles/Hairstyle_05_04.png"
+dest_files=["res://.godot/imported/Hairstyle_05_04.png-5b2a1a854c7195ef1a17ba6929a46236.ctex"]
 
 [params]
 

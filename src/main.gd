@@ -25,6 +25,11 @@ func load_main_menu() -> void:
 func load_level() -> void:
 	load_with_loadscreen("level/level.tscn")
 
+func load_char_creator() -> void:
+	var packed_scene: PackedScene = load("res://char_creator/char_creator.tscn")
+	var scene := packed_scene.instantiate()
+	load_scene(scene)
+
 func load_with_loadscreen(path: String, parent: Node = null) -> void:
 	var packed_scene: PackedScene = load("res://loading_screen/loading_screen.tscn")
 	var scene: LoadingScreen = packed_scene.instantiate()

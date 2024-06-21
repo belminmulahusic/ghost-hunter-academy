@@ -97,3 +97,7 @@ func _on_master_focus_entered() -> void:
 
 func _on_master_focus_exited() -> void:
 	pass # Replace with function body.
+
+
+func _on_char_creator_button_pressed() -> void:
+	Global.main_scene.load_char_creator()
