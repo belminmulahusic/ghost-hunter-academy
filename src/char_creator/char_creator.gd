@@ -30,37 +30,60 @@ var type_lables: Array[Label] = []
 var type_sprites: Array[Sprite2D] = []
 
 # sprite elements
-@onready var player_body: Sprite2D = $MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/Container/Skeleton/Body
-@onready var player_eyes: Sprite2D = $MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/Container/Skeleton/Eyes
-@onready var player_outfit: Sprite2D = $MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/Container/Skeleton/Outfit
-@onready var player_hairstyle: Sprite2D = $MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/Container/Skeleton/Hairstyle
-@onready var player_accessories: Sprite2D = $MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/Container/Skeleton/Accessories
+@onready var player_body: Sprite2D =\
+		$MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/Container/Skeleton/Body
+@onready var player_eyes: Sprite2D =\
+		$MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/Container/Skeleton/Eyes
+@onready var player_outfit: Sprite2D =\
+		$MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/Container/Skeleton/Outfit
+@onready var player_hairstyle: Sprite2D =\
+		$MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/Container/Skeleton/Hairstyle
+@onready var player_accessories: Sprite2D =\
+		$MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/Container/Skeleton/Accessories
 
-@onready var anim_player: AnimationPlayer = $MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/Container/AnimPlayer
+@onready var anim_player: AnimationPlayer =\
+		$MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/Container/AnimPlayer
 
 # selection ui body
-@onready var next_body_button: TextureButton = $MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/GridContainer/BodyNext
-@onready var prev_body_button: TextureButton = $MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/GridContainer/BodyPrev
-@onready var body_status_label: Label = $MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/GridContainer/BodyStatusLabel
+@onready var next_body_button: TextureButton =\
+		$MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/GridContainer/BodyNext
+@onready var prev_body_button: TextureButton =\
+		$MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/GridContainer/BodyPrev
+@onready var body_status_label: Label =\
+		$MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/GridContainer/BodyStatusLabel
 # selection ui eyes
-@onready var next_eyes_button: TextureButton = $MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/GridContainer/EyesNext
-@onready var prev_eyes_button: TextureButton = $MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/GridContainer/EyesPrev
-@onready var eyes_status_label: Label = $MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/GridContainer/EyesStatusLabel
+@onready var next_eyes_button: TextureButton =\
+		$MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/GridContainer/EyesNext
+@onready var prev_eyes_button: TextureButton =\
+		$MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/GridContainer/EyesPrev
+@onready var eyes_status_label: Label =\
+		$MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/GridContainer/EyesStatusLabel
 # selection ui outfit
-@onready var next_outfit_button: TextureButton = $MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/GridContainer/OutfitNext
-@onready var prev_outfit_button: TextureButton = $MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/GridContainer/OutfitPrev
-@onready var outfit_status_label: Label = $MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/GridContainer/OutfitStatusLabel
+@onready var next_outfit_button: TextureButton =\
+		$MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/GridContainer/OutfitNext
+@onready var prev_outfit_button: TextureButton =\
+		$MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/GridContainer/OutfitPrev
+@onready var outfit_status_label: Label =\
+		$MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/GridContainer/OutfitStatusLabel
 # selection ui hairstyle
-@onready var next_hairstyle_button: TextureButton = $MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/GridContainer/HairstyleNext
-@onready var prev_hairstyle_button: TextureButton = $MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/GridContainer/HairstylePrev
-@onready var hairstyle_status_label: Label = $MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/GridContainer/HairstyleStatusLabel
+@onready var next_hairstyle_button: TextureButton =\
+		$MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/GridContainer/HairstyleNext
+@onready var prev_hairstyle_button: TextureButton =\
+		$MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/GridContainer/HairstylePrev
+@onready var hairstyle_status_label: Label =\
+		$MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/GridContainer/HairstyleStatusLabel
 # selection ui accessories
-@onready var next_accessories_button: TextureButton = $MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/GridContainer/AccessoriesNext
-@onready var prev_accessories_button: TextureButton = $MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/GridContainer/AccessoriesPrev
-@onready var accessories_status_label: Label = $MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/GridContainer/AccessoriesStatusLabel
+@onready var next_accessories_button: TextureButton =\
+		$MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/GridContainer/AccessoriesNext
+@onready var prev_accessories_button: TextureButton =\
+		$MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/GridContainer/AccessoriesPrev
+@onready var accessories_status_label: Label =\
+		$MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/GridContainer/AccessoriesStatusLabel
 
-@onready var save_button: TextureButton = $MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer/SaveButton
-@onready var back_button: TextureButton = $MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer/BackButton
+@onready var save_button: TextureButton =\
+		$MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer/SaveButton
+@onready var back_button: TextureButton =\
+		$MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer/BackButton
 
 func _ready() -> void:
 	type_lables.append(body_status_label)
@@ -144,7 +167,6 @@ func type_next_asset(type: SpriteType) -> void:
 			type_index[type] += 1
 		else:
 			type_index[type] = 0
-	
 	_set_type_asset(type)
 
 
@@ -159,7 +181,6 @@ func type_prev_asset(type: SpriteType) -> void:
 			type_index[type] -= 1
 		else:
 			type_index[type] = available_type_count[type] - 1
-	
 	_set_type_asset(type)
 
 
