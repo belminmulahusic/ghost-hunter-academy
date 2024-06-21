@@ -19,7 +19,7 @@ var mirror := preload("res://items/exorcism_items/assets/mirror_32.png")
 @onready var homescreen : Control = $homescreen
 @onready var home_button: TextureButton = $homebutton
 @onready var evidence_app : Control = $notes
-@onready var filtered_ghosts_con: VBoxContainer = $notes/ghosts/MarginContainer/FilteredGhosts
+@onready var filtered_ghosts_con: VBoxContainer = $notes/ghostContainer/ghosts/FilteredGhosts
 @onready var wiki_app : Control = $wiki
 @onready var wiki_menu : Control = $wiki/menu
 @onready var wiki_overview : Control = $wiki/overview
@@ -29,19 +29,19 @@ var mirror := preload("res://items/exorcism_items/assets/mirror_32.png")
 @onready var animations : AnimationPlayer = $animations
 @onready var settings_app : Control = $settings
 @onready var master_slider : HSlider = (
-	$settings/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/master)
+	$settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/master)
 @onready var sfx_slider : HSlider = (
-	$settings/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/sfx)
+	$settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/sfx)
 @onready var music_slider : HSlider = (
-	$settings/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/music)
+	$settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/music)
 @onready var ambient_slider : HSlider = (
-	$settings/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/ambient)
+	$settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/ambient)
 @onready var joystick_left : CheckButton = (
-	$settings/ScrollContainer/MarginContainer/VBoxContainer/controls/joystick_left)
+	$settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/controls/joystick_left)
 @onready var player_hints : CheckButton = (
-	$settings/ScrollContainer/MarginContainer/VBoxContainer/controls/input_hints)
+	$settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/controls/input_hints)
 @onready var player_help : CheckButton = (
-	$settings/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help)
+	$settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help)
 
 
 
@@ -160,8 +160,8 @@ func _on_evidence_pressed() -> void:
 	home_button.focus_neighbor_top = NodePath("")
 	home_button.focus_neighbor_bottom = NodePath("")
 	home_button.focus_neighbor_right = NodePath("")
-	home_button.focus_neighbor_left = $notes/evidences/EvidenceChecker/IsEMF5.get_path()
-	home_button.focus_next = $notes/evidences/EvidenceChecker/IsEMF5.get_path()
+	home_button.focus_neighbor_left = $notes/evidenceContainer/evidences/EvidenceChecker/IsEMF5.get_path()
+	home_button.focus_next = $notes/evidenceContainer/evidences/EvidenceChecker/IsEMF5.get_path()
 	home_button.focus_previous = NodePath("")
 	current_app.show()
 	home_button.grab_focus()
@@ -173,8 +173,8 @@ func _on_wiki_pressed() -> void:
 	home_button.focus_neighbor_top = NodePath("")
 	home_button.focus_neighbor_bottom = NodePath("")
 	home_button.focus_neighbor_right = NodePath("")
-	home_button.focus_neighbor_left = $wiki/menu/ScrollContainer/GhostList/kitsune.get_path()
-	home_button.focus_next = $wiki/menu/ScrollContainer/GhostList/kitsune.get_path()
+	home_button.focus_neighbor_left = $wiki/menu/ghosts/ScrollContainer/GhostList/kitsune.get_path()
+	home_button.focus_next = $wiki/menu/ghosts/ScrollContainer/GhostList/kitsune.get_path()
 	home_button.focus_previous = NodePath("")
 	current_app.show()
 	home_button.grab_focus()
@@ -185,8 +185,8 @@ func _on_back_pressed() -> void:
 	home_button.focus_neighbor_top = NodePath("")
 	home_button.focus_neighbor_bottom = NodePath("")
 	home_button.focus_neighbor_right = NodePath("")
-	home_button.focus_neighbor_left = $wiki/menu/ScrollContainer/GhostList/kitsune.get_path()
-	home_button.focus_next = $wiki/menu/ScrollContainer/GhostList/kitsune.get_path()
+	home_button.focus_neighbor_left = $wiki/menu/ghosts/ScrollContainer/GhostList/kitsune.get_path()
+	home_button.focus_next = $wiki/menu/ghosts/ScrollContainer/GhostList/kitsune.get_path()
 	home_button.focus_previous = NodePath("")
 	home_button.grab_focus()
 	wiki_menu.show()
@@ -220,9 +220,9 @@ func _on_settings_pressed() -> void:
 	home_button.focus_neighbor_bottom = NodePath("")
 	home_button.focus_neighbor_right = NodePath("")
 	home_button.focus_neighbor_left =\
-			$settings/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/master.get_path()
+			$settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/master.get_path()
 	home_button.focus_next =\
-			$settings/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/master.get_path()
+			$settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/master.get_path()
 	home_button.focus_previous = NodePath("")
 	current_app.show()
 	home_button.grab_focus()
