@@ -47,6 +47,7 @@ var active_virtual_joystick: VirtualJoystick
 @onready var text_overlay: TextOverlay = $text_overlay
 @onready var effects_player : AnimationPlayer = $EffectPlayer
 @onready var pulse_effect : TextureRect = $pulse_effect
+@onready var proximity_control : Control = $Control
 
 
 func _init() -> void:
@@ -581,3 +582,13 @@ func play_pulse_anim() -> void:
 func stop_pulse_anim() -> void:
 	effects_player.stop()
 	pulse_effect.hide()
+
+func show_proximity_indicator(approching_angle: float) -> void:
+	if !proximity_control.visible:
+		proximity_control.show()
+	print(approching_angle)
+	proximity_control.rotation = approching_angle + PI/2
+
+func hide_proximity_indicator() -> void:
+	proximity_control.hide()
+
