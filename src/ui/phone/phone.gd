@@ -1,14 +1,13 @@
 class_name Phone
 extends Control
 
-
 const SCROLL_DELTA_THRESHOLT: float = 0.01
 
-var current_app : Control
+var current_app: Control
 var evidence_helper: EvidenceHelper
-var font_style : FontFile
-var hud_node : GameHud
-var ghost_descriptions : PackedStringArray
+var font_style: FontFile
+var hud_node: GameHud
+var ghost_descriptions: PackedStringArray
 var scroll_delta: float = 0.0
 var holy_cross := preload("res://items/exorcism_items/assets/holy_cross_32.png")
 var holy_water := preload("res://items/exorcism_items/assets/holy_water_32.png")
@@ -16,33 +15,39 @@ var silver_bullet := preload("res://items/exorcism_items/assets/silver_bullet_32
 var talisman := preload("res://items/exorcism_items/assets/talisman_32.png")
 var mirror := preload("res://items/exorcism_items/assets/mirror_32.png")
 
-@onready var homescreen : Control = $homescreen
+@onready var homescreen: Control = $homescreen
 @onready var home_button: TextureButton = $homebutton
-@onready var evidence_app : Control = $notes
+@onready var evidence_app: Control = $notes
 @onready var filtered_ghosts_con: VBoxContainer = $notes/ghostContainer/ghosts/FilteredGhosts
-@onready var wiki_app : Control = $wiki
-@onready var wiki_menu : Control = $wiki/menu
-@onready var wiki_overview : Control = $wiki/overview
-@onready var ghost_text : RichTextLabel = $wiki/overview/MarginContainer/text
-@onready var item : Sprite2D = $wiki/overview/exorcism/item
-@onready var wiki_menu_scroll_con : RichTextLabel = $wiki/overview/MarginContainer/text
-@onready var animations : AnimationPlayer = $animations
-@onready var settings_app : Control = $settings
-@onready var master_slider : HSlider = (
-	$settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/master)
-@onready var sfx_slider : HSlider = (
-	$settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/sfx)
-@onready var music_slider : HSlider = (
-	$settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/music)
-@onready var ambient_slider : HSlider = (
-	$settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/ambient)
-@onready var joystick_left : CheckButton = (
-	$settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/controls/joystick_left)
-@onready var player_hints : CheckButton = (
-	$settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/controls/input_hints)
-@onready var player_help : CheckButton = (
-	$settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help)
-
+@onready var wiki_app: Control = $wiki
+@onready var wiki_menu: Control = $wiki/menu
+@onready var wiki_overview: Control = $wiki/overview
+@onready var ghost_text: RichTextLabel = $wiki/overview/MarginContainer/text
+@onready var item: Sprite2D = $wiki/overview/exorcism/item
+@onready var wiki_menu_scroll_con: RichTextLabel = $wiki/overview/MarginContainer/text
+@onready var animations: AnimationPlayer = $animations
+@onready var settings_app: Control = $settings
+@onready
+var master_slider: HSlider = (
+	$settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/master)
+@onready
+var sfx_slider: HSlider = (
+	$settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/sfx)
+@onready
+var music_slider: HSlider = (
+	$settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/music)
+@onready
+var ambient_slider: HSlider = (
+	$settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/ambient)
+@onready
+var joystick_left: CheckButton = (
+	$settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/joystick_left)
+@onready
+var player_hints: CheckButton = (
+	$settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/input_hints)
+@onready
+var player_help: CheckButton = (
+	$settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help)
 
 
 func _ready() -> void:
@@ -59,8 +64,9 @@ func _ready() -> void:
 	home_button.focus_previous = $homescreen/shop.get_path()
 	homescreen.show()
 	current_app = homescreen
-	var file : FileAccess = FileAccess.open("res://ui/phone/assets/ghost_histories.txt",
-		FileAccess.READ)
+	var file: FileAccess = FileAccess.open(
+		"res://ui/phone/assets/ghost_histories.txt", FileAccess.READ
+	)
 	ghost_descriptions = file.get_as_text().strip_edges().split("\n")
 
 
@@ -79,10 +85,16 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	if wiki_overview.visible && ghost_text.has_focus():
-		if scroll_delta > SCROLL_DELTA_THRESHOLT && Input.get_action_strength("text_scroll_down") > 0.1:
+		if (
+			scroll_delta > SCROLL_DELTA_THRESHOLT
+			&& Input.get_action_strength("text_scroll_down") > 0.1
+		):
 			ghost_text.get_v_scroll_bar().value += 2
 			scroll_delta = 0.0
-		elif scroll_delta > SCROLL_DELTA_THRESHOLT && Input.get_action_strength("text_scroll_up") > 0.1:
+		elif (
+			scroll_delta > SCROLL_DELTA_THRESHOLT
+			&& Input.get_action_strength("text_scroll_up") > 0.1
+		):
 			ghost_text.get_v_scroll_bar().value -= 2
 			scroll_delta = 0.0
 		else:
@@ -113,26 +125,36 @@ func _on_is_emf_5_toggled(toggled_on: bool) -> void:
 		evidence_helper.add_evidence(EvidenceHelper.Evidence.IS_EMF5)
 	else:
 		evidence_helper.remove_evidence(EvidenceHelper.Evidence.IS_EMF5)
+
+
 func _on_is_freezing_toggled(toggled_on: bool) -> void:
 	if toggled_on:
 		evidence_helper.add_evidence(EvidenceHelper.Evidence.IS_FREEZING)
 	else:
 		evidence_helper.remove_evidence(EvidenceHelper.Evidence.IS_FREEZING)
+
+
 func _on_is_heating_toggled(toggled_on: bool) -> void:
 	if toggled_on:
 		evidence_helper.add_evidence(EvidenceHelper.Evidence.IS_HEATING)
 	else:
 		evidence_helper.remove_evidence(EvidenceHelper.Evidence.IS_HEATING)
+
+
 func _on_is_writing_toggled(toggled_on: bool) -> void:
 	if toggled_on:
 		evidence_helper.add_evidence(EvidenceHelper.Evidence.IS_WRITING)
 	else:
 		evidence_helper.remove_evidence(EvidenceHelper.Evidence.IS_WRITING)
+
+
 func _on_is_uv_toggled(toggled_on: bool) -> void:
 	if toggled_on:
 		evidence_helper.add_evidence(EvidenceHelper.Evidence.IS_UV)
 	else:
 		evidence_helper.remove_evidence(EvidenceHelper.Evidence.IS_UV)
+
+
 func _on_is_quija_toggled(toggled_on: bool) -> void:
 	if toggled_on:
 		evidence_helper.add_evidence(EvidenceHelper.Evidence.IS_OUIJA)
@@ -160,7 +182,9 @@ func _on_evidence_pressed() -> void:
 	home_button.focus_neighbor_top = NodePath("")
 	home_button.focus_neighbor_bottom = NodePath("")
 	home_button.focus_neighbor_right = NodePath("")
-	home_button.focus_neighbor_left = $notes/evidenceContainer/evidences/EvidenceChecker/IsEMF5.get_path()
+	home_button.focus_neighbor_left = (
+		$notes/evidenceContainer/evidences/EvidenceChecker/IsEMF5.get_path()
+	)
 	home_button.focus_next = $notes/evidenceContainer/evidences/EvidenceChecker/IsEMF5.get_path()
 	home_button.focus_previous = NodePath("")
 	current_app.show()
@@ -192,7 +216,7 @@ func _on_back_pressed() -> void:
 	wiki_menu.show()
 
 
-func ghost_page(text : String, texture : Resource) -> void:
+func ghost_page(text: String, texture: Resource) -> void:
 	wiki_menu_scroll_con.scroll_to_line(0)
 	wiki_menu.hide()
 	wiki_overview.show()
@@ -200,7 +224,6 @@ func ghost_page(text : String, texture : Resource) -> void:
 	ghost_text.add_text(text)
 	item.texture = texture
 	item.global_scale = Vector2(3, 3)
-
 
 
 func _on_animations_animation_finished(anim_name: StringName) -> void:
@@ -219,10 +242,14 @@ func _on_settings_pressed() -> void:
 	home_button.focus_neighbor_top = NodePath("")
 	home_button.focus_neighbor_bottom = NodePath("")
 	home_button.focus_neighbor_right = NodePath("")
-	home_button.focus_neighbor_left =\
-			$settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/master.get_path()
-	home_button.focus_next =\
-			$settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/master.get_path()
+	home_button.focus_neighbor_left = (
+		$settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/master
+		. get_path()
+	)
+	home_button.focus_next = (
+		$settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/master
+		. get_path()
+	)
 	home_button.focus_previous = NodePath("")
 	current_app.show()
 	home_button.grab_focus()
@@ -288,32 +315,42 @@ func _on_settings_visibility_changed() -> void:
 	player_help.button_pressed = Settings.show_player_help
 	player_hints.button_pressed = Settings.show_keybindings
 
+
 func _on_demon_pressed() -> void:
 	ghost_page(ghost_descriptions[0], holy_water)
+
 
 func _on_kitsune_pressed() -> void:
 	ghost_page(ghost_descriptions[1], talisman)
 
+
 func _on_poltergeist_pressed() -> void:
 	ghost_page(ghost_descriptions[2], holy_cross)
+
 
 func _on_bloody_mary_pressed() -> void:
 	ghost_page(ghost_descriptions[3], mirror)
 
+
 func _on_banshee_pressed() -> void:
 	ghost_page(ghost_descriptions[4], silver_bullet)
+
 
 func _on_wichtel_pressed() -> void:
 	ghost_page(ghost_descriptions[5], silver_bullet)
 
+
 func _on_hellrider_pressed() -> void:
 	ghost_page(ghost_descriptions[6], holy_water)
+
 
 func _on_gespenst_pressed() -> void:
 	ghost_page(ghost_descriptions[7], talisman)
 
+
 func _on_shadow_pressed() -> void:
 	ghost_page(ghost_descriptions[8], holy_cross)
+
 
 func _on_mainmenu_pressed() -> void:
 	Global.main_scene.load_main_menu()

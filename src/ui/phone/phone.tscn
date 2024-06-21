@@ -820,7 +820,7 @@ rotation = 1.31598
 scale = Vector2(0.23, 0.23)
 texture = ExtResource("35_iwnne")
 
-[node name="MarginContainer" type="MarginContainer" parent="settings"]
+[node name="global" type="MarginContainer" parent="settings"]
 clip_contents = true
 layout_mode = 0
 offset_left = -122.0
@@ -829,54 +829,54 @@ offset_right = 117.0
 offset_bottom = 64.0
 theme_override_constants/margin_right = 2
 
-[node name="ScrollContainer" type="ScrollContainer" parent="settings/MarginContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="settings/global"]
 clip_contents = false
 layout_mode = 2
 follow_focus = true
 horizontal_scroll_mode = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="settings/MarginContainer/ScrollContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="settings/global/ScrollContainer"]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 1
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="settings/MarginContainer/ScrollContainer/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="settings/global/ScrollContainer/MarginContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme = SubResource("Theme_f6sgd")
 
-[node name="sounds" type="HBoxContainer" parent="settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer"]
+[node name="sounds" type="HBoxContainer" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 
-[node name="setting_name" type="VBoxContainer" parent="settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/sounds"]
+[node name="setting_name" type="VBoxContainer" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds"]
 layout_mode = 2
 
-[node name="master_vol" type="Label" parent="settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_name"]
+[node name="master_vol" type="Label" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_name"]
 layout_mode = 2
 text = "Master Volume"
 horizontal_alignment = 1
 
-[node name="sfx" type="Label" parent="settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_name"]
+[node name="sfx" type="Label" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_name"]
 layout_mode = 2
 text = "Sound effects"
 horizontal_alignment = 1
 
-[node name="ambient" type="Label" parent="settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_name"]
+[node name="ambient" type="Label" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_name"]
 layout_mode = 2
 text = "ambient"
 horizontal_alignment = 1
 
-[node name="music" type="Label" parent="settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_name"]
+[node name="music" type="Label" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_name"]
 layout_mode = 2
 text = "Music"
 horizontal_alignment = 1
 
-[node name="setting_slider" type="VBoxContainer" parent="settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/sounds"]
+[node name="setting_slider" type="VBoxContainer" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds"]
 layout_mode = 2
 
-[node name="master" type="HSlider" parent="settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider"]
+[node name="master" type="HSlider" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider"]
 custom_minimum_size = Vector2(101.34, 0)
 layout_mode = 2
 size_flags_vertical = 3
@@ -888,7 +888,7 @@ max_value = 1.0
 step = 0.1
 ticks_on_borders = true
 
-[node name="sfx" type="HSlider" parent="settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider"]
+[node name="sfx" type="HSlider" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider"]
 layout_mode = 2
 focus_neighbor_top = NodePath("../master")
 focus_neighbor_bottom = NodePath("../ambient")
@@ -897,7 +897,7 @@ focus_previous = NodePath("../master")
 max_value = 1.0
 step = 0.1
 
-[node name="ambient" type="HSlider" parent="settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider"]
+[node name="ambient" type="HSlider" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider"]
 layout_mode = 2
 focus_neighbor_top = NodePath("../sfx")
 focus_neighbor_bottom = NodePath("../music")
@@ -906,7 +906,7 @@ focus_previous = NodePath("../sfx")
 max_value = 1.0
 step = 0.1
 
-[node name="music" type="HSlider" parent="settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider"]
+[node name="music" type="HSlider" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider"]
 layout_mode = 2
 focus_neighbor_top = NodePath("../ambient")
 focus_neighbor_bottom = NodePath("../../../controls/player_help")
@@ -915,10 +915,10 @@ focus_previous = NodePath("../ambient")
 max_value = 1.0
 step = 0.1
 
-[node name="controls" type="VBoxContainer" parent="settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer"]
+[node name="controls" type="VBoxContainer" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 
-[node name="player_help" type="CheckButton" parent="settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/controls"]
+[node name="player_help" type="CheckButton" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls"]
 layout_mode = 2
 focus_neighbor_top = NodePath("../../sounds/setting_slider/music")
 focus_neighbor_right = NodePath("../../../../../../../homebutton")
@@ -927,7 +927,7 @@ focus_next = NodePath("../input_hints")
 focus_previous = NodePath("../../sounds/setting_slider/music")
 text = "show player help"
 
-[node name="input_hints" type="CheckButton" parent="settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/controls"]
+[node name="input_hints" type="CheckButton" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls"]
 layout_mode = 2
 focus_neighbor_top = NodePath("../player_help")
 focus_neighbor_right = NodePath("../../../../../../../homebutton")
@@ -936,7 +936,7 @@ focus_next = NodePath("../joystick_left")
 focus_previous = NodePath("../player_help")
 text = "show input hints"
 
-[node name="joystick_left" type="CheckButton" parent="settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/controls"]
+[node name="joystick_left" type="CheckButton" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls"]
 layout_mode = 2
 focus_neighbor_top = NodePath("../input_hints")
 focus_neighbor_right = NodePath("../../../../../../../homebutton")
@@ -991,13 +991,13 @@ libraries = {
 [connection signal="visibility_changed" from="wiki/overview" to="." method="_on_overview_visibility_changed"]
 [connection signal="pressed" from="wiki/overview/back" to="." method="_on_back_pressed"]
 [connection signal="visibility_changed" from="settings" to="." method="_on_settings_visibility_changed"]
-[connection signal="value_changed" from="settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/master" to="." method="_on_master_value_changed"]
-[connection signal="value_changed" from="settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/sfx" to="." method="_on_sfx_value_changed"]
-[connection signal="value_changed" from="settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/ambient" to="." method="_on_ambient_value_changed"]
-[connection signal="value_changed" from="settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/music" to="." method="_on_music_value_changed"]
-[connection signal="toggled" from="settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help" to="." method="_on_player_help_toggled"]
-[connection signal="toggled" from="settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/controls/input_hints" to="." method="_on_input_hints_toggled"]
-[connection signal="toggled" from="settings/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/controls/joystick_left" to="." method="_on_joystick_left_toggled"]
+[connection signal="value_changed" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/master" to="." method="_on_master_value_changed"]
+[connection signal="value_changed" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/sfx" to="." method="_on_sfx_value_changed"]
+[connection signal="value_changed" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/ambient" to="." method="_on_ambient_value_changed"]
+[connection signal="value_changed" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/music" to="." method="_on_music_value_changed"]
+[connection signal="toggled" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help" to="." method="_on_player_help_toggled"]
+[connection signal="toggled" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/input_hints" to="." method="_on_input_hints_toggled"]
+[connection signal="toggled" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/joystick_left" to="." method="_on_joystick_left_toggled"]
 [connection signal="pressed" from="homebutton" to="." method="_on_homebutton_pressed"]
 [connection signal="animation_finished" from="animations" to="." method="_on_animations_animation_finished"]
 [connection signal="animation_started" from="animations" to="." method="_on_animations_animation_started"]
