@@ -23,25 +23,25 @@ var mirror := preload("res://items/exorcism_items/assets/mirror_32.png")
 @onready var wiki_app : Control = $wiki
 @onready var wiki_menu : Control = $wiki/menu
 @onready var wiki_overview : Control = $wiki/overview
-@onready var ghost_text : RichTextLabel = $wiki/overview/text
+@onready var ghost_text : RichTextLabel = $wiki/overview/MarginContainer/text
 @onready var item : Sprite2D = $wiki/overview/exorcism/item
-@onready var wiki_menu_scroll_con : RichTextLabel = $wiki/overview/text
+@onready var wiki_menu_scroll_con : RichTextLabel = $wiki/overview/MarginContainer/text
 @onready var animations : AnimationPlayer = $animations
 @onready var settings_app : Control = $settings
 @onready var master_slider : HSlider = (
-	$settings/ScrollContainer/VBoxContainer/sounds/setting_slider/master)
+	$settings/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/master)
 @onready var sfx_slider : HSlider = (
-	$settings/ScrollContainer/VBoxContainer/sounds/setting_slider/sfx)
+	$settings/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/sfx)
 @onready var music_slider : HSlider = (
-	$settings/ScrollContainer/VBoxContainer/sounds/setting_slider/music)
+	$settings/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/music)
 @onready var ambient_slider : HSlider = (
-	$settings/ScrollContainer/VBoxContainer/sounds/setting_slider/ambient)
+	$settings/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/ambient)
 @onready var joystick_left : CheckButton = (
-	$settings/ScrollContainer/VBoxContainer/controls/joystick_left)
+	$settings/ScrollContainer/MarginContainer/VBoxContainer/controls/joystick_left)
 @onready var player_hints : CheckButton = (
-	$settings/ScrollContainer/VBoxContainer/controls/input_hints)
+	$settings/ScrollContainer/MarginContainer/VBoxContainer/controls/input_hints)
 @onready var player_help : CheckButton = (
-	$settings/ScrollContainer/VBoxContainer/controls/player_help)
+	$settings/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help)
 
 
 
@@ -182,6 +182,13 @@ func _on_wiki_pressed() -> void:
 
 func _on_back_pressed() -> void:
 	wiki_overview.hide()
+	home_button.focus_neighbor_top = NodePath("")
+	home_button.focus_neighbor_bottom = NodePath("")
+	home_button.focus_neighbor_right = NodePath("")
+	home_button.focus_neighbor_left = $wiki/menu/ScrollContainer/GhostList/kitsune.get_path()
+	home_button.focus_next = $wiki/menu/ScrollContainer/GhostList/kitsune.get_path()
+	home_button.focus_previous = NodePath("")
+	home_button.grab_focus()
 	wiki_menu.show()
 
 
@@ -213,9 +220,9 @@ func _on_settings_pressed() -> void:
 	home_button.focus_neighbor_bottom = NodePath("")
 	home_button.focus_neighbor_right = NodePath("")
 	home_button.focus_neighbor_left =\
-			$settings/ScrollContainer/VBoxContainer/sounds/setting_slider/master.get_path()
+			$settings/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/master.get_path()
 	home_button.focus_next =\
-			$settings/ScrollContainer/VBoxContainer/sounds/setting_slider/master.get_path()
+			$settings/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/master.get_path()
 	home_button.focus_previous = NodePath("")
 	current_app.show()
 	home_button.grab_focus()
