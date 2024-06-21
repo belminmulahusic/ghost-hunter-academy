@@ -19,7 +19,7 @@ var mirror := preload("res://items/exorcism_items/assets/mirror_32.png")
 @onready var homescreen : Control = $homescreen
 @onready var home_button: TextureButton = $homebutton
 @onready var evidence_app : Control = $notes
-@onready var filtered_ghosts_con: VBoxContainer = $notes/ghosts/FilteredGhosts
+@onready var filtered_ghosts_con: VBoxContainer = $notes/ghosts/MarginContainer/FilteredGhosts
 @onready var wiki_app : Control = $wiki
 @onready var wiki_menu : Control = $wiki/menu
 @onready var wiki_overview : Control = $wiki/overview
@@ -51,11 +51,12 @@ func _ready() -> void:
 	evidence_helper.filtered_ghosts_changed.connect(_on_filtered_ghosts_changed)
 	evidence_helper.update_filter()
 	evidence_app.hide()
-	home_button.focus_neighbor_top = $homescreen/mainmenu.get_path()
-	home_button.focus_neighbor_bottom = $homescreen/restart.get_path()
-	home_button.focus_neighbor_left = $homescreen/mainmenu.get_path()
-	home_button.focus_next = $homescreen/restart.get_path()
-	home_button.focus_previous = $homescreen/mainmenu.get_path()
+	home_button.focus_neighbor_top = $homescreen/evidence.get_path()
+	home_button.focus_neighbor_bottom = $homescreen/settings.get_path()
+	home_button.focus_neighbor_right = $homescreen/shop.get_path()
+	home_button.focus_neighbor_left = $homescreen/evidence.get_path()
+	home_button.focus_next = $homescreen/evidence.get_path()
+	home_button.focus_previous = $homescreen/shop.get_path()
 	homescreen.show()
 	current_app = homescreen
 	var file : FileAccess = FileAccess.open("res://ui/phone/assets/ghost_histories.txt",
@@ -100,11 +101,7 @@ func _on_filtered_ghosts_changed(filtered_ghosts: Array[EvidenceHelper.GhostPoss
 		var ghost_label := Label.new()
 		ghost_label.name = filter_ghost.name + "Label"
 		ghost_label.text = filter_ghost.name
-		ghost_label.add_theme_font_override("font",\
-				font_style)
-		ghost_label.add_theme_font_size_override("font", 16)
 		if filter_ghost.is_possible:
-			ghost_label.add_theme_color_override("font_color", Color(233, 233, 233))
 			ghost_label.show()
 		else:
 			ghost_label.hide()
@@ -147,12 +144,12 @@ func _on_homebutton_pressed() -> void:
 	if current_app && current_app != homescreen:
 		current_app.hide()
 		current_app = homescreen
-	home_button.focus_neighbor_top = $homescreen/mainmenu.get_path()
-	home_button.focus_neighbor_bottom = $homescreen/restart.get_path()
-	home_button.focus_neighbor_right = NodePath("")
-	home_button.focus_neighbor_left = $homescreen/mainmenu.get_path()
-	home_button.focus_next = $homescreen/restart.get_path()
-	home_button.focus_previous = $homescreen/mainmenu.get_path()
+	home_button.focus_neighbor_top = $homescreen/evidence.get_path()
+	home_button.focus_neighbor_bottom = $homescreen/settings.get_path()
+	home_button.focus_neighbor_right = $homescreen/shop.get_path()
+	home_button.focus_neighbor_left = $homescreen/evidence.get_path()
+	home_button.focus_next = $homescreen/evidence.get_path()
+	home_button.focus_previous = $homescreen/shop.get_path()
 	homescreen.show()
 	home_button.grab_focus()
 
