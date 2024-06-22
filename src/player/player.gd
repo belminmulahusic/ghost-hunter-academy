@@ -13,6 +13,7 @@ const ENDURANCE_PER_DECAY: int = 4
 const ENDURANCE_DECAY_DELAY: float = 0.25
 const ENDURANCE_REFILL_DELAY: float = 1.0
 const ENDURANCE_REFILL_COOLDOWN: float = 3.0
+
 var current_speed: float = SPEED
 var direction: Vector2 = Vector2.ZERO
 var is_moving: bool = false
@@ -34,6 +35,7 @@ var is_on_exorcism_cooldown: bool
 @onready var inventory: PlayerInventory = $Inventory
 @onready var backpack: PlayerInventory = $Backpack
 @onready var exorcism_timer: Timer = $ExorcismTimer
+@onready var academy_points: AcademyPoints = $AcademyPoints
 
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var animation_mode: AnimationNodeStateMachinePlayback = (
