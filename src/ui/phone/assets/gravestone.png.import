@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dja8odf0xxw27"
-path="res://.godot/imported/hp_full.png-9fa78461d86f1c924f64b24ce044d699.ctex"
+uid="uid://8we46spm6fe2"
+path="res://.godot/imported/gravestone.png-0eec93e71b8e196ce1a32bf7030b36d4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ui/assets/hp_full.png"
-dest_files=["res://.godot/imported/hp_full.png-9fa78461d86f1c924f64b24ce044d699.ctex"]
+source_file="res://ui/phone/assets/gravestone.png"
+dest_files=["res://.godot/imported/gravestone.png-0eec93e71b8e196ce1a32bf7030b36d4.ctex"]
 
 [params]
 

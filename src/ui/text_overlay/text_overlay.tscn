@@ -1,7 +1,11 @@
-[gd_scene load_steps=3 format=3 uid="uid://b2hwg8ehjqglu"]
+[gd_scene load_steps=5 format=3 uid="uid://b2hwg8ehjqglu"]
 
 [ext_resource type="Script" path="res://ui/text_overlay/text_overlay.gd" id="1_73qcr"]
+[ext_resource type="Texture2D" uid="uid://dy1wk8e3ddwhp" path="res://ui/assets/message.png" id="2_1r5gi"]
 [ext_resource type="FontFile" uid="uid://cb8lj0f2kjjm3" path="res://items/thermometer/assets/superstar_memesbruh03.ttf" id="2_6r04v"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2rlx7"]
+texture = ExtResource("2_1r5gi")
 
 [node name="PlayerHelp" type="Control"]
 layout_mode = 3
@@ -19,15 +23,16 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -20.0
-offset_right = 20.0
-offset_bottom = 123.0
+offset_left = -390.0
+offset_right = 410.0
+offset_bottom = 106.0
 grow_horizontal = 2
-theme_override_constants/margin_top = 100
+theme_override_constants/margin_top = 40
 
 [node name="Background" type="PanelContainer" parent="OuterMargin"]
 custom_minimum_size = Vector2(800, 20)
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_2rlx7")
 
 [node name="InnerMargin" type="MarginContainer" parent="OuterMargin/Background"]
 layout_mode = 2
@@ -37,10 +42,13 @@ theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
 [node name="Help" type="Label" parent="OuterMargin/Background/InnerMargin"]
-custom_minimum_size = Vector2(600, 0)
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.192157, 0.192157, 0.192157, 1)
+theme_override_constants/outline_size = 4
 theme_override_fonts/font = ExtResource("2_6r04v")
 theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
 autowrap_mode = 2
 
 [node name="HideTimer" type="Timer" parent="."]

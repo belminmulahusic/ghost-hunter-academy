@@ -3,7 +3,7 @@ extends CharacterBody2D
 
 signal running_ended
 
-const HP_MAX: int = 2
+const HP_MAX: int = 3
 
 const SPEED: float = 60.0
 const ACCELERATION: float = 20.0
@@ -55,7 +55,6 @@ func _ready() -> void:
 	hp_ui.max_value = HP_MAX
 	hp_ui.value = current_hp
 	hp_ui.stretch_margin_right = hp_ui.texture_under.get_width() * HP_MAX
-	hp_ui.position.x -= (hp_ui.stretch_margin_right * hp_ui.scale.x) / 2.0
 
 
 func _process(delta: float) -> void:
