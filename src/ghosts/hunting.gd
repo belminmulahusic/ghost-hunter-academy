@@ -33,7 +33,7 @@ func update() -> void:
 	var line_of_sight := space_state.intersect_ray(physicsray_query)
 	var distance_to_ghost := Global.player.global_position.distance_to(ghost_ai.global_position)
 
-	if distance_to_ghost <= 200 && distance_to_ghost >= 75:
+	if distance_to_ghost <= 175 && distance_to_ghost >= 75:
 		var direction : Vector2 = (ghost_ai.global_position - Global.player.global_position)
 		Global.hud.show_proximity_indicator(direction.angle())
 	else:

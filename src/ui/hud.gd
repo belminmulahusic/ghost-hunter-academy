@@ -586,7 +586,6 @@ func stop_pulse_anim() -> void:
 func show_proximity_indicator(approching_angle: float) -> void:
 	if !proximity_control.visible:
 		proximity_control.show()
-	print(approching_angle)
 	proximity_control.rotation = approching_angle + PI/2
 
 func hide_proximity_indicator() -> void:
