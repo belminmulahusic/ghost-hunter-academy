@@ -55,8 +55,7 @@ func activate() -> void:
 	):
 		if max_cooldown > 0:
 			ItemManager.start_exorcism_cooldown(max_cooldown)
-		effect.execute()
-		if(effect.consume()):
+		if is_consumable and effect.execute():
 			ItemManager.remove_item()
 	if type == ItemManager.ItemType.PLACEABLE:
 		ItemManager.remove_item()
