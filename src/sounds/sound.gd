@@ -36,8 +36,10 @@ var ui_sfx_player : AudioStreamPlayer = AudioStreamPlayer.new()
 @onready var jack_in_the_box_sound: AudioStream = \
 				preload("res://sounds/assets/jack_in_the_box_sound.mp3")
 @onready var ui_cursor_sound : AudioStream = preload("res://sounds/assets/ui_cursor.mp3")
-#@onready var ui_focus_sound : AudioStream = preload()
-#@onready var ui_accept_sound : AudioStream = preload()
+@onready var volume_change_sound : AudioStream = preload("res://sounds/assets/volume_sound.mp3")
+@onready var toggle_on_sound : AudioStream = preload("res://sounds/assets/toggle_on.mp3")
+@onready var toggle_off_sound : AudioStream = preload("res://sounds/assets/toggle_off.mp3")
+@onready var ui_accept_sound : AudioStream = preload("res://sounds/assets/click_sound.mp3")
 @onready var fade_in: Timer = $FadeIn
 @onready var fade_out: Timer = $FadeOut
 
@@ -251,3 +253,15 @@ func is_greater_or_less(vector: Vector2, value: float) -> bool:
 
 func play_ui_cursor_sound() -> void:
 	play_fx(ui_cursor_sound, ui_sfx_volume)
+
+func play_ui_accept_sound() -> void:
+	play_fx(ui_accept_sound, ui_sfx_volume)
+
+func play_volume_change_sound(volume : float) -> void:
+	play_fx(volume_change_sound, volume)
+
+func play_toggle_on_sound() -> void:
+	play_fx(toggle_on_sound, ui_sfx_volume)
+
+func play_toggle_off_sound() -> void:
+	play_fx(toggle_off_sound, ui_sfx_volume)

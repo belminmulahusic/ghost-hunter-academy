@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3 uid="uid://duc8ugt8bo3ey"]
+[gd_scene load_steps=29 format=3 uid="uid://duc8ugt8bo3ey"]
 
 [ext_resource type="Script" path="res://main_menu/main_menu.gd" id="1_ratkl"]
 [ext_resource type="Texture2D" uid="uid://ncrfqdsqq2xy" path="res://main_menu/assets/background.png" id="2_86d3a"]
@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://dhwqifuymmcou" path="res://main_menu/assets/options_button.png" id="6_pfpbt"]
 [ext_resource type="Texture2D" uid="uid://c3nrln5ai0u7j" path="res://ui/assets/focus.png" id="6_vg6xn"]
 [ext_resource type="Texture2D" uid="uid://dvuehsm74pt4u" path="res://main_menu/assets/options_button_highlighted.png" id="7_5wq5m"]
+[ext_resource type="Script" path="res://custom_buttons/TextureButtonPlus.gd" id="7_io5k2"]
 [ext_resource type="Texture2D" uid="uid://86fmblu5i7hh" path="res://ui/assets/back_to_main.png" id="8_cn3wo"]
 [ext_resource type="Texture2D" uid="uid://coibbpduijkrk" path="res://ui/assets/volume_label.png" id="8_tyivp"]
 [ext_resource type="Texture2D" uid="uid://c2vomk2qurxib" path="res://ui/assets/sfx_label.png" id="9_563tg"]
@@ -22,6 +23,8 @@
 [ext_resource type="Texture2D" uid="uid://dxbu72ymqgh4j" path="res://ui/assets/slider_highlighted.png" id="16_qh1ob"]
 [ext_resource type="Texture2D" uid="uid://cbmied7ngtull" path="res://ui/assets/player_help_label.png" id="18_87887"]
 [ext_resource type="Texture2D" uid="uid://djo4syjdbo8lk" path="res://ui/assets/joystick_left_label.png" id="19_py8sc"]
+[ext_resource type="Script" path="res://custom_buttons/HSliderPlus.gd" id="19_xyvry"]
+[ext_resource type="Script" path="res://custom_buttons/CheckButtonPlus.gd" id="23_nwiuq"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kef0w"]
 texture = ExtResource("12_eltsr")
@@ -78,6 +81,7 @@ texture_normal = ExtResource("4_xx3hg")
 texture_pressed = ExtResource("5_4cqvf")
 texture_focused = ExtResource("6_vg6xn")
 stretch_mode = 3
+script = ExtResource("7_io5k2")
 
 [node name="OptionButton" type="TextureButton" parent="main/MenuButtons"]
 layout_mode = 2
@@ -87,6 +91,7 @@ texture_normal = ExtResource("6_pfpbt")
 texture_pressed = ExtResource("7_5wq5m")
 texture_focused = ExtResource("6_vg6xn")
 stretch_mode = 3
+script = ExtResource("7_io5k2")
 
 [node name="options" type="Control" parent="."]
 visible = false
@@ -121,6 +126,7 @@ focus_neighbor_bottom = NodePath("../settings/container/sounds/slider/master")
 texture_normal = ExtResource("8_cn3wo")
 texture_pressed = ExtResource("9_ief4v")
 texture_focused = ExtResource("6_vg6xn")
+script = ExtResource("7_io5k2")
 
 [node name="settings" type="ScrollContainer" parent="options"]
 layout_mode = 1
@@ -182,6 +188,7 @@ theme_override_icons/grabber_disabled = ExtResource("12_pqubl")
 theme_override_styles/slider = SubResource("StyleBoxTexture_kef0w")
 max_value = 1.0
 step = 0.1
+script = ExtResource("19_xyvry")
 
 [node name="sfx" type="HSlider" parent="options/settings/container/sounds/slider"]
 layout_mode = 2
@@ -194,6 +201,7 @@ theme_override_icons/grabber_disabled = ExtResource("12_pqubl")
 theme_override_styles/slider = SubResource("StyleBoxTexture_kef0w")
 max_value = 1.0
 step = 0.1
+script = ExtResource("19_xyvry")
 
 [node name="ambient" type="HSlider" parent="options/settings/container/sounds/slider"]
 layout_mode = 2
@@ -206,6 +214,7 @@ theme_override_icons/grabber_disabled = ExtResource("12_pqubl")
 theme_override_styles/slider = SubResource("StyleBoxTexture_kef0w")
 max_value = 1.0
 step = 0.1
+script = ExtResource("19_xyvry")
 
 [node name="music" type="HSlider" parent="options/settings/container/sounds/slider"]
 layout_mode = 2
@@ -218,6 +227,7 @@ theme_override_icons/grabber_disabled = ExtResource("12_pqubl")
 theme_override_styles/slider = SubResource("StyleBoxTexture_kef0w")
 max_value = 1.0
 step = 0.1
+script = ExtResource("19_xyvry")
 
 [node name="controls" type="HBoxContainer" parent="options/settings/container"]
 layout_mode = 2
@@ -234,6 +244,7 @@ theme_override_icons/checked = ExtResource("14_s6w11")
 theme_override_icons/unchecked = ExtResource("15_3ogdo")
 theme_override_styles/focus = SubResource("StyleBoxTexture_olqf6")
 icon = ExtResource("14_5s3pc")
+script = ExtResource("23_nwiuq")
 
 [node name="player_help" type="CheckButton" parent="options/settings/container/controls/VBoxContainer"]
 layout_mode = 2
@@ -243,6 +254,7 @@ theme_override_icons/checked = ExtResource("14_s6w11")
 theme_override_icons/unchecked = ExtResource("15_3ogdo")
 theme_override_styles/focus = SubResource("StyleBoxTexture_eb1l1")
 icon = ExtResource("18_87887")
+script = ExtResource("23_nwiuq")
 
 [node name="joystick_left" type="CheckButton" parent="options/settings/container/controls/VBoxContainer"]
 layout_mode = 2
@@ -252,20 +264,35 @@ theme_override_icons/checked = ExtResource("14_s6w11")
 theme_override_icons/unchecked = ExtResource("15_3ogdo")
 theme_override_styles/focus = SubResource("StyleBoxTexture_eb1l1")
 icon = ExtResource("19_py8sc")
+script = ExtResource("23_nwiuq")
 
 [connection signal="visibility_changed" from="main" to="." method="_on_main_visibility_changed"]
-[connection signal="focus_entered" from="main/MenuButtons/PlayButton" to="." method="_on_play_button_focus_entered"]
+[connection signal="focus_entered" from="main/MenuButtons/PlayButton" to="main/MenuButtons/PlayButton" method="_on_focus_entered"]
 [connection signal="pressed" from="main/MenuButtons/PlayButton" to="." method="_on_play_button_pressed"]
-[connection signal="focus_entered" from="main/MenuButtons/OptionButton" to="." method="_on_option_button_focus_entered"]
+[connection signal="pressed" from="main/MenuButtons/PlayButton" to="main/MenuButtons/PlayButton" method="_on_pressed"]
+[connection signal="focus_entered" from="main/MenuButtons/OptionButton" to="main/MenuButtons/OptionButton" method="_on_focus_entered"]
 [connection signal="pressed" from="main/MenuButtons/OptionButton" to="." method="_on_option_button_pressed"]
+[connection signal="pressed" from="main/MenuButtons/OptionButton" to="main/MenuButtons/OptionButton" method="_on_pressed"]
 [connection signal="visibility_changed" from="options" to="." method="_on_options_visibility_changed"]
+[connection signal="focus_entered" from="options/back_to_main" to="options/back_to_main" method="_on_focus_entered"]
 [connection signal="pressed" from="options/back_to_main" to="." method="_on_back_to_main_pressed"]
+[connection signal="pressed" from="options/back_to_main" to="options/back_to_main" method="_on_pressed"]
 [connection signal="focus_entered" from="options/settings/container/sounds/slider/master" to="." method="_on_master_focus_entered"]
+[connection signal="focus_entered" from="options/settings/container/sounds/slider/master" to="options/settings/container/sounds/slider/master" method="_on_focus_entered"]
 [connection signal="focus_exited" from="options/settings/container/sounds/slider/master" to="." method="_on_master_focus_exited"]
 [connection signal="value_changed" from="options/settings/container/sounds/slider/master" to="." method="_on_master_value_changed"]
+[connection signal="focus_entered" from="options/settings/container/sounds/slider/sfx" to="options/settings/container/sounds/slider/sfx" method="_on_focus_entered"]
 [connection signal="value_changed" from="options/settings/container/sounds/slider/sfx" to="." method="_on_sfx_value_changed"]
+[connection signal="focus_entered" from="options/settings/container/sounds/slider/ambient" to="options/settings/container/sounds/slider/ambient" method="_on_focus_entered"]
 [connection signal="value_changed" from="options/settings/container/sounds/slider/ambient" to="." method="_on_ambient_value_changed"]
+[connection signal="focus_entered" from="options/settings/container/sounds/slider/music" to="options/settings/container/sounds/slider/music" method="_on_focus_entered"]
 [connection signal="value_changed" from="options/settings/container/sounds/slider/music" to="." method="_on_music_value_changed"]
+[connection signal="focus_entered" from="options/settings/container/controls/VBoxContainer/player_hints" to="options/settings/container/controls/VBoxContainer/player_hints" method="_on_focus_entered"]
 [connection signal="toggled" from="options/settings/container/controls/VBoxContainer/player_hints" to="." method="_on_player_hints_toggled"]
+[connection signal="toggled" from="options/settings/container/controls/VBoxContainer/player_hints" to="options/settings/container/controls/VBoxContainer/player_hints" method="_on_toggled"]
+[connection signal="focus_entered" from="options/settings/container/controls/VBoxContainer/player_help" to="options/settings/container/controls/VBoxContainer/player_help" method="_on_focus_entered"]
 [connection signal="toggled" from="options/settings/container/controls/VBoxContainer/player_help" to="." method="_on_player_help_toggled"]
+[connection signal="toggled" from="options/settings/container/controls/VBoxContainer/player_help" to="options/settings/container/controls/VBoxContainer/player_help" method="_on_toggled"]
+[connection signal="focus_entered" from="options/settings/container/controls/VBoxContainer/joystick_left" to="options/settings/container/controls/VBoxContainer/joystick_left" method="_on_focus_entered"]
 [connection signal="toggled" from="options/settings/container/controls/VBoxContainer/joystick_left" to="." method="_on_joystick_left_toggled"]
+[connection signal="toggled" from="options/settings/container/controls/VBoxContainer/joystick_left" to="options/settings/container/controls/VBoxContainer/joystick_left" method="_on_toggled"]

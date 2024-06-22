@@ -28,7 +28,6 @@ func _ready() -> void:
 
 
 func _on_play_button_pressed() -> void:
-	Global.sound.play_ui_cursor_sound()
 	Global.main_scene.load_level()
 
 
@@ -43,7 +42,9 @@ func _on_back_to_main_pressed() -> void:
 
 
 func _on_options_visibility_changed() -> void:
+	master_slider.play_focus_sound = false
 	master_slider.grab_focus()
+	master_slider.play_focus_sound = true
 	master_slider.value = Settings.master_volume
 	sfx_slider.value = Settings.sfx_volume
 	music_slider.value = Settings.bgm_volume
@@ -54,21 +55,26 @@ func _on_options_visibility_changed() -> void:
 
 
 func _on_master_value_changed(value: float) -> void:
+	Global.sound.play_volume_change_sound(Settings.master_volume)
 	Settings.master_volume = value
 	Settings.volume_master_setting_changed.emit()
 
 
 func _on_sfx_value_changed(value: float) -> void:
+	Global.sound.play_volume_change_sound(Settings.sfx_volume)
 	Settings.sfx_volume = value
 	Settings.volume_sfx_setting_changed.emit()
 
 
 func _on_ambient_value_changed(value: float) -> void:
+	Global.sound.play_volume_change_sound(Settings.ambient_volume)
 	Settings.ambient_volume = value
+	print(Settings.ambient_volume)
 	Settings.volume_ambient_setting_changed.emit()
 
 
 func _on_music_value_changed(value: float) -> void:
+	Global.sound.play_volume_change_sound(Settings.bgm_volume)
 	Settings.bgm_volume = value
 	Settings.volume_bgm_setting_changed.emit()
 
@@ -89,23 +95,10 @@ func _on_joystick_left_toggled(toggled_on: bool) -> void:
 
 
 func _on_main_visibility_changed() -> void:
+	play_button.play_focus_sound = false
 	play_button.grab_focus()
-
-
-func _on_master_focus_entered() -> void:
-	pass
-
-
-func _on_master_focus_exited() -> void:
-	pass # Replace with function body.
-
-
-func _on_play_button_focus_entered() -> void:
-	#Global.sound.play_ui_cursor_sound()
-	pass
+	play_button.play_focus_sound = true
 
 
 
-func _on_option_button_focus_entered() -> void:
-	#Global.sound.play_ui_cursor_sound()
-	pass
+
