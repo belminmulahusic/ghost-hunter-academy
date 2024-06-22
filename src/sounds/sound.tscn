@@ -16,6 +16,7 @@ hit_volume = -20.0
 water_running_volume = -10.0
 toilet_flush_volume = -10.0
 heart_beat_volume = -10.0
+ui_sfx_volume = -10.0
 
 [node name="FadeIn" type="Timer" parent="."]
 wait_time = 0.05

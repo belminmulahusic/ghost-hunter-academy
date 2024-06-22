@@ -1,7 +1,7 @@
 class_name GameSounds
 extends AudioStreamPlayer
 
-enum AudioBusChannels { MASTER, BGM, SFX, AMBIENT }
+enum AudioBusChannels { MASTER, BGM, SFX, AMBIENT, UI_SFX}
 
 @export var footstep_volume: float
 @export var background_music_volume: int
@@ -16,12 +16,14 @@ enum AudioBusChannels { MASTER, BGM, SFX, AMBIENT }
 @export var falling_books_volume: float
 @export var jack_in_the_box_volume: float
 @export var heart_beat_volume: float
+@export var ui_sfx_volume : float
 
 var background_music: AudioStream
 var footstep_player: AudioStreamPlayer = AudioStreamPlayer.new()
 var rain_player: AudioStreamPlayer = AudioStreamPlayer.new()
 var emf_player: AudioStreamPlayer = AudioStreamPlayer.new()
 var heartbeat_player: AudioStreamPlayer = AudioStreamPlayer.new()
+var ui_sfx_player : AudioStreamPlayer = AudioStreamPlayer.new()
 
 @onready var hunt_music: AudioStream = preload("res://sounds/assets/hunt_music.mp3")
 @onready var hide_sound: AudioStream = preload("res://sounds/assets/closet_door.mp3")
@@ -33,6 +35,9 @@ var heartbeat_player: AudioStreamPlayer = AudioStreamPlayer.new()
 @onready var falling_books_sound: AudioStream = preload("res://sounds/assets/falling_books.mp3")
 @onready var jack_in_the_box_sound: AudioStream = \
 				preload("res://sounds/assets/jack_in_the_box_sound.mp3")
+@onready var ui_cursor_sound : AudioStream = preload("res://sounds/assets/ui_cursor.mp3")
+#@onready var ui_focus_sound : AudioStream = preload()
+#@onready var ui_accept_sound : AudioStream = preload()
 @onready var fade_in: Timer = $FadeIn
 @onready var fade_out: Timer = $FadeOut
 
@@ -42,11 +47,13 @@ func _ready() -> void:
 	Settings.volume_bgm_setting_changed.connect(_on_bgm_volume_changed)
 	Settings.volume_sfx_setting_changed.connect(_on_sfx_volume_changed)
 	Settings.volume_ambient_setting_changed.connect(_on_ambient_volume_changed)
+	Settings.volume_ui_sfx_setting_changed.connect(_on_ui_sfx_volume_changed)
 
 	AudioServer.set_bus_volume_db(AudioBusChannels.MASTER, linear_to_db(Settings.master_volume))
 	AudioServer.set_bus_volume_db(AudioBusChannels.BGM, linear_to_db(Settings.bgm_volume))
 	AudioServer.set_bus_volume_db(AudioBusChannels.SFX, linear_to_db(Settings.sfx_volume))
 	AudioServer.set_bus_volume_db(AudioBusChannels.AMBIENT, linear_to_db(Settings.ambient_volume))
+	AudioServer.set_bus_volume_db(AudioBusChannels.UI_SFX, linear_to_db(Settings.ui_sfx_volume))
 
 	footstep_player.stream = preload("res://sounds/assets/footsteps.ogg")
 	footstep_player.name = "FOOTSTEP_PLAYER"
@@ -92,6 +99,10 @@ func _on_sfx_volume_changed() -> void:
 
 func _on_ambient_volume_changed() -> void:
 	AudioServer.set_bus_volume_db(AudioBusChannels.AMBIENT, linear_to_db(Settings.ambient_volume))
+
+
+func _on_ui_sfx_volume_changed() -> void:
+	AudioServer.set_bus_volume_db(AudioBusChannels.UI_SFX, linear_to_db(Settings.ui_sfx_volume))
 
 
 func _play_music(music: AudioStream) -> void:
@@ -237,3 +248,6 @@ func play_jack_in_the_box_sound(position: Vector2) -> void:
 
 func is_greater_or_less(vector: Vector2, value: float) -> bool:
 	return vector.x > value or vector.x < -value or vector.y > value or vector.y < -value
+
+func play_ui_cursor_sound() -> void:
+	play_fx(ui_cursor_sound, ui_sfx_volume)

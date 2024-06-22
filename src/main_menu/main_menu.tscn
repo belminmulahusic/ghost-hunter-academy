@@ -254,7 +254,9 @@ theme_override_styles/focus = SubResource("StyleBoxTexture_eb1l1")
 icon = ExtResource("19_py8sc")
 
 [connection signal="visibility_changed" from="main" to="." method="_on_main_visibility_changed"]
+[connection signal="focus_entered" from="main/MenuButtons/PlayButton" to="." method="_on_play_button_focus_entered"]
 [connection signal="pressed" from="main/MenuButtons/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="focus_entered" from="main/MenuButtons/OptionButton" to="." method="_on_option_button_focus_entered"]
 [connection signal="pressed" from="main/MenuButtons/OptionButton" to="." method="_on_option_button_pressed"]
 [connection signal="visibility_changed" from="options" to="." method="_on_options_visibility_changed"]
 [connection signal="pressed" from="options/back_to_main" to="." method="_on_back_to_main_pressed"]

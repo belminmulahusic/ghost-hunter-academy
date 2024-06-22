@@ -4,6 +4,7 @@ signal volume_master_setting_changed
 signal volume_bgm_setting_changed
 signal volume_sfx_setting_changed
 signal volume_ambient_setting_changed
+signal volume_ui_sfx_setting_changed
 
 signal player_help_setting_changed
 signal player_hint_setting_changed
@@ -16,6 +17,7 @@ var master_volume: float
 var bgm_volume: float
 var sfx_volume: float
 var ambient_volume: float
+var ui_sfx_volume : float
 
 var left_oriented: bool
 
@@ -27,6 +29,7 @@ func _ready() -> void:
 	volume_bgm_setting_changed.connect(_on_settings_changed)
 	volume_sfx_setting_changed.connect(_on_settings_changed)
 	volume_ambient_setting_changed.connect(_on_settings_changed)
+	volume_ui_sfx_setting_changed.connect(_on_settings_changed)
 	left_oriented_setting_changed.connect(_on_settings_changed)
 	player_help_setting_changed.connect(_on_settings_changed)
 	player_hint_setting_changed.connect(_on_settings_changed)

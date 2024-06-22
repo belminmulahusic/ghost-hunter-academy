@@ -28,6 +28,7 @@ func _ready() -> void:
 
 
 func _on_play_button_pressed() -> void:
+	Global.sound.play_ui_cursor_sound()
 	Global.main_scene.load_level()
 
 
@@ -97,3 +98,14 @@ func _on_master_focus_entered() -> void:
 
 func _on_master_focus_exited() -> void:
 	pass # Replace with function body.
+
+
+func _on_play_button_focus_entered() -> void:
+	#Global.sound.play_ui_cursor_sound()
+	pass
+
+
+
+func _on_option_button_focus_entered() -> void:
+	#Global.sound.play_ui_cursor_sound()
+	pass

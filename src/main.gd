@@ -3,6 +3,7 @@ extends Node
 
 func _ready() -> void:
 	Global.main_scene = self
+	Global.sound = $Sound
 	load_main_menu()
 
 func _unload_current_scene() -> void:
