@@ -1,8 +1,9 @@
-[gd_scene load_steps=44 format=3 uid="uid://b4kbv4omsdhyo"]
+[gd_scene load_steps=62 format=3 uid="uid://b4kbv4omsdhyo"]
 
 [ext_resource type="Script" path="res://ui/phone/phone.gd" id="1_ug52c"]
 [ext_resource type="Texture2D" uid="uid://bcsefmn58f4p3" path="res://ui/phone/assets/phone.png" id="2_e7waa"]
 [ext_resource type="Texture2D" uid="uid://bqvay66t4x1b" path="res://ui/phone/assets/homebutton.png" id="3_bk1dl"]
+[ext_resource type="Texture2D" uid="uid://60wss5v1eqp6" path="res://ui/phone/assets/Monochrome City Blue.png" id="3_lu340"]
 [ext_resource type="Texture2D" uid="uid://c8vxf0mudye1w" path="res://ui/phone/assets/notes.png" id="3_q75tl"]
 [ext_resource type="Texture2D" uid="uid://cql0ia6dk3bh1" path="res://ui/phone/assets/evidence_p.png" id="4_vbh3h"]
 [ext_resource type="Texture2D" uid="uid://beg27x8y6b6yo" path="res://ui/phone/assets/settings.png" id="4_vrnej"]
@@ -24,28 +25,127 @@
 [ext_resource type="Texture2D" uid="uid://bxxq1ubjqqthd" path="res://ui/phone/assets/ghost_wiki_h.png" id="19_1qa5l"]
 [ext_resource type="FontFile" uid="uid://cb8lj0f2kjjm3" path="res://items/thermometer/assets/superstar_memesbruh03.ttf" id="19_fs16u"]
 [ext_resource type="Texture2D" uid="uid://omn3c7m64knn" path="res://ui/phone/assets/homebutton_p.png" id="20_b64k0"]
+[ext_resource type="Texture2D" uid="uid://ojfapk7wnqwt" path="res://ui/phone/assets/stats.png" id="21_awt5k"]
 [ext_resource type="Texture2D" uid="uid://c3nrln5ai0u7j" path="res://ui/assets/focus.png" id="21_f66mo"]
 [ext_resource type="Texture2D" uid="uid://pi2abblq2ggn" path="res://ui/phone/assets/homebutton_h.png" id="21_rkmj3"]
 [ext_resource type="Texture2D" uid="uid://by6k6mrs3hun0" path="res://icon.svg" id="22_5n32p"]
 [ext_resource type="Texture2D" uid="uid://b4383gicacjtj" path="res://ui/phone/assets/back.png" id="22_iv8x2"]
 [ext_resource type="Texture2D" uid="uid://dh5qwvgekrmqr" path="res://ui/phone/assets/phone_background_evidences.png" id="22_qlr5x"]
-[ext_resource type="Texture2D" uid="uid://co38kkgkedn2l" path="res://ui/phone/assets/phone_background_wiki_menu.png" id="22_ykmds"]
+[ext_resource type="Texture2D" uid="uid://bcy4ttnwedpwh" path="res://ui/phone/assets/stats_p.png" id="22_uhvl5"]
+[ext_resource type="Texture2D" uid="uid://cwqam2sxvqx07" path="res://ui/phone/assets/stats_h.png" id="23_4uyfd"]
 [ext_resource type="Texture2D" uid="uid://bn155pkih8v10" path="res://ui/phone/assets/back_p.png" id="23_k30qd"]
 [ext_resource type="Texture2D" uid="uid://d2ldcj2xxnj28" path="res://ui/phone/assets/back_h.png" id="24_qhiyk"]
 [ext_resource type="Texture2D" uid="uid://cerc508lcbuvl" path="res://ui/phone/assets/phone_background_wiki_page.png" id="26_06e1c"]
+[ext_resource type="Texture2D" uid="uid://b0vrberas7xf5" path="res://ui/phone/assets/ghost_wiki_background.png" id="27_5x8al"]
+[ext_resource type="Texture2D" uid="uid://8we46spm6fe2" path="res://ui/phone/assets/gravestone.png" id="28_te7bw"]
 [ext_resource type="Texture2D" uid="uid://cvbjtm3wxdsv6" path="res://ui/phone/assets/phone_background_settings.png" id="33_n5oiu"]
+[ext_resource type="Texture2D" uid="uid://1kej7b6ylgr7" path="res://ui/phone/assets/gears.png" id="35_iwnne"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oqe6g"]
-texture = ExtResource("21_f66mo")
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_naed2"]
+bg_color = Color(0.576471, 0.576471, 0.576471, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+expand_margin_left = 2.0
+expand_margin_right = 2.0
 
-[sub_resource type="Theme" id="Theme_r3sio"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2fiv5"]
+bg_color = Color(0.807843, 0.807843, 0.807843, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.631373, 0.631373, 0.631373, 1)
+expand_margin_left = 2.0
+expand_margin_right = 2.0
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_cirys"]
+specular_color = Color(0.278431, 0.278431, 0.278431, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_55rfq"]
+texture = SubResource("CanvasTexture_cirys")
+texture_margin_left = 4.0
+texture_margin_top = 1.0
+texture_margin_right = 4.0
+texture_margin_bottom = 1.0
+modulate_color = Color(0.294118, 0.294118, 0.294118, 1)
+
+[sub_resource type="Theme" id="Theme_u01ix"]
 default_font = ExtResource("19_fs16u")
-default_font_size = 17
+VScrollBar/styles/grabber = SubResource("StyleBoxFlat_naed2")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_2fiv5")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_2fiv5")
+VScrollBar/styles/scroll = SubResource("StyleBoxTexture_55rfq")
+VScrollBar/styles/scroll_focus = null
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3eaqp"]
-texture = ExtResource("21_f66mo")
+[sub_resource type="Theme" id="Theme_bmic4"]
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/constants/outline_size = 4
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6or5l"]
+
+[sub_resource type="Theme" id="Theme_bexuu"]
+CheckBox/colors/font_color = Color(1, 1, 1, 1)
+CheckBox/colors/font_focus_color = Color(0, 0.638489, 0.765425, 1)
+CheckBox/colors/font_hover_color = Color(0, 0.638489, 0.765425, 1)
+CheckBox/colors/font_hover_pressed_color = Color(0, 0.638489, 0.765425, 1)
+CheckBox/colors/font_outline_color = Color(0, 0, 0, 1)
+CheckBox/colors/font_pressed_color = Color(0, 0.638489, 0.765425, 1)
+CheckBox/constants/check_v_offset = -1
+CheckBox/constants/h_separation = 10
+CheckBox/constants/outline_size = 4
+CheckBox/styles/focus = SubResource("StyleBoxEmpty_6or5l")
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/constants/outline_size = 4
+
+[sub_resource type="Theme" id="Theme_hllq5"]
+Label/colors/font_color = Color(1, 1, 0, 1)
+
+[sub_resource type="Theme" id="Theme_gddpw"]
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/constants/outline_size = 4
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8iqtc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_spesb"]
+
+[sub_resource type="Theme" id="Theme_bgwdq"]
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_focus_color = Color(0.737255, 0.737255, 0.737255, 1)
+Button/colors/font_hover_color = Color(0.737193, 0.737193, 0.737193, 1)
+Button/colors/font_outline_color = Color(0, 0, 0, 1)
+Button/constants/outline_size = 4
+Button/styles/focus = SubResource("StyleBoxEmpty_8iqtc")
+Button/styles/hover = SubResource("StyleBoxEmpty_spesb")
+Label/colors/font_color = Color(0.435294, 0.466667, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/constants/outline_size = 4
+RichTextLabel/colors/font_outline_color = Color(0, 0, 0, 1)
+RichTextLabel/constants/outline_size = 4
 
 [sub_resource type="Theme" id="Theme_sdcdo"]
+default_font = ExtResource("19_fs16u")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_42h40"]
+texture = ExtResource("21_f66mo")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q1cer"]
+texture = ExtResource("21_f66mo")
+
+[sub_resource type="Theme" id="Theme_xp0w7"]
+CheckButton/colors/font_color = Color(1, 1, 1, 1)
+CheckButton/colors/font_disabled_color = Color(0.737255, 0.737255, 0.737255, 0.764706)
+CheckButton/colors/font_outline_color = Color(0, 0, 0, 1)
+CheckButton/constants/outline_size = 4
+CheckButton/styles/focus = SubResource("StyleBoxTexture_42h40")
+CheckButton/styles/hover = SubResource("StyleBoxTexture_q1cer")
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/constants/outline_size = 4
+
+[sub_resource type="Theme" id="Theme_f6sgd"]
 default_font = ExtResource("19_fs16u")
 
 [sub_resource type="Animation" id="Animation_a80cq"]
@@ -86,12 +186,6 @@ _data = {
 "open": SubResource("Animation_0piei")
 }
 
-[sub_resource type="Theme" id="Theme_f6sgd"]
-default_font = ExtResource("19_fs16u")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4r0vy"]
-texture = ExtResource("21_f66mo")
-
 [node name="Phone" type="Control"]
 layout_mode = 3
 anchors_preset = 8
@@ -101,6 +195,7 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_u01ix")
 script = ExtResource("1_ug52c")
 
 [node name="homescreen" type="Control" parent="."]
@@ -111,6 +206,7 @@ offset_left = -140.0
 offset_top = -59.0
 offset_right = 119.0
 offset_bottom = 69.0
+theme = SubResource("Theme_bmic4")
 
 [node name="ColorRect" type="ColorRect" parent="homescreen"]
 show_behind_parent = true
@@ -119,37 +215,58 @@ offset_left = -7.0
 offset_top = -5.0
 offset_right = 262.0
 offset_bottom = 133.0
-color = Color(0.129412, 0.156863, 0.231373, 1)
+color = Color(0.108507, 0.132921, 0.199212, 1)
+
+[node name="TextureRect" type="TextureRect" parent="homescreen"]
+modulate = Color(0.419608, 0.694118, 1, 0.494118)
+layout_mode = 0
+offset_left = -4.0
+offset_top = -3.0
+offset_right = 2132.0
+offset_bottom = 1101.0
+scale = Vector2(0.125, 0.125)
+texture = ExtResource("3_lu340")
 
 [node name="settings" type="TextureButton" parent="homescreen"]
 layout_mode = 0
-offset_left = 80.0
-offset_top = 63.0
-offset_right = 120.0
-offset_bottom = 103.0
-scale = Vector2(1.25676, 1.25676)
-focus_neighbor_left = NodePath("../shop")
-focus_neighbor_top = NodePath("../wiki")
-focus_neighbor_right = NodePath("../restart")
+offset_left = 162.0
+offset_top = 68.0
+offset_right = 202.0
+offset_bottom = 108.0
+scale = Vector2(1.2, 1.2)
+focus_neighbor_left = NodePath("../restart")
+focus_neighbor_top = NodePath("../evidence")
+focus_neighbor_right = NodePath("../../homebutton")
+focus_neighbor_bottom = NodePath("../evidence")
 focus_next = NodePath("../shop")
-focus_previous = NodePath(".")
+focus_previous = NodePath("../restart")
 texture_normal = ExtResource("4_vrnej")
 texture_pressed = ExtResource("7_32kbe")
 texture_hover = ExtResource("8_5mqlx")
 texture_focused = ExtResource("8_5mqlx")
 stretch_mode = 0
 
+[node name="Label" type="Label" parent="homescreen/settings"]
+layout_mode = 0
+offset_left = 6.36556
+offset_top = 38.1934
+offset_right = 67.3656
+offset_bottom = 54.1934
+scale = Vector2(0.484, 0.5)
+text = "SETTINGS"
+
 [node name="shop" type="TextureButton" parent="homescreen"]
 layout_mode = 0
-offset_left = 26.0
-offset_top = 63.0
-offset_right = 66.0
-offset_bottom = 103.0
-scale = Vector2(1.25513, 1.25513)
+offset_left = 19.0
+offset_top = 10.0
+offset_right = 59.0
+offset_bottom = 50.0
+scale = Vector2(1.2, 1.2)
 focus_neighbor_left = NodePath("../../homebutton")
-focus_neighbor_top = NodePath("../evidence")
-focus_neighbor_right = NodePath("../settings")
-focus_next = NodePath("../../homebutton")
+focus_neighbor_top = NodePath("../mainmenu")
+focus_neighbor_right = NodePath("../stats")
+focus_neighbor_bottom = NodePath("../mainmenu")
+focus_next = NodePath("../stats")
 focus_previous = NodePath("../settings")
 texture_normal = ExtResource("5_77mwm")
 texture_pressed = ExtResource("10_b8oxy")
@@ -157,77 +274,154 @@ texture_hover = ExtResource("11_1ix4u")
 texture_focused = ExtResource("11_1ix4u")
 stretch_mode = 0
 
+[node name="Label" type="Label" parent="homescreen/shop"]
+layout_mode = 0
+offset_left = 11.9509
+offset_top = 38.243
+offset_right = 43.9509
+offset_bottom = 54.243
+scale = Vector2(0.5, 0.5)
+text = "SHOP"
+
 [node name="mainmenu" type="TextureButton" parent="homescreen"]
 layout_mode = 0
-offset_left = 166.0
-offset_top = 9.0
-offset_right = 206.0
-offset_bottom = 49.0
-scale = Vector2(1.25604, 1.25604)
-focus_neighbor_left = NodePath("../wiki")
-focus_neighbor_right = NodePath("../../homebutton")
-focus_neighbor_bottom = NodePath("../restart")
+offset_left = 44.0
+offset_top = 68.0
+offset_right = 84.0
+offset_bottom = 108.0
+scale = Vector2(1.2, 1.2)
+focus_neighbor_left = NodePath("../../homebutton")
+focus_neighbor_top = NodePath("../shop")
+focus_neighbor_right = NodePath("../restart")
+focus_neighbor_bottom = NodePath("../shop")
 focus_next = NodePath("../../homebutton")
-focus_previous = NodePath("../wiki")
+focus_previous = NodePath("../evidence")
 texture_normal = ExtResource("6_g5u2r")
 texture_pressed = ExtResource("13_oketv")
 texture_hover = ExtResource("14_foguj")
 texture_focused = ExtResource("14_foguj")
 stretch_mode = 0
 
+[node name="Label" type="Label" parent="homescreen/mainmenu"]
+layout_mode = 0
+offset_left = 3.1846
+offset_top = 38.2153
+offset_right = 71.1846
+offset_bottom = 54.2153
+scale = Vector2(0.5, 0.5)
+text = "MAIN MENU"
+
 [node name="restart" type="TextureButton" parent="homescreen"]
 layout_mode = 0
-offset_left = 166.0
-offset_top = 62.0
-offset_right = 206.0
-offset_bottom = 102.0
-scale = Vector2(1.25643, 1.25643)
-focus_neighbor_left = NodePath("../settings")
-focus_neighbor_top = NodePath("../mainmenu")
-focus_neighbor_right = NodePath("../../homebutton")
+offset_left = 103.0
+offset_top = 68.0
+offset_right = 143.0
+offset_bottom = 108.0
+scale = Vector2(1.2, 1.2)
+focus_neighbor_left = NodePath("../mainmenu")
+focus_neighbor_top = NodePath("../wiki")
+focus_neighbor_right = NodePath("../settings")
+focus_neighbor_bottom = NodePath("../wiki")
 focus_next = NodePath("../settings")
-focus_previous = NodePath("../../homebutton")
+focus_previous = NodePath("../mainmenu")
 texture_normal = ExtResource("7_hf7cn")
 texture_pressed = ExtResource("16_32sem")
 texture_hover = ExtResource("17_kbep6")
 texture_focused = ExtResource("17_kbep6")
 stretch_mode = 0
 
+[node name="Label" type="Label" parent="homescreen/restart"]
+layout_mode = 0
+offset_left = 6.92309
+offset_top = 38.4615
+offset_right = 61.9231
+offset_bottom = 54.4615
+scale = Vector2(0.484, 0.5)
+text = "RESTART"
+
 [node name="evidence" type="TextureButton" parent="homescreen"]
 layout_mode = 0
-offset_left = 26.0
-offset_top = 11.0
-offset_right = 66.0
-offset_bottom = 51.0
-scale = Vector2(1.2559, 1.2559)
-focus_neighbor_left = NodePath("../../homebutton")
-focus_neighbor_right = NodePath("../wiki")
-focus_neighbor_bottom = NodePath("../shop")
-focus_next = NodePath("../wiki")
-focus_previous = NodePath("../../homebutton")
+offset_left = 187.0
+offset_top = 10.0
+offset_right = 227.0
+offset_bottom = 50.0
+scale = Vector2(1.2, 1.2)
+focus_neighbor_left = NodePath("../wiki")
+focus_neighbor_top = NodePath("../settings")
+focus_neighbor_right = NodePath("../../homebutton")
+focus_neighbor_bottom = NodePath("../settings")
+focus_next = NodePath("../mainmenu")
+focus_previous = NodePath("../wiki")
 texture_normal = ExtResource("3_q75tl")
 texture_pressed = ExtResource("4_vbh3h")
 texture_hover = ExtResource("5_33d2y")
 texture_focused = ExtResource("5_33d2y")
 stretch_mode = 0
 
+[node name="Label" type="Label" parent="homescreen/evidence"]
+layout_mode = 0
+offset_left = 5.38464
+offset_top = 38.4615
+offset_right = 68.3846
+offset_bottom = 54.4615
+scale = Vector2(0.484, 0.5)
+text = "EVIDENCE"
+
 [node name="wiki" type="TextureButton" parent="homescreen"]
 layout_mode = 0
-offset_left = 80.0
-offset_top = 11.0
-offset_right = 120.0
-offset_bottom = 51.0
-scale = Vector2(1.2439, 1.2439)
-focus_neighbor_left = NodePath("../evidence")
-focus_neighbor_right = NodePath("../mainmenu")
-focus_neighbor_bottom = NodePath("../settings")
-focus_next = NodePath("../mainmenu")
-focus_previous = NodePath("../evidence")
+offset_left = 131.0
+offset_top = 10.0
+offset_right = 171.0
+offset_bottom = 50.0
+scale = Vector2(1.2, 1.2)
+focus_neighbor_left = NodePath("../stats")
+focus_neighbor_top = NodePath("../restart")
+focus_neighbor_right = NodePath("../evidence")
+focus_neighbor_bottom = NodePath("../restart")
+focus_next = NodePath("../evidence")
+focus_previous = NodePath("../stats")
 texture_normal = ExtResource("17_q1ati")
 texture_pressed = ExtResource("18_448w1")
 texture_hover = ExtResource("19_1qa5l")
 texture_focused = ExtResource("19_1qa5l")
 stretch_mode = 0
+
+[node name="Label" type="Label" parent="homescreen/wiki"]
+layout_mode = 0
+offset_left = 2.30771
+offset_top = 38.4615
+offset_right = 76.3077
+offset_bottom = 54.4615
+scale = Vector2(0.484, 0.5)
+text = "GHOST WIKI"
+
+[node name="stats" type="TextureButton" parent="homescreen"]
+layout_mode = 0
+offset_left = 75.0
+offset_top = 10.0
+offset_right = 115.0
+offset_bottom = 50.0
+scale = Vector2(1.2, 1.2)
+focus_neighbor_left = NodePath("../shop")
+focus_neighbor_top = NodePath("../restart")
+focus_neighbor_right = NodePath("../wiki")
+focus_neighbor_bottom = NodePath("../restart")
+focus_next = NodePath("../wiki")
+focus_previous = NodePath("../shop")
+texture_normal = ExtResource("21_awt5k")
+texture_pressed = ExtResource("22_uhvl5")
+texture_hover = ExtResource("23_4uyfd")
+texture_focused = ExtResource("23_4uyfd")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="homescreen/stats"]
+layout_mode = 0
+offset_left = 10.7692
+offset_top = 38.4615
+offset_right = 52.7692
+offset_bottom = 54.4615
+scale = Vector2(0.484, 0.5)
+text = "STATS"
 
 [node name="notes" type="Control" parent="."]
 visible = false
@@ -237,97 +431,75 @@ offset_left = -122.0
 offset_top = -58.0
 offset_right = -2.0
 offset_bottom = 69.0
+theme = SubResource("Theme_bexuu")
 
-[node name="evidences" type="ScrollContainer" parent="notes"]
-layout_mode = 0
+[node name="evidenceContainer" type="MarginContainer" parent="notes"]
+clip_contents = true
+layout_mode = 2
 offset_left = 1.0
 offset_top = 13.0
-offset_right = 129.0
-offset_bottom = 128.0
+offset_right = 131.0
+offset_bottom = 127.0
+theme_override_constants/margin_right = 2
+
+[node name="evidences" type="ScrollContainer" parent="notes/evidenceContainer"]
+clip_contents = false
+layout_mode = 2
 follow_focus = true
 horizontal_scroll_mode = 0
 
-[node name="EvidenceChecker" type="VBoxContainer" parent="notes/evidences"]
+[node name="EvidenceChecker" type="VBoxContainer" parent="notes/evidenceContainer/evidences"]
 layout_mode = 2
 
-[node name="IsEMF5" type="CheckBox" parent="notes/evidences/EvidenceChecker"]
+[node name="IsEMF5" type="CheckBox" parent="notes/evidenceContainer/evidences/EvidenceChecker"]
 layout_mode = 2
-focus_neighbor_right = NodePath("../../../../homebutton")
+focus_neighbor_left = NodePath("../../../../../homebutton")
+focus_neighbor_top = NodePath("../IsQuija")
+focus_neighbor_right = NodePath("../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../IsFreezing")
 focus_next = NodePath("../IsFreezing")
 focus_previous = NodePath("../IsQuija")
-theme_override_fonts/font = ExtResource("19_fs16u")
-theme_override_styles/focus = SubResource("StyleBoxTexture_oqe6g")
 text = "EMF5"
 
-[node name="IsFreezing" type="CheckBox" parent="notes/evidences/EvidenceChecker"]
+[node name="IsFreezing" type="CheckBox" parent="notes/evidenceContainer/evidences/EvidenceChecker"]
 layout_mode = 2
+focus_neighbor_left = NodePath("../../../../../homebutton")
 focus_neighbor_top = NodePath("../IsEMF5")
-focus_neighbor_right = NodePath("../../../../homebutton")
+focus_neighbor_right = NodePath("../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../IsHeating")
 focus_next = NodePath("../IsHeating")
 focus_previous = NodePath("../IsEMF5")
-theme_override_fonts/font = ExtResource("19_fs16u")
-theme_override_styles/focus = SubResource("StyleBoxTexture_oqe6g")
 text = "Freezing"
 
-[node name="IsHeating" type="CheckBox" parent="notes/evidences/EvidenceChecker"]
+[node name="IsHeating" type="CheckBox" parent="notes/evidenceContainer/evidences/EvidenceChecker"]
 layout_mode = 2
+focus_neighbor_left = NodePath("../../../../../homebutton")
 focus_neighbor_top = NodePath("../IsFreezing")
-focus_neighbor_right = NodePath("../../../../homebutton")
+focus_neighbor_right = NodePath("../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../IsWriting")
 focus_next = NodePath("../IsWriting")
 focus_previous = NodePath("../IsFreezing")
-theme_override_fonts/font = ExtResource("19_fs16u")
-theme_override_styles/focus = SubResource("StyleBoxTexture_oqe6g")
 text = "Heating"
 
-[node name="IsWriting" type="CheckBox" parent="notes/evidences/EvidenceChecker"]
+[node name="IsWriting" type="CheckBox" parent="notes/evidenceContainer/evidences/EvidenceChecker"]
 layout_mode = 2
+focus_neighbor_left = NodePath("../../../../../homebutton")
 focus_neighbor_top = NodePath("../IsHeating")
-focus_neighbor_right = NodePath("../../../../homebutton")
-focus_neighbor_bottom = NodePath("../IsUV")
-focus_next = NodePath("../IsUV")
-focus_previous = NodePath("../IsHeating")
-theme_override_fonts/font = ExtResource("19_fs16u")
-theme_override_styles/focus = SubResource("StyleBoxTexture_oqe6g")
-text = "Writing"
-
-[node name="IsUV" type="CheckBox" parent="notes/evidences/EvidenceChecker"]
-layout_mode = 2
-focus_neighbor_top = NodePath("../IsWriting")
-focus_neighbor_right = NodePath("../../../../homebutton")
+focus_neighbor_right = NodePath("../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../IsQuija")
 focus_next = NodePath("../IsQuija")
-focus_previous = NodePath("../IsWriting")
-theme_override_fonts/font = ExtResource("19_fs16u")
-theme_override_styles/focus = SubResource("StyleBoxTexture_oqe6g")
-text = "UV"
+focus_previous = NodePath("../IsHeating")
+text = "Writing"
 
-[node name="IsQuija" type="CheckBox" parent="notes/evidences/EvidenceChecker"]
+[node name="IsQuija" type="CheckBox" parent="notes/evidenceContainer/evidences/EvidenceChecker"]
 layout_mode = 2
-focus_neighbor_top = NodePath("../IsUV")
-focus_neighbor_right = NodePath("../../../../homebutton")
+focus_neighbor_left = NodePath("../../../../../homebutton")
+focus_neighbor_top = NodePath("../IsWriting")
+focus_neighbor_right = NodePath("../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../IsEMF5")
 focus_next = NodePath("../IsEMF5")
-focus_previous = NodePath("../IsUV")
-theme_override_fonts/font = ExtResource("19_fs16u")
-theme_override_styles/focus = SubResource("StyleBoxTexture_oqe6g")
+focus_previous = NodePath("../IsWriting")
 text = "Quija"
-
-[node name="ghosts" type="ScrollContainer" parent="notes"]
-layout_mode = 0
-offset_left = 136.0
-offset_top = 22.0
-offset_right = 225.0
-offset_bottom = 126.0
-
-[node name="FilteredGhosts" type="VBoxContainer" parent="notes/ghosts"]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="notes/ghosts/FilteredGhosts"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("19_fs16u")
 
 [node name="Sprite2D" type="Sprite2D" parent="notes"]
 z_index = -1
@@ -335,44 +507,64 @@ position = Vector2(122, 59)
 rotation = -1.5708
 texture = ExtResource("18_sik88")
 
-[node name="Label" type="Label" parent="notes"]
-layout_mode = 0
-offset_left = 18.0
-offset_top = -1.0
-offset_right = 90.0
-offset_bottom = 15.0
-theme_override_colors/font_color = Color(0.85098, 0.792157, 0.0745098, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("19_fs16u")
-text = "Evidences"
-
-[node name="Label2" type="Label" parent="notes"]
-layout_mode = 0
-offset_left = 147.0
-offset_top = -3.0
-offset_right = 213.0
-offset_bottom = 13.0
-theme_override_colors/font_color = Color(0.851093, 0.793536, 0.0743107, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("19_fs16u")
-text = "Possible"
-
-[node name="Label3" type="Label" parent="notes"]
-layout_mode = 0
-offset_left = 156.0
-offset_top = 8.0
-offset_right = 221.0
-offset_bottom = 24.0
-theme_override_colors/font_color = Color(0.851093, 0.793536, 0.0743107, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("19_fs16u")
-text = "Ghosts"
-
 [node name="background" type="Sprite2D" parent="notes"]
 z_index = -1
 position = Vector2(122, 58)
 rotation = -1.5708
 texture = ExtResource("22_qlr5x")
+
+[node name="titles" type="Control" parent="notes"]
+anchors_preset = 0
+offset_right = 95.0
+offset_bottom = 13.0
+theme = SubResource("Theme_hllq5")
+
+[node name="Label" type="Label" parent="notes/titles"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = -1.0
+offset_right = 90.0
+offset_bottom = 15.0
+text = "Evidences"
+
+[node name="Label2" type="Label" parent="notes/titles"]
+layout_mode = 0
+offset_left = 147.0
+offset_top = -3.0
+offset_right = 213.0
+offset_bottom = 13.0
+text = "Possible"
+
+[node name="Label3" type="Label" parent="notes/titles"]
+layout_mode = 0
+offset_left = 155.0
+offset_top = 8.0
+offset_right = 220.0
+offset_bottom = 24.0
+text = "Ghosts"
+
+[node name="ghostContainer" type="MarginContainer" parent="notes"]
+clip_contents = true
+layout_mode = 0
+offset_left = 135.0
+offset_top = 22.0
+offset_right = 241.0
+offset_bottom = 127.0
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_right = 2
+
+[node name="ghosts" type="ScrollContainer" parent="notes/ghostContainer"]
+clip_contents = false
+layout_mode = 2
+
+[node name="FilteredGhosts" type="VBoxContainer" parent="notes/ghostContainer/ghosts"]
+layout_mode = 2
+theme = SubResource("Theme_gddpw")
+alignment = 1
+
+[node name="Label" type="Label" parent="notes/ghostContainer/ghosts/FilteredGhosts"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("19_fs16u")
 
 [node name="wiki" type="Control" parent="."]
 visible = false
@@ -382,175 +574,143 @@ offset_left = -141.0
 offset_top = -60.0
 offset_right = 119.0
 offset_bottom = 71.0
+theme = SubResource("Theme_bgwdq")
 
 [node name="menu" type="Control" parent="wiki"]
 anchors_preset = 0
 offset_right = 260.0
 offset_bottom = 130.0
 
-[node name="ScrollContainer" type="ScrollContainer" parent="wiki/menu"]
+[node name="background" type="TextureRect" parent="wiki/menu"]
 layout_mode = 0
-offset_left = 81.0
-offset_top = 19.0
-offset_right = 192.0
-offset_bottom = 128.0
+offset_left = -4.0
+offset_top = -3.0
+offset_right = 1051.0
+offset_bottom = 541.0
+scale = Vector2(0.255, 0.255)
+texture = ExtResource("27_5x8al")
+
+[node name="gravestone" type="Sprite2D" parent="wiki/menu/background"]
+position = Vector2(513.725, 231.373)
+scale = Vector2(1.13781, 1.02188)
+texture = ExtResource("28_te7bw")
+
+[node name="ghosts" type="MarginContainer" parent="wiki/menu"]
+clip_contents = true
+layout_mode = 0
+offset_left = 92.0
+offset_top = 26.0
+offset_right = 198.0
+offset_bottom = 135.0
+scale = Vector2(0.817738, 0.817738)
+theme_override_constants/margin_right = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="wiki/menu/ghosts"]
+clip_contents = false
+layout_mode = 2
 follow_focus = true
 
-[node name="GhostList" type="VBoxContainer" parent="wiki/menu/ScrollContainer"]
+[node name="GhostList" type="VBoxContainer" parent="wiki/menu/ghosts/ScrollContainer"]
 layout_mode = 2
-theme = SubResource("Theme_r3sio")
-alignment = 1
 
-[node name="kitsune" type="Button" parent="wiki/menu/ScrollContainer/GhostList"]
+[node name="kitsune" type="Button" parent="wiki/menu/ghosts/ScrollContainer/GhostList"]
 layout_mode = 2
+focus_neighbor_left = NodePath("../../../../../../homebutton")
 focus_neighbor_top = NodePath("../shadow")
-focus_neighbor_right = NodePath("../../../../../homebutton")
+focus_neighbor_right = NodePath("../../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../demon")
 focus_next = NodePath("../demon")
 focus_previous = NodePath("../shadow")
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(0.803922, 0.803922, 0.803922, 1)
-theme_override_colors/font_focus_color = Color(0.804743, 0.804743, 0.804743, 1)
-theme_override_styles/focus = SubResource("StyleBoxTexture_3eaqp")
 text = "Kitsune"
 flat = true
 
-[node name="demon" type="Button" parent="wiki/menu/ScrollContainer/GhostList"]
+[node name="demon" type="Button" parent="wiki/menu/ghosts/ScrollContainer/GhostList"]
 layout_mode = 2
+focus_neighbor_left = NodePath("../../../../../../homebutton")
 focus_neighbor_top = NodePath("../kitsune")
-focus_neighbor_right = NodePath("../../../../../homebutton")
+focus_neighbor_right = NodePath("../../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../poltergeist")
 focus_next = NodePath("../poltergeist")
 focus_previous = NodePath("../kitsune")
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(0.803922, 0.803922, 0.803922, 1)
-theme_override_colors/font_focus_color = Color(0.804743, 0.804743, 0.804743, 1)
-theme_override_styles/focus = SubResource("StyleBoxTexture_3eaqp")
 text = "Demon"
 flat = true
 
-[node name="poltergeist" type="Button" parent="wiki/menu/ScrollContainer/GhostList"]
+[node name="poltergeist" type="Button" parent="wiki/menu/ghosts/ScrollContainer/GhostList"]
 layout_mode = 2
+focus_neighbor_left = NodePath("../../../../../../homebutton")
 focus_neighbor_top = NodePath("../demon")
-focus_neighbor_right = NodePath("../../../../../homebutton")
+focus_neighbor_right = NodePath("../../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../bloody_mary")
 focus_next = NodePath("../bloody_mary")
 focus_previous = NodePath("../demon")
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(0.803922, 0.803922, 0.803922, 1)
-theme_override_colors/font_focus_color = Color(0.804743, 0.804743, 0.804743, 1)
-theme_override_styles/focus = SubResource("StyleBoxTexture_3eaqp")
 text = "Poltergeist"
 flat = true
 
-[node name="bloody_mary" type="Button" parent="wiki/menu/ScrollContainer/GhostList"]
+[node name="bloody_mary" type="Button" parent="wiki/menu/ghosts/ScrollContainer/GhostList"]
 layout_mode = 2
+focus_neighbor_left = NodePath("../../../../../../homebutton")
 focus_neighbor_top = NodePath("../poltergeist")
-focus_neighbor_right = NodePath("../../../../../homebutton")
+focus_neighbor_right = NodePath("../../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../banshee")
 focus_next = NodePath("../banshee")
 focus_previous = NodePath("../poltergeist")
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(0.803922, 0.803922, 0.803922, 1)
-theme_override_colors/font_focus_color = Color(0.804743, 0.804743, 0.804743, 1)
-theme_override_styles/focus = SubResource("StyleBoxTexture_3eaqp")
 text = "Bloody Mary"
 flat = true
 
-[node name="banshee" type="Button" parent="wiki/menu/ScrollContainer/GhostList"]
+[node name="banshee" type="Button" parent="wiki/menu/ghosts/ScrollContainer/GhostList"]
 layout_mode = 2
+focus_neighbor_left = NodePath("../../../../../../homebutton")
 focus_neighbor_top = NodePath("../bloody_mary")
-focus_neighbor_right = NodePath("../../../../../homebutton")
+focus_neighbor_right = NodePath("../../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../wichtel")
 focus_next = NodePath("../wichtel")
 focus_previous = NodePath("../bloody_mary")
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(0.803922, 0.803922, 0.803922, 1)
-theme_override_colors/font_focus_color = Color(0.804743, 0.804743, 0.804743, 1)
-theme_override_styles/focus = SubResource("StyleBoxTexture_3eaqp")
 text = "Banshee"
 flat = true
 
-[node name="wichtel" type="Button" parent="wiki/menu/ScrollContainer/GhostList"]
+[node name="wichtel" type="Button" parent="wiki/menu/ghosts/ScrollContainer/GhostList"]
 layout_mode = 2
-focus_neighbor_top = NodePath(".")
-focus_neighbor_right = NodePath("../../../../../homebutton")
+focus_neighbor_left = NodePath("../../../../../../homebutton")
+focus_neighbor_top = NodePath("../banshee")
+focus_neighbor_right = NodePath("../../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../hellrider")
 focus_next = NodePath("../hellrider")
-focus_previous = NodePath(".")
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(0.803922, 0.803922, 0.803922, 1)
-theme_override_colors/font_focus_color = Color(0.804743, 0.804743, 0.804743, 1)
-theme_override_styles/focus = SubResource("StyleBoxTexture_3eaqp")
+focus_previous = NodePath("../banshee")
 text = "Wichtel"
 flat = true
 
-[node name="hellrider" type="Button" parent="wiki/menu/ScrollContainer/GhostList"]
+[node name="hellrider" type="Button" parent="wiki/menu/ghosts/ScrollContainer/GhostList"]
 layout_mode = 2
+focus_neighbor_left = NodePath("../../../../../../homebutton")
 focus_neighbor_top = NodePath("../wichtel")
-focus_neighbor_right = NodePath("../../../../../homebutton")
+focus_neighbor_right = NodePath("../../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../gespenst")
 focus_next = NodePath("../gespenst")
 focus_previous = NodePath("../wichtel")
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(0.803922, 0.803922, 0.803922, 1)
-theme_override_colors/font_focus_color = Color(0.804743, 0.804743, 0.804743, 1)
-theme_override_styles/focus = SubResource("StyleBoxTexture_3eaqp")
 text = "Hell Rider"
 flat = true
 
-[node name="gespenst" type="Button" parent="wiki/menu/ScrollContainer/GhostList"]
+[node name="gespenst" type="Button" parent="wiki/menu/ghosts/ScrollContainer/GhostList"]
 layout_mode = 2
-focus_neighbor_top = NodePath(".")
-focus_neighbor_right = NodePath("../../../../../homebutton")
+focus_neighbor_left = NodePath("../../../../../../homebutton")
+focus_neighbor_top = NodePath("../hellrider")
+focus_neighbor_right = NodePath("../../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../shadow")
 focus_next = NodePath("../shadow")
-focus_previous = NodePath(".")
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(0.803922, 0.803922, 0.803922, 1)
-theme_override_colors/font_focus_color = Color(0.804743, 0.804743, 0.804743, 1)
-theme_override_styles/focus = SubResource("StyleBoxTexture_3eaqp")
+focus_previous = NodePath("../hellrider")
 text = "Gespenst"
 flat = true
 
-[node name="shadow" type="Button" parent="wiki/menu/ScrollContainer/GhostList"]
+[node name="shadow" type="Button" parent="wiki/menu/ghosts/ScrollContainer/GhostList"]
 layout_mode = 2
+focus_neighbor_left = NodePath("../../../../../../homebutton")
 focus_neighbor_top = NodePath("../gespenst")
-focus_neighbor_right = NodePath("../../../../../homebutton")
+focus_neighbor_right = NodePath("../../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../kitsune")
 focus_next = NodePath("../kitsune")
 focus_previous = NodePath("../gespenst")
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(0.803922, 0.803922, 0.803922, 1)
-theme_override_colors/font_focus_color = Color(0.804743, 0.804743, 0.804743, 1)
-theme_override_styles/focus = SubResource("StyleBoxTexture_3eaqp")
 text = "Shadow"
 flat = true
-
-[node name="Label" type="Label" parent="wiki/menu"]
-layout_mode = 0
-offset_left = 93.0
-offset_top = 3.0
-offset_right = 168.0
-offset_bottom = 19.0
-theme_override_colors/font_color = Color(0.937255, 0.819608, 1, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("19_fs16u")
-text = "Ghost Wiki"
-
-[node name="ColorRect" type="ColorRect" parent="wiki/menu/Label"]
-layout_mode = 0
-offset_left = -7.0
-offset_top = 14.0
-offset_right = 81.0
-offset_bottom = 16.0
-color = Color(0.936258, 0.818007, 1, 1)
-
-[node name="background" type="Sprite2D" parent="wiki/menu"]
-z_index = -1
-position = Vector2(141, 60)
-rotation = -1.5708
-texture = ExtResource("22_ykmds")
 
 [node name="overview" type="Control" parent="wiki"]
 visible = false
@@ -600,19 +760,6 @@ theme_override_colors/font_color = Color(0.87451, 0, 0, 1)
 theme_override_colors/font_shadow_color = Color(0.172549, 0.172549, 0.172549, 1)
 text = "Exorcism"
 
-[node name="text" type="RichTextLabel" parent="wiki/overview"]
-layout_mode = 0
-offset_left = 11.0
-offset_top = 2.0
-offset_right = 169.0
-offset_bottom = 98.0
-focus_neighbor_top = NodePath("../back")
-focus_neighbor_right = NodePath("../../../homebutton")
-focus_previous = NodePath("../../../homebutton")
-focus_mode = 2
-theme_override_fonts/normal_font = ExtResource("19_fs16u")
-theme_override_font_sizes/normal_font_size = 14
-
 [node name="back" type="TextureButton" parent="wiki/overview"]
 layout_mode = 0
 offset_left = 2.0
@@ -621,7 +768,7 @@ offset_right = 42.0
 offset_bottom = 18.0
 scale = Vector2(0.456386, 0.456386)
 focus_neighbor_right = NodePath("../../../homebutton")
-focus_neighbor_bottom = NodePath("../text")
+focus_neighbor_bottom = NodePath("../MarginContainer/text")
 texture_normal = ExtResource("22_iv8x2")
 texture_pressed = ExtResource("23_k30qd")
 texture_hover = ExtResource("24_qhiyk")
@@ -633,6 +780,174 @@ z_index = -1
 position = Vector2(141, 37)
 rotation = -1.5708
 texture = ExtResource("26_06e1c")
+
+[node name="MarginContainer" type="MarginContainer" parent="wiki/overview"]
+clip_contents = true
+layout_mode = 0
+offset_left = 11.0
+offset_top = 4.0
+offset_right = 170.0
+offset_bottom = 99.0
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 1
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 1
+
+[node name="text" type="RichTextLabel" parent="wiki/overview/MarginContainer"]
+clip_contents = false
+layout_mode = 2
+focus_neighbor_top = NodePath("../../back")
+focus_neighbor_right = NodePath("../../../../homebutton")
+focus_previous = NodePath("../../../../homebutton")
+focus_mode = 2
+theme_override_fonts/normal_font = ExtResource("19_fs16u")
+theme_override_font_sizes/normal_font_size = 14
+
+[node name="settings" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme = SubResource("Theme_xp0w7")
+
+[node name="background" type="Sprite2D" parent="settings"]
+z_index = -1
+position = Vector2(0, 4)
+rotation = -1.5708
+texture = ExtResource("33_n5oiu")
+
+[node name="gears" type="Sprite2D" parent="settings/background"]
+modulate = Color(0.298039, 0.298039, 0.298039, 0.105882)
+position = Vector2(4.00022, -61)
+rotation = 1.31598
+scale = Vector2(0.23, 0.23)
+texture = ExtResource("35_iwnne")
+
+[node name="global" type="MarginContainer" parent="settings"]
+clip_contents = true
+layout_mode = 0
+offset_left = -122.0
+offset_top = -49.0
+offset_right = 117.0
+offset_bottom = 64.0
+theme_override_constants/margin_right = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="settings/global"]
+clip_contents = false
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="settings/global/ScrollContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 1
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="settings/global/ScrollContainer/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = SubResource("Theme_f6sgd")
+
+[node name="sounds" type="HBoxContainer" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="setting_name" type="VBoxContainer" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds"]
+layout_mode = 2
+
+[node name="master_vol" type="Label" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_name"]
+layout_mode = 2
+text = "Master Volume"
+horizontal_alignment = 1
+
+[node name="sfx" type="Label" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_name"]
+layout_mode = 2
+text = "Sound effects"
+horizontal_alignment = 1
+
+[node name="ambient" type="Label" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_name"]
+layout_mode = 2
+text = "ambient"
+horizontal_alignment = 1
+
+[node name="music" type="Label" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_name"]
+layout_mode = 2
+text = "Music"
+horizontal_alignment = 1
+
+[node name="setting_slider" type="VBoxContainer" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds"]
+layout_mode = 2
+
+[node name="master" type="HSlider" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider"]
+custom_minimum_size = Vector2(101.34, 0)
+layout_mode = 2
+size_flags_vertical = 3
+focus_neighbor_top = NodePath("../../../controls/joystick_left")
+focus_neighbor_bottom = NodePath("../sfx")
+focus_next = NodePath("../sfx")
+focus_previous = NodePath("../../../controls/joystick_left")
+max_value = 1.0
+step = 0.1
+ticks_on_borders = true
+
+[node name="sfx" type="HSlider" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../master")
+focus_neighbor_bottom = NodePath("../ambient")
+focus_next = NodePath("../ambient")
+focus_previous = NodePath("../master")
+max_value = 1.0
+step = 0.1
+
+[node name="ambient" type="HSlider" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../sfx")
+focus_neighbor_bottom = NodePath("../music")
+focus_next = NodePath("../music")
+focus_previous = NodePath("../sfx")
+max_value = 1.0
+step = 0.1
+
+[node name="music" type="HSlider" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../ambient")
+focus_neighbor_bottom = NodePath("../../../controls/player_help")
+focus_next = NodePath("../../../controls/player_help")
+focus_previous = NodePath("../ambient")
+max_value = 1.0
+step = 0.1
+
+[node name="controls" type="VBoxContainer" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="player_help" type="CheckButton" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../../sounds/setting_slider/music")
+focus_neighbor_right = NodePath("../../../../../../../homebutton")
+focus_neighbor_bottom = NodePath("../input_hints")
+focus_next = NodePath("../input_hints")
+focus_previous = NodePath("../../sounds/setting_slider/music")
+text = "show player help"
+
+[node name="input_hints" type="CheckButton" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../player_help")
+focus_neighbor_right = NodePath("../../../../../../../homebutton")
+focus_neighbor_bottom = NodePath("../joystick_left")
+focus_next = NodePath("../joystick_left")
+focus_previous = NodePath("../player_help")
+text = "show input hints"
+
+[node name="joystick_left" type="CheckButton" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../input_hints")
+focus_neighbor_right = NodePath("../../../../../../../homebutton")
+focus_neighbor_bottom = NodePath("../../sounds/setting_slider/master")
+focus_next = NodePath("../../sounds/setting_slider/master")
+focus_previous = NodePath("../input_hints")
+text = "joystick left"
 
 [node name="phone_frame" type="Sprite2D" parent="."]
 rotation = -1.5708
@@ -657,165 +972,36 @@ libraries = {
 "": SubResource("AnimationLibrary_j8ta7")
 }
 
-[node name="settings" type="Control" parent="."]
-visible = false
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="background" type="Sprite2D" parent="settings"]
-z_index = -1
-position = Vector2(0, 4)
-rotation = -1.5708
-texture = ExtResource("33_n5oiu")
-
-[node name="ScrollContainer" type="ScrollContainer" parent="settings"]
-layout_mode = 0
-offset_left = -120.0
-offset_top = -49.0
-offset_right = 96.0
-offset_bottom = 62.0
-follow_focus = true
-horizontal_scroll_mode = 0
-
-[node name="VBoxContainer" type="VBoxContainer" parent="settings/ScrollContainer"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme = SubResource("Theme_f6sgd")
-
-[node name="sounds" type="HBoxContainer" parent="settings/ScrollContainer/VBoxContainer"]
-layout_mode = 2
-
-[node name="setting_name" type="VBoxContainer" parent="settings/ScrollContainer/VBoxContainer/sounds"]
-layout_mode = 2
-
-[node name="master_vol" type="Label" parent="settings/ScrollContainer/VBoxContainer/sounds/setting_name"]
-layout_mode = 2
-text = "Master Volume"
-horizontal_alignment = 1
-
-[node name="sfx" type="Label" parent="settings/ScrollContainer/VBoxContainer/sounds/setting_name"]
-layout_mode = 2
-text = "Sound effects"
-horizontal_alignment = 1
-
-[node name="ambient" type="Label" parent="settings/ScrollContainer/VBoxContainer/sounds/setting_name"]
-layout_mode = 2
-text = "ambient"
-horizontal_alignment = 1
-
-[node name="music" type="Label" parent="settings/ScrollContainer/VBoxContainer/sounds/setting_name"]
-layout_mode = 2
-text = "Music"
-horizontal_alignment = 1
-
-[node name="setting_slider" type="VBoxContainer" parent="settings/ScrollContainer/VBoxContainer/sounds"]
-layout_mode = 2
-
-[node name="master" type="HSlider" parent="settings/ScrollContainer/VBoxContainer/sounds/setting_slider"]
-custom_minimum_size = Vector2(101.34, 0)
-layout_mode = 2
-size_flags_vertical = 3
-focus_neighbor_top = NodePath("../../../controls/joystick_left")
-focus_neighbor_bottom = NodePath("../sfx")
-focus_next = NodePath("../sfx")
-focus_previous = NodePath("../../../controls/joystick_left")
-max_value = 1.0
-step = 0.1
-ticks_on_borders = true
-
-[node name="sfx" type="HSlider" parent="settings/ScrollContainer/VBoxContainer/sounds/setting_slider"]
-layout_mode = 2
-focus_neighbor_top = NodePath("../master")
-focus_neighbor_bottom = NodePath("../ambient")
-focus_next = NodePath("../ambient")
-focus_previous = NodePath("../master")
-max_value = 1.0
-step = 0.1
-
-[node name="ambient" type="HSlider" parent="settings/ScrollContainer/VBoxContainer/sounds/setting_slider"]
-layout_mode = 2
-focus_neighbor_top = NodePath("../sfx")
-focus_neighbor_bottom = NodePath("../music")
-focus_next = NodePath("../music")
-focus_previous = NodePath("../sfx")
-max_value = 1.0
-step = 0.1
-
-[node name="music" type="HSlider" parent="settings/ScrollContainer/VBoxContainer/sounds/setting_slider"]
-layout_mode = 2
-focus_neighbor_top = NodePath("../ambient")
-focus_neighbor_bottom = NodePath("../../../controls/player_help")
-focus_next = NodePath("../../../controls/player_help")
-focus_previous = NodePath("../ambient")
-max_value = 1.0
-step = 0.1
-
-[node name="controls" type="VBoxContainer" parent="settings/ScrollContainer/VBoxContainer"]
-layout_mode = 2
-
-[node name="player_help" type="CheckButton" parent="settings/ScrollContainer/VBoxContainer/controls"]
-layout_mode = 2
-focus_neighbor_top = NodePath("../../sounds/setting_slider/music")
-focus_neighbor_right = NodePath("../../../../../homebutton")
-focus_neighbor_bottom = NodePath("../input_hints")
-focus_next = NodePath("../input_hints")
-focus_previous = NodePath("../../sounds/setting_slider/music")
-theme_override_styles/focus = SubResource("StyleBoxTexture_4r0vy")
-text = "show player help"
-
-[node name="input_hints" type="CheckButton" parent="settings/ScrollContainer/VBoxContainer/controls"]
-layout_mode = 2
-focus_neighbor_top = NodePath("../player_help")
-focus_neighbor_right = NodePath("../../../../../homebutton")
-focus_neighbor_bottom = NodePath("../joystick_left")
-focus_next = NodePath("../joystick_left")
-focus_previous = NodePath("../player_help")
-theme_override_styles/focus = SubResource("StyleBoxTexture_4r0vy")
-text = "show input hints"
-
-[node name="joystick_left" type="CheckButton" parent="settings/ScrollContainer/VBoxContainer/controls"]
-layout_mode = 2
-focus_neighbor_top = NodePath("../input_hints")
-focus_neighbor_right = NodePath("../../../../../homebutton")
-focus_neighbor_bottom = NodePath("../../sounds/setting_slider/master")
-focus_next = NodePath("../../sounds/setting_slider/master")
-focus_previous = NodePath("../input_hints")
-theme_override_styles/focus = SubResource("StyleBoxTexture_4r0vy")
-text = "joystick left"
-
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
 [connection signal="pressed" from="homescreen/settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="homescreen/mainmenu" to="." method="_on_mainmenu_pressed"]
 [connection signal="pressed" from="homescreen/restart" to="." method="_on_restart_pressed"]
 [connection signal="pressed" from="homescreen/evidence" to="." method="_on_evidence_pressed"]
 [connection signal="pressed" from="homescreen/wiki" to="." method="_on_wiki_pressed"]
-[connection signal="toggled" from="notes/evidences/EvidenceChecker/IsEMF5" to="." method="_on_is_emf_5_toggled"]
-[connection signal="toggled" from="notes/evidences/EvidenceChecker/IsFreezing" to="." method="_on_is_freezing_toggled"]
-[connection signal="toggled" from="notes/evidences/EvidenceChecker/IsHeating" to="." method="_on_is_heating_toggled"]
-[connection signal="toggled" from="notes/evidences/EvidenceChecker/IsWriting" to="." method="_on_is_writing_toggled"]
-[connection signal="toggled" from="notes/evidences/EvidenceChecker/IsUV" to="." method="_on_is_uv_toggled"]
-[connection signal="toggled" from="notes/evidences/EvidenceChecker/IsQuija" to="." method="_on_is_quija_toggled"]
-[connection signal="pressed" from="wiki/menu/ScrollContainer/GhostList/kitsune" to="." method="_on_kitsune_pressed"]
-[connection signal="pressed" from="wiki/menu/ScrollContainer/GhostList/demon" to="." method="_on_demon_pressed"]
-[connection signal="pressed" from="wiki/menu/ScrollContainer/GhostList/poltergeist" to="." method="_on_poltergeist_pressed"]
-[connection signal="pressed" from="wiki/menu/ScrollContainer/GhostList/bloody_mary" to="." method="_on_bloody_mary_pressed"]
-[connection signal="pressed" from="wiki/menu/ScrollContainer/GhostList/banshee" to="." method="_on_banshee_pressed"]
-[connection signal="pressed" from="wiki/menu/ScrollContainer/GhostList/wichtel" to="." method="_on_wichtel_pressed"]
-[connection signal="pressed" from="wiki/menu/ScrollContainer/GhostList/hellrider" to="." method="_on_hellrider_pressed"]
-[connection signal="pressed" from="wiki/menu/ScrollContainer/GhostList/gespenst" to="." method="_on_gespenst_pressed"]
-[connection signal="pressed" from="wiki/menu/ScrollContainer/GhostList/shadow" to="." method="_on_shadow_pressed"]
+[connection signal="toggled" from="notes/evidenceContainer/evidences/EvidenceChecker/IsEMF5" to="." method="_on_is_emf_5_toggled"]
+[connection signal="toggled" from="notes/evidenceContainer/evidences/EvidenceChecker/IsFreezing" to="." method="_on_is_freezing_toggled"]
+[connection signal="toggled" from="notes/evidenceContainer/evidences/EvidenceChecker/IsHeating" to="." method="_on_is_heating_toggled"]
+[connection signal="toggled" from="notes/evidenceContainer/evidences/EvidenceChecker/IsWriting" to="." method="_on_is_writing_toggled"]
+[connection signal="toggled" from="notes/evidenceContainer/evidences/EvidenceChecker/IsQuija" to="." method="_on_is_quija_toggled"]
+[connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/kitsune" to="." method="_on_kitsune_pressed"]
+[connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/demon" to="." method="_on_demon_pressed"]
+[connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/poltergeist" to="." method="_on_poltergeist_pressed"]
+[connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/bloody_mary" to="." method="_on_bloody_mary_pressed"]
+[connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/banshee" to="." method="_on_banshee_pressed"]
+[connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/wichtel" to="." method="_on_wichtel_pressed"]
+[connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/hellrider" to="." method="_on_hellrider_pressed"]
+[connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/gespenst" to="." method="_on_gespenst_pressed"]
+[connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/shadow" to="." method="_on_shadow_pressed"]
 [connection signal="visibility_changed" from="wiki/overview" to="." method="_on_overview_visibility_changed"]
 [connection signal="pressed" from="wiki/overview/back" to="." method="_on_back_pressed"]
+[connection signal="visibility_changed" from="settings" to="." method="_on_settings_visibility_changed"]
+[connection signal="value_changed" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/master" to="." method="_on_master_value_changed"]
+[connection signal="value_changed" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/sfx" to="." method="_on_sfx_value_changed"]
+[connection signal="value_changed" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/ambient" to="." method="_on_ambient_value_changed"]
+[connection signal="value_changed" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/music" to="." method="_on_music_value_changed"]
+[connection signal="toggled" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help" to="." method="_on_player_help_toggled"]
+[connection signal="toggled" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/input_hints" to="." method="_on_input_hints_toggled"]
+[connection signal="toggled" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/joystick_left" to="." method="_on_joystick_left_toggled"]
 [connection signal="pressed" from="homebutton" to="." method="_on_homebutton_pressed"]
 [connection signal="animation_finished" from="animations" to="." method="_on_animations_animation_finished"]
 [connection signal="animation_started" from="animations" to="." method="_on_animations_animation_started"]
-[connection signal="visibility_changed" from="settings" to="." method="_on_settings_visibility_changed"]
-[connection signal="value_changed" from="settings/ScrollContainer/VBoxContainer/sounds/setting_slider/master" to="." method="_on_master_value_changed"]
-[connection signal="value_changed" from="settings/ScrollContainer/VBoxContainer/sounds/setting_slider/sfx" to="." method="_on_sfx_value_changed"]
-[connection signal="value_changed" from="settings/ScrollContainer/VBoxContainer/sounds/setting_slider/ambient" to="." method="_on_ambient_value_changed"]
-[connection signal="value_changed" from="settings/ScrollContainer/VBoxContainer/sounds/setting_slider/music" to="." method="_on_music_value_changed"]
-[connection signal="toggled" from="settings/ScrollContainer/VBoxContainer/controls/player_help" to="." method="_on_player_help_toggled"]
-[connection signal="toggled" from="settings/ScrollContainer/VBoxContainer/controls/input_hints" to="." method="_on_input_hints_toggled"]
-[connection signal="toggled" from="settings/ScrollContainer/VBoxContainer/controls/joystick_left" to="." method="_on_joystick_left_toggled"]

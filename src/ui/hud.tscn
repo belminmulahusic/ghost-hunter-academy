@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://dulsm6qm72hv2"]
+[gd_scene load_steps=32 format=3 uid="uid://dulsm6qm72hv2"]
 
 [ext_resource type="Script" path="res://ui/hud.gd" id="1_8b1dv"]
 [ext_resource type="PackedScene" uid="uid://cqt1i4en1ib6h" path="res://ui/joystick/virtual_joystick.tscn" id="1_edw65"]
