@@ -118,6 +118,10 @@ func _play_music(music: AudioStream) -> void:
 func play_background_music(audio: AudioStream = background_music_randomizer()) -> void:
 	_play_music(audio)
 
+func play_ui_feedback(audio_bus : String) -> void:
+	$UIPreview.stream = volume_change_sound
+	$UIPreview.bus = audio_bus
+	$UIPreview.play()
 
 func play_fx(audio: AudioStream, volume: float = -10) -> void:
 	var fx_player: AudioStreamPlayer = AudioStreamPlayer.new()
@@ -258,8 +262,6 @@ func play_ui_cursor_sound() -> void:
 func play_ui_accept_sound() -> void:
 	play_fx(ui_accept_sound, ui_sfx_volume)
 
-func play_volume_change_sound(volume : float) -> void:
-	play_fx(volume_change_sound, volume)
 
 func play_toggle_on_sound() -> void:
 	play_fx(toggle_on_sound, ui_sfx_volume)
