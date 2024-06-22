@@ -133,7 +133,7 @@ func read_from_file() -> void:
 					str(SpriteType.keys()[type])) as String)
 			if type_id == -1:
 				type_index[type] = 0
-			elif type == SpriteType.ACCESSORIES && type_id != 0:
+			elif type == SpriteType.ACCESSORIES:
 				type_index[type] = type_id + 1
 			else:
 				type_index[type] = type_id

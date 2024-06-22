@@ -1,13 +1,8 @@
-[gd_scene load_steps=82 format=3 uid="uid://dv62v1xyw831h"]
+[gd_scene load_steps=77 format=3 uid="uid://dv62v1xyw831h"]
 
 [ext_resource type="Script" path="res://char_creator/char_creator.gd" id="1_bqoio"]
 [ext_resource type="Texture2D" uid="uid://cvdufgdrw658y" path="res://player/assets/body_knife.png" id="1_n24j2"]
-[ext_resource type="Texture2D" uid="uid://ba28cea1cesyg" path="res://player/assets/Bodies/Body_01.png" id="2_3gs5s"]
 [ext_resource type="Texture2D" uid="uid://ncrfqdsqq2xy" path="res://main_menu/assets/background.png" id="2_sib3w"]
-[ext_resource type="Texture2D" uid="uid://bvoywdvllg8ug" path="res://player/assets/Eyes/Eyes_01.png" id="3_vxkaw"]
-[ext_resource type="Texture2D" uid="uid://ww8617fx3sw8" path="res://player/assets/Outfits/Outfit_01_06.png" id="4_tfrr1"]
-[ext_resource type="Texture2D" uid="uid://xx8sdkbnmyg3" path="res://player/assets/Hairstyles/Hairstyle_01_06.png" id="5_g550p"]
-[ext_resource type="Texture2D" uid="uid://bgyht2v0xrgtd" path="res://player/assets/Accessories/Accessory_19_Party_Cone_01.png" id="6_8n01t"]
 [ext_resource type="Texture2D" uid="uid://dafn47o67y1nn" path="res://char_creator/assets/arrow_left_tmp.png" id="8_l7j52"]
 [ext_resource type="FontFile" uid="uid://cb8lj0f2kjjm3" path="res://items/thermometer/assets/superstar_memesbruh03.ttf" id="9_5nntp"]
 [ext_resource type="Texture2D" uid="uid://k0gtsaleu0gh" path="res://char_creator/assets/arrow_right_tmp.png" id="9_flniw"]
@@ -4569,7 +4564,6 @@ region_enabled = true
 region_rect = Rect2(0, 0, 384, 32)
 
 [node name="Body" type="Sprite2D" parent="MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/Container/Skeleton"]
-texture = ExtResource("2_3gs5s")
 hframes = 56
 vframes = 20
 frame = 56
@@ -4577,7 +4571,6 @@ region_enabled = true
 region_rect = Rect2(0, 0, 896, 640)
 
 [node name="Eyes" type="Sprite2D" parent="MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/Container/Skeleton"]
-texture = ExtResource("3_vxkaw")
 hframes = 56
 vframes = 20
 frame = 56
@@ -4585,7 +4578,6 @@ region_enabled = true
 region_rect = Rect2(0, 0, 896, 640)
 
 [node name="Outfit" type="Sprite2D" parent="MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/Container/Skeleton"]
-texture = ExtResource("4_tfrr1")
 hframes = 56
 vframes = 20
 frame = 56
@@ -4593,7 +4585,6 @@ region_enabled = true
 region_rect = Rect2(0, 0, 896, 640)
 
 [node name="Hairstyle" type="Sprite2D" parent="MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/Container/Skeleton"]
-texture = ExtResource("5_g550p")
 hframes = 56
 vframes = 20
 frame = 56
@@ -4601,7 +4592,6 @@ region_enabled = true
 region_rect = Rect2(0, 0, 896, 640)
 
 [node name="Accessories" type="Sprite2D" parent="MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/Container/Skeleton"]
-texture = ExtResource("6_8n01t")
 hframes = 56
 vframes = 20
 frame = 56
