@@ -16,7 +16,7 @@ var talisman := preload("res://items/exorcism_items/assets/talisman_32.png")
 var mirror := preload("res://items/exorcism_items/assets/mirror_32.png")
 
 @onready var homescreen: Control = $homescreen
-@onready var home_button: TextureButton = $homebutton
+@onready var home_button: TextureButtonPlus = $homebutton
 @onready var evidence_app: Control = $notes
 @onready var filtered_ghosts_con: VBoxContainer = $notes/ghostContainer/ghosts/FilteredGhosts
 @onready var wiki_app: Control = $wiki
@@ -28,25 +28,25 @@ var mirror := preload("res://items/exorcism_items/assets/mirror_32.png")
 @onready var animations: AnimationPlayer = $animations
 @onready var settings_app: Control = $settings
 @onready
-var master_slider: HSlider = (
+var master_slider: HSliderPlus = (
 	$settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/master)
 @onready
-var sfx_slider: HSlider = (
+var sfx_slider: HSliderPlus = (
 	$settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/sfx)
 @onready
-var music_slider: HSlider = (
+var music_slider: HSliderPlus = (
 	$settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/music)
 @onready
-var ambient_slider: HSlider = (
+var ambient_slider: HSliderPlus = (
 	$settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/ambient)
 @onready
-var joystick_left: CheckButton = (
+var joystick_left: CheckButtonPlus = (
 	$settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/joystick_left)
 @onready
-var player_hints: CheckButton = (
+var player_hints: CheckButtonPlus = (
 	$settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/input_hints)
 @onready
-var player_help: CheckButton = (
+var player_help: CheckButtonPlus = (
 	$settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help)
 
 
@@ -272,21 +272,25 @@ func _on_overview_visibility_changed() -> void:
 
 
 func _on_master_value_changed(value: float) -> void:
+	Global.sound.play_volume_change_sound(Settings.master_volume)
 	Settings.master_volume = value
 	Settings.volume_master_setting_changed.emit()
 
 
 func _on_sfx_value_changed(value: float) -> void:
+	Global.sound.play_volume_change_sound(Settings.sfx_volume)
 	Settings.sfx_volume = value
 	Settings.volume_sfx_setting_changed.emit()
 
 
 func _on_ambient_value_changed(value: float) -> void:
+	Global.sound.play_volume_change_sound(Settings.ambient_volume)
 	Settings.ambient_volume = value
 	Settings.volume_ambient_setting_changed.emit()
 
 
 func _on_music_value_changed(value: float) -> void:
+	Global.sound.play_volume_change_sound(Settings.bgm_volume)
 	Settings.bgm_volume = value
 	Settings.volume_bgm_setting_changed.emit()
 
@@ -354,3 +358,7 @@ func _on_shadow_pressed() -> void:
 
 func _on_mainmenu_pressed() -> void:
 	Global.main_scene.load_main_menu()
+
+
+func _on_evidence_focus_entered() -> void:
+	pass # Replace with function body.

@@ -10,5 +10,5 @@ func _on_pressed() -> void:
 
 
 func _on_focus_entered() -> void:
-	if play_focus_sound: 
+	if play_focus_sound:
 		Global.sound.play_ui_cursor_sound()

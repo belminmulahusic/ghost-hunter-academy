@@ -1,4 +1,4 @@
-[gd_scene load_steps=62 format=3 uid="uid://b4kbv4omsdhyo"]
+[gd_scene load_steps=65 format=3 uid="uid://b4kbv4omsdhyo"]
 
 [ext_resource type="Script" path="res://ui/phone/phone.gd" id="1_ug52c"]
 [ext_resource type="Texture2D" uid="uid://bcsefmn58f4p3" path="res://ui/phone/assets/phone.png" id="2_e7waa"]
@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://bac3i06yd5uce" path="res://ui/phone/assets/mainmenu.png" id="6_g5u2r"]
 [ext_resource type="Texture2D" uid="uid://c84cdw61dij5f" path="res://ui/phone/assets/settings_p.png" id="7_32kbe"]
 [ext_resource type="Texture2D" uid="uid://eegnnar7kn2p" path="res://ui/phone/assets/restart.png" id="7_hf7cn"]
+[ext_resource type="Script" path="res://custom_buttons/TextureButtonPlus.gd" id="7_v0egb"]
 [ext_resource type="Texture2D" uid="uid://cvu7ykuwfucpo" path="res://ui/phone/assets/settings_h.png" id="8_5mqlx"]
 [ext_resource type="Texture2D" uid="uid://dxuvpaoswdgxs" path="res://ui/phone/assets/shop_p.png" id="10_b8oxy"]
 [ext_resource type="Texture2D" uid="uid://df2iyf0m1ga0e" path="res://ui/phone/assets/shop_h.png" id="11_1ix4u"]
@@ -40,6 +41,8 @@
 [ext_resource type="Texture2D" uid="uid://8we46spm6fe2" path="res://ui/phone/assets/gravestone.png" id="28_te7bw"]
 [ext_resource type="Texture2D" uid="uid://cvbjtm3wxdsv6" path="res://ui/phone/assets/phone_background_settings.png" id="33_n5oiu"]
 [ext_resource type="Texture2D" uid="uid://1kej7b6ylgr7" path="res://ui/phone/assets/gears.png" id="35_iwnne"]
+[ext_resource type="Script" path="res://custom_buttons/HSliderPlus.gd" id="38_w57ct"]
+[ext_resource type="Script" path="res://custom_buttons/CheckButtonPlus.gd" id="39_2j3q5"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_naed2"]
 bg_color = Color(0.576471, 0.576471, 0.576471, 1)
@@ -245,6 +248,7 @@ texture_pressed = ExtResource("7_32kbe")
 texture_hover = ExtResource("8_5mqlx")
 texture_focused = ExtResource("8_5mqlx")
 stretch_mode = 0
+script = ExtResource("7_v0egb")
 
 [node name="Label" type="Label" parent="homescreen/settings"]
 layout_mode = 0
@@ -273,6 +277,7 @@ texture_pressed = ExtResource("10_b8oxy")
 texture_hover = ExtResource("11_1ix4u")
 texture_focused = ExtResource("11_1ix4u")
 stretch_mode = 0
+script = ExtResource("7_v0egb")
 
 [node name="Label" type="Label" parent="homescreen/shop"]
 layout_mode = 0
@@ -301,6 +306,7 @@ texture_pressed = ExtResource("13_oketv")
 texture_hover = ExtResource("14_foguj")
 texture_focused = ExtResource("14_foguj")
 stretch_mode = 0
+script = ExtResource("7_v0egb")
 
 [node name="Label" type="Label" parent="homescreen/mainmenu"]
 layout_mode = 0
@@ -329,6 +335,7 @@ texture_pressed = ExtResource("16_32sem")
 texture_hover = ExtResource("17_kbep6")
 texture_focused = ExtResource("17_kbep6")
 stretch_mode = 0
+script = ExtResource("7_v0egb")
 
 [node name="Label" type="Label" parent="homescreen/restart"]
 layout_mode = 0
@@ -357,6 +364,7 @@ texture_pressed = ExtResource("4_vbh3h")
 texture_hover = ExtResource("5_33d2y")
 texture_focused = ExtResource("5_33d2y")
 stretch_mode = 0
+script = ExtResource("7_v0egb")
 
 [node name="Label" type="Label" parent="homescreen/evidence"]
 layout_mode = 0
@@ -385,6 +393,7 @@ texture_pressed = ExtResource("18_448w1")
 texture_hover = ExtResource("19_1qa5l")
 texture_focused = ExtResource("19_1qa5l")
 stretch_mode = 0
+script = ExtResource("7_v0egb")
 
 [node name="Label" type="Label" parent="homescreen/wiki"]
 layout_mode = 0
@@ -413,6 +422,7 @@ texture_pressed = ExtResource("22_uhvl5")
 texture_hover = ExtResource("23_4uyfd")
 texture_focused = ExtResource("23_4uyfd")
 stretch_mode = 0
+script = ExtResource("7_v0egb")
 
 [node name="Label" type="Label" parent="homescreen/stats"]
 layout_mode = 0
@@ -891,6 +901,7 @@ focus_previous = NodePath("../../../controls/joystick_left")
 max_value = 1.0
 step = 0.1
 ticks_on_borders = true
+script = ExtResource("38_w57ct")
 
 [node name="sfx" type="HSlider" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider"]
 layout_mode = 2
@@ -900,6 +911,7 @@ focus_next = NodePath("../ambient")
 focus_previous = NodePath("../master")
 max_value = 1.0
 step = 0.1
+script = ExtResource("38_w57ct")
 
 [node name="ambient" type="HSlider" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider"]
 layout_mode = 2
@@ -909,6 +921,7 @@ focus_next = NodePath("../music")
 focus_previous = NodePath("../sfx")
 max_value = 1.0
 step = 0.1
+script = ExtResource("38_w57ct")
 
 [node name="music" type="HSlider" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider"]
 layout_mode = 2
@@ -918,6 +931,7 @@ focus_next = NodePath("../../../controls/player_help")
 focus_previous = NodePath("../ambient")
 max_value = 1.0
 step = 0.1
+script = ExtResource("38_w57ct")
 
 [node name="controls" type="VBoxContainer" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
@@ -930,6 +944,7 @@ focus_neighbor_bottom = NodePath("../input_hints")
 focus_next = NodePath("../input_hints")
 focus_previous = NodePath("../../sounds/setting_slider/music")
 text = "show player help"
+script = ExtResource("39_2j3q5")
 
 [node name="input_hints" type="CheckButton" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls"]
 layout_mode = 2
@@ -939,6 +954,7 @@ focus_neighbor_bottom = NodePath("../joystick_left")
 focus_next = NodePath("../joystick_left")
 focus_previous = NodePath("../player_help")
 text = "show input hints"
+script = ExtResource("39_2j3q5")
 
 [node name="joystick_left" type="CheckButton" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls"]
 layout_mode = 2
@@ -948,6 +964,7 @@ focus_neighbor_bottom = NodePath("../../sounds/setting_slider/master")
 focus_next = NodePath("../../sounds/setting_slider/master")
 focus_previous = NodePath("../input_hints")
 text = "joystick left"
+script = ExtResource("39_2j3q5")
 
 [node name="phone_frame" type="Sprite2D" parent="."]
 rotation = -1.5708
@@ -966,6 +983,7 @@ texture_pressed = ExtResource("20_b64k0")
 texture_hover = ExtResource("21_rkmj3")
 texture_focused = ExtResource("21_rkmj3")
 stretch_mode = 0
+script = ExtResource("7_v0egb")
 
 [node name="animations" type="AnimationPlayer" parent="."]
 libraries = {
@@ -973,11 +991,26 @@ libraries = {
 }
 
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="focus_entered" from="homescreen/settings" to="homescreen/settings" method="_on_focus_entered"]
 [connection signal="pressed" from="homescreen/settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="homescreen/settings" to="homescreen/settings" method="_on_pressed"]
+[connection signal="focus_entered" from="homescreen/shop" to="homescreen/shop" method="_on_focus_entered"]
+[connection signal="pressed" from="homescreen/shop" to="homescreen/shop" method="_on_pressed"]
+[connection signal="focus_entered" from="homescreen/mainmenu" to="homescreen/mainmenu" method="_on_focus_entered"]
 [connection signal="pressed" from="homescreen/mainmenu" to="." method="_on_mainmenu_pressed"]
+[connection signal="pressed" from="homescreen/mainmenu" to="homescreen/mainmenu" method="_on_pressed"]
+[connection signal="focus_entered" from="homescreen/restart" to="homescreen/restart" method="_on_focus_entered"]
 [connection signal="pressed" from="homescreen/restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="homescreen/restart" to="homescreen/restart" method="_on_pressed"]
+[connection signal="focus_entered" from="homescreen/evidence" to="." method="_on_evidence_focus_entered"]
+[connection signal="focus_entered" from="homescreen/evidence" to="homescreen/evidence" method="_on_focus_entered"]
 [connection signal="pressed" from="homescreen/evidence" to="." method="_on_evidence_pressed"]
+[connection signal="pressed" from="homescreen/evidence" to="homescreen/evidence" method="_on_pressed"]
+[connection signal="focus_entered" from="homescreen/wiki" to="homescreen/wiki" method="_on_focus_entered"]
 [connection signal="pressed" from="homescreen/wiki" to="." method="_on_wiki_pressed"]
+[connection signal="pressed" from="homescreen/wiki" to="homescreen/wiki" method="_on_pressed"]
+[connection signal="focus_entered" from="homescreen/stats" to="homescreen/stats" method="_on_focus_entered"]
+[connection signal="pressed" from="homescreen/stats" to="homescreen/stats" method="_on_pressed"]
 [connection signal="toggled" from="notes/evidenceContainer/evidences/EvidenceChecker/IsEMF5" to="." method="_on_is_emf_5_toggled"]
 [connection signal="toggled" from="notes/evidenceContainer/evidences/EvidenceChecker/IsFreezing" to="." method="_on_is_freezing_toggled"]
 [connection signal="toggled" from="notes/evidenceContainer/evidences/EvidenceChecker/IsHeating" to="." method="_on_is_heating_toggled"]
@@ -995,13 +1028,25 @@ libraries = {
 [connection signal="visibility_changed" from="wiki/overview" to="." method="_on_overview_visibility_changed"]
 [connection signal="pressed" from="wiki/overview/back" to="." method="_on_back_pressed"]
 [connection signal="visibility_changed" from="settings" to="." method="_on_settings_visibility_changed"]
+[connection signal="focus_entered" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/master" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/master" method="_on_focus_entered"]
 [connection signal="value_changed" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/master" to="." method="_on_master_value_changed"]
+[connection signal="focus_entered" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/sfx" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/sfx" method="_on_focus_entered"]
 [connection signal="value_changed" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/sfx" to="." method="_on_sfx_value_changed"]
+[connection signal="focus_entered" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/ambient" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/ambient" method="_on_focus_entered"]
 [connection signal="value_changed" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/ambient" to="." method="_on_ambient_value_changed"]
+[connection signal="focus_entered" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/music" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/music" method="_on_focus_entered"]
 [connection signal="value_changed" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/music" to="." method="_on_music_value_changed"]
+[connection signal="focus_entered" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help" method="_on_focus_entered"]
 [connection signal="toggled" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help" to="." method="_on_player_help_toggled"]
+[connection signal="toggled" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help" method="_on_toggled"]
+[connection signal="focus_entered" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/input_hints" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/input_hints" method="_on_focus_entered"]
 [connection signal="toggled" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/input_hints" to="." method="_on_input_hints_toggled"]
+[connection signal="toggled" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/input_hints" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/input_hints" method="_on_toggled"]
+[connection signal="focus_entered" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/joystick_left" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/joystick_left" method="_on_focus_entered"]
 [connection signal="toggled" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/joystick_left" to="." method="_on_joystick_left_toggled"]
+[connection signal="toggled" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/joystick_left" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/joystick_left" method="_on_toggled"]
+[connection signal="focus_entered" from="homebutton" to="homebutton" method="_on_focus_entered"]
 [connection signal="pressed" from="homebutton" to="." method="_on_homebutton_pressed"]
+[connection signal="pressed" from="homebutton" to="homebutton" method="_on_pressed"]
 [connection signal="animation_finished" from="animations" to="." method="_on_animations_animation_finished"]
 [connection signal="animation_started" from="animations" to="." method="_on_animations_animation_started"]
