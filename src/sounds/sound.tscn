@@ -24,5 +24,7 @@ wait_time = 0.05
 [node name="FadeOut" type="Timer" parent="."]
 wait_time = 0.05
 
+[node name="UIPreview" type="AudioStreamPlayer" parent="."]
+
 [connection signal="timeout" from="FadeIn" to="." method="_on_fade_in_timeout"]
 [connection signal="timeout" from="FadeOut" to="." method="_on_fade_out_timeout"]
