@@ -17,14 +17,15 @@ func test_execute_does_not_hit_when_wrong_item() -> void:
 	Global.ghost_room = room
 	Global.ghost = auto_free(GhostMain.new())
 	var ghost: Ghost = auto_free(Ghost.new("TestGeist", 2, 1.3, Vector2(-8, -1)))
-	ghost.exorcism_item = "TestItem"
+	ghost.exorcism_item = 0
 	Global.ghost.ghost_object = ghost
 	var item: Item = auto_free(
 		Item.new(
+			1,
 			"OtherTestItem",
 			null,
+			Item.ItemType.USEABLE,
 			auto_free(ExorcismEffect.new()) as ItemEffect,
-			Item.ItemType.USEABLE
 		)
 	)
 
@@ -40,14 +41,15 @@ func test_execute_does_not_hit_when_wrong_room() -> void:
 	Global.ghost_room = auto_free(Room.new(0, Vector2.ZERO, null, []))
 	Global.ghost = auto_free(GhostMain.new())
 	var ghost: Ghost = auto_free(Ghost.new("TestGeist", 2, 1.3, Vector2(-8, -1)))
-	ghost.exorcism_item = "TestItem"
+	ghost.exorcism_item = 0
 	Global.ghost.ghost_object = ghost
 	var item: Item = auto_free(
 		Item.new(
+			0,
 			"TestItem",
 			null,
-			auto_free(ExorcismEffect.new()) as ItemEffect,
-			Item.ItemType.USEABLE
+			Item.ItemType.USEABLE,
+			auto_free(ExorcismEffect.new()) as ItemEffect
 		)
 	)
 
@@ -64,14 +66,15 @@ func test_execute_does_not_hit_when_out_of_range() -> void:
 	Global.ghost_room = room
 	Global.ghost = auto_free(GhostMain.new())
 	var ghost: Ghost = auto_free(Ghost.new("TestGeist", 2, 1.3, Vector2(-8, -1)))
-	ghost.exorcism_item = "TestItem"
+	ghost.exorcism_item = 0
 	Global.ghost.ghost_object = ghost
 	var item: Item = auto_free(
 		Item.new(
+			0,
 			"TestItem",
 			null,
-			auto_free(ExorcismEffect.new()) as ItemEffect,
-			Item.ItemType.USEABLE
+			Item.ItemType.USEABLE,
+			auto_free(ExorcismEffect.new()) as ItemEffect
 		)
 	)
 
@@ -88,14 +91,15 @@ func test_execute_does_hit_when_conditions_met() -> void:
 	Global.ghost_room = room
 	Global.ghost = auto_free(GhostMain.new())
 	var ghost: Ghost = auto_free(Ghost.new("TestGeist", 2, 1.3, Vector2(-8, -1)))
-	ghost.exorcism_item = "TestItem"
+	ghost.exorcism_item = 0
 	Global.ghost.ghost_object = ghost
 	var item: Item = auto_free(
 		Item.new(
+			0,
 			"TestItem",
 			null,
-			auto_free(ExorcismEffect.new()) as ItemEffect,
-			Item.ItemType.USEABLE
+			Item.ItemType.USEABLE,
+			auto_free(ExorcismEffect.new()) as ItemEffect
 		)
 	)
 

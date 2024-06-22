@@ -58,3 +58,6 @@ func clear_inventory() -> void:
 	for i in inventory.size():
 		remove_item_from_slot(i)
 	active_slot_index = 0
+
+#func save_data() -> void:
+#	inventory.filter(func(item: Item) -> bool: return item.is)

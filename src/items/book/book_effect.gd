@@ -1,6 +1,7 @@
 class_name BookEffect
 extends ItemEffect
 
+var used_texture: Texture = preload("res://items/book/assets/icon_book_used.tres")
 
 func execute() -> bool:
 	if Global.ghost_room == self.item.item_room \
@@ -9,13 +10,13 @@ func execute() -> bool:
 		Global.sound.play_writing_sound(placed_item.global_position)
 		Global.ghost_interaction.new_emf_event(placed_item.global_position)
 		var book_used: Item = Item.new(
-			"Ghost Book",
-			preload("res://items/book/assets/icon_book_used.tres"),
+			item.id,
+			item.name,
+			used_texture,
+			item.ItemType.PLACEABLE,
 			null,
-			item.ItemType.PLACEABLE
+			used_texture
 		)
-		book_used.set_place_texture(preload("res://items/book/assets/place_book_used.tres"))
-
 		book_used.placeable_place(self.placed_item.position, false)
 		return true
 	return false

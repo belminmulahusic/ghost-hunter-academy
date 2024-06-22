@@ -16,7 +16,7 @@ func test_adjust_position_chooses_closest_spot() -> void:
 	var node_b: Node2D = auto_free(Node2D.new())
 	node_b.global_position = Vector2(10, 0)
 
-	var item := Item.new("TestItem", null, null, Item.ItemType.PLACEABLE)
+	var item := Item.new(0, "TestItem", null, Item.ItemType.PLACEABLE)
 
 	var pos_1 := item.adjust_position(Vector2(14, 0), [node_a, node_b], [])
 	var pos_2 := item.adjust_position(Vector2(16, 0), [node_a, node_b], [])
@@ -36,7 +36,7 @@ func test_adjust_position_wont_choose_already_taken_spot() -> void:
 	var placed_item: Node2D = auto_free(Node2D.new())
 	placed_item.global_position = Vector2(20, 0)
 
-	var item := Item.new("TestItem", null, null, Item.ItemType.PLACEABLE)
+	var item := Item.new(0, "TestItem", null, Item.ItemType.PLACEABLE)
 
 	var pos := item.adjust_position(Vector2(16, 0), [node_a, node_b], [placed_item])
 

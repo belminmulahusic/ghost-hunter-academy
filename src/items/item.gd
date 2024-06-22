@@ -2,6 +2,7 @@ class_name Item
 
 enum ItemType { USEABLE, PLACEABLE, UIONLY }
 
+var id: int
 var name: String
 var texture: Texture  # displayed in hotbar
 var ui_scene: Control  # ui element, displayed when selecting the item; can be null
@@ -14,34 +15,36 @@ var place_item_scene := preload("res://items/place_item.tscn")
 
 
 func _init(
+	_id: int,
 	_name: String,
 	_texture: Texture,
-	_effect: ItemEffect,
 	_type: ItemType,
-	cooldown: int = 0
+	_effect: ItemEffect = null,
+	_place_item_texture: Texture = null,
+	_ui_scene: Control = null,
+	_max_cooldown: int = 0
 ) -> void:
+	self.id = _id
 	self.name = _name
 	self.texture = _texture
+	self.place_item_texture = _place_item_texture
 	self.effect = _effect
 	self.type = _type
-	self.max_cooldown = cooldown
-	if self.effect:
-		self.effect.item = self
+	self.max_cooldown = _max_cooldown
+	self.ui_scene = _ui_scene
+
+	if ui_scene and is_instance_valid(Global.item_hud):
+		Global.item_hud.add_child(ui_scene)
+	if effect:
+		effect.item = self
 
 
-func set_place_texture(t: Texture) -> void:
+func change_place_texture(t: Texture) -> void:
 	place_item_texture = t
 
 func on_pickup() -> void:
 	if effect:
 		effect.on_pickup()
-
-func set_ui_scene(ui: PackedScene) -> void:
-	if ui && is_instance_valid(Global.item_hud):
-		ui_scene = ui.instantiate()
-		ui_scene.hide()
-		Global.item_hud.add_child(ui_scene)
-
 
 # called when the item is selected in hotbar
 func setup() -> void:

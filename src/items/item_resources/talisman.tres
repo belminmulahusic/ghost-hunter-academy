@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://bdtiokcojgvrq"]
+
+[ext_resource type="Script" path="res://items/item_data.gd" id="1_wcx6x"]
+[ext_resource type="Texture2D" uid="uid://dgvgbpfywevs3" path="res://items/exorcism_items/assets/talisman_32.png" id="2_qe4yq"]
+
+[resource]
+script = ExtResource("1_wcx6x")
+id = 108
+name = "Talisman"
+texture = ExtResource("2_qe4yq")
+ui_scene_path = ""
+effect_path = "res://items/exorcism_items/exorcism_effect.gd"
+type = 0
+max_cooldown = 10

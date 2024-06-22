@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://7e0sqjsowb78"]
+
+[ext_resource type="Script" path="res://items/item_data.gd" id="1_c0l8r"]
+[ext_resource type="Texture2D" uid="uid://cw6rd1b5hod0j" path="res://items/flashlight/assets/flashlight_32.png" id="2_arnbb"]
+
+[resource]
+script = ExtResource("1_c0l8r")
+id = 101
+name = "Flashlight"
+texture = ExtResource("2_arnbb")
+ui_scene_path = ""
+effect_path = "res://items/flashlight/light_effect.gd"
+type = 0
+max_cooldown = 0
