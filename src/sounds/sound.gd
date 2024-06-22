@@ -136,6 +136,19 @@ func play_fx(audio: AudioStream, volume: float = -10) -> void:
 	fx_player.queue_free()
 
 
+func play_ui_fx(audio: AudioStream, volume: float = -10) -> void:
+	var fx_player: AudioStreamPlayer = AudioStreamPlayer.new()
+	fx_player.stream = audio
+	fx_player.name = "UI_SFX_PLAYER"
+	fx_player.bus = "UI_SFX"
+	fx_player.volume_db = volume
+
+	add_child(fx_player)
+	fx_player.play()
+	await fx_player.finished
+	fx_player.queue_free()
+
+
 func play_fx_2d(audio: AudioStream, position: Vector2, volume: float = 0.0) -> void:
 	var fx_2d_player: AudioStreamPlayer2D = AudioStreamPlayer2D.new()
 	fx_2d_player.stream = audio
@@ -257,14 +270,13 @@ func is_greater_or_less(vector: Vector2, value: float) -> bool:
 	return vector.x > value or vector.x < -value or vector.y > value or vector.y < -value
 
 func play_ui_cursor_sound() -> void:
-	play_fx(ui_cursor_sound, ui_sfx_volume)
+	play_ui_fx(ui_cursor_sound, ui_sfx_volume)
 
 func play_ui_accept_sound() -> void:
-	play_fx(ui_accept_sound, ui_sfx_volume)
-
+	play_ui_fx(ui_accept_sound, ui_sfx_volume)
 
 func play_toggle_on_sound() -> void:
-	play_fx(toggle_on_sound, ui_sfx_volume)
+	play_ui_fx(toggle_on_sound, ui_sfx_volume)
 
 func play_toggle_off_sound() -> void:
-	play_fx(toggle_off_sound, ui_sfx_volume)
+	play_ui_fx(toggle_off_sound, ui_sfx_volume)

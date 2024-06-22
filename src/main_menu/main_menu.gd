@@ -100,5 +100,7 @@ func _on_main_visibility_changed() -> void:
 	play_button.play_focus_sound = true
 
 
-
-
+func _on_ui_sfx_value_changed(value: float) -> void:
+	Global.sound.play_ui_feedback("UI_SFX")
+	Settings.ui_sfx_volume = value
+	Settings.volume_ui_sfx_setting_changed.emit()
