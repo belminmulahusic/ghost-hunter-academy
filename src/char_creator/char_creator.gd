@@ -91,11 +91,8 @@ var skin_helper: SkinHelper
 
 func _ready() -> void:
 	skin_helper = SkinHelper.new(academy_points)
-	skin_helper.academy_points.value = 1000
 	skin_helper.changed_skin_availability.connect(_on_skin_availability_changed)
 	Global.academy_points_updated.connect(_on_academy_points_changed)
-	Global.load_game.emit()
-	Global.save_game.emit()
 	Global.load_game.emit()
 
 	type_lables.append(body_status_label)
