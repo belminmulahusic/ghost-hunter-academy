@@ -6,6 +6,7 @@ var loading_screen: PackedScene = preload("res://loading_screen/loading_screen.t
 var game_over_scene: PackedScene = preload(
 		"res://ui/game_over_scene/game_over_scene.tscn"
 	)
+var character_creator: PackedScene = preload("res://char_creator/char_creator.tscn")
 
 @onready var save_game_manager: SaveGameManager = $SaveGameManager
 
@@ -37,8 +38,7 @@ func load_level() -> void:
 	load_with_loadscreen("level/level.tscn")
 
 func load_char_creator() -> void:
-	var packed_scene: PackedScene = load("res://char_creator/char_creator.tscn")
-	var scene := packed_scene.instantiate()
+	var scene := character_creator.instantiate()
 	load_scene(scene)
 
 func load_with_loadscreen(path: String, parent: Node = null) -> void:
