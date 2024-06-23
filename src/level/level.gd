@@ -37,6 +37,15 @@ func item_loadout() -> void:
 	)
 	_medikit.is_consumable = true
 	ItemManager.add_item_to_backpack(_medikit)
+	
+	var _salve: Item = Item.new(
+		"Healing Salve",
+		preload("res://items/healing/healing_salve/assets/Medicine03.png"),
+		HealingSalve.new(),
+		ItemManager.ItemType.USEABLE
+	)
+	_salve.is_consumable = true
+	ItemManager.add_item_to_backpack(_salve)
 
 	## EMF
 	var _emf: Item = Item.new(
