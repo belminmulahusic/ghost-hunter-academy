@@ -93,6 +93,7 @@ func exit() -> void:
 	ghost_ai.line_of_sight = false
 	Global.hud.stop_pulse_anim()
 	Global.sound.stop_heartbeat_sound()
+	Global.hud.hide_proximity_indicator()
 
 func on_hit_timer_timeout() -> void:
 	ghost_ai.hit_timer.stop()
