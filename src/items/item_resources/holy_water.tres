@@ -11,4 +11,5 @@ texture = ExtResource("2_lx3tt")
 ui_scene_path = ""
 effect_path = "res://items/exorcism_items/exorcism_effect.gd"
 type = 0
-max_cooldown = 0
+max_cooldown = 10
+is_consumable = false
