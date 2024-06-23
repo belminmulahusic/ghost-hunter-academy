@@ -28,6 +28,7 @@ func init_global() -> void:
 	Global.is_hiding = false
 	Global.is_phone_open = false
 	Global.items = items
+	Global.shop = $ShopManager
 
 
 func load_level() -> void:

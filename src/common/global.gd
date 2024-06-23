@@ -19,6 +19,7 @@ var item_hud: Control
 var item_container: Node
 var input_panel: InputPanel
 var sound: GameSounds
+var shop: ShopManager
 
 var endurance_status: TextureProgressBar
 var player_hp: TextureProgressBar
