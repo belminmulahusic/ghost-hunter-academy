@@ -31,10 +31,18 @@ func update() -> void:
 	var physicsray_query := PhysicsRayQueryParameters2D.create(
 		ghost_ai.position, Global.player.position, ghost_ai.collision_mask, [ghost_ai])
 	var line_of_sight := space_state.intersect_ray(physicsray_query)
+	var distance_to_ghost := Global.player.global_position.distance_to(ghost_ai.global_position)
 
-	if ghost_ai.global_position.distance_to(Global.player.global_position) <= 150:
+	if distance_to_ghost <= 175 && distance_to_ghost >= 75:
+		var direction : Vector2 = (ghost_ai.global_position - Global.player.global_position)
+		Global.hud.show_proximity_indicator(direction.angle())
+	else:
+		Global.hud.hide_proximity_indicator()
+
+	if distance_to_ghost <= 150:
 		Global.hud.play_pulse_anim()
 		Global.sound.play_heartbeat_sound()
+
 	else:
 		Global.hud.stop_pulse_anim()
 		Global.sound.stop_heartbeat_sound()
@@ -85,6 +93,7 @@ func exit() -> void:
 	ghost_ai.line_of_sight = false
 	Global.hud.stop_pulse_anim()
 	Global.sound.stop_heartbeat_sound()
+	Global.hud.hide_proximity_indicator()
 
 func on_hit_timer_timeout() -> void:
 	ghost_ai.hit_timer.stop()

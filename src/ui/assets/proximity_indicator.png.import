@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dja8odf0xxw27"
-path="res://.godot/imported/hp_full.png-9fa78461d86f1c924f64b24ce044d699.ctex"
+uid="uid://bapmbeoi5n7b6"
+path="res://.godot/imported/proximity_indicator.png-66d2deaf28270b12cce79726a0f2af50.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ui/assets/hp_full.png"
-dest_files=["res://.godot/imported/hp_full.png-9fa78461d86f1c924f64b24ce044d699.ctex"]
+source_file="res://ui/assets/proximity_indicator.png"
+dest_files=["res://.godot/imported/proximity_indicator.png-66d2deaf28270b12cce79726a0f2af50.ctex"]
 
 [params]
 

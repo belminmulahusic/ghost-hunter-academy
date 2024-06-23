@@ -16,6 +16,11 @@ hit_volume = -20.0
 water_running_volume = -10.0
 toilet_flush_volume = -10.0
 heart_beat_volume = -10.0
+holy_water_volume = -20.0
+holy_cross_volume = -20.0
+magic_mirror_volume = -20.0
+talisman_volume = -25.0
+silver_bullet_volume = -20.0
 
 [node name="FadeIn" type="Timer" parent="."]
 wait_time = 0.05

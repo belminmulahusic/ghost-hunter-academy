@@ -47,6 +47,7 @@ var active_virtual_joystick: VirtualJoystick
 @onready var text_overlay: TextOverlay = $text_overlay
 @onready var effects_player : AnimationPlayer = $EffectPlayer
 @onready var pulse_effect : TextureRect = $pulse_effect
+@onready var proximity_control : Control = $Control
 
 
 func _init() -> void:
@@ -355,6 +356,7 @@ func open_backpack() -> void:
 	if Global.is_joy_connected || !DisplayServer.is_touchscreen_available():
 		input_panel.hide()
 	input_panel.hide_all()
+	phone_button.hide()
 	input_panel.change_action_label("open_backpack", "Close backpack")
 	input_panel.add_input_hint("ui_up", "Item Up")
 	input_panel.add_input_hint("ui_down", "Item Down")
@@ -380,7 +382,6 @@ func hide_common_ui_elements() -> void:
 	hotbar.hide()
 	text_overlay.pause()
 	active_item_hud.hide()
-	phone_button.hide()
 	Global.items_enabled = false
 	Global.player_controls_enabled = false
 
@@ -392,7 +393,6 @@ func show_common_ui_elements() -> void:
 	item_name_display.show()
 	text_overlay.unpause()
 	active_item_hud.show()
-	phone_button.show()
 	Global.items_enabled = true
 	Global.player_controls_enabled = true
 	if !Global.is_joy_connected && DisplayServer.is_touchscreen_available():
@@ -416,6 +416,7 @@ func close_backpack() -> void:
 	input_panel.remove_input_hint("ui_right")
 	input_panel.remove_input_hint("ui_left")
 	input_panel.remove_input_hint("ui_accept")
+	phone_button.show()
 	input_panel.show_all()
 	is_backpack_open = false
 	_update_hotbar()
@@ -581,3 +582,12 @@ func play_pulse_anim() -> void:
 func stop_pulse_anim() -> void:
 	effects_player.stop()
 	pulse_effect.hide()
+
+func show_proximity_indicator(approching_angle: float) -> void:
+	if !proximity_control.visible:
+		proximity_control.show()
+	proximity_control.rotation = approching_angle + PI/2
+
+func hide_proximity_indicator() -> void:
+	proximity_control.hide()
+
