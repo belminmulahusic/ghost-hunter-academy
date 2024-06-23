@@ -73,11 +73,16 @@ func _ready() -> void:
 	)
 	ghost_descriptions = file.get_as_text().strip_edges().split("\n")
 
+	if !DisplayServer.is_touchscreen_available():
+		for button : Control in get_tree().get_nodes_in_group("UI_buttons"):
+			button.set_focus_mode(button.FOCUS_ALL)
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action("ui_cancel") && self.visible && Input.is_action_just_pressed("ui_cancel"):
 		if !home_button.has_focus():
-			home_button.grab_focus()
+			if home_button.focus_mode:
+				home_button.grab_focus()
 		elif current_app != homescreen:
 			_on_homebutton_pressed()
 		else:
@@ -191,7 +196,8 @@ func _on_homebutton_pressed() -> void:
 	home_button.focus_next = $homescreen/evidence.get_path()
 	home_button.focus_previous = $homescreen/shop.get_path()
 	homescreen.show()
-	home_button.grab_focus()
+	if home_button.focus_mode:
+		home_button.grab_focus()
 
 
 func _on_evidence_pressed() -> void:
@@ -206,7 +212,8 @@ func _on_evidence_pressed() -> void:
 	home_button.focus_next = $notes/evidenceContainer/evidences/EvidenceChecker/IsEMF5.get_path()
 	home_button.focus_previous = NodePath("")
 	current_app.show()
-	home_button.grab_focus()
+	if home_button.focus_mode:
+		home_button.grab_focus()
 
 
 func _on_wiki_pressed() -> void:
@@ -219,7 +226,8 @@ func _on_wiki_pressed() -> void:
 	home_button.focus_next = $wiki/menu/ghosts/ScrollContainer/GhostList/kitsune.get_path()
 	home_button.focus_previous = NodePath("")
 	current_app.show()
-	home_button.grab_focus()
+	if home_button.focus_mode:
+		home_button.grab_focus()
 
 
 func _on_back_pressed() -> void:
@@ -230,7 +238,8 @@ func _on_back_pressed() -> void:
 	home_button.focus_neighbor_left = $wiki/menu/ghosts/ScrollContainer/GhostList/kitsune.get_path()
 	home_button.focus_next = $wiki/menu/ghosts/ScrollContainer/GhostList/kitsune.get_path()
 	home_button.focus_previous = NodePath("")
-	home_button.grab_focus()
+	if home_button.focus_mode:
+		home_button.grab_focus()
 	wiki_menu.show()
 
 
@@ -270,12 +279,14 @@ func _on_settings_pressed() -> void:
 	)
 	home_button.focus_previous = NodePath("")
 	current_app.show()
-	home_button.grab_focus()
+	if home_button.focus_mode:
+		home_button.grab_focus()
 
 
 func _on_visibility_changed() -> void:
 	if home_button && self.visible:
-		home_button.grab_focus()
+		if home_button.focus_mode:
+			home_button.grab_focus()
 
 
 func _on_overview_visibility_changed() -> void:
@@ -286,7 +297,8 @@ func _on_overview_visibility_changed() -> void:
 		home_button.focus_neighbor_left = ghost_text.get_path()
 		home_button.focus_next = ghost_text.get_path()
 		home_button.focus_previous = NodePath("")
-		home_button.grab_focus()
+		if home_button.focus_mode:
+			home_button.grab_focus()
 
 
 func _on_master_value_changed(value: float) -> void:
