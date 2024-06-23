@@ -69,7 +69,7 @@ func save_data() -> void:
 	config.set_value("volume", "bgm", bgm_volume)
 	config.set_value("volume", "sfx", sfx_volume)
 	config.set_value("volume", "ambient", ambient_volume)
-	config.set_value("volume", "ui_sfx", 0.5)
+	config.set_value("volume", "ui_sfx", ui_sfx_volume)
 
 	config.set_value("hud", "left_oriented", left_oriented)
 	config.set_value("help", "show_player_help", show_player_help)
