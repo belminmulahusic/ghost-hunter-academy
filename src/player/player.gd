@@ -201,7 +201,7 @@ func _on_animation_tree_animation_finished(anim_name: StringName) -> void:
 		else:
 			animation_mode.travel("Idle")
 		if current_hp == 0:
-			Global.save_game.emit()
+			Global.level_ended.emit(false)
 			Global.main_scene.load_end_screen(false)
 
 func start_exorcism_cooldown(initial: int) -> void:

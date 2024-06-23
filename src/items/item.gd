@@ -12,7 +12,7 @@ var place_item_texture: Texture  # displayed when placed; can be null
 var item_room: Room
 var max_cooldown: int
 var place_item_scene := preload("res://items/place_item.tscn")
-
+var is_consumable: bool
 
 func _init(
 	_id: int,

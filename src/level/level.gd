@@ -3,10 +3,12 @@ extends Node2D
 @export var hotbar_items: Array[ItemData]
 @export var backpack_items: Array[ItemData]
 @export var items: Array[ItemData]
+@export var ap_base_reward: float
 
 @onready var map: Node2D = $Map
 
 func _ready() -> void:
+	Global.level_ended.connect(_on_level_ended)
 	init_global()
 	load_items()
 	Global.load_game.emit()
@@ -38,3 +40,8 @@ func load_items() -> void:
 
 	for item in backpack_items:
 		Global.player.backpack.add_item_to_first_free_slot(item.data_to_item())
+
+func _on_level_ended(is_win: bool) -> void:
+	if is_win:
+		Global.player.academy_points.add(ap_base_reward)
+	Global.save_game.emit()

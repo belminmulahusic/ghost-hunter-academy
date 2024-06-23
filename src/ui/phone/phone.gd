@@ -102,6 +102,7 @@ func _process(delta: float) -> void:
 
 
 func _on_restart_pressed() -> void:
+	# breaks savegame node path
 	Global.main_scene.load_level()
 
 
