@@ -52,10 +52,12 @@ func remove_input_hint(action: String) -> void:
 	var action_icon: ActionIcon = _has_child(action + "Icon")
 	if action_icon == null:
 		return
+	hint_container.remove_child(action_icon)
 	action_icon.queue_free()
 	var action_label: Label = _has_child(action + "Label")
 	if action_label == null:
 		return
+	hint_container.remove_child(action_label)
 	action_label.queue_free()
 
 
