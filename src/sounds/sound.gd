@@ -1,3 +1,4 @@
+#gdlint: disable = max-public-methods
 class_name GameSounds
 extends AudioStreamPlayer
 
@@ -16,6 +17,11 @@ enum AudioBusChannels { MASTER, BGM, SFX, AMBIENT }
 @export var falling_books_volume: float
 @export var jack_in_the_box_volume: float
 @export var heart_beat_volume: float
+@export var holy_water_volume: float
+@export var holy_cross_volume: float
+@export var magic_mirror_volume: float
+@export var talisman_volume: float
+@export var silver_bullet_volume: float
 
 var background_music: AudioStream
 var footstep_player: AudioStreamPlayer = AudioStreamPlayer.new()
@@ -33,6 +39,12 @@ var heartbeat_player: AudioStreamPlayer = AudioStreamPlayer.new()
 @onready var falling_books_sound: AudioStream = preload("res://sounds/assets/falling_books.mp3")
 @onready var jack_in_the_box_sound: AudioStream = \
 				preload("res://sounds/assets/jack_in_the_box_sound.mp3")
+@onready var holy_water_sound: AudioStream = preload("res://sounds/assets/holy_water_sound.mp3")
+@onready var holy_cross_sound: AudioStream = preload("res://sounds/assets/holy_cross_sound.mp3")
+@onready var magic_mirror_sound: AudioStream = preload("res://sounds/assets/magic_mirror_sound.mp3")
+@onready var talisman_sound: AudioStream = preload("res://sounds/assets/talisman_sound.mp3")
+@onready var silver_bullet_sound: AudioStream = \
+				preload("res://sounds/assets/silver_bullet_sound.mp3")
 @onready var fade_in: Timer = $FadeIn
 @onready var fade_out: Timer = $FadeOut
 
@@ -219,6 +231,18 @@ func play_heartbeat_sound() -> void:
 
 func stop_heartbeat_sound() -> void:
 	heartbeat_player.stop()
+
+func play_exorcism_sound(item: String) -> void:
+	if item == "Holy Cross":
+		play_fx(holy_cross_sound, holy_cross_volume)
+	elif item == "Holy Water":
+		play_fx(holy_water_sound, holy_water_volume)
+	elif item == "Magic Hand Mirror":
+		play_fx(magic_mirror_sound, magic_mirror_volume)
+	elif item == "Silver Bullet":
+		play_fx(silver_bullet_sound, silver_bullet_volume)
+	elif item == "Talisman":
+		play_fx(talisman_sound, talisman_volume)
 
 func play_writing_sound(position: Vector2) -> void:
 	play_fx_2d(writing_sound, position, writing_volume)

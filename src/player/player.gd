@@ -36,6 +36,7 @@ var untill_endurance_decay: float = ENDURANCE_DECAY_DELAY
 @onready var player_skeleton : CanvasGroup = $Skeleton
 @onready var camera : Camera2D = $Camera2D
 @onready var hp_ui: TextureProgressBar = Global.player_hp
+@onready var exorcism_effects: AnimatedSprite2D = $effects
 #Regarding weird error messages on project startup
 # https://github.com/godotengine/godot/issues/85456
 
