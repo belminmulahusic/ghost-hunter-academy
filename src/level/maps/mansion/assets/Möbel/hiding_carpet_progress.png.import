@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://clvc48praa8hg"
-path="res://.godot/imported/hiding_carpets.png-6fbd37249800198f0215d71b6c9dc657.ctex"
+uid="uid://c0p5rdltkk3pe"
+path="res://.godot/imported/hiding_carpet_progress.png-aa8df28af73985f29b973c964499e8a7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://level/maps/mansion/assets/Möbel/hiding_carpets.png"
-dest_files=["res://.godot/imported/hiding_carpets.png-6fbd37249800198f0215d71b6c9dc657.ctex"]
+source_file="res://level/maps/mansion/assets/Möbel/hiding_carpet_progress.png"
+dest_files=["res://.godot/imported/hiding_carpet_progress.png-aa8df28af73985f29b973c964499e8a7.ctex"]
 
 [params]
 
