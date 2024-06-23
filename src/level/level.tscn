@@ -1,7 +1,6 @@
-[gd_scene load_steps=8 format=3 uid="uid://chyyywnjytdm"]
+[gd_scene load_steps=7 format=3 uid="uid://chyyywnjytdm"]
 
 [ext_resource type="Script" path="res://level/level.gd" id="1_gwgvb"]
-[ext_resource type="PackedScene" uid="uid://b2wes0u8lpnes" path="res://sounds/sound.tscn" id="2_26xcx"]
 [ext_resource type="PackedScene" uid="uid://dulsm6qm72hv2" path="res://ui/hud.tscn" id="2_goqc5"]
 [ext_resource type="PackedScene" uid="uid://i0kbcow1b68a" path="res://ghosts/ghost_interaction/ghost_interaction.tscn" id="2_ifovq"]
 [ext_resource type="PackedScene" uid="uid://bkoie10trcogq" path="res://ghosts/ghost_ai.tscn" id="3_83vxc"]
@@ -12,8 +11,6 @@
 script = ExtResource("1_gwgvb")
 
 [node name="GhostInteraction" parent="." instance=ExtResource("2_ifovq")]
-
-[node name="Sound" parent="." instance=ExtResource("2_26xcx")]
 
 [node name="HelpManager" type="Node" parent="."]
 script = ExtResource("3_ec8he")

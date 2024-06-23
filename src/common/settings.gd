@@ -4,6 +4,7 @@ signal volume_master_setting_changed
 signal volume_bgm_setting_changed
 signal volume_sfx_setting_changed
 signal volume_ambient_setting_changed
+signal volume_ui_sfx_setting_changed
 
 signal player_help_setting_changed
 signal player_hint_setting_changed
@@ -16,6 +17,7 @@ var master_volume: float
 var bgm_volume: float
 var sfx_volume: float
 var ambient_volume: float
+var ui_sfx_volume : float
 
 var left_oriented: bool
 
@@ -27,6 +29,7 @@ func _ready() -> void:
 	volume_bgm_setting_changed.connect(_on_settings_changed)
 	volume_sfx_setting_changed.connect(_on_settings_changed)
 	volume_ambient_setting_changed.connect(_on_settings_changed)
+	volume_ui_sfx_setting_changed.connect(_on_settings_changed)
 	left_oriented_setting_changed.connect(_on_settings_changed)
 	player_help_setting_changed.connect(_on_settings_changed)
 	player_hint_setting_changed.connect(_on_settings_changed)
@@ -36,6 +39,7 @@ func _ready() -> void:
 		config.set_value("volume", "bgm", 0.5)
 		config.set_value("volume", "sfx", 0.5)
 		config.set_value("volume", "ambient", 0.5)
+		config.set_value("volume", "ui_sfx", 0.5)
 		config.set_value("hud", "left_oriented", false)
 		config.set_value("help", "show_player_help", true)
 		config.set_value("help", "show_keybindings", true)
@@ -54,6 +58,7 @@ func load_data() -> void:
 		bgm_volume = config.get_value("volume", "bgm", 0.5)
 		sfx_volume = config.get_value("volume", "sfx", 0.5)
 		ambient_volume = config.get_value("volume", "ambient", 0.5)
+		ui_sfx_volume = config.get_value("volume", "ui_sfx", 0.5)
 
 		left_oriented = config.get_value("hud", "left_oriented", false)
 		show_player_help = config.get_value("help", "show_player_help", true)
@@ -64,6 +69,7 @@ func save_data() -> void:
 	config.set_value("volume", "bgm", bgm_volume)
 	config.set_value("volume", "sfx", sfx_volume)
 	config.set_value("volume", "ambient", ambient_volume)
+	config.set_value("volume", "ui_sfx", ui_sfx_volume)
 
 	config.set_value("hud", "left_oriented", left_oriented)
 	config.set_value("help", "show_player_help", show_player_help)

@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://ccvqalop6xnoa"]
+
+[ext_resource type="Script" path="res://custom_buttons/HSliderPlus.gd" id="1_4inwo"]
+
+[node name="HSliderPlus" type="HSlider"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4inwo")
+
+[connection signal="changed" from="." to="." method="_on_changed"]
+[connection signal="focus_entered" from="." to="." method="_on_focus_entered"]
