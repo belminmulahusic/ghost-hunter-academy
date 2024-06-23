@@ -20,6 +20,7 @@ var endurance_status: TextureProgressBar
 var player_hp: TextureProgressBar
 var player: PlayerCharacter
 var player_room: Room
+var items: Array[ItemData]
 
 var is_joy_connected: bool = false
 var is_walking: bool

@@ -1,13 +1,15 @@
 class_name MainScene
 extends Node
 
+@onready var save_game_manager: SaveGameManager = $SaveGameManager
+
 func _ready() -> void:
 	Global.main_scene = self
 	load_main_menu()
 
 func _unload_current_scene() -> void:
 	if is_instance_valid(Global.current_scene):
-		Global.current_scene.queue_free()
+		Global.current_scene.free()
 	Global.current_scene = null
 
 

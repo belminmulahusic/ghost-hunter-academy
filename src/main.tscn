@@ -1,6 +1,10 @@
-[gd_scene load_steps=2 format=3 uid="uid://ce1inw273ysj6"]
+[gd_scene load_steps=3 format=3 uid="uid://ce1inw273ysj6"]
 
 [ext_resource type="Script" path="res://main.gd" id="1_du2ix"]
+[ext_resource type="Script" path="res://common/save_game_manager.gd" id="2_twtlb"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_du2ix")
+
+[node name="SaveGameManager" type="Node" parent="."]
+script = ExtResource("2_twtlb")

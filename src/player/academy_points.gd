@@ -13,3 +13,11 @@ func add(_value: float) -> bool:
 
 func sub(_value: float) -> bool:
 	return add(-_value)
+
+func on_save(data: Array[BaseSaveData]) -> void:
+	data.append(AcademyPointsSaveData.new(0, get_path(), value))
+
+
+func on_load(data: BaseSaveData) -> void:
+	var ap_data := data as AcademyPointsSaveData
+	value = ap_data.value

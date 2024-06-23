@@ -2,6 +2,7 @@ class_name PlayerInventory
 extends Node
 
 @export var inventory_size := 4
+@export var node_path_override: PlayerInventory
 
 var inventory: Array[Item]
 var active_slot_index := 0
@@ -59,5 +60,25 @@ func clear_inventory() -> void:
 		remove_item_from_slot(i)
 	active_slot_index = 0
 
-#func save_data() -> void:
-#	inventory.filter(func(item: Item) -> bool: return item.is)
+func on_save(data: Array[BaseSaveData]) -> void:
+	var path := get_path()
+	if node_path_override != null:
+		path = node_path_override.get_path()
+
+	data.append_array(
+		inventory.filter(func(item: Item) -> bool: return item and item.is_consumable).map(
+			func(item: Item) -> ItemSaveData: return ItemSaveData.new(item.id, path)
+		)
+	)
+
+func on_load(data: BaseSaveData) -> void:
+	var item_data := data as ItemSaveData
+	add_item_to_first_free_slot(
+		(
+			(Global
+			. items
+			. filter(func(item: ItemData) -> bool: return item.id == item_data.id)
+			. front() as ItemData)
+			. data_to_item()
+		)
+	)
