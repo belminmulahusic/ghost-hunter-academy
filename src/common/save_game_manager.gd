@@ -1,7 +1,7 @@
 class_name SaveGameManager
 extends Node
 
-const SAVE_GAME_PATH := "user://savegame.tres"
+const SAVE_GAME_PATH := "user://savegame"
 
 var game_data: Array[BaseSaveData]
 
@@ -27,8 +27,8 @@ func load_game() -> void:
 	game_data = []
 
 	for data: BaseSaveData in game_save.data:
-		if has_node(data.scene_path):
-			var parent := get_node(data.scene_path)
+		var parent: Node = get_tree().get_nodes_in_group("AcademyPointsSave").front()
+		if parent:
 			if is_instance_valid(parent) and parent.has_method("on_load"):
 				@warning_ignore("unsafe_method_access")
 				parent.on_load(data)

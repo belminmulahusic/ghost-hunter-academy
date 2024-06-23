@@ -1,0 +1,30 @@
+class_name ShopManager
+extends Node
+
+@export var shop_items: Array[ShopItemData]
+
+var delivery_queue: Array[Item] = []
+
+@onready var delivery_timer: Timer = $DeliveryTimer
+
+func _ready() -> void:
+	Global.item_bought.connect(buy)
+
+func buy(id: int) -> void:
+	var shop_item: ShopItemData = (
+		shop_items.filter(func(item: ShopItemData) -> bool: return item.item.id == id).front()
+		as ShopItemData
+	)
+
+	if Global.player.academy_points.sub(shop_item.price):
+		delivery_queue.append(shop_item.item.data_to_item())
+		if delivery_timer.is_stopped():
+			delivery_timer.start()
+
+
+func _on_delivery_timer_timeout() -> void:
+	while not delivery_queue.is_empty():
+		Global.player.backpack.add_item_to_first_free_slot(delivery_queue.pop_front() as Item)
+
+	# play sfx
+	Global.show_help_text.emit(HelpMessage.new("Your delivery arrived!", 10))

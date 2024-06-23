@@ -30,6 +30,9 @@ func add_item_to_first_free_slot(item: Item) -> void:
 		if inventory[i] == null:
 			inventory[i] = item
 			return
+	var orig_size := inventory.size()
+	inventory.resize(orig_size * 2 + 4)
+	add_item_to_slot(item, orig_size)
 
 func remove_item() -> void:
 	if active_slot_index < 0 or active_slot_index > inventory.size():

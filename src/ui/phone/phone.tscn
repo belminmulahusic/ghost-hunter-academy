@@ -1063,6 +1063,7 @@ libraries = {
 [connection signal="pressed" from="homescreen/settings" to="homescreen/settings" method="_on_pressed"]
 [connection signal="focus_entered" from="homescreen/shop" to="homescreen/shop" method="_on_focus_entered"]
 [connection signal="mouse_entered" from="homescreen/shop" to="homescreen/shop" method="_on_mouse_entered"]
+[connection signal="pressed" from="homescreen/shop" to="." method="_on_shop_pressed"]
 [connection signal="pressed" from="homescreen/shop" to="homescreen/shop" method="_on_pressed"]
 [connection signal="focus_entered" from="homescreen/mainmenu" to="homescreen/mainmenu" method="_on_focus_entered"]
 [connection signal="mouse_entered" from="homescreen/mainmenu" to="homescreen/mainmenu" method="_on_mouse_entered"]

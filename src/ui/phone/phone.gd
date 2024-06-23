@@ -396,3 +396,7 @@ func _on_shadow_pressed() -> void:
 
 func _on_mainmenu_pressed() -> void:
 	Global.main_scene.load_main_menu()
+
+
+func _on_shop_pressed() -> void:
+	Global.item_bought.emit(110)
