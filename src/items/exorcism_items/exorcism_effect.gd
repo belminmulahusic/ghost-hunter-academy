@@ -1,10 +1,6 @@
 class_name ExorcismEffect
 extends ItemEffect
 
-#@onready var anim_player: AnimationPlayer = $exorcism_effects/AnimationPlayer
-#func _ready() -> void:
-	#var exorcism_effect_scene :PackedScene = load("res://items/exorcism_items/exorcism_effect.tscn").instantiate()
-
 func execute() -> bool:
 	Global.sound.play_exorcism_sound(item.name)
 	play_execute_animation()

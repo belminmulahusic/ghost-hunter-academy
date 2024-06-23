@@ -1,3 +1,4 @@
+#gdlint: disable = max-public-methods
 class_name GameSounds
 extends AudioStreamPlayer
 
@@ -42,7 +43,8 @@ var heartbeat_player: AudioStreamPlayer = AudioStreamPlayer.new()
 @onready var holy_cross_sound: AudioStream = preload("res://sounds/assets/holy_cross_sound.mp3")
 @onready var magic_mirror_sound: AudioStream = preload("res://sounds/assets/magic_mirror_sound.mp3")
 @onready var talisman_sound: AudioStream = preload("res://sounds/assets/talisman_sound.mp3")
-@onready var silver_bullet_sound: AudioStream = preload("res://sounds/assets/silver_bullet_sound.mp3")
+@onready var silver_bullet_sound: AudioStream = \
+				preload("res://sounds/assets/silver_bullet_sound.mp3")
 @onready var fade_in: Timer = $FadeIn
 @onready var fade_out: Timer = $FadeOut
 
