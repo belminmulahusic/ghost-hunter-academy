@@ -128,3 +128,7 @@ func _on_ui_sfx_value_changed(value: float) -> void:
 	Global.sound.play_ui_feedback("UI_SFX")
 	Settings.ui_sfx_volume = value
 	Settings.volume_ui_sfx_setting_changed.emit()
+
+
+func _on_char_creator_button_pressed() -> void:
+	Global.main_scene.load_char_creator()
