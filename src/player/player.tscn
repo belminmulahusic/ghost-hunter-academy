@@ -4775,13 +4775,12 @@ scale_amount_max = 1.3
 scale_amount_curve = SubResource("Curve_ats58")
 color_ramp = SubResource("Gradient_eoqmf")
 
-[node name="Inventory" parent="." node_paths=PackedStringArray("node_path_override") groups=["persist"] instance=ExtResource("9_0suup")]
-node_path_override = NodePath("../Backpack")
+[node name="Inventory" parent="." groups=["persist"] instance=ExtResource("9_0suup")]
 
-[node name="Backpack" parent="." groups=["persist"] instance=ExtResource("9_0suup")]
+[node name="Backpack" parent="." groups=["inventory_save", "persist"] instance=ExtResource("9_0suup")]
 inventory_size = 32
 
-[node name="AcademyPoints" type="Node" parent="." groups=["persist"]]
+[node name="AcademyPoints" type="Node" parent="." groups=["academy_points", "persist"]]
 script = ExtResource("11_756bm")
 
 [node name="ExorcismTimer" type="Timer" parent="."]

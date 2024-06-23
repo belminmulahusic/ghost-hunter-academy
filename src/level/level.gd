@@ -3,7 +3,7 @@ extends Node2D
 @export var hotbar_items: Array[ItemData]
 @export var backpack_items: Array[ItemData]
 @export var items: Array[ItemData]
-@export var ap_base_reward: float
+@export var ap_base_reward: int
 
 @onready var map: Node2D = $Map
 

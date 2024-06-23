@@ -27,13 +27,13 @@ func load_game() -> void:
 	game_data = []
 
 	for data: BaseSaveData in game_save.data:
-		var parent: Node = get_tree().get_nodes_in_group("AcademyPointsSave").front()
-		if parent:
+		if get_tree().get_nodes_in_group(data.scene_path).is_empty():
+			game_data.append(data)
+			continue
+		for parent: Node in get_tree().get_nodes_in_group(data.scene_path):
 			if is_instance_valid(parent) and parent.has_method("on_load"):
 				@warning_ignore("unsafe_method_access")
 				parent.on_load(data)
-		else:
-			game_data.append(data)
 
 
 func _get_extension() -> String:

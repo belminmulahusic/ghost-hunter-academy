@@ -2,7 +2,6 @@ class_name PlayerInventory
 extends Node
 
 @export var inventory_size := 4
-@export var node_path_override: PlayerInventory
 
 var inventory: Array[Item]
 var active_slot_index := 0
@@ -64,9 +63,7 @@ func clear_inventory() -> void:
 	active_slot_index = 0
 
 func on_save(data: Array[BaseSaveData]) -> void:
-	var path := get_path()
-	if node_path_override != null:
-		path = node_path_override.get_path()
+	var path := "inventory_save"
 
 	data.append_array(
 		inventory.filter(func(item: Item) -> bool: return item and item.is_consumable).map(

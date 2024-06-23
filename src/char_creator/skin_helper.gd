@@ -28,9 +28,11 @@ var type_index: Array[int] = [0, 0, 0, 0, 0]
 var type_asset_path: Array[String] = ["", "", "", "", ""]
 
 var type_files: Array[PackedStringArray] = [[],[],[],[],[]]
-var academy_points_tmp: int = 1000
 
-func _init() -> void:
+var academy_points: AcademyPoints = null
+
+func _init(ap: AcademyPoints) -> void:
+	self.academy_points = ap
 	var err := config.load(SKINS_FILE_PATH)
 	if err != OK && err != ERR_FILE_NOT_FOUND:
 		print("skins file error")
@@ -51,7 +53,7 @@ func _init() -> void:
 		type_index[type] = 0
 		set_type_asset(type)
 
-		if _check_availability(type, academy_points_tmp) != SkinAvailability.BOUGHT:
+		if _check_availability(type, 0) != SkinAvailability.BOUGHT:
 			config.set_value("bought", str(SpriteType.keys()[type]), [type_asset_path[type]])
 
 		type = SkinHelper.next_sprite_type_value(type)
@@ -87,7 +89,9 @@ func _check_availability(type: SpriteType, ap: int) -> SkinAvailability:
 
 
 func check_availability(type: SpriteType) -> SkinAvailability:
-	return _check_availability(type, academy_points_tmp)
+	if academy_points:
+		return _check_availability(type, academy_points.value)
+	return SkinAvailability.NOT_AFFORDABLE
 
 
 func set_type_asset(type: SpriteType) -> void:
@@ -138,12 +142,14 @@ func type_prev_asset(type: SpriteType) -> void:
 
 
 func buy_type_skin(type: SpriteType) -> void:
-	match _check_availability(type, academy_points_tmp):
+	if !academy_points:
+		return
+	match _check_availability(type, academy_points.value):
 		SkinAvailability.AFFORDABLE:
 			var bought_skins: Array = config.get_value("bought", str(SpriteType.keys()[type]))
 			bought_skins.push_back(type_asset_path[type])
 			config.set_value("bought", str(SpriteType.keys()[type]), bought_skins)
-			academy_points_tmp -= TYPE_PRICES[type]
+			academy_points.sub(TYPE_PRICES[type])
 		_:
 			return
 	config.save(SKINS_FILE_PATH)
@@ -152,7 +158,9 @@ func buy_type_skin(type: SpriteType) -> void:
 
 func can_buy_all_type_skins() -> SkinAvailability:
 	var all_bought := true
-	var ap_tmp := academy_points_tmp
+	var ap_tmp := 0
+	if academy_points:
+		ap_tmp = academy_points.value
 	var type := SpriteType.BODY
 	while type != SpriteType.NONE:
 		match _check_availability(type, ap_tmp):
@@ -181,7 +189,8 @@ func buy_all_type_skins() -> void:
 func save_to_file() -> void:
 	var type: SpriteType = SpriteType.BODY
 	while type != SpriteType.NONE:
-		if _check_availability(type, academy_points_tmp) == SkinAvailability.BOUGHT:
+		if academy_points &&\
+				_check_availability(type, academy_points.value) == SkinAvailability.BOUGHT:
 			config.set_value("active", str(SpriteType.keys()[type]), type_asset_path[type])
 		type = SkinHelper.next_sprite_type_value(type)
 	config.save(SKINS_FILE_PATH)
@@ -203,11 +212,14 @@ func read_from_file() -> void:
 			else:
 				type_index[type] = type_id
 		set_type_asset(type)
-		if _check_availability(type, academy_points_tmp) != SkinAvailability.BOUGHT:
+		if academy_points &&\
+				_check_availability(type, academy_points.value) != SkinAvailability.BOUGHT:
 			type_index[type] = 0
 			set_type_asset(type)
 			print("skins file error")
 		type = SkinHelper.next_sprite_type_value(type)
 
 func get_currency_amount() -> int:
-	return academy_points_tmp
+	if academy_points:
+		return academy_points.value
+	return 0
