@@ -1,10 +1,11 @@
-[gd_scene load_steps=75 format=3 uid="uid://dv62v1xyw831h"]
+[gd_scene load_steps=76 format=3 uid="uid://dv62v1xyw831h"]
 
 [ext_resource type="Script" path="res://char_creator/char_creator.gd" id="1_bqoio"]
 [ext_resource type="Texture2D" uid="uid://ncrfqdsqq2xy" path="res://main_menu/assets/background.png" id="2_sib3w"]
 [ext_resource type="Texture2D" uid="uid://dafn47o67y1nn" path="res://char_creator/assets/arrow_left_tmp.png" id="8_l7j52"]
 [ext_resource type="FontFile" uid="uid://cb8lj0f2kjjm3" path="res://items/thermometer/assets/superstar_memesbruh03.ttf" id="9_5nntp"]
 [ext_resource type="Texture2D" uid="uid://k0gtsaleu0gh" path="res://char_creator/assets/arrow_right_tmp.png" id="9_flniw"]
+[ext_resource type="Script" path="res://player/academy_points.gd" id="9_w7x83"]
 [ext_resource type="Texture2D" uid="uid://86fmblu5i7hh" path="res://ui/assets/back_to_main.png" id="12_ghrmv"]
 [ext_resource type="Texture2D" uid="uid://b12by457hvont" path="res://ui/assets/back_to_main_pressed.png" id="13_170a7"]
 [ext_resource type="Texture2D" uid="uid://c3nrln5ai0u7j" path="res://ui/assets/focus.png" id="14_bhoo2"]
@@ -4790,6 +4791,9 @@ root_node = NodePath("../../../../..")
 libraries = {
 "": SubResource("AnimationLibrary_bfe7k")
 }
+
+[node name="AcademyPoints" type="Node" parent="." groups=["academy_points", "persist"]]
+script = ExtResource("9_w7x83")
 
 [connection signal="pressed" from="MarginCon/HBoxCon/VBoxCon/HBoxCon/AnimPanel/AnimGrid/AnimPrev" to="." method="_on_anim_prev_pressed"]
 [connection signal="pressed" from="MarginCon/HBoxCon/VBoxCon/HBoxCon/AnimPanel/AnimGrid/AnimNext" to="." method="_on_anim_next_pressed"]

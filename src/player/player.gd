@@ -56,7 +56,7 @@ var is_on_exorcism_cooldown: bool
 
 
 func _ready() -> void:
-	var skin_helper := SkinHelper.new()
+	var skin_helper := SkinHelper.new(academy_points)
 	var type: SkinHelper.SpriteType = SkinHelper.SpriteType.BODY
 	while type != SkinHelper.SpriteType.NONE:
 		match type:
