@@ -43,7 +43,7 @@ func _init() -> void:
 		while type != SpriteType.NONE:
 			if file.begins_with(TYPE_FILE_NAMES[type]) && file.ends_with(".ctex"):
 				type_files[type].append(file)
-			type = SkinHelper.next_sprite_type_value(type)	
+			type = SkinHelper.next_sprite_type_value(type)
 
 	type = SpriteType.BODY
 	for dir in type_files:
