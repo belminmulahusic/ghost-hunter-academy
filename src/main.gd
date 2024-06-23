@@ -18,7 +18,7 @@ func _ready() -> void:
 
 func _unload_current_scene() -> void:
 	if is_instance_valid(Global.current_scene):
-		Global.current_scene.free()
+		Global.current_scene.queue_free()
 	Global.current_scene = null
 
 

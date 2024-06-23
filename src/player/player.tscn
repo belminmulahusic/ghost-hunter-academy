@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://xx8sdkbnmyg3" path="res://player/assets/Hairstyles/Hairstyle_01_06.png" id="5_lxk3n"]
 [ext_resource type="Texture2D" uid="uid://bgyht2v0xrgtd" path="res://player/assets/Accessories/Accessory_19_Party_Cone_01.png" id="6_p6fa3"]
 [ext_resource type="Texture2D" uid="uid://cvdufgdrw658y" path="res://player/assets/Bodies/body_knife.png" id="7_q5uy6"]
-[ext_resource type="PackedScene" uid="uid://bx2evy6ek2gjw" path="res://items/inventory.tscn" id="9_0suup"]
+[ext_resource type="PackedScene" path="res://items/inventory.tscn" id="9_0suup"]
 [ext_resource type="Script" path="res://player/academy_points.gd" id="11_756bm"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5ai4o"]
