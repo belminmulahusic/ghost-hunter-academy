@@ -27,5 +27,5 @@ func data_to_item() -> Item:
 			item_effect = effect.new()
 
 	return Item.new(
-		id, name, texture, type, item_effect, place_item_texture, ui_scene, max_cooldown, is_consumable
+		id, name, texture, type, item_effect, place_item_texture, ui_scene, max_cooldown
 	)

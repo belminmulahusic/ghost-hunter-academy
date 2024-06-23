@@ -1,6 +1,12 @@
 class_name MainScene
 extends Node
 
+var main_menu: PackedScene = preload("res://main_menu/main_menu.tscn")
+var loading_screen: PackedScene = preload("res://loading_screen/loading_screen.tscn")
+var game_over_scene: PackedScene = preload(
+		"res://ui/game_over_scene/game_over_scene.tscn"
+	)
+
 @onready var save_game_manager: SaveGameManager = $SaveGameManager
 
 func _ready() -> void:
@@ -23,23 +29,18 @@ func load_scene(scene: Node) -> void:
 
 
 func load_main_menu() -> void:
-	var packed_scene: PackedScene = load("res://main_menu/main_menu.tscn")
-	var scene := packed_scene.instantiate()
+	var scene := main_menu.instantiate()
 	load_scene(scene)
 
 func load_level() -> void:
 	load_with_loadscreen("level/level.tscn")
 
 func load_with_loadscreen(path: String, parent: Node = null) -> void:
-	var packed_scene: PackedScene = load("res://loading_screen/loading_screen.tscn")
-	var scene: LoadingScreen = packed_scene.instantiate()
+	var scene: LoadingScreen = loading_screen.instantiate()
 	add_sibling(scene)
 	scene.load(path, parent)
 
 func load_end_screen(won: bool) -> void:
-	var packed_scene: PackedScene = load(
-		"res://ui/game_over_scene/game_over_scene.tscn"
-	)
-	var scene: GameOverScreen = packed_scene.instantiate() as GameOverScreen
+	var scene: GameOverScreen = game_over_scene.instantiate() as GameOverScreen
 	scene.is_game_won = won
 	load_scene(scene)
