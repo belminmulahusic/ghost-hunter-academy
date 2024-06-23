@@ -84,16 +84,13 @@ func _check_availability(type: SpriteType, ap: int) -> SkinAvailability:
 			.find(str(SpriteType.keys()[type])) == -1:
 		config.set_value("bought", str(SpriteType.keys()[type]), [""])
 		return SkinAvailability.NOT_AFFORDABLE
-	else:
-		var bought_skins: Array = config.get_value("bought", str(SpriteType.keys()[type]))
-		var type_id: int = bought_skins.find(type_asset_path[type])
-		if type_id == -1:
-			if TYPE_PRICES[type] <= ap:
-				return SkinAvailability.AFFORDABLE
-			else:
-				return SkinAvailability.NOT_AFFORDABLE
-		else:
-			return SkinAvailability.BOUGHT
+	var bought_skins: Array = config.get_value("bought", str(SpriteType.keys()[type]))
+	var type_id: int = bought_skins.find(type_asset_path[type])
+	if type_id == -1:
+		if TYPE_PRICES[type] <= ap:
+			return SkinAvailability.AFFORDABLE
+		return SkinAvailability.NOT_AFFORDABLE
+	return SkinAvailability.BOUGHT
 
 
 func check_availability(type: SpriteType) -> SkinAvailability:
@@ -176,8 +173,7 @@ func can_buy_all_type_skins() -> SkinAvailability:
 		type = SkinHelper.next_sprite_type_value(type)
 	if all_bought:
 		return SkinAvailability.BOUGHT
-	else:
-		return SkinAvailability.AFFORDABLE
+	return SkinAvailability.AFFORDABLE
 
 
 func buy_all_type_skins() -> void:
