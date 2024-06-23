@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://clvc48praa8hg"
-path="res://.godot/imported/hiding_carpets.png-6fbd37249800198f0215d71b6c9dc657.ctex"
+uid="uid://dugx21tqxtc7o"
+path="res://.godot/imported/medikit_32x32.png-d53e0986a6ca899cac7d50d1dcc16e66.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://level/maps/mansion/assets/Möbel/hiding_carpets.png"
-dest_files=["res://.godot/imported/hiding_carpets.png-6fbd37249800198f0215d71b6c9dc657.ctex"]
+source_file="res://items/healing/medikit/assets/medikit_32x32.png"
+dest_files=["res://.godot/imported/medikit_32x32.png-d53e0986a6ca899cac7d50d1dcc16e66.ctex"]
 
 [params]
 

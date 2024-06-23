@@ -61,7 +61,8 @@ func activate() -> void:
 	):
 		if max_cooldown > 0:
 			Global.player.start_exorcism_cooldown(max_cooldown)
-		effect.execute()
+		if effect.execute() and is_consumable:
+			Global.player.inventory.remove_item()
 	if type == ItemType.PLACEABLE:
 		Global.player.inventory.remove_item()
 		placeable_place(Global.player.global_position)

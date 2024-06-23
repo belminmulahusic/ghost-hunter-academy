@@ -1,7 +1,6 @@
 [gd_scene load_steps=18 format=3 uid="uid://chyyywnjytdm"]
 
 [ext_resource type="Script" path="res://level/level.gd" id="1_gwgvb"]
-[ext_resource type="PackedScene" uid="uid://b2wes0u8lpnes" path="res://sounds/sound.tscn" id="2_26xcx"]
 [ext_resource type="PackedScene" uid="uid://dulsm6qm72hv2" path="res://ui/hud.tscn" id="2_goqc5"]
 [ext_resource type="Resource" uid="uid://duf783imc4mi5" path="res://items/item_resources/thermometer.tres" id="2_gq52j"]
 [ext_resource type="PackedScene" uid="uid://i0kbcow1b68a" path="res://ghosts/ghost_interaction/ghost_interaction.tscn" id="2_ifovq"]
@@ -26,8 +25,6 @@ items = Array[Resource("res://items/item_data.gd")]([ExtResource("2_kluwj"), Ext
 ap_base_reward = 100.0
 
 [node name="GhostInteraction" parent="." instance=ExtResource("2_ifovq")]
-
-[node name="Sound" parent="." instance=ExtResource("2_26xcx")]
 
 [node name="HelpManager" type="Node" parent="."]
 script = ExtResource("3_ec8he")
