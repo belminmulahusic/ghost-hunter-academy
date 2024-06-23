@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://chyyywnjytdm"]
+[gd_scene load_steps=19 format=3 uid="uid://chyyywnjytdm"]
 
 [ext_resource type="Script" path="res://level/level.gd" id="1_gwgvb"]
 [ext_resource type="PackedScene" uid="uid://dulsm6qm72hv2" path="res://ui/hud.tscn" id="2_goqc5"]
@@ -16,12 +16,14 @@
 [ext_resource type="Resource" uid="uid://b0c4copc7t1hd" path="res://items/item_resources/magic_hand_mirror.tres" id="9_gfn2i"]
 [ext_resource type="Resource" uid="uid://bjlxdn7g3m2mm" path="res://items/item_resources/silver_bullet.tres" id="10_jf2jc"]
 [ext_resource type="Resource" uid="uid://bdtiokcojgvrq" path="res://items/item_resources/talisman.tres" id="11_gnsck"]
+[ext_resource type="Resource" uid="uid://cijoxk2335eao" path="res://items/item_resources/medi_kit.tres" id="12_itxek"]
+[ext_resource type="Resource" uid="uid://dkcixn1peqqtb" path="res://items/item_resources/healing_salve.tres" id="13_y5ej4"]
 
 [node name="Level" type="Node2D"]
 script = ExtResource("1_gwgvb")
 hotbar_items = Array[Resource("res://items/item_data.gd")]([ExtResource("2_gq52j"), ExtResource("3_wapl5")])
-backpack_items = Array[Resource("res://items/item_data.gd")]([ExtResource("2_kluwj"), ExtResource("4_m26ju"), ExtResource("6_kwnn1"), ExtResource("7_xytpb"), ExtResource("8_ly32u"), ExtResource("9_gfn2i"), ExtResource("10_jf2jc"), ExtResource("11_gnsck")])
-items = Array[Resource("res://items/item_data.gd")]([ExtResource("2_kluwj"), ExtResource("3_wapl5"), ExtResource("4_m26ju"), ExtResource("7_xytpb"), ExtResource("8_ly32u"), ExtResource("9_gfn2i"), ExtResource("6_kwnn1"), ExtResource("10_jf2jc"), ExtResource("11_gnsck"), ExtResource("2_gq52j")])
+backpack_items = Array[Resource("res://items/item_data.gd")]([ExtResource("2_kluwj"), ExtResource("4_m26ju"), ExtResource("6_kwnn1"), ExtResource("7_xytpb"), ExtResource("8_ly32u"), ExtResource("9_gfn2i"), ExtResource("10_jf2jc"), ExtResource("11_gnsck"), ExtResource("12_itxek")])
+items = Array[Resource("res://items/item_data.gd")]([ExtResource("2_kluwj"), ExtResource("3_wapl5"), ExtResource("4_m26ju"), ExtResource("7_xytpb"), ExtResource("8_ly32u"), ExtResource("9_gfn2i"), ExtResource("6_kwnn1"), ExtResource("10_jf2jc"), ExtResource("11_gnsck"), ExtResource("2_gq52j"), ExtResource("12_itxek"), ExtResource("13_y5ej4")])
 ap_base_reward = 100.0
 
 [node name="GhostInteraction" parent="." instance=ExtResource("2_ifovq")]

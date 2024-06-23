@@ -22,7 +22,8 @@ func _init(
 	_effect: ItemEffect = null,
 	_place_item_texture: Texture = null,
 	_ui_scene: Control = null,
-	_max_cooldown: int = 0
+	_max_cooldown: int = 0,
+	_is_consumable: bool = false
 ) -> void:
 	self.id = _id
 	self.name = _name
@@ -32,6 +33,7 @@ func _init(
 	self.type = _type
 	self.max_cooldown = _max_cooldown
 	self.ui_scene = _ui_scene
+	self.is_consumable = _is_consumable
 
 	if ui_scene and is_instance_valid(Global.item_hud):
 		Global.item_hud.add_child(ui_scene)
@@ -52,6 +54,7 @@ func setup() -> void:
 		ui_scene.show()
 
 # called when the item button is clicked
+@warning_ignore("redundant_await")
 func activate() -> void:
 	if (
 		type == ItemType.USEABLE
@@ -61,7 +64,7 @@ func activate() -> void:
 	):
 		if max_cooldown > 0:
 			Global.player.start_exorcism_cooldown(max_cooldown)
-		if effect.execute() and is_consumable:
+		if await effect.execute() and is_consumable:
 			Global.player.inventory.remove_item()
 	if type == ItemType.PLACEABLE:
 		Global.player.inventory.remove_item()

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://cijoxk2335eao"]
+
+[ext_resource type="Script" path="res://items/item_data.gd" id="1_j73b2"]
+[ext_resource type="Texture2D" uid="uid://dugx21tqxtc7o" path="res://items/healing/medikit/assets/medikit_32x32.png" id="2_ul4xm"]
+
+[resource]
+script = ExtResource("1_j73b2")
+id = 110
+name = "Medikit"
+texture = ExtResource("2_ul4xm")
+ui_scene_path = ""
+effect_path = "res://items/healing/medikit/medikit_effect.gd"
+type = 0
+max_cooldown = 0
+is_consumable = true
