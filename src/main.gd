@@ -5,6 +5,9 @@ extends Node
 
 func _ready() -> void:
 	Global.main_scene = self
+	Global.load_game.connect(save_game_manager.load_game)
+	Global.save_game.connect(save_game_manager.save_game)
+
 	load_main_menu()
 
 func _unload_current_scene() -> void:

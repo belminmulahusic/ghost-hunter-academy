@@ -9,10 +9,10 @@ extends Node2D
 func _ready() -> void:
 	init_global()
 	load_items()
-	Global.inventory_updated.emit()
+	Global.load_game.emit()
 	OuijaAsk.set_questions()
-	Global.main_scene.save_game_manager.load_game()
 
+	Global.inventory_updated.emit()
 	load_level()
 
 

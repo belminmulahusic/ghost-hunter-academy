@@ -193,43 +193,16 @@ func heal(amount: int) -> bool:
 	Global.player_hp.value = current_hp
 	return true
 
-
 func _on_animation_tree_animation_finished(anim_name: StringName) -> void:
-	match anim_name:
-		"hurt_front":
-			moving_allowed = true
-			if is_moving:
-				animation_mode.travel("Run")
-			else:
-				animation_mode.travel("Idle")
-			if current_hp == 0:
-				Global.main_scene.load_end_screen(false)
-		"hurt_back":
-			moving_allowed = true
-			if is_moving:
-				animation_mode.travel("Run")
-			else:
-				animation_mode.travel("Idle")
-			if current_hp == 0:
-				Global.main_scene.load_end_screen(false)
-		"hurt_left":
-			moving_allowed = true
-			if is_moving:
-				animation_mode.travel("Run")
-			else:
-				animation_mode.travel("Idle")
-			if current_hp == 0:
-				Global.main_scene.load_end_screen(false)
-		"hurt_right":
-			moving_allowed = true
-			if is_moving:
-				animation_mode.travel("Run")
-			else:
-				animation_mode.travel("Idle")
-			if current_hp == 0:
-				Global.main_scene.load_end_screen(false)
-		_:
-			return
+	if anim_name.begins_with("hurt"):
+		moving_allowed = true
+		if is_moving:
+			animation_mode.travel("Run")
+		else:
+			animation_mode.travel("Idle")
+		if current_hp == 0:
+			Global.save_game.emit()
+			Global.main_scene.load_end_screen(false)
 
 func start_exorcism_cooldown(initial: int) -> void:
 	exorcism_timer.wait_time = initial

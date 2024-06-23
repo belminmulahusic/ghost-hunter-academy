@@ -7,6 +7,8 @@ signal player_could_pickup(can_pickup: bool, placed_item: PlaceItem)
 signal show_help_text(message: HelpMessage)
 signal pause_help_pipeline(paused: bool)
 signal hide_ui(hide: bool)
+signal load_game
+signal save_game
 
 var main_scene: MainScene
 var item_slot := preload("res://ui/hotbar/item_slot.tscn")
