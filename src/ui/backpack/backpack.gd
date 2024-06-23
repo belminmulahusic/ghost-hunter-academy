@@ -15,7 +15,7 @@ var hotbar_active := false
 @onready var input_cooldown: Timer = $InputCooldown
 
 func _ready() -> void:
-	ItemManager.storage_updated.connect(_update)
+	Global.storage_updated.connect(_update)
 	set_process_input(false)
 
 func _input(event: InputEvent) -> void:
@@ -34,23 +34,23 @@ func process_backpack(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_down") or event.is_action_pressed("move_down"):
 		input_cooldown.start()
 
-		ItemManager.active_backpack_slot_index = (ItemManager.active_backpack_slot_index + 4) % (
-				ItemManager.storage.size())
+		Global.player.backpack.active_slot_index = (Global.player.backpack.active_slot_index + 4) % (
+				Global.player.backpack.inventory.size())
 		_update()
 	if event.is_action_pressed("ui_up") or event.is_action_pressed("move_up"):
 		input_cooldown.start()
-		ItemManager.active_backpack_slot_index = (ItemManager.storage.size() \
-				+ ItemManager.active_backpack_slot_index - 4) % ItemManager.storage.size()
+		Global.player.backpack.active_slot_index = (Global.player.backpack.inventory.size() \
+				+ Global.player.backpack.active_slot_index - 4) % Global.player.backpack.inventory.size()
 		_update()
 	if event.is_action_pressed("ui_left") or event.is_action_pressed("move_left"):
 		input_cooldown.start()
-		ItemManager.active_backpack_slot_index = (ItemManager.storage.size() \
-				+ ItemManager.active_backpack_slot_index - 1) % ItemManager.storage.size()
+		Global.player.backpack.active_slot_index = (Global.player.backpack.inventory.size() \
+				+ Global.player.backpack.active_slot_index - 1) % Global.player.backpack.inventory.size()
 		_update()
 	if event.is_action_pressed("ui_right") or event.is_action_pressed("move_right"):
 		input_cooldown.start()
-		ItemManager.active_backpack_slot_index = (ItemManager.active_backpack_slot_index + 1) % (
-				ItemManager.storage.size())
+		Global.player.backpack.active_slot_index = (Global.player.backpack.active_slot_index + 1) % (
+				Global.player.backpack.inventory.size())
 		_update()
 
 	if event.is_action_pressed("ui_cancel"):
@@ -65,13 +65,13 @@ func process_backpack(event: InputEvent) -> void:
 func process_hotbar(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_left") or event.is_action_pressed("move_left"):
 		input_cooldown.start()
-		ItemManager.active_slot_index = (ItemManager.inventory.size() \
-				+ ItemManager.active_slot_index - 1) % ItemManager.inventory.size()
+		Global.player.inventory.active_slot_index = (Global.player.inventory.inventory.size() \
+				+ Global.player.inventory.active_slot_index - 1) % Global.player.inventory.inventory.size()
 		_update()
 	if event.is_action_pressed("ui_right") or event.is_action_pressed("move_right"):
 		input_cooldown.start()
-		ItemManager.active_slot_index = (ItemManager.active_slot_index + 1) % (
-				ItemManager.inventory.size())
+		Global.player.inventory.active_slot_index = (Global.player.inventory.active_slot_index + 1) % (
+				Global.player.inventory.inventory.size())
 		_update()
 
 	if event.is_action_pressed("ui_cancel"):
@@ -82,29 +82,30 @@ func process_hotbar(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_accept"):
 		input_cooldown.start()
 		hotbar_active = false
-		assign_item_to_hotbar(ItemManager.active_slot_index)
+		assign_item_to_hotbar(Global.player.inventory.active_slot_index)
 
 func assign_item_to_hotbar(slot: int) -> void:
-	if ItemManager.inventory[slot] and ItemManager.inventory[slot].name == "Flashlight":
+	if Global.player.inventory.inventory[slot] and (
+			Global.player.inventory.inventory[slot].name == "Flashlight"):
 		Global.is_flashlight_on = false
-	ItemManager.swap_item(slot)
-	ItemManager.inventory_updated.emit()
+	Global.player.backpack.swap_item(Global.player.inventory, slot)
+	Global.inventory_updated.emit()
 	_update()
 
 func _update() -> void:
 	_clear()
-	for i in range(ItemManager.storage.size()):
+	for i in range(Global.player.backpack.inventory.size()):
 		var slot: BackpackItemSlot = slot_scene.instantiate()
 		slot.slot_index = i
 		container.add_child(slot)
-		if not hotbar_active and i == ItemManager.active_backpack_slot_index:
+		if not hotbar_active and i == Global.player.backpack.active_slot_index:
 			slot.set_active()
-	for i in range(ItemManager.inventory.size()):
+	for i in range(Global.player.inventory.inventory.size()):
 		var slot: BackpackHotbarSlot = hotbar_scene.instantiate()
 		slot.slot_index = i
 		slot.hotbar_pressed.connect(_on_hotbar_pressed)
 		hotbar_container.add_child(slot)
-		if hotbar_active and i == ItemManager.active_slot_index:
+		if hotbar_active and i == Global.player.inventory.active_slot_index:
 			slot.set_active()
 
 

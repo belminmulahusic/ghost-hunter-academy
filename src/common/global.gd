@@ -1,9 +1,15 @@
 extends Node
 
+signal inventory_updated  # emit when inventory is changed
+signal storage_updated  # emit when inventory is changed
+signal academy_points_updated
+signal level_ended(is_win: bool)
 signal player_could_pickup(can_pickup: bool, placed_item: PlaceItem)
 signal show_help_text(message: HelpMessage)
 signal pause_help_pipeline(paused: bool)
 signal hide_ui(hide: bool)
+signal load_game
+signal save_game
 
 var main_scene: MainScene
 var item_slot := preload("res://ui/hotbar/item_slot.tscn")
@@ -17,6 +23,7 @@ var endurance_status: TextureProgressBar
 var player_hp: TextureProgressBar
 var player: PlayerCharacter
 var player_room: Room
+var items: Array[ItemData]
 
 var is_joy_connected: bool = false
 var is_walking: bool

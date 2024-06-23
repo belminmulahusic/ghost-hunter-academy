@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://bjlxdn7g3m2mm"]
+
+[ext_resource type="Script" path="res://items/item_data.gd" id="1_xci4k"]
+[ext_resource type="Texture2D" uid="uid://4iw8aa5bhqyu" path="res://items/exorcism_items/assets/silver_bullet_32.png" id="2_hguve"]
+
+[resource]
+script = ExtResource("1_xci4k")
+id = 107
+name = "Silver Bullet"
+texture = ExtResource("2_hguve")
+ui_scene_path = ""
+effect_path = "res://items/exorcism_items/exorcism_effect.gd"
+type = 0
+max_cooldown = 10

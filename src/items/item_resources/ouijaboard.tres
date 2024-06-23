@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://da0vkkgp1tglx"]
+
+[ext_resource type="Texture2D" uid="uid://bhci3gxs4bdoi" path="res://items/ouija_board/assets/OijaboardUnused.png" id="1_mtvsp"]
+[ext_resource type="Script" path="res://items/item_data.gd" id="2_1w681"]
+
+[resource]
+script = ExtResource("2_1w681")
+id = 103
+name = "Ouijaboard"
+texture = ExtResource("1_mtvsp")
+ui_scene_path = ""
+effect_path = "res://items/ouija_board/ouija_board.gd"
+type = 1
+place_item_texture = ExtResource("1_mtvsp")
+max_cooldown = 0

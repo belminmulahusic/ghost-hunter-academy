@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://b2vo6gfmthoi7"]
+[gd_scene load_steps=6 format=3 uid="uid://b2vo6gfmthoi7"]
 
 [ext_resource type="Texture2D" uid="uid://c00wljcrcce31" path="res://items/healing/assets/heling_effect.png" id="1_ad2xo"]
+[ext_resource type="Script" path="res://items/healing/heal.gd" id="1_yhd6m"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_4da54"]
 
@@ -18,6 +19,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_yhd6m")
 
 [node name="CenterContainer" type="CenterContainer" parent="."]
 layout_direction = 1

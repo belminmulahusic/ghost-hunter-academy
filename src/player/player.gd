@@ -13,6 +13,7 @@ const ENDURANCE_PER_DECAY: int = 4
 const ENDURANCE_DECAY_DELAY: float = 0.25
 const ENDURANCE_REFILL_DELAY: float = 1.0
 const ENDURANCE_REFILL_COOLDOWN: float = 3.0
+
 var current_speed: float = SPEED
 var direction: Vector2 = Vector2.ZERO
 var is_moving: bool = false
@@ -29,11 +30,19 @@ var endurance_refill_cooldown: float = ENDURANCE_REFILL_COOLDOWN
 var untill_endurance_refill: float = ENDURANCE_REFILL_DELAY
 var untill_endurance_decay: float = ENDURANCE_DECAY_DELAY
 
+var is_on_exorcism_cooldown: bool
+
+@onready var inventory: PlayerInventory = $Inventory
+@onready var backpack: PlayerInventory = $Backpack
+@onready var exorcism_timer: Timer = $ExorcismTimer
+@onready var academy_points: AcademyPoints = $AcademyPoints
+
 @onready var body_sprite: Sprite2D = $Skeleton/Body
 @onready var eyes_sprite: Sprite2D = $Skeleton/Eyes
 @onready var outfit_sprite: Sprite2D = $Skeleton/Outfit
 @onready var hairstyle_sprite: Sprite2D = $Skeleton/Hairstyle
 @onready var accessories_sprite: Sprite2D = $Skeleton/Accessories
+
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var animation_mode: AnimationNodeStateMachinePlayback = (
 	animation_tree.get("parameters/playback"))
@@ -76,6 +85,7 @@ func _ready() -> void:
 	Global.endurance_status.max_value = ENDURANCE_MAX
 	Global.endurance_status.step = 1
 	Global.endurance_status.value = ENDURANCE_MAX
+
 	hp_ui.max_value = HP_MAX
 	hp_ui.value = current_hp
 	hp_ui.stretch_margin_right = hp_ui.texture_under.get_width() * HP_MAX
@@ -215,40 +225,22 @@ func heal(amount: int) -> bool:
 	Global.player_hp.value = current_hp
 	return true
 
-
 func _on_animation_tree_animation_finished(anim_name: StringName) -> void:
-	match anim_name:
-		"hurt_front":
-			moving_allowed = true
-			if is_moving:
-				animation_mode.travel("Run")
-			else:
-				animation_mode.travel("Idle")
-			if current_hp == 0:
-				Global.main_scene.load_end_screen(false)
-		"hurt_back":
-			moving_allowed = true
-			if is_moving:
-				animation_mode.travel("Run")
-			else:
-				animation_mode.travel("Idle")
-			if current_hp == 0:
-				Global.main_scene.load_end_screen(false)
-		"hurt_left":
-			moving_allowed = true
-			if is_moving:
-				animation_mode.travel("Run")
-			else:
-				animation_mode.travel("Idle")
-			if current_hp == 0:
-				Global.main_scene.load_end_screen(false)
-		"hurt_right":
-			moving_allowed = true
-			if is_moving:
-				animation_mode.travel("Run")
-			else:
-				animation_mode.travel("Idle")
-			if current_hp == 0:
-				Global.main_scene.load_end_screen(false)
-		_:
-			return
+	if anim_name.begins_with("hurt"):
+		moving_allowed = true
+		if is_moving:
+			animation_mode.travel("Run")
+		else:
+			animation_mode.travel("Idle")
+		if current_hp == 0:
+			Global.level_ended.emit(false)
+			Global.main_scene.load_end_screen(false)
+
+func start_exorcism_cooldown(initial: int) -> void:
+	exorcism_timer.wait_time = initial
+	is_on_exorcism_cooldown = true
+	exorcism_timer.start()
+
+
+func _on_exorcism_timer_timeout() -> void:
+	is_on_exorcism_cooldown = false

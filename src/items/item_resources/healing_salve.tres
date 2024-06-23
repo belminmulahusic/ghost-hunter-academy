@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://dkcixn1peqqtb"]
+
+[ext_resource type="Script" path="res://items/item_data.gd" id="1_aaack"]
+[ext_resource type="Texture2D" uid="uid://bul154uegit62" path="res://items/healing/healing_salve/assets/Medicine03.png" id="2_hwhlu"]
+
+[resource]
+script = ExtResource("1_aaack")
+id = 111
+name = "Healing Salve"
+texture = ExtResource("2_hwhlu")
+ui_scene_path = ""
+effect_path = "res://items/healing/healing_salve/healing_salve_effect.gd"
+type = 0
+max_cooldown = 0
+is_consumable = true

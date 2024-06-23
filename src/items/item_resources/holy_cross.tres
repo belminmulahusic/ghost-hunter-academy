@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://bjkqsir0dkm52"]
+
+[ext_resource type="Script" path="res://items/item_data.gd" id="1_clwp4"]
+[ext_resource type="Texture2D" uid="uid://c17bwrkh5qwcw" path="res://items/exorcism_items/assets/holy_cross_32.png" id="2_pkjx4"]
+
+[resource]
+script = ExtResource("1_clwp4")
+id = 106
+name = "Holy Cross"
+texture = ExtResource("2_pkjx4")
+ui_scene_path = ""
+effect_path = "res://items/exorcism_items/exorcism_effect.gd"
+type = 0
+max_cooldown = 10

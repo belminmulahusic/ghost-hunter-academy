@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://d26iw7fswj5fj"]
+
+[ext_resource type="Script" path="res://items/item_data.gd" id="1_x0pk8"]
+[ext_resource type="Texture2D" uid="uid://djiqiftdjkhy" path="res://items/emf_reader/assets/EMF_32px.png" id="2_lcjhk"]
+
+[resource]
+script = ExtResource("1_x0pk8")
+id = 100
+name = "EMF"
+texture = ExtResource("2_lcjhk")
+ui_scene_path = "res://items/emf_reader/emf_reader_ui.tscn"
+effect_path = ""
+type = 2
+max_cooldown = 0

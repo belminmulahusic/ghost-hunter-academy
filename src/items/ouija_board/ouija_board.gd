@@ -11,7 +11,7 @@ var answer_scene: Answer= answer.instantiate()
 var has_interacted := false
 var ouija_position: Vector2
 func on_pickup() -> void:
-	item.set_place_texture(preload("res://items/ouija_board/assets/OijaboardUnused.png"))
+	item.change_place_texture(preload("res://items/ouija_board/assets/OijaboardUnused.png"))
 	has_interacted = false
 	is_placed = false
 	Global.hud.remove_child(answer_scene)
@@ -20,7 +20,7 @@ func on_pickup() -> void:
 
 func place(_selected_question: int) -> void:
 	is_placed = true
-	ItemManager.remove_item()
+	Global.player.inventory.remove_item()
 	ouija_position = Global.player.position
 	item.placeable_place(ouija_position)
 	selected_question = _selected_question
@@ -42,12 +42,13 @@ func execute() -> bool:
 			if answer_scene.is_placed:
 				has_interacted = true
 				var ouija_used: Item = Item.new(
-						"Ouija",
+						item.id,
+						item.name,
 						ouija,
+						item.ItemType.USEABLE,
 						self,
-						ItemManager.ItemType.USEABLE
+						item.place_item_texture
 						)
-				ouija_used.set_place_texture(ouija)
 				ouija_used.placeable_place(self.placed_item.position, false)
 				if Global.ghost.ghost_aggro + ask_scene.questions[ask_scene.active].increas_aggro < 100:
 					Global.ghost.ghost_aggro += ask_scene.questions[ask_scene.active].increas_aggro

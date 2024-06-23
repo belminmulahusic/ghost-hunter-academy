@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://b0c4copc7t1hd"]
+
+[ext_resource type="Script" path="res://items/item_data.gd" id="1_5anpj"]
+[ext_resource type="Texture2D" uid="uid://c5x4t3ne5w7f2" path="res://items/exorcism_items/assets/mirror_32.png" id="2_jljws"]
+
+[resource]
+script = ExtResource("1_5anpj")
+id = 109
+name = "Magic Hand Mirror"
+texture = ExtResource("2_jljws")
+ui_scene_path = ""
+effect_path = "res://items/exorcism_items/exorcism_effect.gd"
+type = 0
+max_cooldown = 10

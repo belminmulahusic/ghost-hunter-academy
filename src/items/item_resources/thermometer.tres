@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://duf783imc4mi5"]
+
+[ext_resource type="Script" path="res://items/item_data.gd" id="1_45glw"]
+[ext_resource type="Texture2D" uid="uid://j2mjeofx7bcx" path="res://items/thermometer/assets/thermometer_32.png" id="2_2kwqt"]
+
+[resource]
+script = ExtResource("1_45glw")
+id = 104
+name = "Thermometer"
+texture = ExtResource("2_2kwqt")
+ui_scene_path = "res://items/thermometer/thermometer.tscn"
+effect_path = ""
+type = 2
+max_cooldown = 0

@@ -7,7 +7,7 @@ var texture_active := preload("res://ui/backpack/assets/slot_active.png")
 @onready var background: TextureButton = $Background
 
 func _ready() -> void:
-	var item := ItemManager.storage[slot_index]
+	var item := Global.player.backpack.inventory[slot_index]
 	if item:
 		icon.texture = item.texture
 
@@ -17,5 +17,5 @@ func set_active() -> void:
 
 
 func _on_slot_pressed() -> void:
-	ItemManager.active_backpack_slot_index = slot_index
-	ItemManager.storage_updated.emit()
+	Global.player.backpack.active_slot_index = slot_index
+	Global.storage_updated.emit()

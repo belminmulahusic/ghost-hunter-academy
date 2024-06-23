@@ -9,7 +9,7 @@ var aggro_multiplier: float
 var speed_multiplier: float
 var temperature: Vector2
 
-var exorcism_item: String
+var exorcism_item: int
 
 # Evidences
 var is_emf5 := false

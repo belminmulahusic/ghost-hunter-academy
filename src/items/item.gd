@@ -1,10 +1,13 @@
 class_name Item
 
+enum ItemType { USEABLE, PLACEABLE, UIONLY }
+
+var id: int
 var name: String
 var texture: Texture  # displayed in hotbar
 var ui_scene: Control  # ui element, displayed when selecting the item; can be null
 var effect: ItemEffect  # effect executed when using item button; can be null
-var type: ItemManager.ItemType  # UIONLY, Place or Use Item
+var type: ItemType  # UIONLY, Place or Use Item
 var place_item_texture: Texture  # displayed when placed; can be null
 var item_room: Room
 var max_cooldown: int
@@ -12,33 +15,38 @@ var place_item_scene := preload("res://items/place_item.tscn")
 var is_consumable: bool
 
 func _init(
+	_id: int,
 	_name: String,
 	_texture: Texture,
-	_effect: ItemEffect,
-	_type: ItemManager.ItemType,
-	cooldown: int = 0
+	_type: ItemType,
+	_effect: ItemEffect = null,
+	_place_item_texture: Texture = null,
+	_ui_scene: Control = null,
+	_max_cooldown: int = 0,
+	_is_consumable: bool = false
 ) -> void:
+	self.id = _id
 	self.name = _name
 	self.texture = _texture
+	self.place_item_texture = _place_item_texture
 	self.effect = _effect
 	self.type = _type
-	self.max_cooldown = cooldown
-	if self.effect:
-		self.effect.item = self
+	self.max_cooldown = _max_cooldown
+	self.ui_scene = _ui_scene
+	self.is_consumable = _is_consumable
+
+	if ui_scene and is_instance_valid(Global.item_hud):
+		Global.item_hud.add_child(ui_scene)
+	if effect:
+		effect.item = self
 
 
-func set_place_texture(t: Texture) -> void:
+func change_place_texture(t: Texture) -> void:
 	place_item_texture = t
 
 func on_pickup() -> void:
 	if effect:
 		effect.on_pickup()
-
-func set_ui_scene(ui: PackedScene) -> void:
-	if ui && is_instance_valid(Global.item_hud):
-		ui_scene = ui.instantiate()
-		ui_scene.hide()
-		Global.item_hud.add_child(ui_scene)
 
 # called when the item is selected in hotbar
 func setup() -> void:
@@ -46,19 +54,20 @@ func setup() -> void:
 		ui_scene.show()
 
 # called when the item button is clicked
+@warning_ignore("redundant_await")
 func activate() -> void:
 	if (
-		type == ItemManager.ItemType.USEABLE
+		type == ItemType.USEABLE
 		and effect
 		and (not effect is ExorcismEffect
-		or not ItemManager.is_on_exorcism_cooldown())
+		or not Global.player.is_on_exorcism_cooldown)
 	):
 		if max_cooldown > 0:
-			ItemManager.start_exorcism_cooldown(max_cooldown)
-		if effect.execute() and is_consumable:
-			ItemManager.remove_item()
-	if type == ItemManager.ItemType.PLACEABLE:
-		ItemManager.remove_item()
+			Global.player.start_exorcism_cooldown(max_cooldown)
+		if await effect.execute() and is_consumable:
+			Global.player.inventory.remove_item()
+	if type == ItemType.PLACEABLE:
+		Global.player.inventory.remove_item()
 		placeable_place(Global.player.global_position)
 	if Global.ghost.ghost_aggro < 25:
 		Global.ghost.change_aggro(0.1)
