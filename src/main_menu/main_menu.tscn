@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=3 uid="uid://duc8ugt8bo3ey"]
+[gd_scene load_steps=37 format=3 uid="uid://duc8ugt8bo3ey"]
 
 [ext_resource type="Script" path="res://main_menu/main_menu.gd" id="1_ratkl"]
 [ext_resource type="Texture2D" uid="uid://ncrfqdsqq2xy" path="res://main_menu/assets/background.png" id="2_86d3a"]
@@ -14,7 +14,9 @@
 [ext_resource type="Texture2D" uid="uid://c2vomk2qurxib" path="res://ui/assets/sfx_label.png" id="9_563tg"]
 [ext_resource type="Texture2D" uid="uid://b12by457hvont" path="res://ui/assets/back_to_main_pressed.png" id="9_ief4v"]
 [ext_resource type="Texture2D" uid="uid://c8tl7nmle2r7c" path="res://ui/assets/ambient_label.png" id="10_kqdyj"]
+[ext_resource type="Texture2D" uid="uid://b4270a4ah735n" path="res://main_menu/assets/cosmetics_button.png" id="10_xpitk"]
 [ext_resource type="Texture2D" uid="uid://pvnm11qw2d00" path="res://ui/assets/music_label.png" id="11_120pc"]
+[ext_resource type="Texture2D" uid="uid://c1p0m6ytmr3jk" path="res://main_menu/assets/cosmetics_button_p.png" id="11_i7vxn"]
 [ext_resource type="Texture2D" uid="uid://eoqqvckoofx2" path="res://ui/assets/slider_bar.png" id="12_eltsr"]
 [ext_resource type="Texture2D" uid="uid://mdpvn4pxkh01" path="res://ui/assets/slider.png" id="12_pqubl"]
 [ext_resource type="Texture2D" uid="uid://bhjrf46n7i57s" path="res://ui/assets/player_hints_label.png" id="14_5s3pc"]
@@ -102,8 +104,10 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Logo" type="TextureRect" parent="main"]
+custom_minimum_size = Vector2(587.625, 0)
 layout_mode = 2
 texture = ExtResource("3_a2e23")
+expand_mode = 1
 stretch_mode = 3
 
 [node name="MenuButtons" type="VBoxContainer" parent="main"]
@@ -113,7 +117,7 @@ size_flags_vertical = 4
 
 [node name="PlayButton" type="TextureButton" parent="main/MenuButtons" groups=["UI_buttons"]]
 layout_mode = 2
-focus_neighbor_top = NodePath("../OptionButton")
+focus_neighbor_top = NodePath("../CharCreatorButton")
 focus_neighbor_bottom = NodePath("../OptionButton")
 focus_mode = 0
 texture_normal = ExtResource("4_xx3hg")
@@ -125,19 +129,21 @@ script = ExtResource("7_io5k2")
 [node name="OptionButton" type="TextureButton" parent="main/MenuButtons" groups=["UI_buttons"]]
 layout_mode = 2
 focus_neighbor_top = NodePath("../PlayButton")
-focus_neighbor_bottom = NodePath("../PlayButton")
+focus_neighbor_bottom = NodePath("../CharCreatorButton")
+focus_mode = 0
 texture_normal = ExtResource("6_pfpbt")
 texture_pressed = ExtResource("7_5wq5m")
 texture_focused = ExtResource("6_vg6xn")
 stretch_mode = 3
+script = ExtResource("7_io5k2")
 
-[node name="CharCreatorButton" type="TextureButton" parent="main/MenuButtons"]
+[node name="CharCreatorButton" type="TextureButton" parent="main/MenuButtons" groups=["UI_buttons"]]
 layout_mode = 2
-focus_neighbor_top = NodePath("../PlayButton")
+focus_neighbor_top = NodePath("../OptionButton")
 focus_neighbor_bottom = NodePath("../PlayButton")
 focus_mode = 0
-texture_normal = ExtResource("6_pfpbt")
-texture_pressed = ExtResource("7_5wq5m")
+texture_normal = ExtResource("10_xpitk")
+texture_pressed = ExtResource("11_i7vxn")
 texture_focused = ExtResource("6_vg6xn")
 stretch_mode = 3
 script = ExtResource("7_io5k2")
@@ -358,7 +364,11 @@ script = ExtResource("23_nwiuq")
 [connection signal="focus_entered" from="main/MenuButtons/OptionButton" to="main/MenuButtons/OptionButton" method="_on_focus_entered"]
 [connection signal="mouse_entered" from="main/MenuButtons/OptionButton" to="main/MenuButtons/OptionButton" method="_on_mouse_entered"]
 [connection signal="pressed" from="main/MenuButtons/OptionButton" to="." method="_on_option_button_pressed"]
+[connection signal="pressed" from="main/MenuButtons/OptionButton" to="main/MenuButtons/OptionButton" method="_on_pressed"]
+[connection signal="focus_entered" from="main/MenuButtons/CharCreatorButton" to="main/MenuButtons/CharCreatorButton" method="_on_focus_entered"]
+[connection signal="mouse_entered" from="main/MenuButtons/CharCreatorButton" to="main/MenuButtons/CharCreatorButton" method="_on_mouse_entered"]
 [connection signal="pressed" from="main/MenuButtons/CharCreatorButton" to="." method="_on_char_creator_button_pressed"]
+[connection signal="pressed" from="main/MenuButtons/CharCreatorButton" to="main/MenuButtons/CharCreatorButton" method="_on_pressed"]
 [connection signal="visibility_changed" from="options" to="." method="_on_options_visibility_changed"]
 [connection signal="focus_entered" from="options/back_to_main" to="options/back_to_main" method="_on_focus_entered"]
 [connection signal="mouse_entered" from="options/back_to_main" to="options/back_to_main" method="_on_mouse_entered"]
