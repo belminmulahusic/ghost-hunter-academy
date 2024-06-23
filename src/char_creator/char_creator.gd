@@ -11,7 +11,8 @@ var current_anim: AvailabelAnims = AvailabelAnims.IDLE_FRONT
 var type_lables: Array[Label] = []
 var type_sprites: Array[Sprite2D] = []
 
-var skin_helper := SkinHelper.new()
+
+var skin_helper: SkinHelper
 
 # sprite elements
 @onready var player_body: Sprite2D =\
@@ -86,8 +87,16 @@ var skin_helper := SkinHelper.new()
 @onready var back_button: TextureButton =\
 		$MarginCon/HBoxCon/VBoxCon/VBoxContainer/BackButton
 
+@onready var academy_points: AcademyPoints = $AcademyPoints
+
 func _ready() -> void:
+	skin_helper = SkinHelper.new(academy_points)
+	skin_helper.academy_points.value = 1000
 	skin_helper.changed_skin_availability.connect(_on_skin_availability_changed)
+	Global.academy_points_updated.connect(_on_academy_points_changed)
+	Global.load_game.emit()
+	Global.save_game.emit()
+	Global.load_game.emit()
 
 	type_lables.append(body_status_label)
 	type_lables.append(eyes_status_label)
@@ -283,3 +292,8 @@ func _on_accessories_buy_pressed() -> void:
 
 func _on_buy_all_pressed() -> void:
 	skin_helper.buy_all_type_skins()
+
+
+func _on_academy_points_changed() -> void:
+	currency_label.text = "%dAP" % skin_helper.get_currency_amount()
+	Global.save_game.emit()

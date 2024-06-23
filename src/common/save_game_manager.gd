@@ -1,23 +1,40 @@
 class_name SaveGameManager
 extends Node
 
+const SAVE_GAME_PATH := "user://savegame"
+
+var game_data: Array[BaseSaveData]
+
 
 func save_game() -> void:
 	var game_save := GameSaveData.new()
-	var saved_data: Array[BaseSaveData] = []
 
-	get_tree().call_group("persist", "on_save", saved_data)
-	game_save.data = saved_data
-	ResourceSaver.save(game_save, "user://savegame.tres")
+	get_tree().call_group("persist", "on_save", game_data)
+	game_save.data = game_data
+	ResourceSaver.save(game_save, SAVE_GAME_PATH + _get_extension())
+
 
 func load_game() -> void:
-	var game_save: GameSaveData = ResourceLoader.load("user://savegame.tres") as GameSaveData
+	if not ResourceLoader.exists(SAVE_GAME_PATH + _get_extension()):
+		return
+
+	var game_save: GameSaveData = (
+		ResourceLoader.load(SAVE_GAME_PATH + _get_extension()) as GameSaveData
+	)
 	if not game_save:
 		return
 
+	game_data = []
+
 	for data: BaseSaveData in game_save.data:
-		if has_node(data.scene_path):
-			var parent := get_node(data.scene_path)
+		if get_tree().get_nodes_in_group(data.scene_path).is_empty():
+			game_data.append(data)
+			continue
+		for parent: Node in get_tree().get_nodes_in_group(data.scene_path):
 			if is_instance_valid(parent) and parent.has_method("on_load"):
 				@warning_ignore("unsafe_method_access")
 				parent.on_load(data)
+
+
+func _get_extension() -> String:
+	return ".tres" if OS.is_debug_build() else ".res"

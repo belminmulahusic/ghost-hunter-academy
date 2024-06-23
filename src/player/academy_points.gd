@@ -1,21 +1,20 @@
 class_name AcademyPoints
 extends Node
 
-@export var value: float
+@export var value: int
 
-
-func add(_value: float) -> bool:
+func add(_value: int) -> bool:
 	if value + _value >= 0:
 		value += _value
 		Global.academy_points_updated.emit()
 		return true
 	return false
 
-func sub(_value: float) -> bool:
+func sub(_value: int) -> bool:
 	return add(-_value)
 
 func on_save(data: Array[BaseSaveData]) -> void:
-	data.append(AcademyPointsSaveData.new(0, get_path(), value))
+	data.append(AcademyPointsSaveData.new(0, get_groups().front() as String, value))
 
 
 func on_load(data: BaseSaveData) -> void:
