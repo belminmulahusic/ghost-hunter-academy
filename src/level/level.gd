@@ -28,6 +28,25 @@ func load_level() -> void:
 
 
 func item_loadout() -> void:
+	## Medikit
+	var _medikit: Item = Item.new(
+		"Medikit",
+		preload("res://items/healing/medikit/assets/medikit_32x32.png"),
+		MedikitEffect.new(),
+		ItemManager.ItemType.USEABLE
+	)
+	_medikit.is_consumable = true
+	ItemManager.add_item_to_backpack(_medikit)
+
+	var _salve: Item = Item.new(
+		"Healing Salve",
+		preload("res://items/healing/healing_salve/assets/Medicine03.png"),
+		HealingSalve.new(),
+		ItemManager.ItemType.USEABLE
+	)
+	_salve.is_consumable = true
+	ItemManager.add_item_to_backpack(_salve)
+
 	## EMF
 	var _emf: Item = Item.new(
 		"EMF",
