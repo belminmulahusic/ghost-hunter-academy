@@ -13,9 +13,11 @@ hide_volume = -20.0
 flashlight_volume = -30.0
 emf_volume = -35.0
 hit_volume = -20.0
+heal_volume = -20.0
 water_running_volume = -10.0
 toilet_flush_volume = -10.0
 heart_beat_volume = -10.0
+ui_sfx_volume = -10.0
 holy_water_volume = -20.0
 holy_cross_volume = -20.0
 magic_mirror_volume = -20.0
@@ -27,6 +29,8 @@ wait_time = 0.05
 
 [node name="FadeOut" type="Timer" parent="."]
 wait_time = 0.05
+
+[node name="UIPreview" type="AudioStreamPlayer" parent="."]
 
 [connection signal="timeout" from="FadeIn" to="." method="_on_fade_in_timeout"]
 [connection signal="timeout" from="FadeOut" to="." method="_on_fade_out_timeout"]

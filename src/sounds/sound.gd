@@ -1,8 +1,8 @@
-#gdlint: disable = max-public-methods
+# gdlint: disable = max-public-methods
 class_name GameSounds
 extends AudioStreamPlayer
 
-enum AudioBusChannels { MASTER, BGM, SFX, AMBIENT }
+enum AudioBusChannels { MASTER, BGM, SFX, AMBIENT, UI_SFX}
 
 @export var footstep_volume: float
 @export var background_music_volume: int
@@ -12,25 +12,30 @@ enum AudioBusChannels { MASTER, BGM, SFX, AMBIENT }
 @export var emf_volume: float
 @export var writing_volume: float
 @export var hit_volume: float
+@export var heal_volume: float
 @export var water_running_volume: float
 @export var toilet_flush_volume: float
 @export var falling_books_volume: float
 @export var jack_in_the_box_volume: float
 @export var heart_beat_volume: float
+@export var ui_sfx_volume : float
 @export var holy_water_volume: float
 @export var holy_cross_volume: float
 @export var magic_mirror_volume: float
 @export var talisman_volume: float
 @export var silver_bullet_volume: float
 
+
 var background_music: AudioStream
 var footstep_player: AudioStreamPlayer = AudioStreamPlayer.new()
 var rain_player: AudioStreamPlayer = AudioStreamPlayer.new()
 var emf_player: AudioStreamPlayer = AudioStreamPlayer.new()
 var heartbeat_player: AudioStreamPlayer = AudioStreamPlayer.new()
+var ui_sfx_player : AudioStreamPlayer = AudioStreamPlayer.new()
 
 @onready var hunt_music: AudioStream = preload("res://sounds/assets/hunt_music.mp3")
 @onready var hide_sound: AudioStream = preload("res://sounds/assets/closet_door.mp3")
+@onready var heal_sound: AudioStream = preload("res://items/healing/assets/heal_sound.ogg")
 @onready var flashlight_sound: AudioStream = preload("res://sounds/assets/flashlight.mp3")
 @onready var writing_sound: AudioStream = preload("res://sounds/assets/writing_sound.mp3")
 @onready var hit_sound: AudioStream = preload("res://sounds/assets/hit_sound.mp3")
@@ -39,6 +44,11 @@ var heartbeat_player: AudioStreamPlayer = AudioStreamPlayer.new()
 @onready var falling_books_sound: AudioStream = preload("res://sounds/assets/falling_books.mp3")
 @onready var jack_in_the_box_sound: AudioStream = \
 				preload("res://sounds/assets/jack_in_the_box_sound.mp3")
+@onready var ui_cursor_sound : AudioStream = preload("res://sounds/assets/ui_cursor.mp3")
+@onready var volume_change_sound : AudioStream = preload("res://sounds/assets/volume_sound.mp3")
+@onready var toggle_on_sound : AudioStream = preload("res://sounds/assets/toggle_on.mp3")
+@onready var toggle_off_sound : AudioStream = preload("res://sounds/assets/toggle_off.mp3")
+@onready var ui_accept_sound : AudioStream = preload("res://sounds/assets/click_sound.mp3")
 @onready var holy_water_sound: AudioStream = preload("res://sounds/assets/holy_water_sound.mp3")
 @onready var holy_cross_sound: AudioStream = preload("res://sounds/assets/holy_cross_sound.mp3")
 @onready var magic_mirror_sound: AudioStream = preload("res://sounds/assets/magic_mirror_sound.mp3")
@@ -47,6 +57,7 @@ var heartbeat_player: AudioStreamPlayer = AudioStreamPlayer.new()
 				preload("res://sounds/assets/silver_bullet_sound.mp3")
 @onready var fade_in: Timer = $FadeIn
 @onready var fade_out: Timer = $FadeOut
+@onready var ui_feedback_player : AudioStreamPlayer = $UIPreview
 
 
 func _ready() -> void:
@@ -54,11 +65,13 @@ func _ready() -> void:
 	Settings.volume_bgm_setting_changed.connect(_on_bgm_volume_changed)
 	Settings.volume_sfx_setting_changed.connect(_on_sfx_volume_changed)
 	Settings.volume_ambient_setting_changed.connect(_on_ambient_volume_changed)
+	Settings.volume_ui_sfx_setting_changed.connect(_on_ui_sfx_volume_changed)
 
 	AudioServer.set_bus_volume_db(AudioBusChannels.MASTER, linear_to_db(Settings.master_volume))
 	AudioServer.set_bus_volume_db(AudioBusChannels.BGM, linear_to_db(Settings.bgm_volume))
 	AudioServer.set_bus_volume_db(AudioBusChannels.SFX, linear_to_db(Settings.sfx_volume))
 	AudioServer.set_bus_volume_db(AudioBusChannels.AMBIENT, linear_to_db(Settings.ambient_volume))
+	AudioServer.set_bus_volume_db(AudioBusChannels.UI_SFX, linear_to_db(Settings.ui_sfx_volume))
 
 	footstep_player.stream = preload("res://sounds/assets/footsteps.ogg")
 	footstep_player.name = "FOOTSTEP_PLAYER"
@@ -106,6 +119,10 @@ func _on_ambient_volume_changed() -> void:
 	AudioServer.set_bus_volume_db(AudioBusChannels.AMBIENT, linear_to_db(Settings.ambient_volume))
 
 
+func _on_ui_sfx_volume_changed() -> void:
+	AudioServer.set_bus_volume_db(AudioBusChannels.UI_SFX, linear_to_db(Settings.ui_sfx_volume))
+
+
 func _play_music(music: AudioStream) -> void:
 	stream = music
 	volume_db = -60
@@ -116,12 +133,29 @@ func _play_music(music: AudioStream) -> void:
 func play_background_music(audio: AudioStream = background_music_randomizer()) -> void:
 	_play_music(audio)
 
+func play_ui_feedback(audio_bus : String) -> void:
+	ui_feedback_player.stream = volume_change_sound
+	ui_feedback_player.bus = audio_bus
+	ui_feedback_player.play()
 
 func play_fx(audio: AudioStream, volume: float = -10) -> void:
 	var fx_player: AudioStreamPlayer = AudioStreamPlayer.new()
 	fx_player.stream = audio
 	fx_player.name = "FX_PLAYER"
 	fx_player.bus = "SFX"
+	fx_player.volume_db = volume
+
+	add_child(fx_player)
+	fx_player.play()
+	await fx_player.finished
+	fx_player.queue_free()
+
+
+func play_ui_fx(audio: AudioStream, volume: float = -10) -> void:
+	var fx_player: AudioStreamPlayer = AudioStreamPlayer.new()
+	fx_player.stream = audio
+	fx_player.name = "UI_SFX_PLAYER"
+	fx_player.bus = "UI_SFX"
 	fx_player.volume_db = volume
 
 	add_child(fx_player)
@@ -261,3 +295,15 @@ func play_jack_in_the_box_sound(position: Vector2) -> void:
 
 func is_greater_or_less(vector: Vector2, value: float) -> bool:
 	return vector.x > value or vector.x < -value or vector.y > value or vector.y < -value
+
+func play_ui_cursor_sound() -> void:
+	play_ui_fx(ui_cursor_sound, ui_sfx_volume)
+
+func play_ui_accept_sound() -> void:
+	play_ui_fx(ui_accept_sound, ui_sfx_volume)
+
+func play_toggle_on_sound() -> void:
+	play_ui_fx(toggle_on_sound, ui_sfx_volume)
+
+func play_toggle_off_sound() -> void:
+	play_ui_fx(toggle_off_sound, ui_sfx_volume)

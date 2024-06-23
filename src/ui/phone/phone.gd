@@ -14,9 +14,10 @@ var holy_water := preload("res://items/exorcism_items/assets/holy_water_32.png")
 var silver_bullet := preload("res://items/exorcism_items/assets/silver_bullet_32.png")
 var talisman := preload("res://items/exorcism_items/assets/talisman_32.png")
 var mirror := preload("res://items/exorcism_items/assets/mirror_32.png")
+var controller_input : bool = false
 
 @onready var homescreen: Control = $homescreen
-@onready var home_button: TextureButton = $homebutton
+@onready var home_button: TextureButtonPlus = $homebutton
 @onready var evidence_app: Control = $notes
 @onready var filtered_ghosts_con: VBoxContainer = $notes/ghostContainer/ghosts/FilteredGhosts
 @onready var wiki_app: Control = $wiki
@@ -28,25 +29,28 @@ var mirror := preload("res://items/exorcism_items/assets/mirror_32.png")
 @onready var animations: AnimationPlayer = $animations
 @onready var settings_app: Control = $settings
 @onready
-var master_slider: HSlider = (
+var master_slider: HSliderPlus = (
 	$settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/master)
 @onready
-var sfx_slider: HSlider = (
+var sfx_slider: HSliderPlus = (
 	$settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/sfx)
 @onready
-var music_slider: HSlider = (
+var music_slider: HSliderPlus = (
 	$settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/music)
 @onready
-var ambient_slider: HSlider = (
+var ambient_slider: HSliderPlus = (
 	$settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/ambient)
 @onready
-var joystick_left: CheckButton = (
+var ui_sfx_slider: HSliderPlus = (
+	$settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/ui_sfx)
+@onready
+var joystick_left: CheckButtonPlus = (
 	$settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/joystick_left)
 @onready
-var player_hints: CheckButton = (
+var player_hints: CheckButtonPlus = (
 	$settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/input_hints)
 @onready
-var player_help: CheckButton = (
+var player_help: CheckButtonPlus = (
 	$settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help)
 
 
@@ -69,11 +73,16 @@ func _ready() -> void:
 	)
 	ghost_descriptions = file.get_as_text().strip_edges().split("\n")
 
+	if !DisplayServer.is_touchscreen_available():
+		for button : Control in get_tree().get_nodes_in_group("UI_buttons"):
+			button.set_focus_mode(button.FOCUS_ALL)
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action("ui_cancel") && self.visible && Input.is_action_just_pressed("ui_cancel"):
 		if !home_button.has_focus():
-			home_button.grab_focus()
+			if home_button.focus_mode:
+				home_button.grab_focus()
 		elif current_app != homescreen:
 			_on_homebutton_pressed()
 		else:
@@ -81,6 +90,20 @@ func _unhandled_input(event: InputEvent) -> void:
 			action.action = "phone"
 			action.pressed = true
 			Input.parse_input_event(action)
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch:
+		controller_input = false
+		for button : Control in get_tree().get_nodes_in_group("UI_buttons"):
+			button.set_focus_mode(button.FOCUS_NONE)
+
+	if !controller_input:
+		if event is InputEventJoypadButton:
+			controller_input = true
+			for button : Control in get_tree().get_nodes_in_group("UI_buttons"):
+				button.set_focus_mode(button.FOCUS_ALL)
+			if self.visible:
+				home_button.grab_focus()
 
 
 func _process(delta: float) -> void:
@@ -173,7 +196,8 @@ func _on_homebutton_pressed() -> void:
 	home_button.focus_next = $homescreen/evidence.get_path()
 	home_button.focus_previous = $homescreen/shop.get_path()
 	homescreen.show()
-	home_button.grab_focus()
+	if home_button.focus_mode:
+		home_button.grab_focus()
 
 
 func _on_evidence_pressed() -> void:
@@ -188,7 +212,8 @@ func _on_evidence_pressed() -> void:
 	home_button.focus_next = $notes/evidenceContainer/evidences/EvidenceChecker/IsEMF5.get_path()
 	home_button.focus_previous = NodePath("")
 	current_app.show()
-	home_button.grab_focus()
+	if home_button.focus_mode:
+		home_button.grab_focus()
 
 
 func _on_wiki_pressed() -> void:
@@ -201,7 +226,8 @@ func _on_wiki_pressed() -> void:
 	home_button.focus_next = $wiki/menu/ghosts/ScrollContainer/GhostList/kitsune.get_path()
 	home_button.focus_previous = NodePath("")
 	current_app.show()
-	home_button.grab_focus()
+	if home_button.focus_mode:
+		home_button.grab_focus()
 
 
 func _on_back_pressed() -> void:
@@ -212,7 +238,8 @@ func _on_back_pressed() -> void:
 	home_button.focus_neighbor_left = $wiki/menu/ghosts/ScrollContainer/GhostList/kitsune.get_path()
 	home_button.focus_next = $wiki/menu/ghosts/ScrollContainer/GhostList/kitsune.get_path()
 	home_button.focus_previous = NodePath("")
-	home_button.grab_focus()
+	if home_button.focus_mode:
+		home_button.grab_focus()
 	wiki_menu.show()
 
 
@@ -252,12 +279,14 @@ func _on_settings_pressed() -> void:
 	)
 	home_button.focus_previous = NodePath("")
 	current_app.show()
-	home_button.grab_focus()
+	if home_button.focus_mode:
+		home_button.grab_focus()
 
 
 func _on_visibility_changed() -> void:
 	if home_button && self.visible:
-		home_button.grab_focus()
+		if home_button.focus_mode:
+			home_button.grab_focus()
 
 
 func _on_overview_visibility_changed() -> void:
@@ -268,27 +297,38 @@ func _on_overview_visibility_changed() -> void:
 		home_button.focus_neighbor_left = ghost_text.get_path()
 		home_button.focus_next = ghost_text.get_path()
 		home_button.focus_previous = NodePath("")
-		home_button.grab_focus()
+		if home_button.focus_mode:
+			home_button.grab_focus()
 
 
 func _on_master_value_changed(value: float) -> void:
+	Global.sound.play_ui_feedback("Master")
 	Settings.master_volume = value
 	Settings.volume_master_setting_changed.emit()
 
 
 func _on_sfx_value_changed(value: float) -> void:
+	Global.sound.play_ui_feedback("SFX")
 	Settings.sfx_volume = value
 	Settings.volume_sfx_setting_changed.emit()
 
 
 func _on_ambient_value_changed(value: float) -> void:
+	Global.sound.play_ui_feedback("Ambient")
 	Settings.ambient_volume = value
 	Settings.volume_ambient_setting_changed.emit()
 
 
 func _on_music_value_changed(value: float) -> void:
+	Global.sound.play_ui_feedback("BGM")
 	Settings.bgm_volume = value
 	Settings.volume_bgm_setting_changed.emit()
+
+
+func _on_ui_sfx_value_changed(value: float) -> void:
+	Global.sound.play_ui_feedback("UI_SFX")
+	Settings.ui_sfx_volume = value
+	Settings.volume_ui_sfx_setting_changed.emit()
 
 
 func _on_joystick_left_toggled(toggled_on: bool) -> void:
@@ -311,6 +351,7 @@ func _on_settings_visibility_changed() -> void:
 	sfx_slider.value = Settings.sfx_volume
 	music_slider.value = Settings.bgm_volume
 	ambient_slider.value = Settings.ambient_volume
+	ui_sfx_slider.value = Settings.ui_sfx_volume
 	joystick_left.button_pressed = Settings.left_oriented
 	player_help.button_pressed = Settings.show_player_help
 	player_hints.button_pressed = Settings.show_keybindings

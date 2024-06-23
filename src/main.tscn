@@ -1,6 +1,9 @@
-[gd_scene load_steps=2 format=3 uid="uid://ce1inw273ysj6"]
+[gd_scene load_steps=3 format=3 uid="uid://ce1inw273ysj6"]
 
 [ext_resource type="Script" path="res://main.gd" id="1_du2ix"]
+[ext_resource type="PackedScene" uid="uid://b2wes0u8lpnes" path="res://sounds/sound.tscn" id="2_lrl34"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_du2ix")
+
+[node name="Sound" parent="." instance=ExtResource("2_lrl34")]
