@@ -235,7 +235,7 @@ offset_bottom = 1101.0
 scale = Vector2(0.125, 0.125)
 texture = ExtResource("3_lu340")
 
-[node name="settings" type="TextureButton" parent="homescreen"]
+[node name="settings" type="TextureButton" parent="homescreen" groups=["UI_buttons"]]
 layout_mode = 0
 offset_left = 162.0
 offset_top = 68.0
@@ -248,6 +248,7 @@ focus_neighbor_right = NodePath("../../homebutton")
 focus_neighbor_bottom = NodePath("../evidence")
 focus_next = NodePath("../shop")
 focus_previous = NodePath("../restart")
+focus_mode = 0
 texture_normal = ExtResource("4_vrnej")
 texture_pressed = ExtResource("7_32kbe")
 texture_hover = ExtResource("8_5mqlx")
@@ -264,7 +265,7 @@ offset_bottom = 54.1934
 scale = Vector2(0.484, 0.5)
 text = "SETTINGS"
 
-[node name="shop" type="TextureButton" parent="homescreen"]
+[node name="shop" type="TextureButton" parent="homescreen" groups=["UI_buttons"]]
 layout_mode = 0
 offset_left = 19.0
 offset_top = 10.0
@@ -277,6 +278,7 @@ focus_neighbor_right = NodePath("../stats")
 focus_neighbor_bottom = NodePath("../mainmenu")
 focus_next = NodePath("../stats")
 focus_previous = NodePath("../settings")
+focus_mode = 0
 texture_normal = ExtResource("5_77mwm")
 texture_pressed = ExtResource("10_b8oxy")
 texture_hover = ExtResource("11_1ix4u")
@@ -293,7 +295,7 @@ offset_bottom = 54.243
 scale = Vector2(0.5, 0.5)
 text = "SHOP"
 
-[node name="mainmenu" type="TextureButton" parent="homescreen"]
+[node name="mainmenu" type="TextureButton" parent="homescreen" groups=["UI_buttons"]]
 layout_mode = 0
 offset_left = 44.0
 offset_top = 68.0
@@ -306,6 +308,7 @@ focus_neighbor_right = NodePath("../restart")
 focus_neighbor_bottom = NodePath("../shop")
 focus_next = NodePath("../../homebutton")
 focus_previous = NodePath("../evidence")
+focus_mode = 0
 texture_normal = ExtResource("6_g5u2r")
 texture_pressed = ExtResource("13_oketv")
 texture_hover = ExtResource("14_foguj")
@@ -322,7 +325,7 @@ offset_bottom = 54.2153
 scale = Vector2(0.5, 0.5)
 text = "MAIN MENU"
 
-[node name="restart" type="TextureButton" parent="homescreen"]
+[node name="restart" type="TextureButton" parent="homescreen" groups=["UI_buttons"]]
 layout_mode = 0
 offset_left = 103.0
 offset_top = 68.0
@@ -335,6 +338,7 @@ focus_neighbor_right = NodePath("../settings")
 focus_neighbor_bottom = NodePath("../wiki")
 focus_next = NodePath("../settings")
 focus_previous = NodePath("../mainmenu")
+focus_mode = 0
 texture_normal = ExtResource("7_hf7cn")
 texture_pressed = ExtResource("16_32sem")
 texture_hover = ExtResource("17_kbep6")
@@ -351,7 +355,7 @@ offset_bottom = 54.4615
 scale = Vector2(0.484, 0.5)
 text = "RESTART"
 
-[node name="evidence" type="TextureButton" parent="homescreen"]
+[node name="evidence" type="TextureButton" parent="homescreen" groups=["UI_buttons"]]
 layout_mode = 0
 offset_left = 187.0
 offset_top = 10.0
@@ -364,6 +368,7 @@ focus_neighbor_right = NodePath("../../homebutton")
 focus_neighbor_bottom = NodePath("../settings")
 focus_next = NodePath("../mainmenu")
 focus_previous = NodePath("../wiki")
+focus_mode = 0
 texture_normal = ExtResource("3_q75tl")
 texture_pressed = ExtResource("4_vbh3h")
 texture_hover = ExtResource("5_33d2y")
@@ -380,7 +385,7 @@ offset_bottom = 54.4615
 scale = Vector2(0.484, 0.5)
 text = "EVIDENCE"
 
-[node name="wiki" type="TextureButton" parent="homescreen"]
+[node name="wiki" type="TextureButton" parent="homescreen" groups=["UI_buttons"]]
 layout_mode = 0
 offset_left = 131.0
 offset_top = 10.0
@@ -393,6 +398,7 @@ focus_neighbor_right = NodePath("../evidence")
 focus_neighbor_bottom = NodePath("../restart")
 focus_next = NodePath("../evidence")
 focus_previous = NodePath("../stats")
+focus_mode = 0
 texture_normal = ExtResource("17_q1ati")
 texture_pressed = ExtResource("18_448w1")
 texture_hover = ExtResource("19_1qa5l")
@@ -409,7 +415,7 @@ offset_bottom = 54.4615
 scale = Vector2(0.484, 0.5)
 text = "GHOST WIKI"
 
-[node name="stats" type="TextureButton" parent="homescreen"]
+[node name="stats" type="TextureButton" parent="homescreen" groups=["UI_buttons"]]
 layout_mode = 0
 offset_left = 75.0
 offset_top = 10.0
@@ -422,6 +428,7 @@ focus_neighbor_right = NodePath("../wiki")
 focus_neighbor_bottom = NodePath("../restart")
 focus_next = NodePath("../wiki")
 focus_previous = NodePath("../shop")
+focus_mode = 0
 texture_normal = ExtResource("21_awt5k")
 texture_pressed = ExtResource("22_uhvl5")
 texture_hover = ExtResource("23_4uyfd")
@@ -466,7 +473,7 @@ horizontal_scroll_mode = 0
 [node name="EvidenceChecker" type="VBoxContainer" parent="notes/evidenceContainer/evidences"]
 layout_mode = 2
 
-[node name="IsEMF5" type="CheckBox" parent="notes/evidenceContainer/evidences/EvidenceChecker"]
+[node name="IsEMF5" type="CheckBox" parent="notes/evidenceContainer/evidences/EvidenceChecker" groups=["UI_buttons"]]
 layout_mode = 2
 focus_neighbor_left = NodePath("../../../../../homebutton")
 focus_neighbor_top = NodePath("../IsQuija")
@@ -474,10 +481,11 @@ focus_neighbor_right = NodePath("../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../IsFreezing")
 focus_next = NodePath("../IsFreezing")
 focus_previous = NodePath("../IsQuija")
+focus_mode = 0
 text = "EMF5"
 script = ExtResource("26_p4wt6")
 
-[node name="IsFreezing" type="CheckBox" parent="notes/evidenceContainer/evidences/EvidenceChecker"]
+[node name="IsFreezing" type="CheckBox" parent="notes/evidenceContainer/evidences/EvidenceChecker" groups=["UI_buttons"]]
 layout_mode = 2
 focus_neighbor_left = NodePath("../../../../../homebutton")
 focus_neighbor_top = NodePath("../IsEMF5")
@@ -485,10 +493,11 @@ focus_neighbor_right = NodePath("../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../IsHeating")
 focus_next = NodePath("../IsHeating")
 focus_previous = NodePath("../IsEMF5")
+focus_mode = 0
 text = "Freezing"
 script = ExtResource("26_p4wt6")
 
-[node name="IsHeating" type="CheckBox" parent="notes/evidenceContainer/evidences/EvidenceChecker"]
+[node name="IsHeating" type="CheckBox" parent="notes/evidenceContainer/evidences/EvidenceChecker" groups=["UI_buttons"]]
 layout_mode = 2
 focus_neighbor_left = NodePath("../../../../../homebutton")
 focus_neighbor_top = NodePath("../IsFreezing")
@@ -496,10 +505,11 @@ focus_neighbor_right = NodePath("../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../IsWriting")
 focus_next = NodePath("../IsWriting")
 focus_previous = NodePath("../IsFreezing")
+focus_mode = 0
 text = "Heating"
 script = ExtResource("26_p4wt6")
 
-[node name="IsWriting" type="CheckBox" parent="notes/evidenceContainer/evidences/EvidenceChecker"]
+[node name="IsWriting" type="CheckBox" parent="notes/evidenceContainer/evidences/EvidenceChecker" groups=["UI_buttons"]]
 layout_mode = 2
 focus_neighbor_left = NodePath("../../../../../homebutton")
 focus_neighbor_top = NodePath("../IsHeating")
@@ -507,10 +517,11 @@ focus_neighbor_right = NodePath("../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../IsQuija")
 focus_next = NodePath("../IsQuija")
 focus_previous = NodePath("../IsHeating")
+focus_mode = 0
 text = "Writing"
 script = ExtResource("26_p4wt6")
 
-[node name="IsQuija" type="CheckBox" parent="notes/evidenceContainer/evidences/EvidenceChecker"]
+[node name="IsQuija" type="CheckBox" parent="notes/evidenceContainer/evidences/EvidenceChecker" groups=["UI_buttons"]]
 layout_mode = 2
 focus_neighbor_left = NodePath("../../../../../homebutton")
 focus_neighbor_top = NodePath("../IsWriting")
@@ -518,6 +529,7 @@ focus_neighbor_right = NodePath("../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../IsEMF5")
 focus_next = NodePath("../IsEMF5")
 focus_previous = NodePath("../IsWriting")
+focus_mode = 0
 text = "Quija"
 script = ExtResource("26_p4wt6")
 
@@ -633,7 +645,7 @@ follow_focus = true
 [node name="GhostList" type="VBoxContainer" parent="wiki/menu/ghosts/ScrollContainer"]
 layout_mode = 2
 
-[node name="kitsune" type="Button" parent="wiki/menu/ghosts/ScrollContainer/GhostList"]
+[node name="kitsune" type="Button" parent="wiki/menu/ghosts/ScrollContainer/GhostList" groups=["UI_buttons"]]
 layout_mode = 2
 focus_neighbor_left = NodePath("../../../../../../homebutton")
 focus_neighbor_top = NodePath("../shadow")
@@ -641,11 +653,12 @@ focus_neighbor_right = NodePath("../../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../demon")
 focus_next = NodePath("../demon")
 focus_previous = NodePath("../shadow")
+focus_mode = 0
 text = "Kitsune"
 flat = true
 script = ExtResource("30_n6dyo")
 
-[node name="demon" type="Button" parent="wiki/menu/ghosts/ScrollContainer/GhostList"]
+[node name="demon" type="Button" parent="wiki/menu/ghosts/ScrollContainer/GhostList" groups=["UI_buttons"]]
 layout_mode = 2
 focus_neighbor_left = NodePath("../../../../../../homebutton")
 focus_neighbor_top = NodePath("../kitsune")
@@ -653,11 +666,12 @@ focus_neighbor_right = NodePath("../../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../poltergeist")
 focus_next = NodePath("../poltergeist")
 focus_previous = NodePath("../kitsune")
+focus_mode = 0
 text = "Demon"
 flat = true
 script = ExtResource("30_n6dyo")
 
-[node name="poltergeist" type="Button" parent="wiki/menu/ghosts/ScrollContainer/GhostList"]
+[node name="poltergeist" type="Button" parent="wiki/menu/ghosts/ScrollContainer/GhostList" groups=["UI_buttons"]]
 layout_mode = 2
 focus_neighbor_left = NodePath("../../../../../../homebutton")
 focus_neighbor_top = NodePath("../demon")
@@ -665,11 +679,12 @@ focus_neighbor_right = NodePath("../../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../bloody_mary")
 focus_next = NodePath("../bloody_mary")
 focus_previous = NodePath("../demon")
+focus_mode = 0
 text = "Poltergeist"
 flat = true
 script = ExtResource("30_n6dyo")
 
-[node name="bloody_mary" type="Button" parent="wiki/menu/ghosts/ScrollContainer/GhostList"]
+[node name="bloody_mary" type="Button" parent="wiki/menu/ghosts/ScrollContainer/GhostList" groups=["UI_buttons"]]
 layout_mode = 2
 focus_neighbor_left = NodePath("../../../../../../homebutton")
 focus_neighbor_top = NodePath("../poltergeist")
@@ -677,11 +692,12 @@ focus_neighbor_right = NodePath("../../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../banshee")
 focus_next = NodePath("../banshee")
 focus_previous = NodePath("../poltergeist")
+focus_mode = 0
 text = "Bloody Mary"
 flat = true
 script = ExtResource("30_n6dyo")
 
-[node name="banshee" type="Button" parent="wiki/menu/ghosts/ScrollContainer/GhostList"]
+[node name="banshee" type="Button" parent="wiki/menu/ghosts/ScrollContainer/GhostList" groups=["UI_buttons"]]
 layout_mode = 2
 focus_neighbor_left = NodePath("../../../../../../homebutton")
 focus_neighbor_top = NodePath("../bloody_mary")
@@ -689,11 +705,12 @@ focus_neighbor_right = NodePath("../../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../wichtel")
 focus_next = NodePath("../wichtel")
 focus_previous = NodePath("../bloody_mary")
+focus_mode = 0
 text = "Banshee"
 flat = true
 script = ExtResource("30_n6dyo")
 
-[node name="wichtel" type="Button" parent="wiki/menu/ghosts/ScrollContainer/GhostList"]
+[node name="wichtel" type="Button" parent="wiki/menu/ghosts/ScrollContainer/GhostList" groups=["UI_buttons"]]
 layout_mode = 2
 focus_neighbor_left = NodePath("../../../../../../homebutton")
 focus_neighbor_top = NodePath("../banshee")
@@ -701,11 +718,12 @@ focus_neighbor_right = NodePath("../../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../hellrider")
 focus_next = NodePath("../hellrider")
 focus_previous = NodePath("../banshee")
+focus_mode = 0
 text = "Wichtel"
 flat = true
 script = ExtResource("30_n6dyo")
 
-[node name="hellrider" type="Button" parent="wiki/menu/ghosts/ScrollContainer/GhostList"]
+[node name="hellrider" type="Button" parent="wiki/menu/ghosts/ScrollContainer/GhostList" groups=["UI_buttons"]]
 layout_mode = 2
 focus_neighbor_left = NodePath("../../../../../../homebutton")
 focus_neighbor_top = NodePath("../wichtel")
@@ -713,11 +731,12 @@ focus_neighbor_right = NodePath("../../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../gespenst")
 focus_next = NodePath("../gespenst")
 focus_previous = NodePath("../wichtel")
+focus_mode = 0
 text = "Hell Rider"
 flat = true
 script = ExtResource("30_n6dyo")
 
-[node name="gespenst" type="Button" parent="wiki/menu/ghosts/ScrollContainer/GhostList"]
+[node name="gespenst" type="Button" parent="wiki/menu/ghosts/ScrollContainer/GhostList" groups=["UI_buttons"]]
 layout_mode = 2
 focus_neighbor_left = NodePath("../../../../../../homebutton")
 focus_neighbor_top = NodePath("../hellrider")
@@ -725,11 +744,12 @@ focus_neighbor_right = NodePath("../../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../shadow")
 focus_next = NodePath("../shadow")
 focus_previous = NodePath("../hellrider")
+focus_mode = 0
 text = "Gespenst"
 flat = true
 script = ExtResource("30_n6dyo")
 
-[node name="shadow" type="Button" parent="wiki/menu/ghosts/ScrollContainer/GhostList"]
+[node name="shadow" type="Button" parent="wiki/menu/ghosts/ScrollContainer/GhostList" groups=["UI_buttons"]]
 layout_mode = 2
 focus_neighbor_left = NodePath("../../../../../../homebutton")
 focus_neighbor_top = NodePath("../gespenst")
@@ -737,6 +757,7 @@ focus_neighbor_right = NodePath("../../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../kitsune")
 focus_next = NodePath("../kitsune")
 focus_previous = NodePath("../gespenst")
+focus_mode = 0
 text = "Shadow"
 flat = true
 script = ExtResource("30_n6dyo")
@@ -789,7 +810,7 @@ theme_override_colors/font_color = Color(0.87451, 0, 0, 1)
 theme_override_colors/font_shadow_color = Color(0.172549, 0.172549, 0.172549, 1)
 text = "Exorcism"
 
-[node name="back" type="TextureButton" parent="wiki/overview"]
+[node name="back" type="TextureButton" parent="wiki/overview" groups=["UI_buttons"]]
 layout_mode = 0
 offset_left = 2.0
 offset_top = -22.0
@@ -798,6 +819,7 @@ offset_bottom = 18.0
 scale = Vector2(0.456386, 0.456386)
 focus_neighbor_right = NodePath("../../../homebutton")
 focus_neighbor_bottom = NodePath("../MarginContainer/text")
+focus_mode = 0
 texture_normal = ExtResource("22_iv8x2")
 texture_pressed = ExtResource("23_k30qd")
 texture_hover = ExtResource("24_qhiyk")
@@ -915,7 +937,7 @@ horizontal_alignment = 1
 [node name="setting_slider" type="VBoxContainer" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds"]
 layout_mode = 2
 
-[node name="master" type="HSlider" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider"]
+[node name="master" type="HSlider" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider" groups=["UI_buttons"]]
 custom_minimum_size = Vector2(101.34, 0)
 layout_mode = 2
 size_flags_vertical = 3
@@ -923,47 +945,52 @@ focus_neighbor_top = NodePath("../../../controls/joystick_left")
 focus_neighbor_bottom = NodePath("../sfx")
 focus_next = NodePath("../sfx")
 focus_previous = NodePath("../../../controls/joystick_left")
+focus_mode = 0
 max_value = 1.0
 step = 0.1
 ticks_on_borders = true
 script = ExtResource("38_w57ct")
 
-[node name="sfx" type="HSlider" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider"]
+[node name="sfx" type="HSlider" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider" groups=["UI_buttons"]]
 layout_mode = 2
 focus_neighbor_top = NodePath("../master")
 focus_neighbor_bottom = NodePath("../ambient")
 focus_next = NodePath("../ambient")
 focus_previous = NodePath("../master")
+focus_mode = 0
 max_value = 1.0
 step = 0.1
 script = ExtResource("38_w57ct")
 
-[node name="ambient" type="HSlider" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider"]
+[node name="ambient" type="HSlider" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider" groups=["UI_buttons"]]
 layout_mode = 2
 focus_neighbor_top = NodePath("../sfx")
 focus_neighbor_bottom = NodePath("../music")
 focus_next = NodePath("../music")
 focus_previous = NodePath("../sfx")
+focus_mode = 0
 max_value = 1.0
 step = 0.1
 script = ExtResource("38_w57ct")
 
-[node name="music" type="HSlider" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider"]
+[node name="music" type="HSlider" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider" groups=["UI_buttons"]]
 layout_mode = 2
 focus_neighbor_top = NodePath("../ambient")
-focus_neighbor_bottom = NodePath("../../setting_name/ui_sfx")
-focus_next = NodePath("../../setting_name/ui_sfx")
+focus_neighbor_bottom = NodePath("../ui_sfx")
+focus_next = NodePath("../ui_sfx")
 focus_previous = NodePath("../ambient")
+focus_mode = 0
 max_value = 1.0
 step = 0.1
 script = ExtResource("38_w57ct")
 
-[node name="ui_sfx" type="HSlider" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider"]
+[node name="ui_sfx" type="HSlider" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider" groups=["UI_buttons"]]
 layout_mode = 2
 focus_neighbor_top = NodePath("../music")
 focus_neighbor_bottom = NodePath("../../../controls/player_help")
 focus_next = NodePath("../../../controls/player_help")
 focus_previous = NodePath("../music")
+focus_mode = 0
 max_value = 1.0
 step = 0.1
 script = ExtResource("38_w57ct")
@@ -971,33 +998,36 @@ script = ExtResource("38_w57ct")
 [node name="controls" type="VBoxContainer" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 
-[node name="player_help" type="CheckButton" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls"]
+[node name="player_help" type="CheckButton" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls" groups=["UI_buttons"]]
 layout_mode = 2
 focus_neighbor_top = NodePath("../../sounds/setting_slider/ui_sfx")
 focus_neighbor_right = NodePath("../../../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../input_hints")
 focus_next = NodePath("../input_hints")
 focus_previous = NodePath("../../sounds/setting_slider/ui_sfx")
+focus_mode = 0
 text = "show player help"
 script = ExtResource("39_2j3q5")
 
-[node name="input_hints" type="CheckButton" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls"]
+[node name="input_hints" type="CheckButton" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls" groups=["UI_buttons"]]
 layout_mode = 2
 focus_neighbor_top = NodePath("../player_help")
 focus_neighbor_right = NodePath("../../../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../joystick_left")
 focus_next = NodePath("../joystick_left")
 focus_previous = NodePath("../player_help")
+focus_mode = 0
 text = "show input hints"
 script = ExtResource("39_2j3q5")
 
-[node name="joystick_left" type="CheckButton" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls"]
+[node name="joystick_left" type="CheckButton" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls" groups=["UI_buttons"]]
 layout_mode = 2
 focus_neighbor_top = NodePath("../input_hints")
 focus_neighbor_right = NodePath("../../../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../../sounds/setting_slider/master")
 focus_next = NodePath("../../sounds/setting_slider/master")
 focus_previous = NodePath("../input_hints")
+focus_mode = 0
 text = "joystick left"
 script = ExtResource("39_2j3q5")
 
@@ -1005,7 +1035,7 @@ script = ExtResource("39_2j3q5")
 rotation = -1.5708
 texture = ExtResource("2_e7waa")
 
-[node name="homebutton" type="TextureButton" parent="."]
+[node name="homebutton" type="TextureButton" parent="." groups=["UI_buttons"]]
 layout_mode = 0
 offset_left = 126.0
 offset_top = 15.0
@@ -1013,6 +1043,7 @@ offset_right = 166.0
 offset_bottom = 55.0
 rotation = -1.57079
 scale = Vector2(0.751932, 0.751932)
+focus_mode = 0
 texture_normal = ExtResource("3_bk1dl")
 texture_pressed = ExtResource("20_b64k0")
 texture_hover = ExtResource("21_rkmj3")

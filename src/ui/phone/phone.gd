@@ -14,6 +14,7 @@ var holy_water := preload("res://items/exorcism_items/assets/holy_water_32.png")
 var silver_bullet := preload("res://items/exorcism_items/assets/silver_bullet_32.png")
 var talisman := preload("res://items/exorcism_items/assets/talisman_32.png")
 var mirror := preload("res://items/exorcism_items/assets/mirror_32.png")
+var controller_input : bool = false
 
 @onready var homescreen: Control = $homescreen
 @onready var home_button: TextureButtonPlus = $homebutton
@@ -84,6 +85,20 @@ func _unhandled_input(event: InputEvent) -> void:
 			action.action = "phone"
 			action.pressed = true
 			Input.parse_input_event(action)
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch:
+		controller_input = false
+		for button : Control in get_tree().get_nodes_in_group("UI_buttons"):
+			button.set_focus_mode(button.FOCUS_NONE)
+
+	if !controller_input:
+		if event is InputEventJoypadButton:
+			controller_input = true
+			for button : Control in get_tree().get_nodes_in_group("UI_buttons"):
+				button.set_focus_mode(button.FOCUS_ALL)
+			if self.visible:
+				home_button.grab_focus()
 
 
 func _process(delta: float) -> void:
@@ -368,5 +383,3 @@ func _on_shadow_pressed() -> void:
 
 func _on_mainmenu_pressed() -> void:
 	Global.main_scene.load_main_menu()
-
-

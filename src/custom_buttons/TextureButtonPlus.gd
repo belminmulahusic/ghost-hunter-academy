@@ -14,4 +14,5 @@ func _on_focus_entered() -> void:
 
 
 func _on_mouse_entered() -> void:
-	self.grab_focus()
+	if self.focus_mode:
+		self.grab_focus()

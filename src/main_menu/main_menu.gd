@@ -3,6 +3,7 @@ extends CanvasLayer
 
 var slider := preload("res://ui/assets/slider.png")
 var slider_focused := preload("res://ui/assets/slider_highlighted.png")
+var controller_input : bool = false
 
 @onready var play_button : TextureButtonPlus = $main/MenuButtons/PlayButton
 @onready var options_menu : Control = $options
@@ -27,6 +28,25 @@ var slider_focused := preload("res://ui/assets/slider_highlighted.png")
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	main_menu.show()
+	if !DisplayServer.is_touchscreen_available():
+		for button : Control in get_tree().get_nodes_in_group("UI_buttons"):
+			button.set_focus_mode(button.FOCUS_ALL)
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch:
+		controller_input = false
+		for button : Control in get_tree().get_nodes_in_group("UI_buttons"):
+			button.set_focus_mode(button.FOCUS_NONE)
+
+	if !controller_input:
+		if event is InputEventJoypadButton:
+			controller_input = true
+			for button : Control in get_tree().get_nodes_in_group("UI_buttons"):
+				button.set_focus_mode(button.FOCUS_ALL)
+			if main_menu.visible:
+				play_button.grab_focus()
+			else:
+				master_slider.grab_focus()
 
 
 func _on_play_button_pressed() -> void:
@@ -45,7 +65,8 @@ func _on_back_to_main_pressed() -> void:
 
 func _on_options_visibility_changed() -> void:
 	master_slider.play_focus_sound = false
-	master_slider.grab_focus()
+	if master_slider.focus_mode:
+		master_slider.grab_focus()
 	master_slider.play_focus_sound = true
 	master_slider.value = Settings.master_volume
 	sfx_slider.value = Settings.sfx_volume
@@ -98,7 +119,8 @@ func _on_joystick_left_toggled(toggled_on: bool) -> void:
 
 func _on_main_visibility_changed() -> void:
 	play_button.play_focus_sound = false
-	play_button.grab_focus()
+	if play_button.focus_mode:
+		play_button.grab_focus()
 	play_button.play_focus_sound = true
 
 
