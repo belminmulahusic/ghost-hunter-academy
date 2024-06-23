@@ -115,12 +115,12 @@ func _sync_type_asset(type: SkinHelper.SpriteType) -> void:
 		if skin_helper.type_index[type] == 0:
 			type_sprites[type].texture = null
 		else:
-			type_sprites[type].texture = load(skin_helper.TYPE_PATHS[type] +\
+			type_sprites[type].texture = load(skin_helper.SKIN_PATH +\
 							skin_helper.type_asset_path[type])
 		type_lables[type].text = skin_helper.TYPE_TEXTS[type] % [skin_helper.type_index[type],\
 				skin_helper.available_type_count[type]]
 		return
-	type_sprites[type].texture = load(skin_helper.TYPE_PATHS[type] +\
+	type_sprites[type].texture = load(skin_helper.SKIN_PATH +\
 			skin_helper.type_asset_path[type])
 	type_lables[type].text = skin_helper.TYPE_TEXTS[type] % [skin_helper.type_index[type] + 1,\
 			skin_helper.available_type_count[type]]

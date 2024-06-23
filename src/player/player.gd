@@ -52,22 +52,22 @@ func _ready() -> void:
 		match type:
 			SkinHelper.SpriteType.BODY:
 				body_sprite.texture =\
-						load(skin_helper.TYPE_PATHS[type] + skin_helper.type_asset_path[type])
+						load(skin_helper.SKIN_PATH + skin_helper.type_asset_path[type])
 			SkinHelper.SpriteType.EYES:
 				eyes_sprite.texture =\
-						load(skin_helper.TYPE_PATHS[type] + skin_helper.type_asset_path[type])
+						load(skin_helper.SKIN_PATH + skin_helper.type_asset_path[type])
 			SkinHelper.SpriteType.OUTFIT:
 				outfit_sprite.texture =\
-						load(skin_helper.TYPE_PATHS[type] + skin_helper.type_asset_path[type])
+						load(skin_helper.SKIN_PATH + skin_helper.type_asset_path[type])
 			SkinHelper.SpriteType.HAIRSTYLE:
 				hairstyle_sprite.texture =\
-						load(skin_helper.TYPE_PATHS[type] + skin_helper.type_asset_path[type])
+						load(skin_helper.SKIN_PATH + skin_helper.type_asset_path[type])
 			SkinHelper.SpriteType.ACCESSORIES:
 				if skin_helper.type_index[type] == 0:
 					accessories_sprite.texture = null
 				else:
 					accessories_sprite.texture =\
-							load(skin_helper.TYPE_PATHS[type] + skin_helper.type_asset_path[type])
+							load(skin_helper.SKIN_PATH + skin_helper.type_asset_path[type])
 		type = SkinHelper.next_sprite_type_value(type)
 	skin_helper.queue_free()
 

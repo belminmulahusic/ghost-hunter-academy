@@ -9,13 +9,8 @@ enum SpriteType {BODY = 0, EYES = 1, OUTFIT = 2, HAIRSTYLE = 3, ACCESSORIES = 4,
 enum SkinAvailability {AFFORDABLE = 0, BOUGHT = 1, NOT_AFFORDABLE = 2}
 
 # DON'T PUT MORE VALUES IN THIS ARRAY THAN THE ENUM HAS
-const TYPE_PATHS: Array[String] = [
-	"res://player/assets/Bodies/",
-	"res://player/assets/Eyes/",
-	"res://player/assets/Outfits/",
-	"res://player/assets/Hairstyles/",
-	"res://player/assets/Accessories/"
-]
+const SKIN_PATH: String = "res://.godot/imported/"
+const TYPE_FILE_NAMES: Array[String] = ["Body_","Eyes_","Outfit_","Hairstyle_","Accessory_"]
 const TYPE_TEXTS: Array[String] = [
 	"Body: %d/%d",
 	"Eyes: %d/%d",
@@ -32,7 +27,7 @@ var available_type_count: Array[int] = [0, 0, 0, 0, 0]
 var type_index: Array[int] = [0, 0, 0, 0, 0]
 var type_asset_path: Array[String] = ["", "", "", "", ""]
 
-var type_files: Array[PackedStringArray] = []
+var type_files: Array[PackedStringArray] = [[],[],[],[],[]]
 var academy_points_tmp: int = 1000
 
 func _init() -> void:
@@ -42,18 +37,16 @@ func _init() -> void:
 		return
 
 	var type: SpriteType = SpriteType.BODY
-	while type != SpriteType.NONE:
-		if !DirAccess.dir_exists_absolute(TYPE_PATHS[type]):
-			continue
-		var files := DirAccess.get_files_at(TYPE_PATHS[type])
-		type_files.append(files)
-		type = SkinHelper.next_sprite_type_value(type)
+	var files := DirAccess.get_files_at(SKIN_PATH)
+	for file in files:
+		type = SpriteType.BODY
+		while type != SpriteType.NONE:
+			if file.begins_with(TYPE_FILE_NAMES[type]) && file.ends_with(".ctex"):
+				type_files[type].append(file)
+			type = SkinHelper.next_sprite_type_value(type)	
 
 	type = SpriteType.BODY
 	for dir in type_files:
-		for file in dir:
-			if file.ends_with(".import"):
-				dir.remove_at(dir.find(file))
 		available_type_count[type] = dir.size()
 		type_index[type] = 0
 		set_type_asset(type)
