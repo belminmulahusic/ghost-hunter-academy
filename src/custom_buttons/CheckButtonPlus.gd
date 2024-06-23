@@ -11,3 +11,6 @@ func _on_toggled(toggled_on: bool) -> void:
 
 func _on_focus_entered() -> void:
 	Global.sound.play_ui_cursor_sound()
+
+func _on_mouse_entered() -> void:
+	self.grab_focus()

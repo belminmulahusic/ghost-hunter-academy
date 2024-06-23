@@ -40,6 +40,9 @@ var music_slider: HSliderPlus = (
 var ambient_slider: HSliderPlus = (
 	$settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/ambient)
 @onready
+var ui_sfx_slider: HSliderPlus = (
+	$settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/ui_sfx)
+@onready
 var joystick_left: CheckButtonPlus = (
 	$settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/joystick_left)
 @onready
@@ -295,6 +298,12 @@ func _on_music_value_changed(value: float) -> void:
 	Settings.volume_bgm_setting_changed.emit()
 
 
+func _on_ui_sfx_value_changed(value: float) -> void:
+	Global.sound.play_ui_feedback("UI_SFX")
+	Settings.ui_sfx_volume = value
+	Settings.volume_ui_sfx_setting_changed.emit()
+
+
 func _on_joystick_left_toggled(toggled_on: bool) -> void:
 	Settings.left_oriented = toggled_on
 	Settings.left_oriented_setting_changed.emit()
@@ -315,6 +324,7 @@ func _on_settings_visibility_changed() -> void:
 	sfx_slider.value = Settings.sfx_volume
 	music_slider.value = Settings.bgm_volume
 	ambient_slider.value = Settings.ambient_volume
+	ui_sfx_slider.value = Settings.ui_sfx_volume
 	joystick_left.button_pressed = Settings.left_oriented
 	player_help.button_pressed = Settings.show_player_help
 	player_hints.button_pressed = Settings.show_keybindings
@@ -360,5 +370,3 @@ func _on_mainmenu_pressed() -> void:
 	Global.main_scene.load_main_menu()
 
 
-func _on_evidence_focus_entered() -> void:
-	pass # Replace with function body.

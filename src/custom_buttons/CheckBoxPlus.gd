@@ -15,3 +15,6 @@ func _on_toggled(toggled_on: bool) -> void:
 		Global.sound.play_toggle_on_sound()
 	else:
 		Global.sound.play_toggle_off_sound()
+
+func _on_mouse_entered() -> void:
+	self.grab_focus()

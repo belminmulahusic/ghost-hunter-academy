@@ -43,6 +43,7 @@ var ui_sfx_player : AudioStreamPlayer = AudioStreamPlayer.new()
 @onready var ui_accept_sound : AudioStream = preload("res://sounds/assets/click_sound.mp3")
 @onready var fade_in: Timer = $FadeIn
 @onready var fade_out: Timer = $FadeOut
+@onready var ui_feedback_player : AudioStreamPlayer = $UIPreview
 
 
 func _ready() -> void:
@@ -119,9 +120,9 @@ func play_background_music(audio: AudioStream = background_music_randomizer()) -
 	_play_music(audio)
 
 func play_ui_feedback(audio_bus : String) -> void:
-	$UIPreview.stream = volume_change_sound
-	$UIPreview.bus = audio_bus
-	$UIPreview.play()
+	ui_feedback_player.stream = volume_change_sound
+	ui_feedback_player.bus = audio_bus
+	ui_feedback_player.play()
 
 func play_fx(audio: AudioStream, volume: float = -10) -> void:
 	var fx_player: AudioStreamPlayer = AudioStreamPlayer.new()

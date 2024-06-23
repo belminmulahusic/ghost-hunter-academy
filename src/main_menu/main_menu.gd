@@ -8,19 +8,21 @@ var slider_focused := preload("res://ui/assets/slider_highlighted.png")
 @onready var options_menu : Control = $options
 @onready var main_menu : HBoxContainer = $main
 @onready var master_slider : HSliderPlus = (
-	$options/settings/container/sounds/slider/master)
+	$options/con/settings/con/container/sounds/slider/master)
 @onready var sfx_slider : HSliderPlus = (
-	$options/settings/container/sounds/slider/sfx)
+	$options/con/settings/con/container/sounds/slider/sfx)
 @onready var music_slider : HSliderPlus = (
-	$options/settings/container/sounds/slider/music)
+	$options/con/settings/con/container/sounds/slider/music)
 @onready var ambient_slider : HSliderPlus = (
-	$options/settings/container/sounds/slider/ambient)
+	$options/con/settings/con/container/sounds/slider/ambient)
 @onready var joystick_left : CheckButtonPlus = (
-	$options/settings/container/controls/VBoxContainer/joystick_left)
+	$options/con/settings/con/container/controls/VBoxContainer/joystick_left)
 @onready var player_hints : CheckButtonPlus = (
-	$options/settings/container/controls/VBoxContainer/player_hints)
+	$options/con/settings/con/container/controls/VBoxContainer/player_hints)
 @onready var player_help : CheckButtonPlus = (
-	$options/settings/container/controls/VBoxContainer/player_help)
+	$options/con/settings/con/container/controls/VBoxContainer/player_help)
+@onready var ui_sfx_slider : HSliderPlus = (
+	$options/con/settings/con/container/sounds/slider/ui_sfx)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -49,6 +51,7 @@ func _on_options_visibility_changed() -> void:
 	sfx_slider.value = Settings.sfx_volume
 	music_slider.value = Settings.bgm_volume
 	ambient_slider.value = Settings.ambient_volume
+	ui_sfx_slider.value = Settings.ambient_volume
 	joystick_left.button_pressed = Settings.left_oriented
 	player_help.button_pressed = Settings.show_player_help
 	player_hints.button_pressed = Settings.show_keybindings
@@ -69,7 +72,6 @@ func _on_sfx_value_changed(value: float) -> void:
 func _on_ambient_value_changed(value: float) -> void:
 	Global.sound.play_ui_feedback("Ambient")
 	Settings.ambient_volume = value
-	print(Settings.ambient_volume)
 	Settings.volume_ambient_setting_changed.emit()
 
 

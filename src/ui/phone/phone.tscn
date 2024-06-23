@@ -907,6 +907,11 @@ layout_mode = 2
 text = "Music"
 horizontal_alignment = 1
 
+[node name="ui_sfx" type="Label" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_name"]
+layout_mode = 2
+text = "UI sounds"
+horizontal_alignment = 1
+
 [node name="setting_slider" type="VBoxContainer" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds"]
 layout_mode = 2
 
@@ -946,9 +951,19 @@ script = ExtResource("38_w57ct")
 [node name="music" type="HSlider" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider"]
 layout_mode = 2
 focus_neighbor_top = NodePath("../ambient")
+focus_neighbor_bottom = NodePath("../../setting_name/ui_sfx")
+focus_next = NodePath("../../setting_name/ui_sfx")
+focus_previous = NodePath("../ambient")
+max_value = 1.0
+step = 0.1
+script = ExtResource("38_w57ct")
+
+[node name="ui_sfx" type="HSlider" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../music")
 focus_neighbor_bottom = NodePath("../../../controls/player_help")
 focus_next = NodePath("../../../controls/player_help")
-focus_previous = NodePath("../ambient")
+focus_previous = NodePath("../music")
 max_value = 1.0
 step = 0.1
 script = ExtResource("38_w57ct")
@@ -958,11 +973,11 @@ layout_mode = 2
 
 [node name="player_help" type="CheckButton" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls"]
 layout_mode = 2
-focus_neighbor_top = NodePath("../../sounds/setting_slider/music")
+focus_neighbor_top = NodePath("../../sounds/setting_slider/ui_sfx")
 focus_neighbor_right = NodePath("../../../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../input_hints")
 focus_next = NodePath("../input_hints")
-focus_previous = NodePath("../../sounds/setting_slider/music")
+focus_previous = NodePath("../../sounds/setting_slider/ui_sfx")
 text = "show player help"
 script = ExtResource("39_2j3q5")
 
@@ -1012,24 +1027,30 @@ libraries = {
 
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
 [connection signal="focus_entered" from="homescreen/settings" to="homescreen/settings" method="_on_focus_entered"]
+[connection signal="mouse_entered" from="homescreen/settings" to="homescreen/settings" method="_on_mouse_entered"]
 [connection signal="pressed" from="homescreen/settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="homescreen/settings" to="homescreen/settings" method="_on_pressed"]
 [connection signal="focus_entered" from="homescreen/shop" to="homescreen/shop" method="_on_focus_entered"]
+[connection signal="mouse_entered" from="homescreen/shop" to="homescreen/shop" method="_on_mouse_entered"]
 [connection signal="pressed" from="homescreen/shop" to="homescreen/shop" method="_on_pressed"]
 [connection signal="focus_entered" from="homescreen/mainmenu" to="homescreen/mainmenu" method="_on_focus_entered"]
+[connection signal="mouse_entered" from="homescreen/mainmenu" to="homescreen/mainmenu" method="_on_mouse_entered"]
 [connection signal="pressed" from="homescreen/mainmenu" to="." method="_on_mainmenu_pressed"]
 [connection signal="pressed" from="homescreen/mainmenu" to="homescreen/mainmenu" method="_on_pressed"]
 [connection signal="focus_entered" from="homescreen/restart" to="homescreen/restart" method="_on_focus_entered"]
+[connection signal="mouse_entered" from="homescreen/restart" to="homescreen/restart" method="_on_mouse_entered"]
 [connection signal="pressed" from="homescreen/restart" to="." method="_on_restart_pressed"]
 [connection signal="pressed" from="homescreen/restart" to="homescreen/restart" method="_on_pressed"]
-[connection signal="focus_entered" from="homescreen/evidence" to="." method="_on_evidence_focus_entered"]
 [connection signal="focus_entered" from="homescreen/evidence" to="homescreen/evidence" method="_on_focus_entered"]
+[connection signal="mouse_entered" from="homescreen/evidence" to="homescreen/evidence" method="_on_mouse_entered"]
 [connection signal="pressed" from="homescreen/evidence" to="." method="_on_evidence_pressed"]
 [connection signal="pressed" from="homescreen/evidence" to="homescreen/evidence" method="_on_pressed"]
 [connection signal="focus_entered" from="homescreen/wiki" to="homescreen/wiki" method="_on_focus_entered"]
+[connection signal="mouse_entered" from="homescreen/wiki" to="homescreen/wiki" method="_on_mouse_entered"]
 [connection signal="pressed" from="homescreen/wiki" to="." method="_on_wiki_pressed"]
 [connection signal="pressed" from="homescreen/wiki" to="homescreen/wiki" method="_on_pressed"]
 [connection signal="focus_entered" from="homescreen/stats" to="homescreen/stats" method="_on_focus_entered"]
+[connection signal="mouse_entered" from="homescreen/stats" to="homescreen/stats" method="_on_mouse_entered"]
 [connection signal="pressed" from="homescreen/stats" to="homescreen/stats" method="_on_pressed"]
 [connection signal="focus_entered" from="notes/evidenceContainer/evidences/EvidenceChecker/IsEMF5" to="notes/evidenceContainer/evidences/EvidenceChecker/IsEMF5" method="_on_focus_entered"]
 [connection signal="toggled" from="notes/evidenceContainer/evidences/EvidenceChecker/IsEMF5" to="." method="_on_is_emf_5_toggled"]
@@ -1047,52 +1068,72 @@ libraries = {
 [connection signal="toggled" from="notes/evidenceContainer/evidences/EvidenceChecker/IsQuija" to="." method="_on_is_quija_toggled"]
 [connection signal="toggled" from="notes/evidenceContainer/evidences/EvidenceChecker/IsQuija" to="notes/evidenceContainer/evidences/EvidenceChecker/IsQuija" method="_on_toggled"]
 [connection signal="focus_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/kitsune" to="wiki/menu/ghosts/ScrollContainer/GhostList/kitsune" method="_on_focus_entered"]
+[connection signal="mouse_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/kitsune" to="wiki/menu/ghosts/ScrollContainer/GhostList/kitsune" method="_on_mouse_entered"]
 [connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/kitsune" to="." method="_on_kitsune_pressed"]
 [connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/kitsune" to="wiki/menu/ghosts/ScrollContainer/GhostList/kitsune" method="_on_pressed"]
 [connection signal="focus_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/demon" to="wiki/menu/ghosts/ScrollContainer/GhostList/demon" method="_on_focus_entered"]
+[connection signal="mouse_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/demon" to="wiki/menu/ghosts/ScrollContainer/GhostList/demon" method="_on_mouse_entered"]
 [connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/demon" to="." method="_on_demon_pressed"]
 [connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/demon" to="wiki/menu/ghosts/ScrollContainer/GhostList/demon" method="_on_pressed"]
 [connection signal="focus_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/poltergeist" to="wiki/menu/ghosts/ScrollContainer/GhostList/poltergeist" method="_on_focus_entered"]
+[connection signal="mouse_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/poltergeist" to="wiki/menu/ghosts/ScrollContainer/GhostList/poltergeist" method="_on_mouse_entered"]
 [connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/poltergeist" to="." method="_on_poltergeist_pressed"]
 [connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/poltergeist" to="wiki/menu/ghosts/ScrollContainer/GhostList/poltergeist" method="_on_pressed"]
 [connection signal="focus_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/bloody_mary" to="wiki/menu/ghosts/ScrollContainer/GhostList/bloody_mary" method="_on_focus_entered"]
+[connection signal="mouse_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/bloody_mary" to="wiki/menu/ghosts/ScrollContainer/GhostList/bloody_mary" method="_on_mouse_entered"]
 [connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/bloody_mary" to="." method="_on_bloody_mary_pressed"]
 [connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/bloody_mary" to="wiki/menu/ghosts/ScrollContainer/GhostList/bloody_mary" method="_on_pressed"]
 [connection signal="focus_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/banshee" to="wiki/menu/ghosts/ScrollContainer/GhostList/banshee" method="_on_focus_entered"]
+[connection signal="mouse_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/banshee" to="wiki/menu/ghosts/ScrollContainer/GhostList/banshee" method="_on_mouse_entered"]
 [connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/banshee" to="." method="_on_banshee_pressed"]
 [connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/banshee" to="wiki/menu/ghosts/ScrollContainer/GhostList/banshee" method="_on_pressed"]
 [connection signal="focus_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/wichtel" to="wiki/menu/ghosts/ScrollContainer/GhostList/wichtel" method="_on_focus_entered"]
+[connection signal="mouse_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/wichtel" to="wiki/menu/ghosts/ScrollContainer/GhostList/wichtel" method="_on_mouse_entered"]
 [connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/wichtel" to="." method="_on_wichtel_pressed"]
 [connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/wichtel" to="wiki/menu/ghosts/ScrollContainer/GhostList/wichtel" method="_on_pressed"]
 [connection signal="focus_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/hellrider" to="wiki/menu/ghosts/ScrollContainer/GhostList/hellrider" method="_on_focus_entered"]
+[connection signal="mouse_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/hellrider" to="wiki/menu/ghosts/ScrollContainer/GhostList/hellrider" method="_on_mouse_entered"]
 [connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/hellrider" to="." method="_on_hellrider_pressed"]
 [connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/hellrider" to="wiki/menu/ghosts/ScrollContainer/GhostList/hellrider" method="_on_pressed"]
 [connection signal="focus_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/gespenst" to="wiki/menu/ghosts/ScrollContainer/GhostList/gespenst" method="_on_focus_entered"]
+[connection signal="mouse_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/gespenst" to="wiki/menu/ghosts/ScrollContainer/GhostList/gespenst" method="_on_mouse_entered"]
 [connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/gespenst" to="." method="_on_gespenst_pressed"]
 [connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/gespenst" to="wiki/menu/ghosts/ScrollContainer/GhostList/gespenst" method="_on_pressed"]
 [connection signal="focus_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/shadow" to="wiki/menu/ghosts/ScrollContainer/GhostList/shadow" method="_on_focus_entered"]
+[connection signal="mouse_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/shadow" to="wiki/menu/ghosts/ScrollContainer/GhostList/shadow" method="_on_mouse_entered"]
 [connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/shadow" to="." method="_on_shadow_pressed"]
 [connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/shadow" to="wiki/menu/ghosts/ScrollContainer/GhostList/shadow" method="_on_pressed"]
 [connection signal="visibility_changed" from="wiki/overview" to="." method="_on_overview_visibility_changed"]
 [connection signal="focus_entered" from="wiki/overview/back" to="wiki/overview/back" method="_on_focus_entered"]
+[connection signal="mouse_entered" from="wiki/overview/back" to="wiki/overview/back" method="_on_mouse_entered"]
 [connection signal="pressed" from="wiki/overview/back" to="." method="_on_back_pressed"]
 [connection signal="pressed" from="wiki/overview/back" to="wiki/overview/back" method="_on_pressed"]
 [connection signal="visibility_changed" from="settings" to="." method="_on_settings_visibility_changed"]
 [connection signal="focus_entered" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/master" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/master" method="_on_focus_entered"]
+[connection signal="mouse_entered" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/master" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/master" method="_on_mouse_entered"]
 [connection signal="value_changed" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/master" to="." method="_on_master_value_changed"]
 [connection signal="focus_entered" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/sfx" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/sfx" method="_on_focus_entered"]
+[connection signal="mouse_entered" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/sfx" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/sfx" method="_on_mouse_entered"]
 [connection signal="value_changed" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/sfx" to="." method="_on_sfx_value_changed"]
 [connection signal="focus_entered" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/ambient" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/ambient" method="_on_focus_entered"]
+[connection signal="mouse_entered" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/ambient" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/ambient" method="_on_mouse_entered"]
 [connection signal="value_changed" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/ambient" to="." method="_on_ambient_value_changed"]
 [connection signal="focus_entered" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/music" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/music" method="_on_focus_entered"]
+[connection signal="mouse_entered" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/music" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/music" method="_on_mouse_entered"]
 [connection signal="value_changed" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/music" to="." method="_on_music_value_changed"]
+[connection signal="focus_entered" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/ui_sfx" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/ui_sfx" method="_on_focus_entered"]
+[connection signal="mouse_entered" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/ui_sfx" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/ui_sfx" method="_on_mouse_entered"]
+[connection signal="value_changed" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/ui_sfx" to="." method="_on_ui_sfx_value_changed"]
 [connection signal="focus_entered" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help" method="_on_focus_entered"]
+[connection signal="mouse_entered" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help" method="_on_mouse_entered"]
 [connection signal="toggled" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help" to="." method="_on_player_help_toggled"]
 [connection signal="toggled" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help" method="_on_toggled"]
 [connection signal="focus_entered" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/input_hints" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/input_hints" method="_on_focus_entered"]
+[connection signal="mouse_entered" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/input_hints" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/input_hints" method="_on_mouse_entered"]
 [connection signal="toggled" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/input_hints" to="." method="_on_input_hints_toggled"]
 [connection signal="toggled" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/input_hints" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/input_hints" method="_on_toggled"]
 [connection signal="focus_entered" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/joystick_left" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/joystick_left" method="_on_focus_entered"]
+[connection signal="mouse_entered" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/joystick_left" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/joystick_left" method="_on_mouse_entered"]
 [connection signal="toggled" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/joystick_left" to="." method="_on_joystick_left_toggled"]
 [connection signal="toggled" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/joystick_left" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/joystick_left" method="_on_toggled"]
 [connection signal="focus_entered" from="homebutton" to="homebutton" method="_on_focus_entered"]
