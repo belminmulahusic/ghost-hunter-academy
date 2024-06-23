@@ -126,6 +126,15 @@ script = ExtResource("7_io5k2")
 layout_mode = 2
 focus_neighbor_top = NodePath("../PlayButton")
 focus_neighbor_bottom = NodePath("../PlayButton")
+texture_normal = ExtResource("6_pfpbt")
+texture_pressed = ExtResource("7_5wq5m")
+texture_focused = ExtResource("6_vg6xn")
+stretch_mode = 3
+
+[node name="CharCreatorButton" type="TextureButton" parent="main/MenuButtons"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../PlayButton")
+focus_neighbor_bottom = NodePath("../PlayButton")
 focus_mode = 0
 texture_normal = ExtResource("6_pfpbt")
 texture_pressed = ExtResource("7_5wq5m")
@@ -349,7 +358,7 @@ script = ExtResource("23_nwiuq")
 [connection signal="focus_entered" from="main/MenuButtons/OptionButton" to="main/MenuButtons/OptionButton" method="_on_focus_entered"]
 [connection signal="mouse_entered" from="main/MenuButtons/OptionButton" to="main/MenuButtons/OptionButton" method="_on_mouse_entered"]
 [connection signal="pressed" from="main/MenuButtons/OptionButton" to="." method="_on_option_button_pressed"]
-[connection signal="pressed" from="main/MenuButtons/OptionButton" to="main/MenuButtons/OptionButton" method="_on_pressed"]
+[connection signal="pressed" from="main/MenuButtons/CharCreatorButton" to="." method="_on_char_creator_button_pressed"]
 [connection signal="visibility_changed" from="options" to="." method="_on_options_visibility_changed"]
 [connection signal="focus_entered" from="options/back_to_main" to="options/back_to_main" method="_on_focus_entered"]
 [connection signal="mouse_entered" from="options/back_to_main" to="options/back_to_main" method="_on_mouse_entered"]

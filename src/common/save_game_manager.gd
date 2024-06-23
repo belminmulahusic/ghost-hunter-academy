@@ -16,7 +16,8 @@ func load_game() -> void:
 		return
 
 	for data: BaseSaveData in game_save.data:
-		var parent := get_tree().root.get_node(data.scene_path)
-		if is_instance_valid(parent) and parent.has_method("on_load"):
-			@warning_ignore("unsafe_method_access")
-			parent.on_load(data)
+		if has_node(data.scene_path):
+			var parent := get_node(data.scene_path)
+			if is_instance_valid(parent) and parent.has_method("on_load"):
+				@warning_ignore("unsafe_method_access")
+				parent.on_load(data)

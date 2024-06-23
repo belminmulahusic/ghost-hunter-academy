@@ -37,6 +37,12 @@ var is_on_exorcism_cooldown: bool
 @onready var exorcism_timer: Timer = $ExorcismTimer
 @onready var academy_points: AcademyPoints = $AcademyPoints
 
+@onready var body_sprite: Sprite2D = $Skeleton/Body
+@onready var eyes_sprite: Sprite2D = $Skeleton/Eyes
+@onready var outfit_sprite: Sprite2D = $Skeleton/Outfit
+@onready var hairstyle_sprite: Sprite2D = $Skeleton/Hairstyle
+@onready var accessories_sprite: Sprite2D = $Skeleton/Accessories
+
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var animation_mode: AnimationNodeStateMachinePlayback = (
 	animation_tree.get("parameters/playback"))
@@ -50,6 +56,31 @@ var is_on_exorcism_cooldown: bool
 
 
 func _ready() -> void:
+	var skin_helper := SkinHelper.new()
+	var type: SkinHelper.SpriteType = SkinHelper.SpriteType.BODY
+	while type != SkinHelper.SpriteType.NONE:
+		match type:
+			SkinHelper.SpriteType.BODY:
+				body_sprite.texture =\
+						load(skin_helper.SKIN_PATH + skin_helper.type_asset_path[type])
+			SkinHelper.SpriteType.EYES:
+				eyes_sprite.texture =\
+						load(skin_helper.SKIN_PATH + skin_helper.type_asset_path[type])
+			SkinHelper.SpriteType.OUTFIT:
+				outfit_sprite.texture =\
+						load(skin_helper.SKIN_PATH + skin_helper.type_asset_path[type])
+			SkinHelper.SpriteType.HAIRSTYLE:
+				hairstyle_sprite.texture =\
+						load(skin_helper.SKIN_PATH + skin_helper.type_asset_path[type])
+			SkinHelper.SpriteType.ACCESSORIES:
+				if skin_helper.type_index[type] == 0:
+					accessories_sprite.texture = null
+				else:
+					accessories_sprite.texture =\
+							load(skin_helper.SKIN_PATH + skin_helper.type_asset_path[type])
+		type = SkinHelper.next_sprite_type_value(type)
+	skin_helper.queue_free()
+
 	Global.endurance_status.min_value = 0
 	Global.endurance_status.max_value = ENDURANCE_MAX
 	Global.endurance_status.step = 1
