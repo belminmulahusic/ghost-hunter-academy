@@ -1,6 +1,8 @@
 class_name PlayerInventory
 extends Node
 
+const SAVE_GROUP_NAME := "inventory_save"
+
 @export var inventory_size := 4
 
 var inventory: Array[Item]
@@ -63,11 +65,9 @@ func clear_inventory() -> void:
 	active_slot_index = 0
 
 func on_save(data: Array[BaseSaveData]) -> void:
-	var path := "inventory_save"
-
 	data.append_array(
 		inventory.filter(func(item: Item) -> bool: return item and item.is_consumable).map(
-			func(item: Item) -> ItemSaveData: return ItemSaveData.new(item.id, path)
+			func(item: Item) -> ItemSaveData: return ItemSaveData.new(item.id, SAVE_GROUP_NAME)
 		)
 	)
 
