@@ -51,6 +51,7 @@ var is_on_exorcism_cooldown: bool
 @onready var camera : Camera2D = $Camera2D
 @onready var hp_ui: TextureProgressBar = Global.player_hp
 @onready var exorcism_effects: AnimatedSprite2D = $effects
+@onready var hit_sound: AudioStream = preload("res://player/assets/hit_sound.mp3")
 #Regarding weird error messages on project startup
 # https://github.com/godotengine/godot/issues/85456
 
@@ -169,7 +170,25 @@ func _physics_process(_delta: float) -> void:
 		direction = Input.get_vector("move_left", "move_right", "move_up", "move_down", 0.1)
 
 	if direction.length() > 0 && moving_allowed && Global.player_controls_enabled:
-		Global.sound.footsteps_start(direction)
+		if !Global.sound.footstep_player.playing:
+			Global.sound.footstep_player.play()
+		if Global.player.is_running:
+			Global.sound.footstep_player.pitch_scale = 1.5
+		else:
+			if Global.sound.is_greater_or_less(direction, 0.5):
+				Global.sound.footstep_player.pitch_scale = 1
+			else:
+				Global.sound.footstep_player.pitch_scale = 0.5
+
+		if !Global.sound.footstep_player.playing:
+			Global.sound.footstep_player.play()
+		if Global.player.is_running:
+			Global.sound.footstep_player.pitch_scale = 1.5
+		else:
+			if Global.sound.is_greater_or_less(direction, 0.5):
+				Global.sound.footstep_player.pitch_scale = 1
+			else:
+				Global.sound.footstep_player.pitch_scale = 0.5
 		velocity = velocity.move_toward(direction * current_speed, ACCELERATION)
 		animation_tree["parameters/Run/BlendSpaceRun/blend_position"] = direction
 		animation_tree["parameters/Idle/blend_position"] = direction
@@ -179,7 +198,7 @@ func _physics_process(_delta: float) -> void:
 		is_moving = true
 		animation_mode.travel("Run")
 	else:
-		Global.sound.footsteps_stop()
+		Global.sound.footstep_player.stop()
 		animation_mode.travel("Idle")
 		is_moving = false
 		velocity = velocity.move_toward(Vector2.ZERO, ACCELERATION)
@@ -207,6 +226,7 @@ func _on_exorcism_range_body_exited(body: Node2D) -> void:
 
 
 func damage(amount: int) -> bool:
+	Global.sound.play_fx(hit_sound, Global.sound.hit_volume)
 	Global.sound.play_damage_sound()
 	current_hp -= amount
 	if current_hp < 0:

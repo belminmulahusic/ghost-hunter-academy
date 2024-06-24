@@ -2,7 +2,7 @@ class_name ExorcismEffect
 extends ItemEffect
 
 func execute() -> bool:
-	Global.sound.play_exorcism_sound(item.name)
+	Global.sound.play_fx(item.audio, Global.sound.talisman_volume)
 	play_execute_animation()
 	if (Global.ghost.state == Global.ghost.State.ROAMING
 	&& item.id != Global.ghost.ghost_object.exorcism_item):

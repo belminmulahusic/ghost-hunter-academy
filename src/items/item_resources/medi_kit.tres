@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://cijoxk2335eao"]
+[gd_resource type="Resource" script_class="ItemData" load_steps=4 format=3 uid="uid://cijoxk2335eao"]
 
 [ext_resource type="Script" path="res://items/item_data.gd" id="1_j73b2"]
+[ext_resource type="AudioStream" uid="uid://cpllew0jjr15j" path="res://items/healing/assets/heal_sound.ogg" id="1_mipuh"]
 [ext_resource type="Texture2D" uid="uid://dugx21tqxtc7o" path="res://items/healing/medikit/assets/medikit_32x32.png" id="2_ul4xm"]
 
 [resource]
@@ -13,3 +14,4 @@ effect_path = "res://items/healing/medikit/medikit_effect.gd"
 type = 0
 max_cooldown = 0
 is_consumable = true
+audio = ExtResource("1_mipuh")

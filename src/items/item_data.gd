@@ -10,6 +10,7 @@ extends Resource
 @export var place_item_texture: Texture  # displayed when placed; can be null
 @export var max_cooldown: int
 @export var is_consumable: bool
+@export var audio: AudioStream
 
 
 func data_to_item() -> Item:
@@ -35,5 +36,6 @@ func data_to_item() -> Item:
 		place_item_texture,
 		ui_scene,
 		max_cooldown,
-		is_consumable
+		is_consumable,
+		audio
 	)

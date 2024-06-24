@@ -13,6 +13,7 @@ var item_room: Room
 var max_cooldown: int
 var place_item_scene := preload("res://items/place_item.tscn")
 var is_consumable: bool
+var audio: AudioStream
 
 func _init(
 	_id: int,
@@ -23,7 +24,8 @@ func _init(
 	_place_item_texture: Texture = null,
 	_ui_scene: Control = null,
 	_max_cooldown: int = 0,
-	_is_consumable: bool = false
+	_is_consumable: bool = false,
+	_audio:AudioStream = null
 ) -> void:
 	self.id = _id
 	self.name = _name
@@ -34,7 +36,7 @@ func _init(
 	self.max_cooldown = _max_cooldown
 	self.ui_scene = _ui_scene
 	self.is_consumable = _is_consumable
-
+	self.audio = _audio
 	if ui_scene and is_instance_valid(Global.item_hud):
 		Global.item_hud.add_child(ui_scene)
 	if effect:

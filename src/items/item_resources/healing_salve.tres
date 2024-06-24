@@ -1,5 +1,6 @@
-[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://dkcixn1peqqtb"]
+[gd_resource type="Resource" script_class="ItemData" load_steps=4 format=3 uid="uid://dkcixn1peqqtb"]
 
+[ext_resource type="AudioStream" uid="uid://cpllew0jjr15j" path="res://items/healing/assets/heal_sound.ogg" id="1_8nrpy"]
 [ext_resource type="Script" path="res://items/item_data.gd" id="1_aaack"]
 [ext_resource type="Texture2D" uid="uid://bul154uegit62" path="res://items/healing/healing_salve/assets/Medicine03.png" id="2_hwhlu"]
 
@@ -13,3 +14,4 @@ effect_path = "res://items/healing/healing_salve/healing_salve_effect.gd"
 type = 0
 max_cooldown = 0
 is_consumable = true
+audio = ExtResource("1_8nrpy")
