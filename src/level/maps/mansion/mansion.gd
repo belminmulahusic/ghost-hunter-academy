@@ -344,7 +344,7 @@ func _on_masterbedroom_light_area_body_entered(body: Node2D) -> void:
 		bedside_lamp.visible = !bedside_lamp.visible
 		Global.sound.play_lamp_sound(bedside_lamp.position)
 		Global.ghost_interaction.new_emf_event(bedside_lamp.position, 15)
-		
+
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:

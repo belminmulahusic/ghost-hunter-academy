@@ -116,7 +116,7 @@ func _process(delta: float) -> void:
 	if Global.is_hiding:
 		remaining_hiding_time = active_button_container.hiding_timer.time_left
 		Global.current_level.set_hiding_carpets(remaining_hiding_time / hiding_time)
-	
+
 	if !Global.is_hiding && !carpets_loaded:
 		if remaining_hiding_time != hiding_time:
 			remaining_hiding_time += delta * hiding_recharge_speed
