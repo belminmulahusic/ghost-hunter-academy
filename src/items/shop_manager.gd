@@ -10,6 +10,14 @@ var delivery_queue: Array[Item] = []
 func _ready() -> void:
 	Global.item_bought.connect(buy)
 
+
+func can_buy(id: int) -> bool:
+	var shop_item: ShopItemData = (
+		shop_items.filter(func(item: ShopItemData) -> bool: return item.item.id == id).front()
+		as ShopItemData
+	)
+	return Global.player.academy_points.value >= shop_item.price
+
 func buy(id: int) -> void:
 	var shop_item: ShopItemData = (
 		shop_items.filter(func(item: ShopItemData) -> bool: return item.item.id == id).front()
