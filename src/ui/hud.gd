@@ -4,7 +4,7 @@ extends CanvasLayer
 signal fading_animation_finished
 
 @export var hiding_time: float
-@export var hiding_cooldown_time: float
+@export var hiding_recharge_speed: float
 
 var use_texture := preload("res://ui/hotbar/assets/buttons/use_button.png")
 var use_texture_pressed := preload("res://ui/hotbar/assets/buttons/use_button_pressed.png")
@@ -22,7 +22,6 @@ var pickup_item: Array[PlaceItem] = []
 var evidence_helper: EvidenceHelper
 var phone_animation_finished: bool = true
 var carpets_loaded := true
-var hiding_recharge_speed: float
 
 var active_button_container: ButtonContainer
 var active_virtual_joystick: VirtualJoystick
@@ -93,7 +92,6 @@ func _ready() -> void:
 # show input hints or buttons when needed
 	_on_joy_connection_changed(0, false)
 	remaining_hiding_time = hiding_time
-	hiding_recharge_speed = hiding_time / hiding_cooldown_time
 
 func _process(delta: float) -> void:
 	if(Global.in_hiding_area && Global.is_hiding_possible):
@@ -118,7 +116,7 @@ func _process(delta: float) -> void:
 	if Global.is_hiding:
 		remaining_hiding_time = active_button_container.hiding_timer.time_left
 		Global.current_level.set_hiding_carpets(remaining_hiding_time / hiding_time)
-
+	
 	if !Global.is_hiding && !carpets_loaded:
 		if remaining_hiding_time != hiding_time:
 			remaining_hiding_time += delta * hiding_recharge_speed
@@ -298,15 +296,8 @@ func _on_transition_player_animation_finished(anim_name: String) -> void:
 	if anim_name == "fade_to_black" || "fade_from_black":
 		fading_animation_finished.emit()
 
-
-func _on_hiding_cooldown_timeout() -> void:
-	Global.is_hiding_possible = true
-
-
 func _on_hiding_timer_timeout() -> void:
 	_on_hide_button_pressed()
-	Global.is_hiding_possible = false
-	active_button_container.hiding_cooldown.start(hiding_cooldown_time)
 
 
 func _on_hide_button_pressed() -> void:
@@ -360,7 +351,6 @@ func _leaving_hiding() -> void:
 	endurance_status.show()
 	active_button_container.hiding_timer.stop()
 	carpets_loaded = false
-	#active_button_container.hiding_cooldown.start(hide_cooldown_time)
 	_update_hotbar()
 
 
