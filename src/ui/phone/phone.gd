@@ -15,12 +15,18 @@ var silver_bullet := preload("res://items/exorcism_items/assets/silver_bullet_32
 var talisman := preload("res://items/exorcism_items/assets/talisman_32.png")
 var mirror := preload("res://items/exorcism_items/assets/mirror_32.png")
 var controller_input : bool = false
+var shop_selected_item_id : int
 
 @onready var homescreen: Control = $homescreen
 @onready var home_button: TextureButtonPlus = $homebutton
 @onready var evidence_app: Control = $notes
 @onready var filtered_ghosts_con: VBoxContainer = $notes/ghostContainer/ghosts/FilteredGhosts
 @onready var wiki_app: Control = $wiki
+@onready var shop_app: Control = $shop
+@onready var shop_item_list : VBoxContainer = $shop/margin/ScrollContainer/items
+@onready var shop_item_name : Label = $shop/selected_item_name
+@onready var shop_item_icon : Sprite2D = $shop/item_icon
+@onready var shop_buy_button : ButtonPlus = $shop/buy_button
 @onready var wiki_menu: Control = $wiki/menu
 @onready var wiki_overview: Control = $wiki/overview
 @onready var ghost_text: RichTextLabel = $wiki/overview/MarginContainer/text
@@ -28,6 +34,7 @@ var controller_input : bool = false
 @onready var wiki_menu_scroll_con: RichTextLabel = $wiki/overview/MarginContainer/text
 @onready var animations: AnimationPlayer = $animations
 @onready var ap_count : Label = $homescreen/academy_points/count
+@onready var shop_ap_count : Label = $shop/academy_points/count
 @onready var settings_app: Control = $settings
 @onready
 var master_slider: HSliderPlus = (
@@ -77,7 +84,6 @@ func _ready() -> void:
 	if !DisplayServer.is_touchscreen_available():
 		for button : Control in get_tree().get_nodes_in_group("UI_buttons"):
 			button.set_focus_mode(button.FOCUS_ALL)
-
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action("ui_cancel") && self.visible && Input.is_action_just_pressed("ui_cancel"):
@@ -188,6 +194,7 @@ func _on_is_quija_toggled(toggled_on: bool) -> void:
 
 
 func _on_homebutton_pressed() -> void:
+	update_ap_counter()
 	if current_app && current_app != homescreen:
 		current_app.hide()
 		current_app = homescreen
@@ -400,9 +407,46 @@ func _on_mainmenu_pressed() -> void:
 
 
 func _on_shop_pressed() -> void:
+	current_app = shop_app
+	homescreen.hide()
+	current_app.show()
+	if home_button.focus_mode:
+		home_button.grab_focus()
 	Global.item_bought.emit(110)
 
 
-func _on_homescreen_visibility_changed() -> void:
-	if homescreen.visible:
-		ap_count.text = str(Global.player.academy_points.value) + " $"
+func _on_shop_visibility_changed() -> void:
+	for child in shop_item_list.get_children():
+		child.queue_free()
+	var shop_items := Global.shop.shop_items
+
+	for item in shop_items:
+		var item_button : ButtonPlus = ButtonPlus.new()
+		item_button.text = item.item.name
+		shop_item_list.add_child(item_button)
+		item_button.connect("pressed", Callable(self, "_on_shop_item_selected").bind(item))
+
+func _on_shop_item_selected(data : ShopItemData) -> void:
+	print(Global.player.academy_points)
+	shop_selected_item_id = data.item.id
+	shop_item_name.text = data.item.name
+	shop_item_icon.texture = data.item.texture
+	check_shop_button()
+
+
+func _on_buy_button_pressed() -> void:
+	check_shop_button()
+	update_ap_counter()
+	Global.shop.buy(shop_selected_item_id)
+
+
+func update_ap_counter() -> void:
+	var new_count : String = str(Global.player.academy_points.value) + " $"
+	ap_count.text = new_count
+	shop_ap_count.text = new_count
+
+func check_shop_button() -> void:
+	if Global.shop.can_buy(shop_selected_item_id):
+		shop_buy_button.disabled = false
+	else:
+		shop_buy_button.disabled = true

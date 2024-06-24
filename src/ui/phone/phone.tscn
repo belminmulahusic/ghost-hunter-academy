@@ -1,4 +1,4 @@
-[gd_scene load_steps=70 format=3 uid="uid://b4kbv4omsdhyo"]
+[gd_scene load_steps=80 format=3 uid="uid://b4kbv4omsdhyo"]
 
 [ext_resource type="Script" path="res://ui/phone/phone.gd" id="1_ug52c"]
 [ext_resource type="Texture2D" uid="uid://bcsefmn58f4p3" path="res://ui/phone/assets/phone.png" id="2_e7waa"]
@@ -46,6 +46,9 @@
 [ext_resource type="Texture2D" uid="uid://1kej7b6ylgr7" path="res://ui/phone/assets/gears.png" id="35_iwnne"]
 [ext_resource type="Script" path="res://custom_buttons/HSliderPlus.gd" id="38_w57ct"]
 [ext_resource type="Script" path="res://custom_buttons/CheckButtonPlus.gd" id="39_2j3q5"]
+[ext_resource type="Texture2D" uid="uid://44i4l3tqwb27" path="res://ui/assets/shop_item_template.png" id="43_qkrpb"]
+[ext_resource type="Texture2D" uid="uid://bdioj8mpo3w8q" path="res://ui/assets/shop_item__pressed_template.png" id="44_20rk2"]
+[ext_resource type="Texture2D" uid="uid://p1bnlagohkje" path="res://ui/assets/shop_item__focus_template.png" id="45_tiqeg"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ln2yb"]
 
@@ -161,6 +164,46 @@ Label/constants/outline_size = 4
 [sub_resource type="Theme" id="Theme_f6sgd"]
 default_font = ExtResource("19_fs16u")
 
+[sub_resource type="Theme" id="Theme_h8gq7"]
+Button/colors/font_outline_color = Color(0, 0, 0, 1)
+Button/constants/outline_size = 4
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d703v"]
+texture = ExtResource("45_tiqeg")
+texture_margin_left = 12.0
+texture_margin_top = 5.0
+texture_margin_right = 12.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p1rwx"]
+texture = ExtResource("43_qkrpb")
+texture_margin_left = 12.0
+texture_margin_top = 5.0
+texture_margin_right = 12.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e64ye"]
+texture = ExtResource("44_20rk2")
+texture_margin_left = 12.0
+texture_margin_top = 5.0
+texture_margin_right = 12.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="Theme" id="Theme_iart2"]
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/styles/focus = null
+Button/styles/hover = SubResource("StyleBoxTexture_d703v")
+Button/styles/normal = SubResource("StyleBoxTexture_p1rwx")
+Button/styles/pressed = SubResource("StyleBoxTexture_e64ye")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jye86"]
+texture = ExtResource("43_qkrpb")
+modulate_color = Color(0.0196078, 0.819608, 0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i2ix2"]
+texture = ExtResource("43_qkrpb")
+modulate_color = Color(0.564706, 0.564706, 0.564706, 0.858824)
+
 [sub_resource type="Animation" id="Animation_a80cq"]
 resource_name = "close"
 length = 0.5
@@ -212,6 +255,7 @@ theme = SubResource("Theme_u01ix")
 script = ExtResource("1_ug52c")
 
 [node name="homescreen" type="Control" parent="."]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = -140.0
@@ -1048,6 +1092,108 @@ focus_mode = 0
 text = "joystick left"
 script = ExtResource("39_2j3q5")
 
+[node name="shop" type="Control" parent="."]
+visible = false
+anchors_preset = 0
+offset_left = -143.0
+offset_top = -61.0
+offset_right = 122.0
+offset_bottom = 73.0
+theme = SubResource("Theme_h8gq7")
+
+[node name="background" type="ColorRect" parent="shop"]
+layout_mode = 0
+offset_right = 265.0
+offset_bottom = 134.0
+color = Color(0.72549, 0.72549, 0.72549, 1)
+
+[node name="top_bar" type="ColorRect" parent="shop/background"]
+layout_mode = 0
+offset_right = 267.0
+offset_bottom = 8.0
+color = Color(0.235294, 0.254902, 0.360784, 1)
+
+[node name="overlay" type="ColorRect" parent="shop/background"]
+layout_mode = 0
+offset_left = 149.0
+offset_top = 50.0
+offset_right = 241.0
+offset_bottom = 97.0
+color = Color(0.407843, 0.407843, 0.407843, 0.466667)
+
+[node name="margin" type="MarginContainer" parent="shop"]
+clip_contents = true
+layout_mode = 0
+offset_left = 2.0
+offset_top = 8.0
+offset_right = 138.0
+offset_bottom = 132.0
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="shop/margin"]
+layout_mode = 2
+
+[node name="items" type="VBoxContainer" parent="shop/margin/ScrollContainer"]
+layout_mode = 2
+theme = SubResource("Theme_iart2")
+
+[node name="ButtonPlus" type="Button" parent="shop/margin/ScrollContainer/items"]
+visible = false
+layout_mode = 2
+text = "Medical KIT"
+script = ExtResource("30_n6dyo")
+
+[node name="ButtonPlus2" type="Button" parent="shop/margin/ScrollContainer/items"]
+visible = false
+layout_mode = 2
+text = "HEALTH POTION"
+script = ExtResource("30_n6dyo")
+
+[node name="buy_button" type="Button" parent="shop"]
+layout_mode = 0
+offset_left = 169.0
+offset_top = 103.0
+offset_right = 224.0
+offset_bottom = 127.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.65098, 0.65098, 0.65098, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_jye86")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_i2ix2")
+text = "B U Y"
+script = ExtResource("30_n6dyo")
+
+[node name="selected_item_name" type="Label" parent="shop"]
+layout_mode = 0
+offset_left = 126.0
+offset_top = 37.0
+offset_right = 266.0
+offset_bottom = 53.0
+text = "MEDIKIT"
+horizontal_alignment = 1
+
+[node name="item_icon" type="Sprite2D" parent="shop"]
+position = Vector2(193, 72)
+
+[node name="academy_points" type="TextureRect" parent="shop"]
+offset_left = 143.0
+offset_top = 12.0
+offset_right = 245.47
+offset_bottom = 30.385
+texture = ExtResource("26_f8jmn")
+expand_mode = 1
+
+[node name="count" type="Label" parent="shop/academy_points"]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 1.0
+offset_right = 96.0
+offset_bottom = 17.0
+text = "120000$"
+label_settings = SubResource("LabelSettings_fwafm")
+horizontal_alignment = 1
+
 [node name="phone_frame" type="Sprite2D" parent="."]
 rotation = -1.5708
 texture = ExtResource("2_e7waa")
@@ -1186,6 +1332,8 @@ libraries = {
 [connection signal="mouse_entered" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/joystick_left" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/joystick_left" method="_on_mouse_entered"]
 [connection signal="toggled" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/joystick_left" to="." method="_on_joystick_left_toggled"]
 [connection signal="toggled" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/joystick_left" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/joystick_left" method="_on_toggled"]
+[connection signal="visibility_changed" from="shop" to="." method="_on_shop_visibility_changed"]
+[connection signal="pressed" from="shop/buy_button" to="." method="_on_buy_button_pressed"]
 [connection signal="focus_entered" from="homebutton" to="homebutton" method="_on_focus_entered"]
 [connection signal="pressed" from="homebutton" to="." method="_on_homebutton_pressed"]
 [connection signal="pressed" from="homebutton" to="homebutton" method="_on_pressed"]
