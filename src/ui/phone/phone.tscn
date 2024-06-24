@@ -1,4 +1,4 @@
-[gd_scene load_steps=68 format=3 uid="uid://b4kbv4omsdhyo"]
+[gd_scene load_steps=70 format=3 uid="uid://b4kbv4omsdhyo"]
 
 [ext_resource type="Script" path="res://ui/phone/phone.gd" id="1_ug52c"]
 [ext_resource type="Texture2D" uid="uid://bcsefmn58f4p3" path="res://ui/phone/assets/phone.png" id="2_e7waa"]
@@ -37,6 +37,7 @@
 [ext_resource type="Texture2D" uid="uid://bn155pkih8v10" path="res://ui/phone/assets/back_p.png" id="23_k30qd"]
 [ext_resource type="Texture2D" uid="uid://d2ldcj2xxnj28" path="res://ui/phone/assets/back_h.png" id="24_qhiyk"]
 [ext_resource type="Texture2D" uid="uid://cerc508lcbuvl" path="res://ui/phone/assets/phone_background_wiki_page.png" id="26_06e1c"]
+[ext_resource type="Texture2D" uid="uid://j86sxyglsy2f" path="res://ui/phone/assets/academy_points_template_2.png" id="26_f8jmn"]
 [ext_resource type="Script" path="res://custom_buttons/CheckBoxPlus.gd" id="26_p4wt6"]
 [ext_resource type="Texture2D" uid="uid://b0vrberas7xf5" path="res://ui/phone/assets/ghost_wiki_background.png" id="27_5x8al"]
 [ext_resource type="Texture2D" uid="uid://8we46spm6fe2" path="res://ui/phone/assets/gravestone.png" id="28_te7bw"]
@@ -90,6 +91,10 @@ VScrollBar/styles/scroll_focus = null
 [sub_resource type="Theme" id="Theme_bmic4"]
 Label/colors/font_outline_color = Color(0, 0, 0, 1)
 Label/constants/outline_size = 4
+
+[sub_resource type="LabelSettings" id="LabelSettings_fwafm"]
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6or5l"]
 
@@ -207,7 +212,6 @@ theme = SubResource("Theme_u01ix")
 script = ExtResource("1_ug52c")
 
 [node name="homescreen" type="Control" parent="."]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = -140.0
@@ -223,9 +227,10 @@ offset_left = -7.0
 offset_top = -5.0
 offset_right = 262.0
 offset_bottom = 133.0
-color = Color(0.108507, 0.132921, 0.199212, 1)
+color = Color(0.168627, 0.227451, 0.407843, 1)
 
 [node name="TextureRect" type="TextureRect" parent="homescreen"]
+visible = false
 modulate = Color(0.419608, 0.694118, 1, 0.494118)
 layout_mode = 0
 offset_left = -4.0
@@ -237,11 +242,10 @@ texture = ExtResource("3_lu340")
 
 [node name="settings" type="TextureButton" parent="homescreen" groups=["UI_buttons"]]
 layout_mode = 0
-offset_left = 162.0
-offset_top = 68.0
-offset_right = 202.0
-offset_bottom = 108.0
-scale = Vector2(1.2, 1.2)
+offset_left = 159.0
+offset_top = 76.0
+offset_right = 199.0
+offset_bottom = 116.0
 focus_neighbor_left = NodePath("../restart")
 focus_neighbor_top = NodePath("../evidence")
 focus_neighbor_right = NodePath("../../homebutton")
@@ -267,11 +271,10 @@ text = "SETTINGS"
 
 [node name="shop" type="TextureButton" parent="homescreen" groups=["UI_buttons"]]
 layout_mode = 0
-offset_left = 19.0
-offset_top = 10.0
-offset_right = 59.0
-offset_bottom = 50.0
-scale = Vector2(1.2, 1.2)
+offset_left = 35.0
+offset_top = 24.0
+offset_right = 75.0
+offset_bottom = 64.0
 focus_neighbor_left = NodePath("../../homebutton")
 focus_neighbor_top = NodePath("../mainmenu")
 focus_neighbor_right = NodePath("../stats")
@@ -297,11 +300,10 @@ text = "SHOP"
 
 [node name="mainmenu" type="TextureButton" parent="homescreen" groups=["UI_buttons"]]
 layout_mode = 0
-offset_left = 44.0
-offset_top = 68.0
-offset_right = 84.0
-offset_bottom = 108.0
-scale = Vector2(1.2, 1.2)
+offset_left = 55.0
+offset_top = 76.0
+offset_right = 95.0
+offset_bottom = 116.0
 focus_neighbor_left = NodePath("../../homebutton")
 focus_neighbor_top = NodePath("../shop")
 focus_neighbor_right = NodePath("../restart")
@@ -327,11 +329,10 @@ text = "MAIN MENU"
 
 [node name="restart" type="TextureButton" parent="homescreen" groups=["UI_buttons"]]
 layout_mode = 0
-offset_left = 103.0
-offset_top = 68.0
-offset_right = 143.0
-offset_bottom = 108.0
-scale = Vector2(1.2, 1.2)
+offset_left = 107.0
+offset_top = 76.0
+offset_right = 147.0
+offset_bottom = 116.0
 focus_neighbor_left = NodePath("../mainmenu")
 focus_neighbor_top = NodePath("../wiki")
 focus_neighbor_right = NodePath("../settings")
@@ -357,11 +358,10 @@ text = "RESTART"
 
 [node name="evidence" type="TextureButton" parent="homescreen" groups=["UI_buttons"]]
 layout_mode = 0
-offset_left = 187.0
-offset_top = 10.0
-offset_right = 227.0
-offset_bottom = 50.0
-scale = Vector2(1.2, 1.2)
+offset_left = 178.0
+offset_top = 24.0
+offset_right = 218.0
+offset_bottom = 64.0
 focus_neighbor_left = NodePath("../wiki")
 focus_neighbor_top = NodePath("../settings")
 focus_neighbor_right = NodePath("../../homebutton")
@@ -387,11 +387,10 @@ text = "EVIDENCE"
 
 [node name="wiki" type="TextureButton" parent="homescreen" groups=["UI_buttons"]]
 layout_mode = 0
-offset_left = 131.0
-offset_top = 10.0
-offset_right = 171.0
-offset_bottom = 50.0
-scale = Vector2(1.2, 1.2)
+offset_left = 130.0
+offset_top = 24.0
+offset_right = 170.0
+offset_bottom = 64.0
 focus_neighbor_left = NodePath("../stats")
 focus_neighbor_top = NodePath("../restart")
 focus_neighbor_right = NodePath("../evidence")
@@ -417,11 +416,10 @@ text = "GHOST WIKI"
 
 [node name="stats" type="TextureButton" parent="homescreen" groups=["UI_buttons"]]
 layout_mode = 0
-offset_left = 75.0
-offset_top = 10.0
-offset_right = 115.0
-offset_bottom = 50.0
-scale = Vector2(1.2, 1.2)
+offset_left = 83.0
+offset_top = 24.0
+offset_right = 123.0
+offset_bottom = 64.0
 focus_neighbor_left = NodePath("../shop")
 focus_neighbor_top = NodePath("../restart")
 focus_neighbor_right = NodePath("../wiki")
@@ -444,6 +442,25 @@ offset_right = 52.7692
 offset_bottom = 54.4615
 scale = Vector2(0.484, 0.5)
 text = "STATS"
+
+[node name="academy_points" type="TextureRect" parent="homescreen"]
+layout_mode = 0
+offset_left = 75.0
+offset_top = 3.00001
+offset_right = 177.47
+offset_bottom = 21.385
+texture = ExtResource("26_f8jmn")
+expand_mode = 1
+
+[node name="count" type="Label" parent="homescreen/academy_points"]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 1.0
+offset_right = 96.0
+offset_bottom = 17.0
+text = "120000$"
+label_settings = SubResource("LabelSettings_fwafm")
+horizontal_alignment = 1
 
 [node name="notes" type="Control" parent="."]
 visible = false
@@ -1057,6 +1074,7 @@ libraries = {
 }
 
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="visibility_changed" from="homescreen" to="." method="_on_homescreen_visibility_changed"]
 [connection signal="focus_entered" from="homescreen/settings" to="homescreen/settings" method="_on_focus_entered"]
 [connection signal="mouse_entered" from="homescreen/settings" to="homescreen/settings" method="_on_mouse_entered"]
 [connection signal="pressed" from="homescreen/settings" to="." method="_on_settings_pressed"]

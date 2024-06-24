@@ -27,6 +27,7 @@ var controller_input : bool = false
 @onready var item: Sprite2D = $wiki/overview/exorcism/item
 @onready var wiki_menu_scroll_con: RichTextLabel = $wiki/overview/MarginContainer/text
 @onready var animations: AnimationPlayer = $animations
+@onready var ap_count : Label = $homescreen/academy_points/count
 @onready var settings_app: Control = $settings
 @onready
 var master_slider: HSliderPlus = (
@@ -400,3 +401,8 @@ func _on_mainmenu_pressed() -> void:
 
 func _on_shop_pressed() -> void:
 	Global.item_bought.emit(110)
+
+
+func _on_homescreen_visibility_changed() -> void:
+	if homescreen.visible:
+		ap_count.text = str(Global.player.academy_points.value) + " $"
