@@ -13,7 +13,7 @@ func _on_emf_reader_cooldown_timeout() -> void:
 			level = randi_range(0, 2)
 			sprite.frame = level
 			play_emf_sound(level)
-			
+
 func play_emf_sound(level: int) -> void:
 	if level > 0:
 		if !Global.sound.emf_player.playing:

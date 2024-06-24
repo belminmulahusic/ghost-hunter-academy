@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/jack_in_the_box_sound.mp3-f85c5ab8ac25e903d26
 [params]
 
 loop=false
-loop_offset=0
-bpm=0
+loop_offset=0.0
+bpm=0.0
 beat_count=0
 bar_beats=4
