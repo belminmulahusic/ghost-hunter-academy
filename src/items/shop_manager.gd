@@ -2,6 +2,7 @@ class_name ShopManager
 extends Node
 
 @export var shop_items: Array[ShopItemData]
+@export var delivery_time: float
 
 var delivery_queue: Array[Item] = []
 
@@ -9,6 +10,7 @@ var delivery_queue: Array[Item] = []
 
 func _ready() -> void:
 	Global.item_bought.connect(buy)
+	delivery_timer.wait_time = delivery_time
 
 
 func can_buy(id: int) -> bool:
