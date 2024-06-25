@@ -1,4 +1,4 @@
-[gd_scene load_steps=84 format=3 uid="uid://b4kbv4omsdhyo"]
+[gd_scene load_steps=86 format=3 uid="uid://b4kbv4omsdhyo"]
 
 [ext_resource type="Script" path="res://ui/phone/phone.gd" id="1_ug52c"]
 [ext_resource type="Texture2D" uid="uid://bcsefmn58f4p3" path="res://ui/phone/assets/phone.png" id="2_e7waa"]
@@ -51,6 +51,7 @@
 [ext_resource type="Texture2D" uid="uid://p1bnlagohkje" path="res://ui/assets/shop_item__focus_template.png" id="45_tiqeg"]
 [ext_resource type="Texture2D" uid="uid://j354to2dgq2i" path="res://ui/assets/shop_buy_template.png" id="46_wsu7v"]
 [ext_resource type="Texture2D" uid="uid://calmva8fhan2g" path="res://ui/assets/shop_buy_hover_template.png" id="47_lmyu1"]
+[ext_resource type="Texture2D" uid="uid://bgrjcbwd51ku7" path="res://ui/assets/shop_buy_focus_template.png" id="48_7ti48"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ln2yb"]
 
@@ -201,6 +202,9 @@ outline_color = Color(0, 0, 0, 1)
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jye86"]
 texture = ExtResource("46_wsu7v")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2ui1x"]
+texture = ExtResource("47_lmyu1")
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6ys3y"]
 texture = ExtResource("43_qkrpb")
 modulate_color = Color(0.00392157, 0.360784, 0, 1)
@@ -210,7 +214,7 @@ texture = ExtResource("43_qkrpb")
 modulate_color = Color(0.564706, 0.564706, 0.564706, 0.858824)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fffmy"]
-texture = ExtResource("47_lmyu1")
+texture = ExtResource("48_7ti48")
 
 [sub_resource type="Animation" id="Animation_a80cq"]
 resource_name = "close"
@@ -1169,6 +1173,7 @@ focus_neighbor_right = NodePath("../../../homebutton")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_disabled_color = Color(0.65098, 0.65098, 0.65098, 1)
 theme_override_styles/normal = SubResource("StyleBoxTexture_jye86")
+theme_override_styles/hover = SubResource("StyleBoxTexture_2ui1x")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_6ys3y")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_i2ix2")
 theme_override_styles/focus = SubResource("StyleBoxTexture_fffmy")
@@ -1368,6 +1373,7 @@ libraries = {
 [connection signal="focus_entered" from="shop/item_overview/buy_button" to="shop/item_overview/buy_button" method="_on_focus_entered"]
 [connection signal="mouse_entered" from="shop/item_overview/buy_button" to="shop/item_overview/buy_button" method="_on_mouse_entered"]
 [connection signal="pressed" from="shop/item_overview/buy_button" to="." method="_on_buy_button_pressed"]
+[connection signal="pressed" from="shop/item_overview/buy_button" to="shop/item_overview/buy_button" method="_on_pressed"]
 [connection signal="focus_entered" from="homebutton" to="homebutton" method="_on_focus_entered"]
 [connection signal="pressed" from="homebutton" to="." method="_on_homebutton_pressed"]
 [connection signal="pressed" from="homebutton" to="homebutton" method="_on_pressed"]

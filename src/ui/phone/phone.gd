@@ -16,6 +16,7 @@ var talisman := preload("res://items/exorcism_items/assets/talisman_32.png")
 var mirror := preload("res://items/exorcism_items/assets/mirror_32.png")
 var controller_input : bool = false
 var shop_selected_item_id : int
+var shop_generated : bool = false
 
 @onready var homescreen: Control = $homescreen
 @onready var home_button: TextureButtonPlus = $homebutton
@@ -432,19 +433,19 @@ func generate_shop() -> void:
 	var shop_items := Global.shop.shop_items
 
 	var counter : int = 0
-	for item in shop_items:
+	for shop_item in shop_items:
 		var item_button : ButtonPlus = ButtonPlus.new()
 		item_button.name = "button" + str(counter)
-		item_button.text = item.item.name
+		item_button.text = shop_item.item.name
 		shop_item_list.add_child(item_button)
-		item_button.connect("pressed", Callable(self, "_on_shop_item_selected").bind(item))
+		item_button.connect("pressed", Callable(self, "_on_shop_item_selected").bind(shop_item))
 		item_button.connect("pressed", Callable(item_button, "_on_pressed"))
 		item_button.connect("focus_entered", Callable(item_button, "_on_focus_entered"))
 		item_button.connect("mouse_entered", Callable(item_button, "_on_mouse_entered"))
 		counter += 1
 
 	var count : int = 0
-	for child in shop_item_list.get_children():
+	for child : ButtonPlus in shop_item_list.get_children():
 		if count == 0:
 			child.focus_neighbor_top = shop_item_list.get_child(shop_item_list.get_child_count() - 1).get_path()
 		else:
@@ -472,10 +473,11 @@ func _on_shop_item_selected(data : ShopItemData) -> void:
 
 
 func _on_buy_button_pressed() -> void:
-	check_shop_button()
-	update_ap_counter()
+	print("pressed")
 	if shop_selected_item_id >= 0:
 		Global.shop.buy(shop_selected_item_id)
+	update_ap_counter()
+	check_shop_button()
 
 
 func update_ap_counter() -> void:
@@ -494,4 +496,6 @@ func check_shop_button() -> void:
 
 func _on_homescreen_visibility_changed() -> void:
 	update_ap_counter()
-	generate_shop()
+	if !shop_generated:
+		shop_generated = true
+		generate_shop()
