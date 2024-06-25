@@ -161,7 +161,7 @@ func _input(event: InputEvent) -> void:
 		&& (Global.in_hiding_area && !Global.ghost.line_of_sight)
 	):
 		if hide_toggled:
-			active_button_container.hiding_timer.stop()	
+			active_button_container.hiding_timer.stop()
 		_on_hide_button_pressed()
 
 	if (
