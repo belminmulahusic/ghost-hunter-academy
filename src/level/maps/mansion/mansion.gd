@@ -43,6 +43,7 @@ var hiding_carpets :Array[TextureProgressBar]= []
 @onready var piano_closing_timer: Timer = $interactions/garage_piano/closing_timer
 @onready var bedside_lamp: PointLight2D = $interactions/masterbedroom_light/PointLight2D
 @onready var livingroom_lamp: PointLight2D = $interactions/livingroom_light/PointLight2D
+@onready var hallway_lamp: PointLight2D = $interactions/hallway_light/PointLight2D
 
 
 # Called when the node enters the scene tree for the first time.
@@ -329,6 +330,23 @@ func _on_piano_area_body_entered(body: Node2D) -> void:
 		Global.sound.play_piano_sound(body.position)
 		piano_closing_timer.start()
 		Global.ghost_interaction.new_emf_event(body.position, 32)
+func _on_masterbedroom_light_area_body_entered(body: Node2D) -> void:
+	if body.is_in_group("Ghost") and Global.ghost.interaction():
+		bedside_lamp.visible = !bedside_lamp.visible
+		Global.sound.play_lamp_sound(bedside_lamp.position)
+		Global.ghost_interaction.new_emf_event(bedside_lamp.position, 15)
+
+func _on_livingroom_light_area_body_entered(body: Node2D) -> void:
+	if body.is_in_group("Ghost") and Global.ghost.interaction():
+		livingroom_lamp.visible = !livingroom_lamp.visible
+		Global.sound.play_lamp_sound(livingroom_lamp.position)
+		Global.ghost_interaction.new_emf_event(livingroom_lamp.position, 15)
+
+func _on_hallway_light_area_body_entered(body: Node2D) -> void:
+	if body.is_in_group("Ghost") and Global.ghost.interaction():
+		hallway_lamp.visible = !hallway_lamp.visible
+		Global.sound.play_lamp_sound(hallway_lamp.position)
+		Global.ghost_interaction.new_emf_event(hallway_lamp.position, 15)
 
 func set_hiding_carpets(loading_percentage: float) -> void:
 	for carpet: TextureProgressBar in hiding_carpets:
@@ -336,20 +354,3 @@ func set_hiding_carpets(loading_percentage: float) -> void:
 
 func _on_closing_timer_timeout() -> void:
 	piano.play("closing")
-
-
-func _on_masterbedroom_light_area_body_entered(body: Node2D) -> void:
-	if body.is_in_group("Ghost") and Global.ghost.interaction() \
-		and not jack_in_the_box_animation.is_playing():
-		bedside_lamp.visible = !bedside_lamp.visible
-		Global.sound.play_lamp_sound(bedside_lamp.position)
-		Global.ghost_interaction.new_emf_event(bedside_lamp.position, 15)
-
-
-
-func _on_area_2d_body_entered(body: Node2D) -> void:
-	if body.is_in_group("Ghost") and Global.ghost.interaction() \
-		and not jack_in_the_box_animation.is_playing():
-		livingroom_lamp.visible = !livingroom_lamp.visible
-		Global.sound.play_lamp_sound(livingroom_lamp.position)
-		Global.ghost_interaction.new_emf_event(livingroom_lamp.position, 15)

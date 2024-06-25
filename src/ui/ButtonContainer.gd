@@ -6,4 +6,3 @@ extends Control
 @onready var run_button: BetterButton = $RunButton
 @onready var hide_button: BetterButton = $HideButton
 @onready var hiding_timer: Timer = $HideButton/HidingTimer
-@onready var hiding_cooldown: Timer = $HideButton/HidingCooldown

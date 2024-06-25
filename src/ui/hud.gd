@@ -160,6 +160,8 @@ func _input(event: InputEvent) -> void:
 		&& Global.is_hiding_possible
 		&& (Global.in_hiding_area && !Global.ghost.line_of_sight)
 	):
+		if hide_toggled:
+			active_button_container.hiding_timer.stop()	
 		_on_hide_button_pressed()
 
 	if (
@@ -297,7 +299,8 @@ func _on_transition_player_animation_finished(anim_name: String) -> void:
 		fading_animation_finished.emit()
 
 func _on_hiding_timer_timeout() -> void:
-	_on_hide_button_pressed()
+	if hide_toggled:
+		_on_hide_button_pressed()
 
 
 func _on_hide_button_pressed() -> void:
@@ -349,7 +352,6 @@ func _leaving_hiding() -> void:
 	active_button_container.run_button.show()
 	hotbar.show()
 	endurance_status.show()
-	active_button_container.hiding_timer.stop()
 	carpets_loaded = false
 	_update_hotbar()
 
