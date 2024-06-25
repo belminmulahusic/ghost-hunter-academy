@@ -424,6 +424,7 @@ func _on_shop_pressed() -> void:
 
 
 func _on_shop_visibility_changed() -> void:
+	update_ap_counter()
 	if shop_selected_item_id <= 0:
 		shop_overview.hide()
 
@@ -438,16 +439,26 @@ func generate_shop() -> void:
 		item_button.name = "button" + str(counter)
 		item_button.text = shop_item.item.name
 		shop_item_list.add_child(item_button)
+		item_button.add_to_group("UI_buttons")
+
+# Needed for fluent controller support on mobile
+		if !DisplayServer.is_touchscreen_available():
+			item_button.set_focus_mode(item_button.FOCUS_ALL)
+		else:
+			item_button.set_focus_mode(item_button.FOCUS_NONE)
+
 		item_button.connect("pressed", Callable(self, "_on_shop_item_selected").bind(shop_item))
 		item_button.connect("pressed", Callable(item_button, "_on_pressed"))
 		item_button.connect("focus_entered", Callable(item_button, "_on_focus_entered"))
 		item_button.connect("mouse_entered", Callable(item_button, "_on_mouse_entered"))
 		counter += 1
 
+
 	var count : int = 0
+	var item_count : int = shop_item_list.get_child_count()
 	for child : ButtonPlus in shop_item_list.get_children():
 		if count == 0:
-			child.focus_neighbor_top = shop_item_list.get_child(shop_item_list.get_child_count() - 1).get_path()
+			child.focus_neighbor_top = shop_item_list.get_child(item_count - 1).get_path()
 		else:
 			child.focus_neighbor_top = shop_item_list.get_child(count - 1).get_path()
 
@@ -473,7 +484,6 @@ func _on_shop_item_selected(data : ShopItemData) -> void:
 
 
 func _on_buy_button_pressed() -> void:
-	print("pressed")
 	if shop_selected_item_id >= 0:
 		Global.shop.buy(shop_selected_item_id)
 	update_ap_counter()
@@ -495,7 +505,6 @@ func check_shop_button() -> void:
 
 
 func _on_homescreen_visibility_changed() -> void:
-	update_ap_counter()
 	if !shop_generated:
 		shop_generated = true
 		generate_shop()

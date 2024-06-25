@@ -1163,7 +1163,7 @@ offset_right = 123.0
 offset_bottom = 63.0
 color = Color(0.164706, 0.164706, 0.164706, 0.466667)
 
-[node name="buy_button" type="Button" parent="shop/item_overview"]
+[node name="buy_button" type="Button" parent="shop/item_overview" groups=["UI_buttons"]]
 layout_mode = 0
 offset_left = 35.0
 offset_top = 65.0
