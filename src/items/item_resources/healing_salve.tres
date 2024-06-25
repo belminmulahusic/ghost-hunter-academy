@@ -13,3 +13,4 @@ effect_path = "res://items/healing/healing_salve/healing_salve_effect.gd"
 type = 0
 max_cooldown = 0
 is_consumable = true
+description = "Heals 1 heart"

@@ -24,16 +24,18 @@ var shop_selected_item_id : int
 @onready var wiki_app: Control = $wiki
 @onready var shop_app: Control = $shop
 @onready var shop_item_list : VBoxContainer = $shop/margin/ScrollContainer/items
-@onready var shop_item_name : Label = $shop/selected_item_name
-@onready var shop_item_icon : Sprite2D = $shop/item_icon
-@onready var shop_buy_button : ButtonPlus = $shop/buy_button
+@onready var shop_item_name : Label = $shop/item_overview/details/item_name
+@onready var shop_item_icon : Sprite2D = $shop/item_overview/details/item_icon
+@onready var shop_item_price : Label = $shop/item_overview/details/item_price
+@onready var shop_item_description : Label = $shop/item_overview/details/item_description
+@onready var shop_buy_button : ButtonPlus = $shop/item_overview/buy_button
+@onready var shop_overview : Control = $shop/item_overview/details
 @onready var wiki_menu: Control = $wiki/menu
 @onready var wiki_overview: Control = $wiki/overview
 @onready var ghost_text: RichTextLabel = $wiki/overview/MarginContainer/text
 @onready var item: Sprite2D = $wiki/overview/exorcism/item
 @onready var wiki_menu_scroll_con: RichTextLabel = $wiki/overview/MarginContainer/text
 @onready var animations: AnimationPlayer = $animations
-@onready var ap_count : Label = $homescreen/academy_points/count
 @onready var shop_ap_count : Label = $shop/academy_points/count
 @onready var settings_app: Control = $settings
 @onready
@@ -74,7 +76,7 @@ func _ready() -> void:
 	home_button.focus_neighbor_left = $homescreen/evidence.get_path()
 	home_button.focus_next = $homescreen/evidence.get_path()
 	home_button.focus_previous = $homescreen/shop.get_path()
-	homescreen.show()
+	#homescreen.show()
 	current_app = homescreen
 	var file: FileAccess = FileAccess.open(
 		"res://ui/phone/assets/ghost_histories.txt", FileAccess.READ
@@ -84,6 +86,7 @@ func _ready() -> void:
 	if !DisplayServer.is_touchscreen_available():
 		for button : Control in get_tree().get_nodes_in_group("UI_buttons"):
 			button.set_focus_mode(button.FOCUS_ALL)
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action("ui_cancel") && self.visible && Input.is_action_just_pressed("ui_cancel"):
@@ -194,7 +197,6 @@ func _on_is_quija_toggled(toggled_on: bool) -> void:
 
 
 func _on_homebutton_pressed() -> void:
-	update_ap_counter()
 	if current_app && current_app != homescreen:
 		current_app.hide()
 		current_app = homescreen
@@ -412,41 +414,84 @@ func _on_shop_pressed() -> void:
 	current_app.show()
 	if home_button.focus_mode:
 		home_button.grab_focus()
-	Global.item_bought.emit(110)
+	home_button.focus_neighbor_top = NodePath("")
+	home_button.focus_neighbor_bottom = NodePath("")
+	home_button.focus_neighbor_right = NodePath("")
+	home_button.focus_neighbor_left = shop_buy_button.get_path()
+	home_button.focus_next = shop_buy_button.get_path()
+	home_button.focus_previous = NodePath("")
 
 
 func _on_shop_visibility_changed() -> void:
+	if shop_selected_item_id <= 0:
+		shop_overview.hide()
+
+func generate_shop() -> void:
 	for child in shop_item_list.get_children():
 		child.queue_free()
 	var shop_items := Global.shop.shop_items
 
+	var counter : int = 0
 	for item in shop_items:
 		var item_button : ButtonPlus = ButtonPlus.new()
+		item_button.name = "button" + str(counter)
 		item_button.text = item.item.name
 		shop_item_list.add_child(item_button)
 		item_button.connect("pressed", Callable(self, "_on_shop_item_selected").bind(item))
+		item_button.connect("pressed", Callable(item_button, "_on_pressed"))
+		item_button.connect("focus_entered", Callable(item_button, "_on_focus_entered"))
+		item_button.connect("mouse_entered", Callable(item_button, "_on_mouse_entered"))
+		counter += 1
+
+	var count : int = 0
+	for child in shop_item_list.get_children():
+		if count == 0:
+			child.focus_neighbor_top = shop_item_list.get_child(shop_item_list.get_child_count() - 1).get_path()
+		else:
+			child.focus_neighbor_top = shop_item_list.get_child(count - 1).get_path()
+
+		if (count == shop_item_list.get_child_count() - 1):
+			child.focus_neighbor_bottom = shop_item_list.get_child(0).get_path()
+		else:
+			child.focus_neighbor_bottom = shop_item_list.get_child(count + 1).get_path()
+		count += 1
+		child.focus_neighbor_right = shop_buy_button.get_path()
+		child.focus_neighbor_left = home_button.get_path()
+
+	shop_buy_button.focus_neighbor_left = shop_item_list.get_child(0).get_path()
+	shop_buy_button.focus_neighbor_right = home_button.get_path()
 
 func _on_shop_item_selected(data : ShopItemData) -> void:
-	print(Global.player.academy_points)
+	shop_overview.show()
 	shop_selected_item_id = data.item.id
 	shop_item_name.text = data.item.name
 	shop_item_icon.texture = data.item.texture
+	shop_item_description.text = data.item.description
+	shop_item_price.text = str(data.price) + " $"
 	check_shop_button()
 
 
 func _on_buy_button_pressed() -> void:
 	check_shop_button()
 	update_ap_counter()
-	Global.shop.buy(shop_selected_item_id)
+	if shop_selected_item_id >= 0:
+		Global.shop.buy(shop_selected_item_id)
 
 
 func update_ap_counter() -> void:
-	var new_count : String = str(Global.player.academy_points.value) + " $"
-	ap_count.text = new_count
-	shop_ap_count.text = new_count
+	if Global.player:
+		var new_count : String = str(Global.player.academy_points.value) + " $"
+		shop_ap_count.text = new_count
 
 func check_shop_button() -> void:
 	if Global.shop.can_buy(shop_selected_item_id):
 		shop_buy_button.disabled = false
+		shop_item_price.add_theme_color_override("font_color", Color(0, 255, 0))
 	else:
 		shop_buy_button.disabled = true
+		shop_item_price.add_theme_color_override("font_color", Color(220, 0, 0))
+
+
+func _on_homescreen_visibility_changed() -> void:
+	update_ap_counter()
+	generate_shop()
