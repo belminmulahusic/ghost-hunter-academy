@@ -114,7 +114,9 @@ func _process(delta: float) -> void:
 			active_button_container.backpack_button.hide()
 
 	if Global.is_hiding:
+		print(remaining_hiding_time)
 		remaining_hiding_time = active_button_container.hiding_timer.time_left
+		print("done", remaining_hiding_time)
 		Global.current_level.set_hiding_carpets(remaining_hiding_time / hiding_time)
 
 	if !Global.is_hiding && !carpets_loaded:
@@ -160,8 +162,6 @@ func _input(event: InputEvent) -> void:
 		&& Global.is_hiding_possible
 		&& (Global.in_hiding_area && !Global.ghost.line_of_sight)
 	):
-		if hide_toggled:
-			active_button_container.hiding_timer.stop()
 		_on_hide_button_pressed()
 
 	if (
@@ -342,6 +342,7 @@ func _entering_hiding() -> void:
 
 
 func _leaving_hiding() -> void:
+	active_button_container.hiding_timer.stop()
 	Global.is_hiding = false
 	Global.items_enabled = true
 	Global.player_controls_enabled = true
