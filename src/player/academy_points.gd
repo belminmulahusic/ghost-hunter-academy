@@ -4,6 +4,8 @@ extends Node
 @export var value: int
 
 func add(_value: int) -> bool:
+	if _value > 0:
+		Global.academy_points_added.emit(_value)
 	if value + _value >= 0:
 		value += _value
 		Global.academy_points_updated.emit()

@@ -3,6 +3,7 @@ extends Node
 signal inventory_updated  # emit when inventory is changed
 signal storage_updated  # emit when inventory is changed
 signal academy_points_updated
+signal academy_points_added(value: int)
 signal level_ended(is_win: bool)
 signal player_could_pickup(can_pickup: bool, placed_item: PlaceItem)
 signal show_help_text(message: HelpMessage)
@@ -18,6 +19,7 @@ var item_hud: Control
 var item_container: Node
 var input_panel: InputPanel
 var sound: GameSounds
+var round_time: float
 
 var endurance_status: TextureProgressBar
 var player_hp: TextureProgressBar
