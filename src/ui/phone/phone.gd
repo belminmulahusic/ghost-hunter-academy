@@ -24,6 +24,7 @@ var shop_generated : bool = false
 @onready var filtered_ghosts_con: VBoxContainer = $notes/ghostContainer/ghosts/FilteredGhosts
 @onready var wiki_app: Control = $wiki
 @onready var shop_app: Control = $shop
+@onready var stats_app: Control = $stats
 @onready var shop_item_list : VBoxContainer = $shop/margin/ScrollContainer/items
 @onready var shop_item_name : Label = $shop/item_overview/details/item_name
 @onready var shop_item_icon : Sprite2D = $shop/item_overview/details/item_icon
@@ -38,6 +39,12 @@ var shop_generated : bool = false
 @onready var wiki_menu_scroll_con: RichTextLabel = $wiki/overview/MarginContainer/text
 @onready var animations: AnimationPlayer = $animations
 @onready var shop_ap_count : Label = $shop/academy_points/count
+@onready var stats_rounds_played : Label = $stats/con/vbox/stats/rounds_played
+@onready var stats_wins : Label = $stats/con/vbox/stats/wins
+@onready var stats_deaths : Label = $stats/con/vbox/stats/deaths
+@onready var stats_ap_earned : Label = $stats/con/vbox/stats/ap_earned
+@onready var stats_fastest_win : Label = $stats/con/vbox/stats/fastest_win
+@onready var stats_total_playtime : Label = $stats/con/vbox/stats/total_playtime
 @onready var settings_app: Control = $settings
 @onready
 var master_slider: HSliderPlus = (
@@ -508,3 +515,28 @@ func _on_homescreen_visibility_changed() -> void:
 	if !shop_generated:
 		shop_generated = true
 		generate_shop()
+
+
+func _on_stats_visibility_changed() -> void:
+	# @Tom hier kannst du die stats getter aufrufen.
+	if false:
+		stats_rounds_played.text = ""
+		stats_wins.text = ""
+		stats_deaths.text = ""
+		stats_fastest_win.text = ""
+		stats_total_playtime.text = ""
+		stats_ap_earned.text = ""
+
+
+func _on_stats_pressed() -> void:
+	current_app = stats_app
+	homescreen.hide()
+	home_button.focus_neighbor_top = NodePath("")
+	home_button.focus_neighbor_bottom = NodePath("")
+	home_button.focus_neighbor_right = NodePath("")
+	home_button.focus_neighbor_left = NodePath("")
+	home_button.focus_next = NodePath("")
+	home_button.focus_previous = NodePath("")
+	current_app.show()
+	if home_button.focus_mode:
+		home_button.grab_focus()
