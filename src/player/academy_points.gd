@@ -16,7 +16,7 @@ func sub(_value: int) -> bool:
 	return add(-_value)
 
 func on_save(data: Array[BaseSaveData]) -> void:
-	data.append(AcademyPointsSaveData.new(0, get_groups().front() as String, value))
+	data.append(AcademyPointsSaveData.new(get_groups().front() as String, value))
 
 
 func on_load(data: BaseSaveData) -> void:

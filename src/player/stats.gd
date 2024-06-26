@@ -40,16 +40,16 @@ func get_rounds_played() -> String:
 
 func get_total_time_played() -> String:
 	return "" 
-	
-func format_time(_seconds: int) -> String:
-	var seconds := _seconds % 60
-	var minutes := (seconds/60)%60
-	var hours := (seconds/60)/60
+
+func format_time(_seconds: float) -> String:
+	var seconds := int(_seconds) % 60
+	var minutes := int((seconds/60.0))%60
+	var hours := (seconds/60.0)/60.0
 	
 	return "%02d:%02d:%02d" % [hours, minutes, seconds]
 
 func on_save(data: Array[BaseSaveData]) -> void:
-	data.append(StatsSaveData.new(0, "stats_save", stats))
+	data.append(StatsSaveData.new("stats_save", stats))
 
 func on_load(data: BaseSaveData) -> void:
 	var stats_load := data as StatsSaveData
