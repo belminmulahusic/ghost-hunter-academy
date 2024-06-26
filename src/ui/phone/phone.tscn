@@ -1,4 +1,4 @@
-[gd_scene load_steps=91 format=3 uid="uid://b4kbv4omsdhyo"]
+[gd_scene load_steps=93 format=3 uid="uid://b4kbv4omsdhyo"]
 
 [ext_resource type="Script" path="res://ui/phone/phone.gd" id="1_ug52c"]
 [ext_resource type="Texture2D" uid="uid://bcsefmn58f4p3" path="res://ui/phone/assets/phone.png" id="2_e7waa"]
@@ -218,6 +218,15 @@ modulate_color = Color(0.564706, 0.564706, 0.564706, 0.858824)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fffmy"]
 texture = ExtResource("48_7ti48")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btym2"]
+
+[sub_resource type="Theme" id="Theme_akv7d"]
+VScrollBar/styles/grabber = SubResource("StyleBoxFlat_btym2")
+VScrollBar/styles/grabber_highlight = null
+VScrollBar/styles/grabber_pressed = null
+VScrollBar/styles/scroll = null
+VScrollBar/styles/scroll_focus = null
 
 [sub_resource type="Theme" id="Theme_gterh"]
 Label/colors/font_color = Color(0.180392, 0.317647, 0, 1)
@@ -1333,85 +1342,90 @@ color = Color(0.121569, 0.215686, 0, 1)
 [node name="con" type="MarginContainer" parent="stats"]
 clip_contents = true
 layout_mode = 1
-offset_left = -115.0
-offset_top = -45.0
-offset_right = 102.0
-offset_bottom = 75.0
+offset_left = -118.0
+offset_top = -49.0
+offset_right = 166.0
+offset_bottom = 80.0
 scale = Vector2(0.821412, 0.821412)
+theme = SubResource("Theme_akv7d")
 theme_override_constants/margin_left = 6
 theme_override_constants/margin_top = 2
 theme_override_constants/margin_right = 2
 theme_override_constants/margin_bottom = 2
 
-[node name="vbox" type="HBoxContainer" parent="stats/con"]
+[node name="scrollCon" type="ScrollContainer" parent="stats/con"]
+clip_contents = false
+layout_mode = 2
+
+[node name="vbox" type="HBoxContainer" parent="stats/con/scrollCon"]
 clip_contents = true
 layout_mode = 2
 theme_override_constants/separation = 22
 
-[node name="stats_titles" type="VBoxContainer" parent="stats/con/vbox"]
+[node name="stats_titles" type="VBoxContainer" parent="stats/con/scrollCon/vbox"]
 layout_mode = 2
 theme = SubResource("Theme_gterh")
 
-[node name="rounds_played" type="Label" parent="stats/con/vbox/stats_titles"]
+[node name="rounds_played" type="Label" parent="stats/con/scrollCon/vbox/stats_titles"]
 layout_mode = 2
 text = "ROUNDS PLAYED:"
 
-[node name="wins" type="Label" parent="stats/con/vbox/stats_titles"]
+[node name="wins" type="Label" parent="stats/con/scrollCon/vbox/stats_titles"]
 layout_mode = 2
 text = "WINS:"
 
-[node name="deaths" type="Label" parent="stats/con/vbox/stats_titles"]
+[node name="deaths" type="Label" parent="stats/con/scrollCon/vbox/stats_titles"]
 layout_mode = 2
 text = "DEATHS:"
 
-[node name="money" type="HBoxContainer" parent="stats/con/vbox/stats_titles"]
+[node name="money" type="HBoxContainer" parent="stats/con/scrollCon/vbox/stats_titles"]
 layout_direction = 1
 layout_mode = 2
 theme_override_constants/separation = -2
 
-[node name="TextureRect" type="TextureRect" parent="stats/con/vbox/stats_titles/money"]
+[node name="TextureRect" type="TextureRect" parent="stats/con/scrollCon/vbox/stats_titles/money"]
 custom_minimum_size = Vector2(16.73, 0)
 layout_mode = 2
 texture = ExtResource("51_n6xrg")
 expand_mode = 1
 
-[node name="ap_earned" type="Label" parent="stats/con/vbox/stats_titles/money"]
+[node name="ap_earned" type="Label" parent="stats/con/scrollCon/vbox/stats_titles/money"]
 layout_mode = 2
 text = " earned:"
 
-[node name="fastest_win" type="Label" parent="stats/con/vbox/stats_titles"]
+[node name="fastest_win" type="Label" parent="stats/con/scrollCon/vbox/stats_titles"]
 layout_mode = 2
 text = "Fastest win:"
 
-[node name="total playtime" type="Label" parent="stats/con/vbox/stats_titles"]
+[node name="total playtime" type="Label" parent="stats/con/scrollCon/vbox/stats_titles"]
 layout_mode = 2
 text = "Total playtime:"
 
-[node name="stats" type="VBoxContainer" parent="stats/con/vbox"]
+[node name="stats" type="VBoxContainer" parent="stats/con/scrollCon/vbox"]
 layout_mode = 2
 theme = SubResource("Theme_ndjg8")
 
-[node name="rounds_played" type="Label" parent="stats/con/vbox/stats"]
+[node name="rounds_played" type="Label" parent="stats/con/scrollCon/vbox/stats"]
 layout_mode = 2
 text = "32"
 
-[node name="wins" type="Label" parent="stats/con/vbox/stats"]
+[node name="wins" type="Label" parent="stats/con/scrollCon/vbox/stats"]
 layout_mode = 2
 text = "11"
 
-[node name="deaths" type="Label" parent="stats/con/vbox/stats"]
+[node name="deaths" type="Label" parent="stats/con/scrollCon/vbox/stats"]
 layout_mode = 2
 text = "21"
 
-[node name="ap_earned" type="Label" parent="stats/con/vbox/stats"]
+[node name="ap_earned" type="Label" parent="stats/con/scrollCon/vbox/stats"]
 layout_mode = 2
 text = "4320 $"
 
-[node name="fastest_win" type="Label" parent="stats/con/vbox/stats"]
+[node name="fastest_win" type="Label" parent="stats/con/scrollCon/vbox/stats"]
 layout_mode = 2
 text = "2MIN 44SEC"
 
-[node name="total_playtime" type="Label" parent="stats/con/vbox/stats"]
+[node name="total_playtime" type="Label" parent="stats/con/scrollCon/vbox/stats"]
 layout_mode = 2
 text = "1h 20min"
 
