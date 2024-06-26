@@ -36,5 +36,6 @@ func _on_delivery_timer_timeout() -> void:
 	while not delivery_queue.is_empty():
 		Global.player.backpack.add_item_to_first_free_slot(delivery_queue.pop_front() as Item)
 
+	Global.save_game.emit()
 	# play sfx
 	Global.show_help_text.emit(HelpMessage.new("Your delivery arrived!", 10))
