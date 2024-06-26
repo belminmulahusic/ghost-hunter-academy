@@ -3,6 +3,6 @@ extends BaseSaveData
 
 @export var entries: Dictionary
 
-func _init(_id: int = 0, _path: String = "", _entries: Dictionary = {}) -> void:
-	super(_id, _path)
+func _init(_path: String = "", _entries: Dictionary = {}) -> void:
+	super(_path)
 	self.entries = _entries
