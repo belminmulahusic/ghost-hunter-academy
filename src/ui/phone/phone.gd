@@ -15,18 +15,29 @@ var silver_bullet := preload("res://items/exorcism_items/assets/silver_bullet_32
 var talisman := preload("res://items/exorcism_items/assets/talisman_32.png")
 var mirror := preload("res://items/exorcism_items/assets/mirror_32.png")
 var controller_input : bool = false
+var shop_selected_item_id : int
+var shop_generated : bool = false
 
 @onready var homescreen: Control = $homescreen
 @onready var home_button: TextureButtonPlus = $homebutton
 @onready var evidence_app: Control = $notes
 @onready var filtered_ghosts_con: VBoxContainer = $notes/ghostContainer/ghosts/FilteredGhosts
 @onready var wiki_app: Control = $wiki
+@onready var shop_app: Control = $shop
+@onready var shop_item_list : VBoxContainer = $shop/margin/ScrollContainer/items
+@onready var shop_item_name : Label = $shop/item_overview/details/item_name
+@onready var shop_item_icon : Sprite2D = $shop/item_overview/details/item_icon
+@onready var shop_item_price : Label = $shop/item_overview/details/item_price
+@onready var shop_item_description : Label = $shop/item_overview/details/item_description
+@onready var shop_buy_button : ButtonPlus = $shop/item_overview/buy_button
+@onready var shop_overview : Control = $shop/item_overview/details
 @onready var wiki_menu: Control = $wiki/menu
 @onready var wiki_overview: Control = $wiki/overview
 @onready var ghost_text: RichTextLabel = $wiki/overview/MarginContainer/text
 @onready var item: Sprite2D = $wiki/overview/exorcism/item
 @onready var wiki_menu_scroll_con: RichTextLabel = $wiki/overview/MarginContainer/text
 @onready var animations: AnimationPlayer = $animations
+@onready var shop_ap_count : Label = $shop/academy_points/count
 @onready var settings_app: Control = $settings
 @onready
 var master_slider: HSliderPlus = (
@@ -66,7 +77,7 @@ func _ready() -> void:
 	home_button.focus_neighbor_left = $homescreen/evidence.get_path()
 	home_button.focus_next = $homescreen/evidence.get_path()
 	home_button.focus_previous = $homescreen/shop.get_path()
-	homescreen.show()
+	#homescreen.show()
 	current_app = homescreen
 	var file: FileAccess = FileAccess.open(
 		"res://ui/phone/assets/ghost_histories.txt", FileAccess.READ
@@ -396,3 +407,104 @@ func _on_shadow_pressed() -> void:
 
 func _on_mainmenu_pressed() -> void:
 	Global.main_scene.load_main_menu()
+
+
+func _on_shop_pressed() -> void:
+	current_app = shop_app
+	homescreen.hide()
+	current_app.show()
+	if home_button.focus_mode:
+		home_button.grab_focus()
+	home_button.focus_neighbor_top = NodePath("")
+	home_button.focus_neighbor_bottom = NodePath("")
+	home_button.focus_neighbor_right = NodePath("")
+	home_button.focus_neighbor_left = shop_buy_button.get_path()
+	home_button.focus_next = shop_buy_button.get_path()
+	home_button.focus_previous = NodePath("")
+
+
+func _on_shop_visibility_changed() -> void:
+	update_ap_counter()
+	if shop_selected_item_id <= 0:
+		shop_overview.hide()
+
+func generate_shop() -> void:
+	for child in shop_item_list.get_children():
+		child.queue_free()
+	var shop_items := Global.shop.shop_items
+
+	var counter : int = 0
+	for shop_item in shop_items:
+		var item_button : ButtonPlus = ButtonPlus.new()
+		item_button.name = "button" + str(counter)
+		item_button.text = shop_item.item.name
+		shop_item_list.add_child(item_button)
+		item_button.add_to_group("UI_buttons")
+
+# Needed for fluent controller support on mobile
+		if !DisplayServer.is_touchscreen_available():
+			item_button.set_focus_mode(item_button.FOCUS_ALL)
+		else:
+			item_button.set_focus_mode(item_button.FOCUS_NONE)
+
+		item_button.connect("pressed", Callable(self, "_on_shop_item_selected").bind(shop_item))
+		item_button.connect("pressed", Callable(item_button, "_on_pressed"))
+		item_button.connect("focus_entered", Callable(item_button, "_on_focus_entered"))
+		item_button.connect("mouse_entered", Callable(item_button, "_on_mouse_entered"))
+		counter += 1
+
+
+	var count : int = 0
+	var item_count : int = shop_item_list.get_child_count()
+	for child : ButtonPlus in shop_item_list.get_children():
+		if count == 0:
+			child.focus_neighbor_top = shop_item_list.get_child(item_count - 1).get_path()
+		else:
+			child.focus_neighbor_top = shop_item_list.get_child(count - 1).get_path()
+
+		if (count == shop_item_list.get_child_count() - 1):
+			child.focus_neighbor_bottom = shop_item_list.get_child(0).get_path()
+		else:
+			child.focus_neighbor_bottom = shop_item_list.get_child(count + 1).get_path()
+		count += 1
+		child.focus_neighbor_right = shop_buy_button.get_path()
+		child.focus_neighbor_left = home_button.get_path()
+
+	shop_buy_button.focus_neighbor_left = shop_item_list.get_child(0).get_path()
+	shop_buy_button.focus_neighbor_right = home_button.get_path()
+
+func _on_shop_item_selected(data : ShopItemData) -> void:
+	shop_overview.show()
+	shop_selected_item_id = data.item.id
+	shop_item_name.text = data.item.name
+	shop_item_icon.texture = data.item.texture
+	shop_item_description.text = data.item.description
+	shop_item_price.text = str(data.price) + " $"
+	check_shop_button()
+
+
+func _on_buy_button_pressed() -> void:
+	if shop_selected_item_id >= 0:
+		Global.shop.buy(shop_selected_item_id)
+	update_ap_counter()
+	check_shop_button()
+
+
+func update_ap_counter() -> void:
+	if Global.player:
+		var new_count : String = str(Global.player.academy_points.value) + " $"
+		shop_ap_count.text = new_count
+
+func check_shop_button() -> void:
+	if Global.shop.can_buy(shop_selected_item_id):
+		shop_buy_button.disabled = false
+		shop_item_price.add_theme_color_override("font_color", Color(0, 255, 0))
+	else:
+		shop_buy_button.disabled = true
+		shop_item_price.add_theme_color_override("font_color", Color(220, 0, 0))
+
+
+func _on_homescreen_visibility_changed() -> void:
+	if !shop_generated:
+		shop_generated = true
+		generate_shop()

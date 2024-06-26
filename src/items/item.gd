@@ -13,6 +13,8 @@ var item_room: Room
 var max_cooldown: int
 var place_item_scene := preload("res://items/place_item.tscn")
 var is_consumable: bool
+var description: String
+
 
 func _init(
 	_id: int,
@@ -23,7 +25,8 @@ func _init(
 	_place_item_texture: Texture = null,
 	_ui_scene: Control = null,
 	_max_cooldown: int = 0,
-	_is_consumable: bool = false
+	_is_consumable: bool = false,
+	_description: String = ""
 ) -> void:
 	self.id = _id
 	self.name = _name
@@ -34,6 +37,7 @@ func _init(
 	self.max_cooldown = _max_cooldown
 	self.ui_scene = _ui_scene
 	self.is_consumable = _is_consumable
+	self.description = _description
 
 	if ui_scene and is_instance_valid(Global.item_hud):
 		Global.item_hud.add_child(ui_scene)
@@ -66,6 +70,7 @@ func activate() -> void:
 			Global.player.start_exorcism_cooldown(max_cooldown)
 		if await effect.execute() and is_consumable:
 			Global.player.inventory.remove_item()
+			Global.save_game.emit()
 	if type == ItemType.PLACEABLE:
 		Global.player.inventory.remove_item()
 		placeable_place(Global.player.global_position)

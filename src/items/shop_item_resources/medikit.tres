@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ShopItemData" load_steps=3 format=3 uid="uid://cp7itl65bi8a1"]
+
+[ext_resource type="Resource" uid="uid://cijoxk2335eao" path="res://items/item_resources/medi_kit.tres" id="1_yj072"]
+[ext_resource type="Script" path="res://items/shop_item_data.gd" id="2_b15tx"]
+
+[resource]
+script = ExtResource("2_b15tx")
+item = ExtResource("1_yj072")
+price = 50
