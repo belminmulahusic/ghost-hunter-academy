@@ -38,6 +38,6 @@ func data_to_item() -> Item:
 		ui_scene,
 		max_cooldown,
 		is_consumable,
-		audio
+		audio,
 		description
 	)

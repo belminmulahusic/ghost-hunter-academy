@@ -26,7 +26,7 @@ func _init(
 	_ui_scene: Control = null,
 	_max_cooldown: int = 0,
 	_is_consumable: bool = false,
-	_audio:AudioStream = null
+	_audio:AudioStream = null,
 	_description: String = ""
 ) -> void:
 	self.id = _id
