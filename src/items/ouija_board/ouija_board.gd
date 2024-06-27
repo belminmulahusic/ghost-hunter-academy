@@ -21,6 +21,7 @@ func on_pickup() -> void:
 func place(_selected_question: int) -> void:
 	is_placed = true
 	Global.player.inventory.remove_item()
+	Global.inventory_updated.emit()
 	ouija_position = Global.player.position
 	item.placeable_place(ouija_position)
 	selected_question = _selected_question
