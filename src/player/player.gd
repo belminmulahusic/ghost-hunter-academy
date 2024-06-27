@@ -229,7 +229,6 @@ func _on_exorcism_range_body_exited(body: Node2D) -> void:
 
 func damage(amount: int) -> bool:
 	Global.sound.play_fx(hit_sound, Global.sound.hit_volume)
-	Global.sound.play_damage_sound()
 	current_hp -= amount
 	if current_hp < 0:
 		current_hp = 0
