@@ -3,6 +3,6 @@ extends BaseSaveData
 
 @export var value: int
 
-func _init(_id: int = 0, _path: String = "", _value: int = 0) -> void:
-	super(_id, _path)
+func _init(_path: String = "", _value: int = 0) -> void:
+	super(_path)
 	self.value = _value

@@ -1,4 +1,4 @@
-[gd_scene load_steps=86 format=3 uid="uid://b4kbv4omsdhyo"]
+[gd_scene load_steps=93 format=3 uid="uid://b4kbv4omsdhyo"]
 
 [ext_resource type="Script" path="res://ui/phone/phone.gd" id="1_ug52c"]
 [ext_resource type="Texture2D" uid="uid://bcsefmn58f4p3" path="res://ui/phone/assets/phone.png" id="2_e7waa"]
@@ -52,6 +52,9 @@
 [ext_resource type="Texture2D" uid="uid://j354to2dgq2i" path="res://ui/assets/shop_buy_template.png" id="46_wsu7v"]
 [ext_resource type="Texture2D" uid="uid://calmva8fhan2g" path="res://ui/assets/shop_buy_hover_template.png" id="47_lmyu1"]
 [ext_resource type="Texture2D" uid="uid://bgrjcbwd51ku7" path="res://ui/assets/shop_buy_focus_template.png" id="48_7ti48"]
+[ext_resource type="Texture2D" uid="uid://dt7vu2k2njxnq" path="res://ui/phone/assets/circle.png" id="49_u1rc1"]
+[ext_resource type="Texture2D" uid="uid://chxnfv87dpoek" path="res://ui/phone/assets/controller.png" id="50_disa4"]
+[ext_resource type="Texture2D" uid="uid://c38y3a18t0nkx" path="res://ui/phone/assets/academy_points_retro.png" id="51_n6xrg"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ln2yb"]
 
@@ -215,6 +218,20 @@ modulate_color = Color(0.564706, 0.564706, 0.564706, 0.858824)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fffmy"]
 texture = ExtResource("48_7ti48")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btym2"]
+
+[sub_resource type="Theme" id="Theme_akv7d"]
+VScrollBar/styles/grabber = SubResource("StyleBoxFlat_btym2")
+VScrollBar/styles/grabber_highlight = null
+VScrollBar/styles/grabber_pressed = null
+VScrollBar/styles/scroll = null
+VScrollBar/styles/scroll_focus = null
+
+[sub_resource type="Theme" id="Theme_gterh"]
+Label/colors/font_color = Color(0.180392, 0.317647, 0, 1)
+
+[sub_resource type="Theme" id="Theme_ndjg8"]
 
 [sub_resource type="Animation" id="Animation_a80cq"]
 resource_name = "close"
@@ -1231,6 +1248,195 @@ text = "30 $"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="stats" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="background" type="Control" parent="stats"]
+layout_mode = 1
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="gray" type="ColorRect" parent="stats/background"]
+layout_mode = 0
+offset_left = -141.0
+offset_top = -61.0
+offset_right = 121.0
+offset_bottom = 72.0
+color = Color(0.313726, 0.345098, 0.341176, 1)
+
+[node name="display1" type="ColorRect" parent="stats/background"]
+layout_mode = 0
+offset_left = -120.0
+offset_top = -50.0
+offset_right = 100.0
+offset_bottom = 59.0
+color = Color(0.121569, 0.215686, 0, 1)
+
+[node name="display2" type="ColorRect" parent="stats/background"]
+layout_mode = 0
+offset_left = -118.0
+offset_top = -49.0
+offset_right = 99.0
+offset_bottom = 57.0
+color = Color(0.4, 0.717647, 0.203922, 1)
+
+[node name="blue_line" type="ColorRect" parent="stats/background"]
+layout_mode = 0
+offset_left = -136.0
+offset_top = -60.0
+offset_right = -135.0
+offset_bottom = 71.0
+color = Color(0.403922, 0.580392, 1, 1)
+
+[node name="red_line" type="ColorRect" parent="stats/background"]
+layout_mode = 0
+offset_left = -134.0
+offset_top = -60.0
+offset_right = -133.0
+offset_bottom = 71.0
+color = Color(1, 0.207843, 0, 1)
+
+[node name="red_circle" type="TextureRect" parent="stats/background"]
+modulate = Color(1, 0, 0, 1)
+layout_mode = 0
+offset_left = -22.0
+offset_top = 63.0
+offset_right = 38.0
+offset_bottom = 123.0
+scale = Vector2(0.0569984, 0.0563217)
+texture = ExtResource("49_u1rc1")
+
+[node name="power" type="Label" parent="stats/background"]
+layout_mode = 0
+offset_left = -17.0
+offset_top = 61.0
+offset_right = 23.0
+offset_bottom = 77.0
+scale = Vector2(0.503927, 0.503927)
+theme_override_colors/font_color = Color(0.254902, 0.282353, 0.278431, 1)
+text = "POWER"
+
+[node name="controller" type="TextureRect" parent="stats/background"]
+layout_mode = 0
+offset_left = 38.0
+offset_top = -42.0
+offset_right = 1300.0
+offset_bottom = 555.0
+scale = Vector2(0.0449466, 0.0504187)
+texture = ExtResource("50_disa4")
+
+[node name="controller_cable" type="ColorRect" parent="stats/background"]
+layout_mode = 0
+offset_left = 65.0
+offset_top = -49.0
+offset_right = 67.0
+offset_bottom = -41.0
+scale = Vector2(1.43676, 1.01903)
+color = Color(0.121569, 0.215686, 0, 1)
+
+[node name="con" type="MarginContainer" parent="stats"]
+clip_contents = true
+layout_mode = 1
+offset_left = -118.0
+offset_top = -49.0
+offset_right = 166.0
+offset_bottom = 80.0
+scale = Vector2(0.821412, 0.821412)
+theme = SubResource("Theme_akv7d")
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="scrollCon" type="ScrollContainer" parent="stats/con"]
+clip_contents = false
+layout_mode = 2
+
+[node name="vbox" type="HBoxContainer" parent="stats/con/scrollCon"]
+clip_contents = true
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="stats_titles" type="VBoxContainer" parent="stats/con/scrollCon/vbox"]
+layout_mode = 2
+theme = SubResource("Theme_gterh")
+
+[node name="rounds_played" type="Label" parent="stats/con/scrollCon/vbox/stats_titles"]
+layout_mode = 2
+text = "ROUNDS PLAYED:"
+
+[node name="wins" type="Label" parent="stats/con/scrollCon/vbox/stats_titles"]
+layout_mode = 2
+text = "WINS:"
+
+[node name="deaths" type="Label" parent="stats/con/scrollCon/vbox/stats_titles"]
+layout_mode = 2
+text = "DEATHS:"
+
+[node name="money" type="HBoxContainer" parent="stats/con/scrollCon/vbox/stats_titles"]
+layout_direction = 1
+layout_mode = 2
+theme_override_constants/separation = -2
+
+[node name="TextureRect" type="TextureRect" parent="stats/con/scrollCon/vbox/stats_titles/money"]
+custom_minimum_size = Vector2(16.73, 0)
+layout_mode = 2
+texture = ExtResource("51_n6xrg")
+expand_mode = 1
+
+[node name="ap_earned" type="Label" parent="stats/con/scrollCon/vbox/stats_titles/money"]
+layout_mode = 2
+text = " earned:"
+
+[node name="fastest_win" type="Label" parent="stats/con/scrollCon/vbox/stats_titles"]
+layout_mode = 2
+text = "Fastest win:"
+
+[node name="total playtime" type="Label" parent="stats/con/scrollCon/vbox/stats_titles"]
+layout_mode = 2
+text = "Total playtime:"
+
+[node name="stats" type="VBoxContainer" parent="stats/con/scrollCon/vbox"]
+layout_mode = 2
+theme = SubResource("Theme_ndjg8")
+
+[node name="rounds_played" type="Label" parent="stats/con/scrollCon/vbox/stats"]
+layout_mode = 2
+text = "32"
+
+[node name="wins" type="Label" parent="stats/con/scrollCon/vbox/stats"]
+layout_mode = 2
+text = "11"
+
+[node name="deaths" type="Label" parent="stats/con/scrollCon/vbox/stats"]
+layout_mode = 2
+text = "21"
+
+[node name="ap_earned" type="Label" parent="stats/con/scrollCon/vbox/stats"]
+layout_mode = 2
+text = "4320 $"
+
+[node name="fastest_win" type="Label" parent="stats/con/scrollCon/vbox/stats"]
+layout_mode = 2
+text = "2MIN 44SEC"
+
+[node name="total_playtime" type="Label" parent="stats/con/scrollCon/vbox/stats"]
+layout_mode = 2
+text = "1h 20min"
+
+[node name="shine" type="ColorRect" parent="stats"]
+layout_mode = 0
+offset_left = -16.0
+offset_top = -49.0
+offset_right = -11.0002
+offset_bottom = 57.0
+color = Color(0.486275, 0.878431, 0.239216, 0.517647)
+
 [node name="phone_frame" type="Sprite2D" parent="."]
 rotation = -1.5708
 texture = ExtResource("2_e7waa")
@@ -1284,6 +1490,7 @@ libraries = {
 [connection signal="pressed" from="homescreen/wiki" to="homescreen/wiki" method="_on_pressed"]
 [connection signal="focus_entered" from="homescreen/stats" to="homescreen/stats" method="_on_focus_entered"]
 [connection signal="mouse_entered" from="homescreen/stats" to="homescreen/stats" method="_on_mouse_entered"]
+[connection signal="pressed" from="homescreen/stats" to="." method="_on_stats_pressed"]
 [connection signal="pressed" from="homescreen/stats" to="homescreen/stats" method="_on_pressed"]
 [connection signal="focus_entered" from="notes/evidenceContainer/evidences/EvidenceChecker/IsEMF5" to="notes/evidenceContainer/evidences/EvidenceChecker/IsEMF5" method="_on_focus_entered"]
 [connection signal="toggled" from="notes/evidenceContainer/evidences/EvidenceChecker/IsEMF5" to="." method="_on_is_emf_5_toggled"]
@@ -1374,6 +1581,7 @@ libraries = {
 [connection signal="mouse_entered" from="shop/item_overview/buy_button" to="shop/item_overview/buy_button" method="_on_mouse_entered"]
 [connection signal="pressed" from="shop/item_overview/buy_button" to="." method="_on_buy_button_pressed"]
 [connection signal="pressed" from="shop/item_overview/buy_button" to="shop/item_overview/buy_button" method="_on_pressed"]
+[connection signal="visibility_changed" from="stats" to="." method="_on_stats_visibility_changed"]
 [connection signal="focus_entered" from="homebutton" to="homebutton" method="_on_focus_entered"]
 [connection signal="pressed" from="homebutton" to="." method="_on_homebutton_pressed"]
 [connection signal="pressed" from="homebutton" to="homebutton" method="_on_pressed"]

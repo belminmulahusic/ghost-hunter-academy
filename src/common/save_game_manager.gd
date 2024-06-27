@@ -27,10 +27,10 @@ func load_game() -> void:
 	game_data = []
 
 	for data: BaseSaveData in game_save.data:
-		if get_tree().get_nodes_in_group(data.scene_path).is_empty():
+		if get_tree().get_nodes_in_group(data.scene_group).is_empty():
 			game_data.append(data)
 			continue
-		for parent: Node in get_tree().get_nodes_in_group(data.scene_path):
+		for parent: Node in get_tree().get_nodes_in_group(data.scene_group):
 			if is_instance_valid(parent) and parent.has_method("on_load"):
 				@warning_ignore("unsafe_method_access")
 				parent.on_load(data)
