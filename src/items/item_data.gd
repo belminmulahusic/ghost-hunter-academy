@@ -11,6 +11,7 @@ extends Resource
 @export var max_cooldown: int
 @export var is_consumable: bool
 @export var audio: AudioStream
+@export var description: String
 
 
 func data_to_item() -> Item:
@@ -38,4 +39,5 @@ func data_to_item() -> Item:
 		max_cooldown,
 		is_consumable,
 		audio
+		description
 	)

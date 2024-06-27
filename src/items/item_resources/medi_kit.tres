@@ -15,3 +15,4 @@ type = 0
 max_cooldown = 0
 is_consumable = true
 audio = ExtResource("1_mipuh")
+description = "Heals 2 hearts"

@@ -8,6 +8,7 @@ signal player_could_pickup(can_pickup: bool, placed_item: PlaceItem)
 signal show_help_text(message: HelpMessage)
 signal pause_help_pipeline(paused: bool)
 signal hide_ui(hide: bool)
+signal item_bought(id: int)
 signal load_game
 signal save_game
 
@@ -18,6 +19,7 @@ var item_hud: Control
 var item_container: Node
 var input_panel: InputPanel
 var sound: GameSounds
+var shop: ShopManager
 
 var endurance_status: TextureProgressBar
 var player_hp: TextureProgressBar

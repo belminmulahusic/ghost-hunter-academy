@@ -16,6 +16,8 @@ enum AudioBusChannels { MASTER, BGM, SFX, AMBIENT, UI_SFX}
 @export var toilet_flush_volume: float
 @export var falling_books_volume: float
 @export var jack_in_the_box_volume: float
+@export var piano_volume: float
+@export var bedside_lamp_volume: float
 @export var heart_beat_volume: float
 @export var ui_sfx_volume : float
 @export var holy_water_volume: float
@@ -23,7 +25,6 @@ enum AudioBusChannels { MASTER, BGM, SFX, AMBIENT, UI_SFX}
 @export var magic_mirror_volume: float
 @export var talisman_volume: float
 @export var silver_bullet_volume: float
-
 
 var background_music: AudioStream
 var footstep_player: AudioStreamPlayer = AudioStreamPlayer.new()
@@ -40,7 +41,6 @@ var ui_sfx_player : AudioStreamPlayer = AudioStreamPlayer.new()
 @onready var fade_in: Timer = $FadeIn
 @onready var fade_out: Timer = $FadeOut
 @onready var ui_feedback_player : AudioStreamPlayer = $UIPreview
-
 
 func _ready() -> void:
 	Settings.volume_master_setting_changed.connect(_on_master_volume_changed)

@@ -47,6 +47,13 @@ var hiding_carpets :Array[TextureProgressBar]= []
 	preload("res://level/maps/mansion/assets/falling_books.mp3")
 @onready var jack_in_the_box_sound: AudioStream = \
 				preload("res://level/maps/mansion/assets/jack_in_the_box_sound.mp3")
+@onready var piano: AnimatedSprite2D = $interactions/garage_piano/piano
+@onready var piano_closing_timer: Timer = $interactions/garage_piano/closing_timer
+@onready var bedside_lamp: PointLight2D = $interactions/masterbedroom_light/PointLight2D
+@onready var livingroom_lamp: PointLight2D = $interactions/livingroom_light/PointLight2D
+@onready var hallway_lamp: PointLight2D = $interactions/hallway_light/PointLight2D
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Global.current_level = self
@@ -123,6 +130,8 @@ func _ready() -> void:
 	hiding_carpets.append($Hidingspots/hiding_carpets/livingroom_carpet)
 	hiding_carpets.append($Hidingspots/hiding_carpets/masterbedroom_carpet)
 	hiding_carpets.append($Hidingspots/hiding_carpets/storage_carpet)
+	hiding_carpets.append($Hidingspots/hiding_carpets/kidsroom_carpt)
+	hiding_carpets.append($Hidingspots/hiding_carpets/garage_carpet)
 
 	for carpet:TextureProgressBar in hiding_carpets:
 		carpet.value = 100
@@ -327,29 +336,34 @@ func _on_toy_area_body_entered(body: Node2D) -> void:
 			Global.sound.jack_in_the_box_volume)
 		Global.ghost_interaction.new_emf_event(body.position, 15)
 
+func _on_piano_area_body_entered(body: Node2D) -> void:
+	if body.is_in_group("Ghost") and Global.ghost.interaction() \
+		and not jack_in_the_box_animation.is_playing():
+		piano.play("opening")
+		Global.sound.play_piano_sound(body.position)
+		piano_closing_timer.start()
+		Global.ghost_interaction.new_emf_event(body.position, 32)
+func _on_masterbedroom_light_area_body_entered(body: Node2D) -> void:
+	if body.is_in_group("Ghost") and Global.ghost.interaction():
+		bedside_lamp.visible = !bedside_lamp.visible
+		Global.sound.play_lamp_sound(bedside_lamp.position)
+		Global.ghost_interaction.new_emf_event(bedside_lamp.position, 15)
+
+func _on_livingroom_light_area_body_entered(body: Node2D) -> void:
+	if body.is_in_group("Ghost") and Global.ghost.interaction():
+		livingroom_lamp.visible = !livingroom_lamp.visible
+		Global.sound.play_lamp_sound(livingroom_lamp.position)
+		Global.ghost_interaction.new_emf_event(livingroom_lamp.position, 15)
+
+func _on_hallway_light_area_body_entered(body: Node2D) -> void:
+	if body.is_in_group("Ghost") and Global.ghost.interaction():
+		hallway_lamp.visible = !hallway_lamp.visible
+		Global.sound.play_lamp_sound(hallway_lamp.position)
+		Global.ghost_interaction.new_emf_event(hallway_lamp.position, 15)
+
 func set_hiding_carpets(loading_percentage: float) -> void:
 	for carpet: TextureProgressBar in hiding_carpets:
 		carpet.value = 100 * loading_percentage
 
-func unload_hiding_carpets(remaining_time: float) -> void:
-	for carpet in hiding_carpets:
-		change_max_value(carpet, Global.hud.hiding_time)
-		carpet.value = remaining_time
-
-func load_hiding_carpets(remaining_time: float) -> bool:
-	for carpet in hiding_carpets:
-		#change_max_value(carpet, Global.hud.hide_cooldown_time)
-		carpet.value = carpet.max_value - remaining_time
-	return hiding_carpets[0].value == hiding_carpets[0].max_value
-
-func change_max_value(carpet: TextureProgressBar, new_max_value: float) -> void:
-	var loaded_percentage: float
-	if carpet.max_value != new_max_value:
-		print("unequals")
-		#print(carpet.max_value)
-		#print(new_max_value)
-		loaded_percentage = carpet.value / carpet.max_value
-		print("loaded percentage", loaded_percentage)
-		carpet.max_value = new_max_value
-		carpet.value = carpet.max_value * loaded_percentage
-		print("carpet value", carpet.value)
+func _on_closing_timer_timeout() -> void:
+	piano.play("closing")

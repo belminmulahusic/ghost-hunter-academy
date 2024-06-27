@@ -52,6 +52,8 @@ var is_on_exorcism_cooldown: bool
 @onready var hp_ui: TextureProgressBar = Global.player_hp
 @onready var exorcism_effects: AnimatedSprite2D = $effects
 @onready var hit_sound: AudioStream = preload("res://player/assets/hit_sound.mp3")
+@onready var heal_particle: CPUParticles2D = $HealParticle
+
 #Regarding weird error messages on project startup
 # https://github.com/godotengine/godot/issues/85456
 

@@ -15,3 +15,4 @@ type = 0
 max_cooldown = 0
 is_consumable = true
 audio = ExtResource("1_8nrpy")
+description = "Heals 1 heart"
