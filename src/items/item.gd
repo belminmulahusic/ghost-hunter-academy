@@ -26,7 +26,6 @@ func _init(
 	_ui_scene: Control = null,
 	_max_cooldown: int = 0,
 	_is_consumable: bool = false,
-	_audio:AudioStream = null,
 	_description: String = ""
 ) -> void:
 	self.id = _id
@@ -38,7 +37,7 @@ func _init(
 	self.max_cooldown = _max_cooldown
 	self.ui_scene = _ui_scene
 	self.is_consumable = _is_consumable
-	self.audio = _audio
+	self.audio = null
 	self.description = _description
 	if ui_scene and is_instance_valid(Global.item_hud):
 		Global.item_hud.add_child(ui_scene)

@@ -28,7 +28,7 @@ func data_to_item() -> Item:
 		if effect:
 			item_effect = effect.new()
 
-	return Item.new(
+	var item := Item.new(
 		id,
 		name,
 		texture,
@@ -38,6 +38,7 @@ func data_to_item() -> Item:
 		ui_scene,
 		max_cooldown,
 		is_consumable,
-		audio,
 		description
 	)
+	item.audio = audio
+	return item
