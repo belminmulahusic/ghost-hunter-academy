@@ -15,8 +15,7 @@ func execute() -> bool:
 		if Global.ghost.damage():
 			Global.level_ended.emit(true)
 			Global.main_scene.load_end_screen(true)
-		if item.id != Global.ghost.ghost_object.exorcism_item:
-			Global.ghost.stop_hunt()
+		Global.ghost.stop_hunt()
 		return true
 	return false
 

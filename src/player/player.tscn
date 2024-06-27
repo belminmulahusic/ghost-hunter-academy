@@ -1,7 +1,8 @@
-[gd_scene load_steps=106 format=3 uid="uid://bt3lxsk7o7jsm"]
+[gd_scene load_steps=110 format=3 uid="uid://bt3lxsk7o7jsm"]
 
 [ext_resource type="Script" path="res://player/player.gd" id="1_1g58h"]
 [ext_resource type="Texture2D" uid="uid://ctk03qbsfd12r" path="res://player/assets/Light/circle_light.png" id="2_fqe32"]
+[ext_resource type="Texture2D" uid="uid://c00wljcrcce31" path="res://items/healing/assets/heling_effect.png" id="5_efvl1"]
 [ext_resource type="Script" path="res://player/stats.gd" id="7_04ebg"]
 [ext_resource type="Texture2D" uid="uid://cvdufgdrw658y" path="res://player/assets/body_knife.png" id="7_q5uy6"]
 [ext_resource type="PackedScene" uid="uid://bx2evy6ek2gjw" path="res://items/inventory.tscn" id="9_0suup"]
@@ -4644,6 +4645,15 @@ _data = {
 "holy water": SubResource("Animation_a04fe")
 }
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_4da54"]
+
+[sub_resource type="Curve" id="Curve_ats58"]
+_data = [Vector2(0.213483, 0.241758), 0.0, 0.0, 0, 0, Vector2(0.38764, 0.747253), 0.0482974, 0.0482974, 0, 0, Vector2(1, 0.263736), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_eoqmf"]
+colors = PackedColorArray(0.317647, 0.454902, 0.0470588, 1, 0, 0.912759, 7.70092e-07, 1)
+
 [node name="Player" type="CharacterBody2D" groups=["Player"]]
 collision_layer = 4
 script = ExtResource("1_1g58h")
@@ -4751,6 +4761,23 @@ speed_scale = 1.7
 libraries = {
 "": SubResource("AnimationLibrary_wokgf")
 }
+
+[node name="HealParticle" type="CPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_4da54")
+emitting = false
+amount = 15
+lifetime = 0.7
+one_shot = true
+randomness = 1.0
+lifetime_randomness = 0.2
+texture = ExtResource("5_efvl1")
+emission_shape = 1
+emission_sphere_radius = 128.0
+gravity = Vector2(0, -100)
+scale_amount_min = 0.5
+scale_amount_max = 1.3
+scale_amount_curve = SubResource("Curve_ats58")
+color_ramp = SubResource("Gradient_eoqmf")
 
 [node name="Inventory" parent="." groups=["persist"] instance=ExtResource("9_0suup")]
 

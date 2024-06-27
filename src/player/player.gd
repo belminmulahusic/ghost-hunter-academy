@@ -50,7 +50,8 @@ var is_on_exorcism_cooldown: bool
 @onready var camera : Camera2D = $Camera2D
 @onready var hp_ui: TextureProgressBar = Global.player_hp
 @onready var exorcism_effects: AnimatedSprite2D = $effects
-@onready var stats: Stats
+@onready var heal_particle: CPUParticles2D = $HealParticle
+@onready var stats: Stats = $Stats
 #Regarding weird error messages on project startup
 # https://github.com/godotengine/godot/issues/85456
 

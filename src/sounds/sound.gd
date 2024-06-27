@@ -17,6 +17,8 @@ enum AudioBusChannels { MASTER, BGM, SFX, AMBIENT, UI_SFX}
 @export var toilet_flush_volume: float
 @export var falling_books_volume: float
 @export var jack_in_the_box_volume: float
+@export var piano_volume: float
+@export var bedside_lamp_volume: float
 @export var heart_beat_volume: float
 @export var ui_sfx_volume : float
 @export var holy_water_volume: float
@@ -24,7 +26,6 @@ enum AudioBusChannels { MASTER, BGM, SFX, AMBIENT, UI_SFX}
 @export var magic_mirror_volume: float
 @export var talisman_volume: float
 @export var silver_bullet_volume: float
-
 
 var background_music: AudioStream
 var footstep_player: AudioStreamPlayer = AudioStreamPlayer.new()
@@ -44,6 +45,8 @@ var ui_sfx_player : AudioStreamPlayer = AudioStreamPlayer.new()
 @onready var falling_books_sound: AudioStream = preload("res://sounds/assets/falling_books.mp3")
 @onready var jack_in_the_box_sound: AudioStream = \
 				preload("res://sounds/assets/jack_in_the_box_sound.mp3")
+@onready var piano_sound: AudioStream = preload("res://sounds/assets/old_piano_sound.mp3")
+@onready var bedside_lamp_sound: AudioStream = preload("res://sounds/assets/bedside_lamp.mp3")
 @onready var ui_cursor_sound : AudioStream = preload("res://sounds/assets/ui_cursor.mp3")
 @onready var volume_change_sound : AudioStream = preload("res://sounds/assets/volume_sound.mp3")
 @onready var toggle_on_sound : AudioStream = preload("res://sounds/assets/toggle_on.mp3")
@@ -58,7 +61,6 @@ var ui_sfx_player : AudioStreamPlayer = AudioStreamPlayer.new()
 @onready var fade_in: Timer = $FadeIn
 @onready var fade_out: Timer = $FadeOut
 @onready var ui_feedback_player : AudioStreamPlayer = $UIPreview
-
 
 func _ready() -> void:
 	Settings.volume_master_setting_changed.connect(_on_master_volume_changed)
@@ -292,6 +294,13 @@ func play_falling_books_sound(position: Vector2) -> void:
 
 func play_jack_in_the_box_sound(position: Vector2) -> void:
 	play_fx_2d(jack_in_the_box_sound, position, jack_in_the_box_volume)
+
+func play_piano_sound(position: Vector2) -> void:
+	play_fx_2d(piano_sound, position, piano_volume)
+
+func play_lamp_sound(position: Vector2) -> void:
+	play_fx_2d(bedside_lamp_sound, position, bedside_lamp_volume)
+
 
 func is_greater_or_less(vector: Vector2, value: float) -> bool:
 	return vector.x > value or vector.x < -value or vector.y > value or vector.y < -value

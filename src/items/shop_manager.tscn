@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3 uid="uid://doxjcatck6msp"]
+
+[ext_resource type="Script" path="res://items/shop_manager.gd" id="1_q18jh"]
+[ext_resource type="Resource" uid="uid://w6y3x5emwy21" path="res://items/shop_item_resources/healing_salve.tres" id="2_7m7re"]
+[ext_resource type="Resource" uid="uid://cp7itl65bi8a1" path="res://items/shop_item_resources/medikit.tres" id="3_28n4v"]
+
+[node name="ShopManager" type="Node"]
+script = ExtResource("1_q18jh")
+shop_items = Array[Resource("res://items/shop_item_data.gd")]([ExtResource("2_7m7re"), ExtResource("3_28n4v")])
+
+[node name="DeliveryTimer" type="Timer" parent="."]
+wait_time = 30.0
+one_shot = true
+
+[connection signal="timeout" from="DeliveryTimer" to="." method="_on_delivery_timer_timeout"]

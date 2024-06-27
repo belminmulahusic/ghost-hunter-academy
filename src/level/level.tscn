@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://chyyywnjytdm"]
+[gd_scene load_steps=20 format=3 uid="uid://chyyywnjytdm"]
 
 [ext_resource type="Script" path="res://level/level.gd" id="1_gwgvb"]
 [ext_resource type="PackedScene" uid="uid://dulsm6qm72hv2" path="res://ui/hud.tscn" id="2_goqc5"]
@@ -18,6 +18,7 @@
 [ext_resource type="Resource" uid="uid://bdtiokcojgvrq" path="res://items/item_resources/talisman.tres" id="11_gnsck"]
 [ext_resource type="Resource" uid="uid://cijoxk2335eao" path="res://items/item_resources/medi_kit.tres" id="12_itxek"]
 [ext_resource type="Resource" uid="uid://dkcixn1peqqtb" path="res://items/item_resources/healing_salve.tres" id="13_y5ej4"]
+[ext_resource type="PackedScene" uid="uid://doxjcatck6msp" path="res://items/shop_manager.tscn" id="19_4sxks"]
 
 [node name="Level" type="Node2D"]
 script = ExtResource("1_gwgvb")
@@ -49,6 +50,9 @@ position = Vector2(84, 23)
 scale = Vector2(1.3, 1.3)
 
 [node name="Items" type="Node" parent="."]
+
+[node name="ShopManager" parent="." instance=ExtResource("19_4sxks")]
+delivery_time = 30.0
 
 [connection signal="timeout" from="HelpManager/NextHelp" to="HelpManager" method="_on_next_help_timeout"]
 [connection signal="running_ended" from="Player" to="Hud" method="_on_player_running_ended"]
