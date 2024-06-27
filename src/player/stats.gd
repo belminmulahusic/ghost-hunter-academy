@@ -54,7 +54,6 @@ func format_time(_seconds: float) -> String:
 	var seconds := int(_seconds) % 60
 	var minutes := int((_seconds/60.0))%60
 	var hours := (_seconds/60.0)/60.0
-	print("%02d:%02d:%02d" % [hours, minutes, seconds])
 	return "%02d:%02d:%02d" % [hours, minutes, seconds]
 
 func on_save(data: Array[BaseSaveData]) -> void:
