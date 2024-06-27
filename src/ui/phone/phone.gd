@@ -486,7 +486,7 @@ func _on_shop_item_selected(data : ShopItemData) -> void:
 	shop_item_name.text = data.item.name
 	shop_item_icon.texture = data.item.texture
 	shop_item_description.text = data.item.description
-	shop_item_price.text = str(data.price) + " $"
+	shop_item_price.text = str(data.price)
 	check_shop_button()
 
 
@@ -499,7 +499,7 @@ func _on_buy_button_pressed() -> void:
 
 func update_ap_counter() -> void:
 	if Global.player:
-		var new_count : String = str(Global.player.academy_points.value) + " $"
+		var new_count : String = str(Global.player.academy_points.value)
 		shop_ap_count.text = new_count
 
 func check_shop_button() -> void:

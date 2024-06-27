@@ -48,7 +48,7 @@ func get_personal_best() -> String:
 	return format_time(personal_best)
 
 func get_ap_earned() -> String:
-	return str(stats.ap_earned) + " $"
+	return str(stats.ap_earned)
 
 func format_time(_seconds: float) -> String:
 	var seconds := int(_seconds) % 60
