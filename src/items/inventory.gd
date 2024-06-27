@@ -12,13 +12,15 @@ func _ready() -> void:
 	inventory.resize(inventory_size)
 
 func is_slot_free(slot: int = -1) -> bool:
+	if slot < -2 or slot >= inventory.size():
+		return false
 	return inventory[active_slot_index if slot == -1 else slot] == null
 
 func add_item(item: Item) -> void:
 	add_item_to_slot(item, active_slot_index)
 
 func add_item_to_slot(item: Item, slot: int) -> void:
-	if slot < 0 or slot > inventory_size:
+	if slot < 0 or slot >= inventory.size():
 		return
 	if inventory[slot] != null:
 		return
@@ -26,6 +28,7 @@ func add_item_to_slot(item: Item, slot: int) -> void:
 	inventory[slot] = item
 	return
 
+## resizes inventory whenn full
 func add_item_to_first_free_slot(item: Item) -> void:
 	for i in range(inventory.size()):
 		if inventory[i] == null:
@@ -36,16 +39,14 @@ func add_item_to_first_free_slot(item: Item) -> void:
 	add_item_to_slot(item, orig_size)
 
 func remove_item() -> void:
-	if active_slot_index < 0 or active_slot_index > inventory.size():
-		return
-	if inventory[active_slot_index] == null:
+	if active_slot_index < 0 or active_slot_index >= inventory.size():
 		return
 
 	inventory[active_slot_index] = null
 	return
 
 func remove_item_from_slot(slot: int) -> void:
-	if slot < 0 or slot > inventory.size():
+	if slot < 0 or slot >= inventory.size():
 		return
 
 	inventory[slot] = null
