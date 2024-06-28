@@ -9,7 +9,7 @@ var inventory: Array[Item]
 var active_slot_index := 0
 
 func _ready() -> void:
-	inventory.resize(inventory_size)
+	inventory.resize(inventory_size if inventory_size > 0 else 1)
 
 func is_slot_free(slot: int = -1) -> bool:
 	if slot < -2 or slot >= inventory.size():
@@ -53,7 +53,12 @@ func remove_item_from_slot(slot: int) -> void:
 	return
 
 func swap_item(other_inventory: PlayerInventory, slot: int) -> void:
-	if slot < 0 or slot > other_inventory.inventory.size():
+	if not other_inventory:
+		return
+
+	if slot < 0 or slot >= other_inventory.inventory.size():
+		return
+	if active_slot_index < 0 or active_slot_index >= inventory.size():
 		return
 
 	var other_item: Item = other_inventory.inventory[slot]
