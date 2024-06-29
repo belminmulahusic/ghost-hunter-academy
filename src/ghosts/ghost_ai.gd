@@ -12,6 +12,24 @@ const SAME_ROOM_TRESHOLT: int = 60
 
 @export var idle_time: int = 2
 @export var walking_time: int = 4
+@export var hitpoints: int = 2
+
+@export_group("Aggro")
+@export var aggro_default_mult: float = 1.0
+@export var aggro_same_room_mult: float = 3.0
+@export var aggro_item_mult: float = 0.1
+@export var aggro_item_threshold: int = 25
+@export var aggro_reset_min: int = 0
+@export var aggro_reset_max: int = 20
+
+@export_group("Hunt")
+@export var hunt_start_threshold: int = 70
+@export var hunt_time_min: int = 50
+@export var hunt_time_max: int = 80
+
+@export_group("EMF")
+@export var random_emf_drop_chance_max: int = 100
+
 
 var state: State
 var roaming_state_script: Roaming = null
@@ -19,12 +37,10 @@ var hunting_state_script: Hunting = null
 var current_state_script: GhostState = null
 var player: Node2D = null
 var ghost_object: Ghost
-var hitpoints := 2
 var direction := Vector2.ZERO
 var ghost_current_room: Vector2
 var old_position: Vector2
 var ghost_aggro : float = 1
-var new_aggro: float
 var line_of_sight : bool = false
 var you_escaped := preload("res://ui/hunt_effect/you_escaped.tscn")
 var getting_hunted_text := preload("res://ui/hunt_effect/getting_hunted_text.tscn")
@@ -107,17 +123,20 @@ func change_room(room_list: Array[Vector2]) -> void:
 func change_aggro(multiplier: float) -> void:
 	if ghost_aggro >= 50 && ghost_aggro > randi_range(0, 100):
 		start_hunt()
-	new_aggro = ghost_aggro + ghost_object.base_aggro * ghost_object.aggro_multiplier * multiplier
+
+	var new_aggro: float = (
+		ghost_aggro + ghost_object.base_aggro * ghost_object.aggro_multiplier * multiplier
+	)
 	if new_aggro < 100:
 		ghost_aggro = new_aggro
 
 func _on_aggro_timer_timeout() -> void:
-	var multiplier: float = 1.0
-	var test := randi_range(roundi(time_with_player_room), SAME_ROOM_TRESHOLT)
-	if test > (SAME_ROOM_TRESHOLT - 1) && Global.ghost_room == Global.player_room:
+	var multiplier: float = aggro_default_mult
+	var same_room_time := randi_range(roundi(time_with_player_room), SAME_ROOM_TRESHOLT)
+	if same_room_time > (SAME_ROOM_TRESHOLT - 1) && Global.ghost_room == Global.player_room:
 		time_with_player_room = 0.0
-		multiplier = 5.0
-	if ghost_aggro >= 50 && ghost_aggro > randi_range(0, 100):
+		multiplier = aggro_same_room_mult
+	if ghost_aggro >= hunt_start_threshold && ghost_aggro > randi_range(0, 100):
 		start_hunt()
 	change_aggro(multiplier)
 
@@ -159,7 +178,7 @@ func start_hunt() -> void:
 		Global.hud.add_child(getting_hunted_text.instantiate())
 		Global.sound.play_background_music(hunt_music)
 		aggro_timer.stop()
-		hunt_timer.start(randi_range(60, 120))
+		hunt_timer.start(randi_range(hunt_time_min, hunt_time_max))
 		switch_state(State.HUNTING)
 		damage_cast.enabled = true
 		hit_timer.start(DAMAGE_COOLDOWN)
@@ -169,14 +188,10 @@ func stop_hunt() -> void:
 	damage_cast.enabled = false
 	aggro_timer.start(10)
 	switch_state(State.ROAMING)
-	ghost_aggro = randi_range(10, 30)
+	ghost_aggro = randi_range(aggro_reset_min, aggro_reset_max)
 	hunt_timer.stop()
 
 
 func _on_drop_emf_timer_timeout() -> void:
-	if state == State.ROAMING && ghost_aggro >= randi_range(0, 100):
+	if state == State.ROAMING && ghost_aggro >= randi_range(0, random_emf_drop_chance_max):
 		roaming_state_script.drop_emf_event()
-
-
-func _on_damaged_timer_timeout() -> void:
-	pass # Replace with function body.

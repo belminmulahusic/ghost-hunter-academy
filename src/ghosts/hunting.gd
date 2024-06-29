@@ -3,6 +3,7 @@ extends GhostState
 
 @export var hit_cooldown: float = 3
 @export var base_hunting_speed : float = 55
+@export var hunting_speed_mult: float = 0.01
 
 var ghost_ai: GhostMain = null
 var hunting_speed: float
@@ -49,7 +50,7 @@ func update() -> void:
 		Global.sound.heartbeat_player.stop()
 
 	if !line_of_sight and !has_hit and !Global.is_hiding:
-		hunting_speed += 0.013
+		hunting_speed += hunting_speed_mult
 		ghost_ai.line_of_sight = true
 		chasing = true
 		ghost_ai.pathfinder.target_position = Global.player.position

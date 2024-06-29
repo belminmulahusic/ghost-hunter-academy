@@ -28,4 +28,3 @@ func _init(
 	self.temperature = temp
 	self.is_freezing = temp.y < 0
 	self.is_heating = temp.x > 35
-# More functions will be added in Sprint 2 when needed
