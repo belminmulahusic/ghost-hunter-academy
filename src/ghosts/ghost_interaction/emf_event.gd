@@ -7,9 +7,6 @@ var emf_timer: Timer
 
 func _init(pos: Vector2, lvl: int, duration: float) -> void:
 	self.position = pos
-	if lvl == 5:
-		if randi_range(0, 100) < 50:
-			lvl = 4
 	self.level = lvl
 
 	emf_timer = Timer.new()

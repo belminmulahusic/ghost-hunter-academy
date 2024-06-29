@@ -6,4 +6,4 @@
 [resource]
 script = ExtResource("2_b15tx")
 item = ExtResource("1_yj072")
-price = 50
+price = 100

@@ -110,8 +110,6 @@ _data = {
 
 [node name="Hud" type="CanvasLayer"]
 script = ExtResource("1_8b1dv")
-hiding_time = 20.0
-hiding_recharge_speed = 2.0
 metadata/_edit_vertical_guides_ = [1231.0, 1122.0, 1116.0]
 metadata/_edit_horizontal_guides_ = [809.0, 18.0]
 
