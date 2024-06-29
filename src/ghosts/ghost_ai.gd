@@ -12,6 +12,7 @@ const SAME_ROOM_TRESHOLT: int = 60
 
 @export var idle_time: int = 2
 @export var walking_time: int = 4
+@export var hitpoints: int = 2
 
 @export_group("Aggro")
 @export var aggro_default_mult: float = 1.0
@@ -33,12 +34,10 @@ var hunting_state_script: Hunting = null
 var current_state_script: GhostState = null
 var player: Node2D = null
 var ghost_object: Ghost
-var hitpoints := 2
 var direction := Vector2.ZERO
 var ghost_current_room: Vector2
 var old_position: Vector2
 var ghost_aggro : float = 1
-var new_aggro: float
 var line_of_sight : bool = false
 var you_escaped := preload("res://ui/hunt_effect/you_escaped.tscn")
 var getting_hunted_text := preload("res://ui/hunt_effect/getting_hunted_text.tscn")
@@ -119,7 +118,10 @@ func change_room(room_list: Array[Vector2]) -> void:
 func change_aggro(multiplier: float) -> void:
 	if ghost_aggro >= 50 && ghost_aggro > randi_range(0, 100):
 		start_hunt()
-	new_aggro = ghost_aggro + ghost_object.base_aggro * ghost_object.aggro_multiplier * multiplier
+
+	var new_aggro: float = (
+		ghost_aggro + ghost_object.base_aggro * ghost_object.aggro_multiplier * multiplier
+	)
 	if new_aggro < 100:
 		ghost_aggro = new_aggro
 

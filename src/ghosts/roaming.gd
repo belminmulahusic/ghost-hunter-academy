@@ -6,10 +6,10 @@ enum State {
 	WALKING
 }
 
+@export var walking_speed := 40
+
 var ghost_ai: GhostMain = null
 var ghost: Ghost
-
-var walking_speed := 40
 var direction := Vector2.ZERO
 var ghost_current_room: Vector2
 var old_position: Vector2
