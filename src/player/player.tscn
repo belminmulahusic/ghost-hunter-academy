@@ -4635,7 +4635,7 @@ _data = {
 }
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_d1gie"]
-radius = 50.0
+radius = 55.0
 
 [sub_resource type="Animation" id="Animation_a04fe"]
 resource_name = "holy water"

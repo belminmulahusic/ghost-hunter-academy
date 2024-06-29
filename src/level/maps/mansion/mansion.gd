@@ -135,7 +135,8 @@ func add_room_ghost_spawns(room: Room) -> void:
 
 
 func update_temperature_on_entry(room: Room) -> void:
-	print("Ghost room: " + room.area.name)
+	if OS.is_debug_build():
+		print("Ghost room: " + room.area.name)
 	room.current_temperature = randf_range(
 		Global.ghost.ghost_object.temperature.x, Global.ghost.ghost_object.temperature.y
 	)

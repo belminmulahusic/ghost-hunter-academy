@@ -62,5 +62,6 @@ func get_random_ghost() -> Ghost:
 	if ghosts.is_empty():
 		return null
 	var ghost: Ghost = ghosts[randi() % ghosts.size()]
-	print("Choosing Ghost: %s" % ghost.name)
+	if OS.is_debug_build():
+		print("Choosing Ghost: %s" % ghost.name)
 	return ghost

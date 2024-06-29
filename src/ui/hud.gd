@@ -114,9 +114,7 @@ func _process(delta: float) -> void:
 			active_button_container.backpack_button.hide()
 
 	if Global.is_hiding:
-		print(remaining_hiding_time)
 		remaining_hiding_time = active_button_container.hiding_timer.time_left
-		print("done", remaining_hiding_time)
 		Global.current_level.set_hiding_carpets(remaining_hiding_time / hiding_time)
 
 	if !Global.is_hiding && !carpets_loaded:
@@ -596,4 +594,3 @@ func show_proximity_indicator(approching_angle: float) -> void:
 
 func hide_proximity_indicator() -> void:
 	proximity_control.hide()
-
