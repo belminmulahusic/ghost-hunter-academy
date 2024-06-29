@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GhostData" load_steps=2 format=3 uid="uid://dmt5tmbumcyo1"]
+
+[ext_resource type="Script" path="res://ghosts/ghost_data.gd" id="1_uhl0k"]
+
+[resource]
+script = ExtResource("1_uhl0k")
+name = "Banshee"
+aggro_multiplier = 1.4
+temperature = Vector2(2, 9)
+exorcism_item = 107
+description = "The Banshee, a spectral harbinger of sorrow, drifts through realms with a mournful cry that bridges the divide between life and death. Known for her eerie presence, the Banshee writes names into the ghost book, her mournful cries echoing tales of impending doom."
+is_emf5 = true
+is_writing = true
+is_ouija = false

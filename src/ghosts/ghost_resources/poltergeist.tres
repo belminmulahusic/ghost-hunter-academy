@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GhostData" load_steps=2 format=3 uid="uid://baapjydhvstsd"]
+
+[ext_resource type="Script" path="res://ghosts/ghost_data.gd" id="1_v6g5n"]
+
+[resource]
+script = ExtResource("1_v6g5n")
+name = "Poltergeist"
+aggro_multiplier = 1.0
+temperature = Vector2(1, 13)
+exorcism_item = 106
+description = "An ancient soul twisted by unrest, the Poltergeist exists between worlds, a spectral enigma shrouded in mystery and malevolence. The very air crackles with unseen energy when it is near, hinting at the powerful disturbances it causes."
+is_emf5 = true
+is_writing = false
+is_ouija = false

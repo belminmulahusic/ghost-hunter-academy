@@ -21,7 +21,6 @@ func _ready() -> void:
 
 func init_global() -> void:
 	Global.player = $Player
-	Global.ghost = $Ghost
 	Global.hud = $Hud
 	Global.item_container = $Items
 	Global.is_flashlight_on = false

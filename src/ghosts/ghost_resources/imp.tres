@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GhostData" load_steps=2 format=3 uid="uid://ccknfwyferc0q"]
+
+[ext_resource type="Script" path="res://ghosts/ghost_data.gd" id="1_sav6k"]
+
+[resource]
+script = ExtResource("1_sav6k")
+name = "Imp"
+aggro_multiplier = 1.1
+temperature = Vector2(4, 10)
+exorcism_item = 107
+description = "This mischievous spirit, known to communicate through a Ouija board, was once a playful trickster in life, leaving cryptic messages and eerie signs for those who dare to summon him."
+is_emf5 = true
+is_writing = false
+is_ouija = true

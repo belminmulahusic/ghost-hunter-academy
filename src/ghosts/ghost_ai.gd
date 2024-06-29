@@ -10,6 +10,7 @@ const DAMAGE_RANGE: float = 25.0
 const DAMAGE_COOLDOWN: float = 1.0
 const SAME_ROOM_TRESHOLT: int = 60
 
+@export var ghosts: Array[GhostData]
 @export var idle_time: int = 2
 @export var walking_time: int = 4
 @export var hitpoints: int = 2
@@ -36,7 +37,7 @@ var roaming_state_script: Roaming = null
 var hunting_state_script: Hunting = null
 var current_state_script: GhostState = null
 var player: Node2D = null
-var ghost_object: Ghost
+var ghost_object: GhostData
 var direction := Vector2.ZERO
 var ghost_current_room: Vector2
 var old_position: Vector2
@@ -65,8 +66,8 @@ var time_with_player_room: float = 0.0
 
 
 func _ready() -> void:
-	var instance: GhostCreator = GhostCreator.new()
-	ghost_object = instance.get_random_ghost()
+	ghost_object = get_random_ghost()
+	Global.ghost = self
 	player = Global.player
 	self.visible = false
 
@@ -98,6 +99,14 @@ func _physics_process(_delta: float) -> void:
 	else:
 		state_machine.travel("Idle")
 
+func get_random_ghost() -> GhostData:
+	if ghosts.is_empty():
+		return null
+	var ghost: GhostData = ghosts[randi() % ghosts.size()]
+	if OS.is_debug_build():
+		print("Choosing Ghost: %s" % ghost.name)
+	return ghost
+
 func switch_state(new_state: State) -> void:
 	state = new_state
 	if current_state_script:
@@ -124,9 +133,7 @@ func change_aggro(multiplier: float) -> void:
 	if ghost_aggro >= 50 && ghost_aggro > randi_range(0, 100):
 		start_hunt()
 
-	var new_aggro: float = (
-		ghost_aggro + ghost_object.base_aggro * ghost_object.aggro_multiplier * multiplier
-	)
+	var new_aggro: float = ghost_aggro + ghost_object.aggro_multiplier * multiplier
 	if new_aggro < 100:
 		ghost_aggro = new_aggro
 

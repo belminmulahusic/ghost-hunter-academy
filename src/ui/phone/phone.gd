@@ -96,10 +96,7 @@ func _ready() -> void:
 	home_button.focus_previous = $homescreen/shop.get_path()
 	#homescreen.show()
 	current_app = homescreen
-	var file: FileAccess = FileAccess.open(
-		"res://ui/phone/assets/ghost_histories.txt", FileAccess.READ
-	)
-	ghost_descriptions = file.get_as_text().strip_edges().split("\n")
+	ghost_descriptions = [""] # can be removed
 
 	if !DisplayServer.is_touchscreen_available():
 		for button : Control in get_tree().get_nodes_in_group("UI_buttons"):
