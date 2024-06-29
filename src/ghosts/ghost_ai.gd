@@ -14,15 +14,15 @@ const SAME_ROOM_TRESHOLT: int = 60
 @export var walking_time: int = 4
 
 @export_group("Aggro")
-@export var aggro_start_threshold: int = 70
-@export var aggro_same_room_mult: float = 3.0
 @export var aggro_default_mult: float = 1.0
+@export var aggro_same_room_mult: float = 3.0
+@export var aggro_item_mult: float = 0.1
+@export var aggro_item_threshold: int = 25
 @export var aggro_reset_min: int = 0
 @export var aggro_reset_max: int = 20
-@export var aggro_item_threshold: int = 25
-@export var aggro_item_mult: float = 0.1
 
 @export_group("Hunt")
+@export var hunt_start_threshold: int = 70
 @export var hunt_time_min: int = 50
 @export var hunt_time_max: int = 80
 
@@ -129,7 +129,7 @@ func _on_aggro_timer_timeout() -> void:
 	if same_room_time > (SAME_ROOM_TRESHOLT - 1) && Global.ghost_room == Global.player_room:
 		time_with_player_room = 0.0
 		multiplier = aggro_same_room_mult
-	if ghost_aggro >= aggro_start_threshold && ghost_aggro > randi_range(0, 100):
+	if ghost_aggro >= hunt_start_threshold && ghost_aggro > randi_range(0, 100):
 		start_hunt()
 	change_aggro(multiplier)
 

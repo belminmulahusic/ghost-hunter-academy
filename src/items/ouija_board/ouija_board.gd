@@ -51,10 +51,7 @@ func execute() -> bool:
 						item.place_item_texture
 						)
 				ouija_used.placeable_place(self.placed_item.position, false)
-				if Global.ghost.ghost_aggro + ask_scene.questions[ask_scene.active].increas_aggro < 100:
-					Global.ghost.ghost_aggro += ask_scene.questions[ask_scene.active].increas_aggro
-				else:
-					Global.ghost.ghost_aggro = 100
+				Global.ghost.change_aggro(ask_scene.questions[ask_scene.active].increas_aggro)
 			answer_scene.make_visible()
 			return true
 	return false
