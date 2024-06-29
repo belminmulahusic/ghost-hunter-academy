@@ -1,4 +1,4 @@
-[gd_scene load_steps=93 format=3 uid="uid://b4kbv4omsdhyo"]
+[gd_scene load_steps=98 format=3 uid="uid://b4kbv4omsdhyo"]
 
 [ext_resource type="Script" path="res://ui/phone/phone.gd" id="1_ug52c"]
 [ext_resource type="Texture2D" uid="uid://bcsefmn58f4p3" path="res://ui/phone/assets/phone.png" id="2_e7waa"]
@@ -37,10 +37,15 @@
 [ext_resource type="Texture2D" uid="uid://bn155pkih8v10" path="res://ui/phone/assets/back_p.png" id="23_k30qd"]
 [ext_resource type="Texture2D" uid="uid://d2ldcj2xxnj28" path="res://ui/phone/assets/back_h.png" id="24_qhiyk"]
 [ext_resource type="Texture2D" uid="uid://cerc508lcbuvl" path="res://ui/phone/assets/phone_background_wiki_page.png" id="26_06e1c"]
+[ext_resource type="Texture2D" uid="uid://bo2v6bisvj0nc" path="res://ui/phone/assets/unchecked.svg" id="26_6kpix"]
 [ext_resource type="Texture2D" uid="uid://j86sxyglsy2f" path="res://ui/phone/assets/academy_points_template_2.png" id="26_f8jmn"]
-[ext_resource type="Script" path="res://custom_buttons/CheckBoxPlus.gd" id="26_p4wt6"]
 [ext_resource type="Texture2D" uid="uid://b0vrberas7xf5" path="res://ui/phone/assets/ghost_wiki_background.png" id="27_5x8al"]
+[ext_resource type="Texture2D" uid="uid://b3v4m347kop21" path="res://ui/phone/assets/checked_plus.svg" id="27_6kinf"]
+[ext_resource type="Texture2D" uid="uid://cd0tuy2rdewrb" path="res://ui/phone/assets/unchecked_disabled.svg" id="28_ab0vj"]
 [ext_resource type="Texture2D" uid="uid://8we46spm6fe2" path="res://ui/phone/assets/gravestone.png" id="28_te7bw"]
+[ext_resource type="Script" path="res://custom_buttons/state_texture_button.gd" id="29_nn4rw"]
+[ext_resource type="Texture2D" uid="uid://8x8fsn4qkf00" path="res://ui/menu/assets/focus.png" id="29_vpmvn"]
+[ext_resource type="Texture2D" uid="uid://mf5bteb7gntp" path="res://ui/phone/assets/checked_minus.svg" id="30_8iwpv"]
 [ext_resource type="Script" path="res://custom_buttons/ButtonPlus.gd" id="30_n6dyo"]
 [ext_resource type="Texture2D" uid="uid://cvbjtm3wxdsv6" path="res://ui/phone/assets/phone_background_settings.png" id="33_n5oiu"]
 [ext_resource type="Texture2D" uid="uid://1kej7b6ylgr7" path="res://ui/phone/assets/gears.png" id="35_iwnne"]
@@ -546,10 +551,15 @@ layout_mode = 2
 follow_focus = true
 horizontal_scroll_mode = 0
 
-[node name="EvidenceChecker" type="VBoxContainer" parent="notes/evidenceContainer/evidences"]
+[node name="EvidenceChecker" type="GridContainer" parent="notes/evidenceContainer/evidences"]
 layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 2
 
-[node name="IsEMF5" type="CheckBox" parent="notes/evidenceContainer/evidences/EvidenceChecker" groups=["UI_buttons"]]
+[node name="IsEMF5" type="TextureButton" parent="notes/evidenceContainer/evidences/EvidenceChecker" groups=["UI_buttons"]]
 layout_mode = 2
 focus_neighbor_left = NodePath("../../../../../homebutton")
 focus_neighbor_top = NodePath("../IsQuija")
@@ -558,10 +568,18 @@ focus_neighbor_bottom = NodePath("../IsFreezing")
 focus_next = NodePath("../IsFreezing")
 focus_previous = NodePath("../IsQuija")
 focus_mode = 0
-text = "EMF5"
-script = ExtResource("26_p4wt6")
+texture_normal = ExtResource("26_6kpix")
+texture_pressed = ExtResource("27_6kinf")
+texture_disabled = ExtResource("28_ab0vj")
+texture_focused = ExtResource("29_vpmvn")
+script = ExtResource("29_nn4rw")
+state_textures = Array[Texture2D]([ExtResource("26_6kpix"), ExtResource("27_6kinf"), ExtResource("30_8iwpv")])
 
-[node name="IsFreezing" type="CheckBox" parent="notes/evidenceContainer/evidences/EvidenceChecker" groups=["UI_buttons"]]
+[node name="EMFLabel" type="Label" parent="notes/evidenceContainer/evidences/EvidenceChecker"]
+layout_mode = 2
+text = "EMF5"
+
+[node name="IsFreezing" type="TextureButton" parent="notes/evidenceContainer/evidences/EvidenceChecker" groups=["UI_buttons"]]
 layout_mode = 2
 focus_neighbor_left = NodePath("../../../../../homebutton")
 focus_neighbor_top = NodePath("../IsEMF5")
@@ -570,10 +588,18 @@ focus_neighbor_bottom = NodePath("../IsHeating")
 focus_next = NodePath("../IsHeating")
 focus_previous = NodePath("../IsEMF5")
 focus_mode = 0
-text = "Freezing"
-script = ExtResource("26_p4wt6")
+texture_normal = ExtResource("26_6kpix")
+texture_pressed = ExtResource("27_6kinf")
+texture_disabled = ExtResource("28_ab0vj")
+texture_focused = ExtResource("29_vpmvn")
+script = ExtResource("29_nn4rw")
+state_textures = Array[Texture2D]([ExtResource("26_6kpix"), ExtResource("27_6kinf"), ExtResource("30_8iwpv")])
 
-[node name="IsHeating" type="CheckBox" parent="notes/evidenceContainer/evidences/EvidenceChecker" groups=["UI_buttons"]]
+[node name="FreezingLabel" type="Label" parent="notes/evidenceContainer/evidences/EvidenceChecker"]
+layout_mode = 2
+text = "Freezing"
+
+[node name="IsHeating" type="TextureButton" parent="notes/evidenceContainer/evidences/EvidenceChecker" groups=["UI_buttons"]]
 layout_mode = 2
 focus_neighbor_left = NodePath("../../../../../homebutton")
 focus_neighbor_top = NodePath("../IsFreezing")
@@ -582,10 +608,18 @@ focus_neighbor_bottom = NodePath("../IsWriting")
 focus_next = NodePath("../IsWriting")
 focus_previous = NodePath("../IsFreezing")
 focus_mode = 0
-text = "Heating"
-script = ExtResource("26_p4wt6")
+texture_normal = ExtResource("26_6kpix")
+texture_pressed = ExtResource("27_6kinf")
+texture_disabled = ExtResource("28_ab0vj")
+texture_focused = ExtResource("29_vpmvn")
+script = ExtResource("29_nn4rw")
+state_textures = Array[Texture2D]([ExtResource("26_6kpix"), ExtResource("27_6kinf"), ExtResource("30_8iwpv")])
 
-[node name="IsWriting" type="CheckBox" parent="notes/evidenceContainer/evidences/EvidenceChecker" groups=["UI_buttons"]]
+[node name="HeatingLabel" type="Label" parent="notes/evidenceContainer/evidences/EvidenceChecker"]
+layout_mode = 2
+text = "Heating"
+
+[node name="IsWriting" type="TextureButton" parent="notes/evidenceContainer/evidences/EvidenceChecker" groups=["UI_buttons"]]
 layout_mode = 2
 focus_neighbor_left = NodePath("../../../../../homebutton")
 focus_neighbor_top = NodePath("../IsHeating")
@@ -594,10 +628,18 @@ focus_neighbor_bottom = NodePath("../IsQuija")
 focus_next = NodePath("../IsQuija")
 focus_previous = NodePath("../IsHeating")
 focus_mode = 0
-text = "Writing"
-script = ExtResource("26_p4wt6")
+texture_normal = ExtResource("26_6kpix")
+texture_pressed = ExtResource("27_6kinf")
+texture_disabled = ExtResource("28_ab0vj")
+texture_focused = ExtResource("29_vpmvn")
+script = ExtResource("29_nn4rw")
+state_textures = Array[Texture2D]([ExtResource("26_6kpix"), ExtResource("27_6kinf"), ExtResource("30_8iwpv")])
 
-[node name="IsQuija" type="CheckBox" parent="notes/evidenceContainer/evidences/EvidenceChecker" groups=["UI_buttons"]]
+[node name="WritingLabel" type="Label" parent="notes/evidenceContainer/evidences/EvidenceChecker"]
+layout_mode = 2
+text = "Writing"
+
+[node name="IsQuija" type="TextureButton" parent="notes/evidenceContainer/evidences/EvidenceChecker" groups=["UI_buttons"]]
 layout_mode = 2
 focus_neighbor_left = NodePath("../../../../../homebutton")
 focus_neighbor_top = NodePath("../IsWriting")
@@ -606,8 +648,16 @@ focus_neighbor_bottom = NodePath("../IsEMF5")
 focus_next = NodePath("../IsEMF5")
 focus_previous = NodePath("../IsWriting")
 focus_mode = 0
+texture_normal = ExtResource("26_6kpix")
+texture_pressed = ExtResource("27_6kinf")
+texture_disabled = ExtResource("28_ab0vj")
+texture_focused = ExtResource("29_vpmvn")
+script = ExtResource("29_nn4rw")
+state_textures = Array[Texture2D]([ExtResource("26_6kpix"), ExtResource("27_6kinf"), ExtResource("30_8iwpv")])
+
+[node name="QuijaLabel" type="Label" parent="notes/evidenceContainer/evidences/EvidenceChecker"]
+layout_mode = 2
 text = "Quija"
-script = ExtResource("26_p4wt6")
 
 [node name="Sprite2D" type="Sprite2D" parent="notes"]
 z_index = -1
@@ -1493,20 +1543,20 @@ libraries = {
 [connection signal="pressed" from="homescreen/stats" to="." method="_on_stats_pressed"]
 [connection signal="pressed" from="homescreen/stats" to="homescreen/stats" method="_on_pressed"]
 [connection signal="focus_entered" from="notes/evidenceContainer/evidences/EvidenceChecker/IsEMF5" to="notes/evidenceContainer/evidences/EvidenceChecker/IsEMF5" method="_on_focus_entered"]
-[connection signal="toggled" from="notes/evidenceContainer/evidences/EvidenceChecker/IsEMF5" to="." method="_on_is_emf_5_toggled"]
-[connection signal="toggled" from="notes/evidenceContainer/evidences/EvidenceChecker/IsEMF5" to="notes/evidenceContainer/evidences/EvidenceChecker/IsEMF5" method="_on_toggled"]
+[connection signal="mouse_entered" from="notes/evidenceContainer/evidences/EvidenceChecker/IsEMF5" to="notes/evidenceContainer/evidences/EvidenceChecker/IsEMF5" method="_on_mouse_entered"]
+[connection signal="pressed" from="notes/evidenceContainer/evidences/EvidenceChecker/IsEMF5" to="." method="_on_is_emf_5_pressed"]
 [connection signal="focus_entered" from="notes/evidenceContainer/evidences/EvidenceChecker/IsFreezing" to="notes/evidenceContainer/evidences/EvidenceChecker/IsFreezing" method="_on_focus_entered"]
-[connection signal="toggled" from="notes/evidenceContainer/evidences/EvidenceChecker/IsFreezing" to="." method="_on_is_freezing_toggled"]
-[connection signal="toggled" from="notes/evidenceContainer/evidences/EvidenceChecker/IsFreezing" to="notes/evidenceContainer/evidences/EvidenceChecker/IsFreezing" method="_on_toggled"]
+[connection signal="mouse_entered" from="notes/evidenceContainer/evidences/EvidenceChecker/IsFreezing" to="notes/evidenceContainer/evidences/EvidenceChecker/IsFreezing" method="_on_mouse_entered"]
+[connection signal="pressed" from="notes/evidenceContainer/evidences/EvidenceChecker/IsFreezing" to="." method="_on_is_freezing_pressed"]
 [connection signal="focus_entered" from="notes/evidenceContainer/evidences/EvidenceChecker/IsHeating" to="notes/evidenceContainer/evidences/EvidenceChecker/IsHeating" method="_on_focus_entered"]
-[connection signal="toggled" from="notes/evidenceContainer/evidences/EvidenceChecker/IsHeating" to="." method="_on_is_heating_toggled"]
-[connection signal="toggled" from="notes/evidenceContainer/evidences/EvidenceChecker/IsHeating" to="notes/evidenceContainer/evidences/EvidenceChecker/IsHeating" method="_on_toggled"]
+[connection signal="mouse_entered" from="notes/evidenceContainer/evidences/EvidenceChecker/IsHeating" to="notes/evidenceContainer/evidences/EvidenceChecker/IsHeating" method="_on_mouse_entered"]
+[connection signal="pressed" from="notes/evidenceContainer/evidences/EvidenceChecker/IsHeating" to="." method="_on_is_heating_pressed"]
 [connection signal="focus_entered" from="notes/evidenceContainer/evidences/EvidenceChecker/IsWriting" to="notes/evidenceContainer/evidences/EvidenceChecker/IsWriting" method="_on_focus_entered"]
-[connection signal="toggled" from="notes/evidenceContainer/evidences/EvidenceChecker/IsWriting" to="." method="_on_is_writing_toggled"]
-[connection signal="toggled" from="notes/evidenceContainer/evidences/EvidenceChecker/IsWriting" to="notes/evidenceContainer/evidences/EvidenceChecker/IsWriting" method="_on_toggled"]
+[connection signal="mouse_entered" from="notes/evidenceContainer/evidences/EvidenceChecker/IsWriting" to="notes/evidenceContainer/evidences/EvidenceChecker/IsWriting" method="_on_mouse_entered"]
+[connection signal="pressed" from="notes/evidenceContainer/evidences/EvidenceChecker/IsWriting" to="." method="_on_is_writing_pressed"]
 [connection signal="focus_entered" from="notes/evidenceContainer/evidences/EvidenceChecker/IsQuija" to="notes/evidenceContainer/evidences/EvidenceChecker/IsQuija" method="_on_focus_entered"]
-[connection signal="toggled" from="notes/evidenceContainer/evidences/EvidenceChecker/IsQuija" to="." method="_on_is_quija_toggled"]
-[connection signal="toggled" from="notes/evidenceContainer/evidences/EvidenceChecker/IsQuija" to="notes/evidenceContainer/evidences/EvidenceChecker/IsQuija" method="_on_toggled"]
+[connection signal="mouse_entered" from="notes/evidenceContainer/evidences/EvidenceChecker/IsQuija" to="notes/evidenceContainer/evidences/EvidenceChecker/IsQuija" method="_on_mouse_entered"]
+[connection signal="pressed" from="notes/evidenceContainer/evidences/EvidenceChecker/IsQuija" to="." method="_on_is_quija_pressed"]
 [connection signal="focus_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/kitsune" to="wiki/menu/ghosts/ScrollContainer/GhostList/kitsune" method="_on_focus_entered"]
 [connection signal="mouse_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/kitsune" to="wiki/menu/ghosts/ScrollContainer/GhostList/kitsune" method="_on_mouse_entered"]
 [connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/kitsune" to="." method="_on_kitsune_pressed"]
