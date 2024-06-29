@@ -4,7 +4,6 @@ extends CharacterBody2D
 signal running_ended
 
 const HP_MAX: int = 3
-
 const SPEED: float = 60.0
 const ACCELERATION: float = 20.0
 const RUNNING_MULTIPLIER: float = 1.5
@@ -52,7 +51,7 @@ var is_on_exorcism_cooldown: bool
 @onready var hp_ui: TextureProgressBar = Global.player_hp
 @onready var exorcism_effects: AnimatedSprite2D = $effects
 @onready var heal_particle: CPUParticles2D = $HealParticle
-
+@onready var stats: Stats = $Stats
 #Regarding weird error messages on project startup
 # https://github.com/godotengine/godot/issues/85456
 
@@ -91,6 +90,7 @@ func _ready() -> void:
 	hp_ui.max_value = HP_MAX
 	hp_ui.value = current_hp
 	hp_ui.stretch_margin_right = hp_ui.texture_under.get_width() * HP_MAX
+	Global.round_time = 0
 
 
 func _process(delta: float) -> void:
@@ -127,6 +127,7 @@ func _process(delta: float) -> void:
 			Global.endurance_status.value += ENDURANCE_PER_DECAY
 			untill_endurance_refill = ENDURANCE_REFILL_DELAY
 
+	Global.round_time += delta
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not Global.player_controls_enabled:
