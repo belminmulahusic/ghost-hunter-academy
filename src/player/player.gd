@@ -181,16 +181,6 @@ func _physics_process(_delta: float) -> void:
 				Global.sound.footstep_player.pitch_scale = 1
 			else:
 				Global.sound.footstep_player.pitch_scale = 0.5
-
-		if !Global.sound.footstep_player.playing:
-			Global.sound.footstep_player.play()
-		if Global.player.is_running:
-			Global.sound.footstep_player.pitch_scale = 1.5
-		else:
-			if Global.sound.is_greater_or_less(direction, 0.5):
-				Global.sound.footstep_player.pitch_scale = 1
-			else:
-				Global.sound.footstep_player.pitch_scale = 0.5
 		velocity = velocity.move_toward(direction * current_speed, ACCELERATION)
 		animation_tree["parameters/Run/BlendSpaceRun/blend_position"] = direction
 		animation_tree["parameters/Idle/blend_position"] = direction
