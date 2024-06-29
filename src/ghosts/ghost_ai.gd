@@ -28,6 +28,7 @@ var new_aggro: float
 var line_of_sight : bool = false
 var you_escaped := preload("res://ui/hunt_effect/you_escaped.tscn")
 var getting_hunted_text := preload("res://ui/hunt_effect/getting_hunted_text.tscn")
+var ghost_hurt_texture := preload("res://ghosts/Assets/ghost_sprite_damaged.png")
 var time_with_player_room: float = 0.0
 
 @onready var animation_tree := $AnimationTree
@@ -137,6 +138,7 @@ func _on_last_position_timer_timeout() -> void:
 
 func damage() -> bool:
 	hitpoints -= 1
+	ghost_sprite.texture = ghost_hurt_texture
 	return hitpoints <= 0
 
 func start_damage_anim() -> void:
