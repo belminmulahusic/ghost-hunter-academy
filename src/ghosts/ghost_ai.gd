@@ -45,6 +45,7 @@ var time_with_player_room: float = 0.0
 @onready var damage_cast: RayCast2D = $DamageCast
 @onready var ghost_sprite: Sprite2D = $GhostSprite
 @onready var damaged_timer: Timer = $DamagedTimer
+@onready var hunt_music: AudioStream = preload("res://ghosts/Assets/hunt_music.mp3")
 
 
 func _ready() -> void:
@@ -156,7 +157,7 @@ func interaction() -> bool:
 func start_hunt() -> void:
 	if hitpoints > 0:
 		Global.hud.add_child(getting_hunted_text.instantiate())
-		Global.sound.start_hunt_music()
+		Global.sound.play_background_music(hunt_music)
 		aggro_timer.stop()
 		hunt_timer.start(randi_range(60, 120))
 		switch_state(State.HUNTING)
@@ -164,7 +165,7 @@ func start_hunt() -> void:
 		hit_timer.start(DAMAGE_COOLDOWN)
 
 func stop_hunt() -> void:
-	Global.sound.stop_hunt_music()
+	Global.sound.fade_out.start()
 	damage_cast.enabled = false
 	aggro_timer.start(10)
 	switch_state(State.ROAMING)

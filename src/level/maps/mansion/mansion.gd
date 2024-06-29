@@ -39,6 +39,18 @@ var hiding_carpets :Array[TextureProgressBar]= []
 @onready var storage_bookshelf_position: Vector2 = Vector2(150, -170)
 @onready var jack_in_the_box_animation: AnimationPlayer = $interactions/kids_room_toy \
 															/jack_in_the_box/AnimationPlayer
+@onready var water_running_sound: AudioStream = \
+	preload("res://level/maps/mansion/assets/faucet_running.mp3")
+@onready var toilet_flush_sound: AudioStream = \
+	preload("res://level/maps/mansion/assets/toilet_flush.mp3")
+@onready var falling_books_sound: AudioStream = \
+	preload("res://level/maps/mansion/assets/falling_books.mp3")
+@onready var jack_in_the_box_sound: AudioStream = \
+	preload("res://level/maps/mansion/assets/jack_in_the_box_sound.mp3")
+@onready var piano_sound: AudioStream = \
+	preload("res://level/maps/mansion/assets/old_piano_sound.mp3")
+@onready var bedside_lamp_sound: AudioStream = \
+	preload("res://level/maps/mansion/assets/bedside_lamp.mp3")
 @onready var piano: AnimatedSprite2D = $interactions/garage_piano/piano
 @onready var piano_closing_timer: Timer = $interactions/garage_piano/closing_timer
 @onready var bedside_lamp: PointLight2D = $interactions/masterbedroom_light/PointLight2D
@@ -285,14 +297,16 @@ func _on_kitchen_sink_area_body_entered(body: Node2D) -> void:
 	and not kitchen_sink_animation.is_playing():
 		kitchen_sink.visible = true
 		kitchen_sink_animation.play("water_running")
-		Global.sound.play_water_running_sound(kitchen_sink.position)
+		Global.sound.play_fx_2d(water_running_sound, kitchen_sink.position, \
+			Global.sound.water_running_volume)
 		create_animation_timer("kitchen_sink", 14)
 		Global.ghost_interaction.new_emf_event(kitchen_sink.position, 15)
 
 
 func _on_toilet_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Ghost") and Global.ghost.interaction():
-		Global.sound.play_toilet_flush_sound(toilet_collision.position)
+		Global.sound.play_fx_2d(toilet_flush_sound, toilet_collision.position, \
+			Global.sound.toilet_flush_volume)
 		Global.ghost_interaction.new_emf_event(toilet_collision.position, 9)
 
 
@@ -301,7 +315,8 @@ func _on_bathrrom_sink_area_body_entered(body: Node2D) -> void:
 		and not bathroom_sink_animation.is_playing():
 		bathroom_sink.visible = true
 		bathroom_sink_animation.play("faucet_dripping")
-		Global.sound.play_water_running_sound(bathroom_sink.position)
+		Global.sound.play_fx_2d(water_running_sound, bathroom_sink.position, \
+			Global.sound.water_running_volume)
 		create_animation_timer("bathroom_sink", 14)
 		Global.ghost_interaction.new_emf_event(bathroom_sink.position, 15)
 
@@ -311,7 +326,8 @@ func _on_storage_bookshelf_area_body_entered(body: Node2D) -> void:
 		and not bookshelf_animation_played:
 		storage_bookshelf.visible = true
 		storage_bookshelf_animation.play("falling_books")
-		Global.sound.play_falling_books_sound(storage_bookshelf.position)
+		Global.sound.play_fx_2d(falling_books_sound, storage_bookshelf.position, \
+			Global.sound.falling_books_volume)
 		bookshelf_animation_played = true
 		Global.ghost_interaction.new_emf_event(storage_bookshelf_position, 15)
 
@@ -320,32 +336,36 @@ func _on_toy_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Ghost") and Global.ghost.interaction() \
 		and not jack_in_the_box_animation.is_playing():
 		jack_in_the_box_animation.play("playing")
-		Global.sound.play_jack_in_the_box_sound(body.position)
+		Global.sound.play_fx_2d(jack_in_the_box_sound, body.position, \
+			Global.sound.jack_in_the_box_volume)
 		Global.ghost_interaction.new_emf_event(body.position, 15)
 
 func _on_piano_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Ghost") and Global.ghost.interaction() \
 		and not jack_in_the_box_animation.is_playing():
 		piano.play("opening")
-		Global.sound.play_piano_sound(body.position)
+		Global.sound.play_fx_2d(piano_sound, body.position, Global.sound.piano_volume)
 		piano_closing_timer.start()
 		Global.ghost_interaction.new_emf_event(body.position, 32)
 func _on_masterbedroom_light_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Ghost") and Global.ghost.interaction():
 		bedside_lamp.visible = !bedside_lamp.visible
-		Global.sound.play_lamp_sound(bedside_lamp.position)
+		Global.sound.play_fx_2d(bedside_lamp_sound, \
+			bedside_lamp.position, Global.sound.bedside_lamp_volume)
 		Global.ghost_interaction.new_emf_event(bedside_lamp.position, 15)
 
 func _on_livingroom_light_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Ghost") and Global.ghost.interaction():
 		livingroom_lamp.visible = !livingroom_lamp.visible
-		Global.sound.play_lamp_sound(livingroom_lamp.position)
+		Global.sound.play_fx_2d(bedside_lamp_sound, \
+			livingroom_lamp.position, Global.sound.bedside_lamp_volume)
 		Global.ghost_interaction.new_emf_event(livingroom_lamp.position, 15)
 
 func _on_hallway_light_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Ghost") and Global.ghost.interaction():
 		hallway_lamp.visible = !hallway_lamp.visible
-		Global.sound.play_lamp_sound(hallway_lamp.position)
+		Global.sound.play_fx_2d(bedside_lamp_sound, \
+			hallway_lamp.position, Global.sound.bedside_lamp_volume)
 		Global.ghost_interaction.new_emf_event(hallway_lamp.position, 15)
 
 func set_hiding_carpets(loading_percentage: float) -> void:
