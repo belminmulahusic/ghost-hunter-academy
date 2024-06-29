@@ -3,8 +3,8 @@ extends CanvasLayer
 
 signal fading_animation_finished
 
-@export var hiding_time: float
-@export var hiding_recharge_speed: float
+@export var hiding_time: float = 20
+@export var hiding_recharge_speed: float = 0.5
 
 var use_texture := preload("res://ui/hotbar/assets/buttons/use_button.png")
 var use_texture_pressed := preload("res://ui/hotbar/assets/buttons/use_button_pressed.png")
