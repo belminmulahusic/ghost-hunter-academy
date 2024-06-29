@@ -82,10 +82,12 @@ func search_rooms() -> void:
 #Prevent the ghost from spawning in the same room as the player
 func check_if_same_room() -> void:
 	var other_room : Vector2 = Global.player_room.ghost_spawnpoint
-	while Global.ghost_room.ghost_spawnpoint == other_room:
-		var random_index := randi_range(0, Global.ghost_spawnpoints.size() - 1)
-		other_room = Global.ghost_spawnpoints[random_index]
-	ghost_ai.position = other_room
+	if Global.ghost_room.ghost_spawnpoint == other_room:
+		while Global.ghost_room.ghost_spawnpoint == other_room:
+			var random_index := randi_range(0, Global.ghost_spawnpoints.size() - 1)
+			other_room = Global.ghost_spawnpoints[random_index]
+		ghost_ai.position = other_room
+
 
 func exit() -> void:
 	ghost_ai.hunt_timer.stop()
