@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://chyyywnjytdm"]
+[gd_scene load_steps=19 format=3 uid="uid://chyyywnjytdm"]
 
 [ext_resource type="Script" path="res://level/level.gd" id="1_gwgvb"]
 [ext_resource type="PackedScene" uid="uid://dulsm6qm72hv2" path="res://ui/hud.tscn" id="2_goqc5"]
@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://i0kbcow1b68a" path="res://ghosts/ghost_interaction/ghost_interaction.tscn" id="2_ifovq"]
 [ext_resource type="Resource" uid="uid://d26iw7fswj5fj" path="res://items/item_resources/emf.tres" id="2_kluwj"]
 [ext_resource type="PackedScene" uid="uid://bkoie10trcogq" path="res://ghosts/ghost_ai.tscn" id="3_83vxc"]
-[ext_resource type="Script" path="res://level/help_manager.gd" id="3_ec8he"]
 [ext_resource type="Resource" uid="uid://7e0sqjsowb78" path="res://items/item_resources/flashlight.tres" id="3_wapl5"]
 [ext_resource type="PackedScene" uid="uid://bt3lxsk7o7jsm" path="res://player/player.tscn" id="4_44gr1"]
 [ext_resource type="Resource" uid="uid://dhnxs3meeoijh" path="res://items/item_resources/ghost_book.tres" id="4_m26ju"]
@@ -29,14 +28,6 @@ ap_base_reward = 100.0
 
 [node name="GhostInteraction" parent="." instance=ExtResource("2_ifovq")]
 
-[node name="HelpManager" type="Node" parent="."]
-script = ExtResource("3_ec8he")
-
-[node name="NextHelp" type="Timer" parent="HelpManager"]
-wait_time = 10.0
-one_shot = true
-autostart = true
-
 [node name="Hud" parent="." instance=ExtResource("2_goqc5")]
 
 [node name="Map" type="Node2D" parent="."]
@@ -54,5 +45,4 @@ scale = Vector2(1.3, 1.3)
 [node name="ShopManager" parent="." instance=ExtResource("19_4sxks")]
 delivery_time = 30.0
 
-[connection signal="timeout" from="HelpManager/NextHelp" to="HelpManager" method="_on_next_help_timeout"]
 [connection signal="running_ended" from="Player" to="Hud" method="_on_player_running_ended"]

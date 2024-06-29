@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=3 uid="uid://dulsm6qm72hv2"]
+[gd_scene load_steps=34 format=3 uid="uid://dulsm6qm72hv2"]
 
 [ext_resource type="Script" path="res://ui/hud.gd" id="1_8b1dv"]
 [ext_resource type="PackedScene" uid="uid://cqt1i4en1ib6h" path="res://ui/joystick/virtual_joystick.tscn" id="1_edw65"]
@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://b2hwg8ehjqglu" path="res://ui/text_overlay/text_overlay.tscn" id="16_les41"]
 [ext_resource type="FontFile" uid="uid://cb8lj0f2kjjm3" path="res://items/thermometer/assets/superstar_memesbruh03.ttf" id="17_lycsw"]
 [ext_resource type="Texture2D" uid="uid://7oxadtinbg7h" path="res://ui/assets/pulse.png" id="20_dlqd0"]
+[ext_resource type="PackedScene" uid="uid://buxk65mgilb8j" path="res://ui/player_help/player_help.tscn" id="25_1smkq"]
 [ext_resource type="Texture2D" uid="uid://d2q3pg417rxia" path="res://ui/assets/proximity_indicator_cut.png" id="25_2he3j"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1v8ck"]
@@ -431,6 +432,8 @@ offset_bottom = -40.0
 libraries = {
 "": SubResource("AnimationLibrary_6foul")
 }
+
+[node name="PlayerHelp" parent="." instance=ExtResource("25_1smkq")]
 
 [node name="Control" type="Control" parent="."]
 visible = false
