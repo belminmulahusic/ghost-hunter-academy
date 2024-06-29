@@ -19,6 +19,8 @@ const SAME_ROOM_TRESHOLT: int = 60
 @export var aggro_default_mult: float = 1.0
 @export var aggro_reset_min: int = 0
 @export var aggro_reset_max: int = 20
+@export var aggro_item_threshold: int = 25
+@export var aggro_item_mult: float = 0.1
 
 @export_group("Hunt")
 @export var hunt_time_min: int = 50
@@ -185,7 +187,3 @@ func stop_hunt() -> void:
 func _on_drop_emf_timer_timeout() -> void:
 	if state == State.ROAMING && ghost_aggro >= randi_range(0, 100):
 		roaming_state_script.drop_emf_event()
-
-
-func _on_damaged_timer_timeout() -> void:
-	pass # Replace with function body.

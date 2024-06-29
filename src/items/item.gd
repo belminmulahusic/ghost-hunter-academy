@@ -74,8 +74,8 @@ func activate() -> void:
 	if type == ItemType.PLACEABLE:
 		Global.player.inventory.remove_item()
 		placeable_place(Global.player.global_position)
-	if Global.ghost.ghost_aggro < 25:
-		Global.ghost.change_aggro(0.1)
+	if Global.ghost.ghost_aggro < Global.ghost.aggro_item_threshold:
+		Global.ghost.change_aggro(Global.ghost.aggro_item_mult)
 
 
 func placeable_place(position: Vector2, adjust := true) -> void:
