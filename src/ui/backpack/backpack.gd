@@ -13,6 +13,8 @@ var hotbar_active := false
 @onready var scroll: ScrollContainer = $Background/MarginContainer/HBoxContainer/ScrollContainer
 @onready var hotbar_container: HBoxContainer = $Hotbar/HBoxContainer
 @onready var input_cooldown: Timer = $InputCooldown
+@onready var item_descripion: Label = $ItemDescCon/ItemDesc
+@onready var item_desc_con: PanelContainer = $ItemDescCon
 
 func _ready() -> void:
 	Global.storage_updated.connect(_update)
@@ -99,6 +101,13 @@ func _update() -> void:
 		slot.slot_index = i
 		container.add_child(slot)
 		if not hotbar_active and i == Global.player.backpack.active_slot_index:
+			var active_item := Global.player.backpack.inventory[\
+					Global.player.backpack.active_slot_index]
+			if active_item:
+				item_descripion.text = active_item.description
+				item_desc_con.visible = !item_descripion.text.is_empty()
+			else:
+				item_desc_con.visible = false
 			slot.set_active()
 	for i in range(Global.player.inventory.inventory.size()):
 		var slot: BackpackHotbarSlot = hotbar_scene.instantiate()
@@ -106,6 +115,13 @@ func _update() -> void:
 		slot.hotbar_pressed.connect(_on_hotbar_pressed)
 		hotbar_container.add_child(slot)
 		if hotbar_active and i == Global.player.inventory.active_slot_index:
+			var active_item := Global.player.inventory.inventory[\
+					Global.player.inventory.active_slot_index]
+			if active_item:
+				item_descripion.text = active_item.description
+				item_desc_con.visible = !item_descripion.text.is_empty()
+			else:
+				item_desc_con.visible = false
 			slot.set_active()
 
 
