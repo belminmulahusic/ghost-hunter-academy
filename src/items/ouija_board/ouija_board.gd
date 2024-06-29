@@ -39,7 +39,7 @@ func execute() -> bool:
 		&& Global.ghost.interaction() \
 		&& !has_interacted \
 		&& Global.ghost.ghost_object.is_ouija:
-			Global.ghost_interaction.new_emf_event(ouija_position, 15)
+			Global.ghost_interaction.new_emf_event(ouija_position, 25)
 			if answer_scene.is_placed:
 				has_interacted = true
 				var ouija_used: Item = Item.new(

@@ -27,6 +27,9 @@ const SAME_ROOM_TRESHOLT: int = 60
 @export var hunt_time_min: int = 50
 @export var hunt_time_max: int = 80
 
+@export_group("EMF")
+@export var random_emf_drop_chance_max: int = 100
+
 
 var state: State
 var roaming_state_script: Roaming = null
@@ -187,5 +190,5 @@ func stop_hunt() -> void:
 
 
 func _on_drop_emf_timer_timeout() -> void:
-	if state == State.ROAMING && ghost_aggro >= randi_range(0, 100):
+	if state == State.ROAMING && ghost_aggro >= randi_range(0, random_emf_drop_chance_max):
 		roaming_state_script.drop_emf_event()

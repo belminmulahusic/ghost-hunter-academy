@@ -8,7 +8,7 @@ func execute() -> bool:
 			&& Global.ghost.interaction() \
 			&& Global.ghost.ghost_object.is_writing:
 		Global.sound.play_writing_sound(placed_item.global_position)
-		Global.ghost_interaction.new_emf_event(placed_item.global_position)
+		Global.ghost_interaction.new_emf_event(placed_item.global_position, 25)
 		var book_used: Item = Item.new(
 			item.id,
 			item.name,
