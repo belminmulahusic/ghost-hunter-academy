@@ -34,6 +34,8 @@ func test_update_state_is_correct_after_changed_direction() -> void:
 
 func test_damage_hitpoints_are_reduced() -> void:
 	var main_scene: GhostMain = auto_free(GhostMain.new())
+	main_scene.ghost_hurt_texture = auto_free(Texture2D.new())
+	main_scene.ghost_sprite = auto_free(Sprite2D.new())
 	var expected := main_scene.hitpoints - 1
 	main_scene.damage()
 	assert_int(main_scene.hitpoints).is_equal(expected)
@@ -41,6 +43,8 @@ func test_damage_hitpoints_are_reduced() -> void:
 
 func test_damage_hitpoints_at_zero_returns_true() -> void:
 	var main_scene: GhostMain = auto_free(GhostMain.new())
+	main_scene.ghost_hurt_texture = auto_free(Texture2D.new())
+	main_scene.ghost_sprite = auto_free(Sprite2D.new())
 	main_scene.damage()
 	var actual := main_scene.damage()
 	assert_bool(actual).is_true()
@@ -48,6 +52,8 @@ func test_damage_hitpoints_at_zero_returns_true() -> void:
 
 func test_damage_hitpoints_at_greater_than_zero_returns_false() -> void:
 	var main_scene: GhostMain = auto_free(GhostMain.new())
+	main_scene.ghost_hurt_texture = auto_free(Texture2D.new())
+	main_scene.ghost_sprite = auto_free(Sprite2D.new())
 	var actual := main_scene.damage()
 	assert_bool(actual).is_false()
 

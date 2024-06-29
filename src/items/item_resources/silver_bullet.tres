@@ -1,5 +1,6 @@
-[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://bjlxdn7g3m2mm"]
+[gd_resource type="Resource" script_class="ItemData" load_steps=4 format=3 uid="uid://bjlxdn7g3m2mm"]
 
+[ext_resource type="AudioStream" uid="uid://caqpd71x2ckn8" path="res://items/exorcism_items/assets/silver_bullet_sound.mp3" id="1_h34ct"]
 [ext_resource type="Script" path="res://items/item_data.gd" id="1_xci4k"]
 [ext_resource type="Texture2D" uid="uid://4iw8aa5bhqyu" path="res://items/exorcism_items/assets/silver_bullet_32.png" id="2_hguve"]
 
@@ -14,3 +15,4 @@ type = 0
 max_cooldown = 20
 is_consumable = false
 description = ""
+audio = ExtResource("1_h34ct")

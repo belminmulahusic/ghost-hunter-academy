@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://bjkqsir0dkm52"]
+[gd_resource type="Resource" script_class="ItemData" load_steps=4 format=3 uid="uid://bjkqsir0dkm52"]
 
 [ext_resource type="Script" path="res://items/item_data.gd" id="1_clwp4"]
+[ext_resource type="AudioStream" uid="uid://c7cscjgj0bycg" path="res://items/exorcism_items/assets/holy_cross_sound.mp3" id="1_lqccy"]
 [ext_resource type="Texture2D" uid="uid://c17bwrkh5qwcw" path="res://items/exorcism_items/assets/holy_cross_32.png" id="2_pkjx4"]
 
 [resource]
@@ -14,3 +15,4 @@ type = 0
 max_cooldown = 20
 is_consumable = false
 description = ""
+audio = ExtResource("1_lqccy")

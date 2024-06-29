@@ -44,6 +44,7 @@ var ghost_aggro : float = 1
 var line_of_sight : bool = false
 var you_escaped := preload("res://ui/hunt_effect/you_escaped.tscn")
 var getting_hunted_text := preload("res://ui/hunt_effect/getting_hunted_text.tscn")
+var ghost_hurt_texture := preload("res://ghosts/Assets/ghost_sprite_damaged.png")
 var time_with_player_room: float = 0.0
 
 @onready var animation_tree := $AnimationTree
@@ -60,6 +61,7 @@ var time_with_player_room: float = 0.0
 @onready var damage_cast: RayCast2D = $DamageCast
 @onready var ghost_sprite: Sprite2D = $GhostSprite
 @onready var damaged_timer: Timer = $DamagedTimer
+@onready var hunt_music: AudioStream = preload("res://ghosts/Assets/hunt_music.mp3")
 
 
 func _ready() -> void:
@@ -156,6 +158,7 @@ func _on_last_position_timer_timeout() -> void:
 
 func damage() -> bool:
 	hitpoints -= 1
+	ghost_sprite.texture = ghost_hurt_texture
 	return hitpoints <= 0
 
 func start_damage_anim() -> void:
@@ -173,7 +176,7 @@ func interaction() -> bool:
 func start_hunt() -> void:
 	if hitpoints > 0:
 		Global.hud.add_child(getting_hunted_text.instantiate())
-		Global.sound.start_hunt_music()
+		Global.sound.play_background_music(hunt_music)
 		aggro_timer.stop()
 		hunt_timer.start(randi_range(hunt_time_min, hunt_time_max))
 		switch_state(State.HUNTING)
@@ -181,7 +184,7 @@ func start_hunt() -> void:
 		hit_timer.start(DAMAGE_COOLDOWN)
 
 func stop_hunt() -> void:
-	Global.sound.stop_hunt_music()
+	Global.sound.fade_out.start()
 	damage_cast.enabled = false
 	aggro_timer.start(10)
 	switch_state(State.ROAMING)
