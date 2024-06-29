@@ -7,7 +7,7 @@ class GhostPossibility:
 class EvidenceState:
 	var type: Evidence
 	var is_possible: bool = true
-	
+
 	func _init(evidence: Evidence, possible: bool) -> void:
 		self.type = evidence
 		self.is_possible = possible
