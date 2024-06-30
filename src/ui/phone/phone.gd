@@ -17,6 +17,7 @@ var mirror := preload("res://items/exorcism_items/assets/mirror_32.png")
 var controller_input : bool = false
 var shop_selected_item_id : int
 var shop_generated : bool = false
+var wiki_generated : bool = false
 
 @onready var homescreen: Control = $homescreen
 @onready var home_button: TextureButtonPlus = $homebutton
@@ -254,7 +255,6 @@ func _on_evidence_pressed() -> void:
 
 
 func _on_wiki_pressed() -> void:
-	generate_wiki()
 	current_app = wiki_app
 	homescreen.hide()
 	home_button.focus_neighbor_top = NodePath("")
@@ -500,6 +500,9 @@ func _on_homescreen_visibility_changed() -> void:
 	if !shop_generated:
 		shop_generated = true
 		generate_shop()
+	if !wiki_generated:
+		wiki_generated = true
+		generate_wiki()
 
 
 func _on_stats_visibility_changed() -> void:
