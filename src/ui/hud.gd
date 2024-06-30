@@ -54,6 +54,7 @@ var remaining_hiding_time: float
 @onready var pulse_effect : TextureRect = $pulse_effect
 @onready var proximity_control : Control = $Control
 @onready var player_help: Control = $PlayerHelp
+@onready var help_button: Control = $help_menu
 
 
 func _init() -> void:
@@ -345,7 +346,9 @@ func _entering_hiding() -> void:
 	active_button_container.use_button.hide()
 	active_button_container.run_button.hide()
 	hotbar.hide()
+	help_button.hide()
 	item_name_display.hide()
+	phone_button.hide()
 	endurance_status.hide()
 	active_button_container.hiding_timer.start(remaining_hiding_time)
 
@@ -361,6 +364,8 @@ func _leaving_hiding() -> void:
 	active_button_container.use_button.show()
 	active_button_container.run_button.show()
 	hotbar.show()
+	phone_button.show()
+	help_button.show()
 	endurance_status.show()
 	carpets_loaded = false
 	_update_hotbar()
@@ -383,6 +388,7 @@ func open_playerhelp() -> void:
 		input_panel.hide()
 	input_panel.hide_all()
 	phone_button.hide()
+	help_button.hide()
 	input_panel.change_action_label("open_help", "Close Help")
 	input_panel.add_input_hint("ui_up", "Item Up")
 	input_panel.add_input_hint("ui_down", "Item Down")
@@ -402,6 +408,7 @@ func close_playerhelp() -> void:
 	input_panel.remove_input_hint("ui_up")
 	input_panel.remove_input_hint("ui_down")
 	phone_button.show()
+	help_button.show()
 	input_panel.show_all()
 
 	set_process_input(true)
@@ -661,3 +668,7 @@ func hide_proximity_indicator() -> void:
 
 func _on_player_help_closed() -> void:
 	close_playerhelp()
+
+
+func _on_open_help_released() -> void:
+	open_playerhelp()

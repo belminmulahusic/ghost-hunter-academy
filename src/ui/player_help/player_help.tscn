@@ -771,7 +771,7 @@ light_mask = 0
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_hyboa")
 autoplay = "default"
-frame_progress = 0.895712
+frame_progress = 0.562358
 speed_scale = 2.0
 
 [node name="Third" type="HBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GhostContent/Container"]
