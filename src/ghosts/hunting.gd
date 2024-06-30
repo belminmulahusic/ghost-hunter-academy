@@ -32,22 +32,9 @@ func update() -> void:
 	var physicsray_query := PhysicsRayQueryParameters2D.create(
 		ghost_ai.position, Global.player.position, ghost_ai.collision_mask, [ghost_ai])
 	var line_of_sight := space_state.intersect_ray(physicsray_query)
-	var distance_to_ghost := Global.player.global_position.distance_to(ghost_ai.global_position)
 
-	if distance_to_ghost <= 175 && distance_to_ghost >= 75:
-		var direction : Vector2 = (ghost_ai.global_position - Global.player.global_position)
-		Global.hud.show_proximity_indicator(direction.angle())
-	else:
-		Global.hud.hide_proximity_indicator()
+	check_ghost_distance()
 
-	if distance_to_ghost <= 150:
-		Global.hud.play_pulse_anim()
-		if !Global.sound.heartbeat_player.playing:
-			Global.sound.heartbeat_player.play()
-
-	else:
-		Global.hud.stop_pulse_anim()
-		Global.sound.heartbeat_player.stop()
 
 	if !line_of_sight and !has_hit and !Global.is_hiding:
 		hunting_speed += hunting_speed_mult
@@ -111,3 +98,20 @@ func on_last_position_timer_timeout() -> void:
 func let_off_player() -> void:
 	has_hit = true
 	ghost_ai.hit_timer.start(hit_cooldown)
+
+func check_ghost_distance() -> void:
+	var distance_to_ghost := Global.player.global_position.distance_to(ghost_ai.global_position)
+	if distance_to_ghost <= 175 && distance_to_ghost >= 75:
+		var direction : Vector2 = (ghost_ai.global_position - Global.player.global_position)
+		Global.hud.show_proximity_indicator(direction.angle())
+	else:
+		Global.hud.hide_proximity_indicator()
+
+	if distance_to_ghost <= 150:
+		Global.hud.play_pulse_anim()
+		if !Global.sound.heartbeat_player.playing:
+			Global.sound.heartbeat_player.play()
+
+	else:
+		Global.hud.stop_pulse_anim()
+		Global.sound.heartbeat_player.stop()
