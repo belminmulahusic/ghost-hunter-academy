@@ -32,19 +32,9 @@ func update() -> void:
 	var physicsray_query := PhysicsRayQueryParameters2D.create(
 		ghost_ai.position, Global.player.position, ghost_ai.collision_mask, [ghost_ai])
 	var line_of_sight := space_state.intersect_ray(physicsray_query)
-
 	check_ghost_distance()
 
-	if !line_of_sight and !has_hit and !Global.is_hiding:
-		hunting_speed += hunting_speed_mult
-		ghost_ai.line_of_sight = true
-		chasing = true
-		ghost_ai.pathfinder.target_position = Global.player.position
-	else:
-		ghost_ai.line_of_sight = false
-		if chasing and not has_hit:
-			chasing = false
-			ghost_ai.last_position_timer.start(0.5)
+	check_line_of_sight(line_of_sight.is_empty())
 
 	var next_point: Vector2 = ghost_ai.pathfinder.get_next_path_position()
 	velocity = (next_point - ghost_ai.position).normalized() * hunting_speed
@@ -114,3 +104,16 @@ func check_ghost_distance() -> void:
 	else:
 		Global.hud.stop_pulse_anim()
 		Global.sound.heartbeat_player.stop()
+
+
+func check_line_of_sight(line_of_sight: bool) -> void:
+	if line_of_sight and !has_hit and !Global.is_hiding:
+		hunting_speed += hunting_speed_mult
+		ghost_ai.line_of_sight = true
+		chasing = true
+		ghost_ai.pathfinder.target_position = Global.player.position
+	else:
+		ghost_ai.line_of_sight = false
+		if chasing and not has_hit:
+			chasing = false
+			ghost_ai.last_position_timer.start(0.5)

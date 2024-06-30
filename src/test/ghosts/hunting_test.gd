@@ -4,6 +4,7 @@ extends GdUnitTestSuite
 @warning_ignore('unused_parameter')
 @warning_ignore('return_value_discarded')
 
+# gdlint: disable = constant-name
 # TestSuite generated from
 const __source = 'res://ghosts/hunting.gd'
 
