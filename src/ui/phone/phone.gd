@@ -22,6 +22,16 @@ var shop_generated : bool = false
 @onready var home_button: TextureButtonPlus = $homebutton
 @onready var evidence_app: Control = $notes
 @onready var filtered_ghosts_con: VBoxContainer = $notes/ghostContainer/ghosts/FilteredGhosts
+@onready var emf_filter_button: StateTextureButton =\
+		$notes/evidenceContainer/evidences/EvidenceChecker/IsEMF5
+@onready var freezing_filter_button: StateTextureButton =\
+		$notes/evidenceContainer/evidences/EvidenceChecker/IsFreezing
+@onready var heating_filter_button: StateTextureButton =\
+		$notes/evidenceContainer/evidences/EvidenceChecker/IsHeating
+@onready var writing_filter_button: StateTextureButton =\
+		$notes/evidenceContainer/evidences/EvidenceChecker/IsWriting
+@onready var quija_filter_button: StateTextureButton =\
+		$notes/evidenceContainer/evidences/EvidenceChecker/IsQuija
 @onready var wiki_app: Control = $wiki
 @onready var shop_app: Control = $shop
 @onready var stats_app: Control = $stats
@@ -162,46 +172,54 @@ func _on_filtered_ghosts_changed(filtered_ghosts: Array[EvidenceHelper.GhostPoss
 		filtered_ghosts_con.add_child(ghost_label)
 
 
-func _on_is_emf_5_toggled(toggled_on: bool) -> void:
-	if toggled_on:
-		evidence_helper.add_evidence(EvidenceHelper.Evidence.IS_EMF5)
-	else:
-		evidence_helper.remove_evidence(EvidenceHelper.Evidence.IS_EMF5)
+func _on_is_emf_5_pressed() -> void:
+	match emf_filter_button.current_state:
+		1:
+			evidence_helper.add_evidence(EvidenceHelper.Evidence.IS_EMF5, true)
+		2:
+			evidence_helper.add_evidence(EvidenceHelper.Evidence.IS_EMF5, false)
+		_:
+			evidence_helper.remove_evidence(EvidenceHelper.Evidence.IS_EMF5)
 
 
-func _on_is_freezing_toggled(toggled_on: bool) -> void:
-	if toggled_on:
-		evidence_helper.add_evidence(EvidenceHelper.Evidence.IS_FREEZING)
-	else:
-		evidence_helper.remove_evidence(EvidenceHelper.Evidence.IS_FREEZING)
+func _on_is_freezing_pressed() -> void:
+	match freezing_filter_button.current_state:
+		1:
+			evidence_helper.add_evidence(EvidenceHelper.Evidence.IS_FREEZING, true)
+		2:
+			evidence_helper.add_evidence(EvidenceHelper.Evidence.IS_FREEZING, false)
+		_:
+			evidence_helper.remove_evidence(EvidenceHelper.Evidence.IS_FREEZING)
 
 
-func _on_is_heating_toggled(toggled_on: bool) -> void:
-	if toggled_on:
-		evidence_helper.add_evidence(EvidenceHelper.Evidence.IS_HEATING)
-	else:
-		evidence_helper.remove_evidence(EvidenceHelper.Evidence.IS_HEATING)
+func _on_is_heating_pressed() -> void:
+	match heating_filter_button.current_state:
+		1:
+			evidence_helper.add_evidence(EvidenceHelper.Evidence.IS_HEATING, true)
+		2:
+			evidence_helper.add_evidence(EvidenceHelper.Evidence.IS_HEATING, false)
+		_:
+			evidence_helper.remove_evidence(EvidenceHelper.Evidence.IS_HEATING)
 
 
-func _on_is_writing_toggled(toggled_on: bool) -> void:
-	if toggled_on:
-		evidence_helper.add_evidence(EvidenceHelper.Evidence.IS_WRITING)
-	else:
-		evidence_helper.remove_evidence(EvidenceHelper.Evidence.IS_WRITING)
+func _on_is_writing_pressed() -> void:
+	match writing_filter_button.current_state:
+		1:
+			evidence_helper.add_evidence(EvidenceHelper.Evidence.IS_WRITING, true)
+		2:
+			evidence_helper.add_evidence(EvidenceHelper.Evidence.IS_WRITING, false)
+		_:
+			evidence_helper.remove_evidence(EvidenceHelper.Evidence.IS_WRITING)
 
 
-func _on_is_uv_toggled(toggled_on: bool) -> void:
-	if toggled_on:
-		evidence_helper.add_evidence(EvidenceHelper.Evidence.IS_UV)
-	else:
-		evidence_helper.remove_evidence(EvidenceHelper.Evidence.IS_UV)
-
-
-func _on_is_quija_toggled(toggled_on: bool) -> void:
-	if toggled_on:
-		evidence_helper.add_evidence(EvidenceHelper.Evidence.IS_OUIJA)
-	else:
-		evidence_helper.remove_evidence(EvidenceHelper.Evidence.IS_OUIJA)
+func _on_is_quija_pressed() -> void:
+	match quija_filter_button.current_state:
+		1:
+			evidence_helper.add_evidence(EvidenceHelper.Evidence.IS_OUIJA, true)
+		2:
+			evidence_helper.add_evidence(EvidenceHelper.Evidence.IS_OUIJA, false)
+		_:
+			evidence_helper.remove_evidence(EvidenceHelper.Evidence.IS_OUIJA)
 
 
 func _on_homebutton_pressed() -> void:

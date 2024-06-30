@@ -3,8 +3,8 @@ extends CanvasLayer
 
 signal fading_animation_finished
 
-@export var hiding_time: float
-@export var hiding_recharge_speed: float
+@export var hiding_time: float = 20
+@export var hiding_recharge_speed: float = 0.5
 
 var use_texture := preload("res://ui/hotbar/assets/buttons/use_button.png")
 var use_texture_pressed := preload("res://ui/hotbar/assets/buttons/use_button_pressed.png")
@@ -118,9 +118,7 @@ func _process(delta: float) -> void:
 			active_button_container.backpack_button.hide()
 
 	if Global.is_hiding:
-		print(remaining_hiding_time)
 		remaining_hiding_time = active_button_container.hiding_timer.time_left
-		print("done", remaining_hiding_time)
 		Global.current_level.set_hiding_carpets(remaining_hiding_time / hiding_time)
 
 	if !Global.is_hiding && !carpets_loaded:

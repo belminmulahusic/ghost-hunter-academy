@@ -7,11 +7,11 @@ const HP_MAX: int = 3
 const SPEED: float = 60.0
 const ACCELERATION: float = 20.0
 const RUNNING_MULTIPLIER: float = 1.5
-const ENDURANCE_MAX: int = 100
+const ENDURANCE_MAX: int = 150
 const ENDURANCE_PER_DECAY: int = 4
 const ENDURANCE_DECAY_DELAY: float = 0.25
-const ENDURANCE_REFILL_DELAY: float = 1.0
-const ENDURANCE_REFILL_COOLDOWN: float = 3.0
+const ENDURANCE_REFILL_DELAY: float = 0.65
+const ENDURANCE_REFILL_COOLDOWN: float = 2.0
 
 var current_speed: float = SPEED
 var direction: Vector2 = Vector2.ZERO

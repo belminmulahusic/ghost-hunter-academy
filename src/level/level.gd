@@ -3,7 +3,8 @@ extends Node2D
 @export var hotbar_items: Array[ItemData]
 @export var backpack_items: Array[ItemData]
 @export var items: Array[ItemData]
-@export var ap_base_reward: int
+@export var ap_win_mult: int = 5
+@export var ap_base_reward: int = 20
 
 @onready var map: Node2D = $Map
 
@@ -45,5 +46,7 @@ func load_items() -> void:
 
 func _on_level_ended(is_win: bool) -> void:
 	if is_win:
+		Global.player.academy_points.add(ap_base_reward * ap_win_mult)
+	else:
 		Global.player.academy_points.add(ap_base_reward)
 	Global.save_game.emit()

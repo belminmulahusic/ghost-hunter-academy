@@ -6,10 +6,12 @@ enum State {
 	WALKING
 }
 
-var ghost_ai: GhostMain = null
-var ghost: Ghost
+const ROOM_CHANGE_TIME_MIN := 300
+const ROOM_CHANGE_TIME_MAX := 480
 
 var walking_speed := 40
+var ghost_ai: GhostMain = null
+var ghost: Ghost
 var direction := Vector2.ZERO
 var ghost_current_room: Vector2
 var old_position: Vector2
@@ -22,7 +24,7 @@ func set_ghost(ghost_instance: CharacterBody2D) -> void:
 func enter() -> void:
 	pick_random_state()
 	ghost_ai.visible = false
-	ghost_ai.room_change_timer.start(randi_range(300, 480))
+	ghost_ai.room_change_timer.start(randi_range(ROOM_CHANGE_TIME_MIN, ROOM_CHANGE_TIME_MAX))
 
 func update() -> void:
 	if state == State.WALKING:
