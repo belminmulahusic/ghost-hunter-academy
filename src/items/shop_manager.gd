@@ -38,4 +38,4 @@ func _on_delivery_timer_timeout() -> void:
 
 	Global.save_game.emit()
 	# play sfx
-	Global.show_help_text.emit(HelpMessage.new("Your delivery arrived!", 10))
+	Global.show_help_text.emit(OverlayMessage.new("Your delivery arrived!", 10))

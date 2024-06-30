@@ -1,4 +1,4 @@
-class_name HelpMessage
+class_name OverlayMessage
 
 var text: String
 var time: float
