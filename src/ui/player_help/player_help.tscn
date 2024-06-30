@@ -1,9 +1,29 @@
-[gd_scene load_steps=6 format=3 uid="uid://buxk65mgilb8j"]
+[gd_scene load_steps=33 format=3 uid="uid://buxk65mgilb8j"]
 
 [ext_resource type="Texture2D" uid="uid://dph1ksoet8vi3" path="res://ui/backpack/assets/backpack_close.png" id="1_l0mv8"]
 [ext_resource type="FontFile" uid="uid://cb8lj0f2kjjm3" path="res://items/thermometer/assets/superstar_memesbruh03.ttf" id="1_yp1ro"]
 [ext_resource type="Texture2D" uid="uid://ccx0jarnf7y4u" path="res://ui/backpack/assets/backpack_close_button_pressed.png" id="2_5xunp"]
-[ext_resource type="Texture2D" uid="uid://ca41pegox5ffx" path="res://ui/player_help/assets/020624-9030.png" id="3_hvtpa"]
+[ext_resource type="Script" path="res://ui/player_help/player_help.gd" id="2_qyepj"]
+[ext_resource type="Texture2D" uid="uid://cql0ia6dk3bh1" path="res://ui/phone/assets/evidence_p.png" id="5_0i70m"]
+[ext_resource type="Texture2D" uid="uid://blip7ywg103d1" path="res://ui/assets/phone_button_toggled.png" id="6_b6cus"]
+[ext_resource type="Texture2D" uid="uid://b4l403h40cxhk" path="res://ui/phone/assets/ghost_wiki_p.png" id="6_h5joi"]
+[ext_resource type="Texture2D" uid="uid://bbvler6n4q17s" path="res://ui/player_help/assets/phone.png" id="7_el7au"]
+[ext_resource type="Texture2D" uid="uid://djiqiftdjkhy" path="res://items/emf_reader/assets/EMF_32px.png" id="7_xbiww"]
+[ext_resource type="Texture2D" uid="uid://j2mjeofx7bcx" path="res://items/thermometer/assets/thermometer_32.png" id="8_8p8oj"]
+[ext_resource type="Texture2D" uid="uid://bngdud3f6roih" path="res://ui/player_help/assets/backpack_location.png" id="11_ovj3f"]
+[ext_resource type="Texture2D" uid="uid://d34f0pwpdn02x" path="res://ui/assets/backpack_button_pressed.png" id="12_6evdk"]
+[ext_resource type="Texture2D" uid="uid://bw22x406do2vg" path="res://items/emf_reader/assets/emf.png" id="13_mwho8"]
+[ext_resource type="Texture2D" uid="uid://bxj184r08g1rc" path="res://items/thermometer/assets/thermometer_updated.png" id="14_8ki7c"]
+[ext_resource type="Texture2D" uid="uid://b5aak6tn80gg4" path="res://ui/player_help/assets/room.png" id="15_4anbh"]
+[ext_resource type="Texture2D" uid="uid://c0bbrli0wvo7n" path="res://ghosts/Assets/ghost_sprite.png" id="15_u4kdu"]
+[ext_resource type="Texture2D" uid="uid://c63lacqfr60w2" path="res://level/maps/mansion/assets/Möbel/hiding_carpet.png" id="17_k0rbw"]
+[ext_resource type="Texture2D" uid="uid://ci3oev5tnuggy" path="res://ui/player_help/assets/hiding.png" id="18_gsaqt"]
+[ext_resource type="Texture2D" uid="uid://c17bwrkh5qwcw" path="res://items/exorcism_items/assets/holy_cross_32.png" id="19_7thqe"]
+[ext_resource type="Texture2D" uid="uid://c5x4t3ne5w7f2" path="res://items/exorcism_items/assets/mirror_32.png" id="20_d7hvs"]
+[ext_resource type="Texture2D" uid="uid://4iw8aa5bhqyu" path="res://items/exorcism_items/assets/silver_bullet_32.png" id="21_gja8l"]
+[ext_resource type="Texture2D" uid="uid://s0n0widaoe5q" path="res://items/exorcism_items/assets/holy_water_32.png" id="22_mxdi8"]
+[ext_resource type="Texture2D" uid="uid://dl7r8v80sge8i" path="res://ui/player_help/assets/exorcism.png" id="23_yxi83"]
+[ext_resource type="Texture2D" uid="uid://br4mt0snxmgph" path="res://ui/player_help/assets/cooldown.png" id="24_x58oc"]
 
 [sub_resource type="Theme" id="Theme_yg8ei"]
 Label/font_sizes/font_size = 16
@@ -13,6 +33,56 @@ MarginContainer/constants/margin_left = 50
 MarginContainer/constants/margin_right = 100
 MarginContainer/constants/margin_top = 50
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_6y3rt"]
+atlas = ExtResource("15_u4kdu")
+region = Rect2(384, 126, 32, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_51icq"]
+atlas = ExtResource("15_u4kdu")
+region = Rect2(416, 126, 32, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ui7c6"]
+atlas = ExtResource("15_u4kdu")
+region = Rect2(448, 126, 32, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0quga"]
+atlas = ExtResource("15_u4kdu")
+region = Rect2(480, 126, 32, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ith6"]
+atlas = ExtResource("15_u4kdu")
+region = Rect2(512, 126, 32, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6p0vt"]
+atlas = ExtResource("15_u4kdu")
+region = Rect2(544, 126, 32, 63)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hyboa"]
+animations = [{
+"frames": [{
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_6y3rt")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_51icq")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_ui7c6")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_0quga")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_2ith6")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_6p0vt")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
 [node name="PlayerHelp" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -21,6 +91,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_yg8ei")
+script = ExtResource("2_qyepj")
 
 [node name="ColorRect" type="ColorRect" parent="."]
 layout_mode = 1
@@ -90,7 +161,8 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 20
 
-[node name="Goals" type="Label" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
+[node name="GoalsTopic" type="Label" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 1
@@ -99,16 +171,8 @@ theme_override_constants/outline_size = 1
 theme_override_font_sizes/font_size = 29
 text = "Goals"
 
-[node name="GettingStarted" type="Label" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 1
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 1
-theme_override_font_sizes/font_size = 29
-text = "Getting Started"
-
-[node name="Phone" type="Label" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
+[node name="PhoneTopic" type="Label" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 1
@@ -117,7 +181,8 @@ theme_override_constants/outline_size = 1
 theme_override_font_sizes/font_size = 29
 text = "Phone"
 
-[node name="Backpack" type="Label" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
+[node name="BackpackTopic" type="Label" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 1
@@ -126,7 +191,8 @@ theme_override_constants/outline_size = 1
 theme_override_font_sizes/font_size = 29
 text = "Backpack"
 
-[node name="EMF" type="Label" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
+[node name="EMFTopic" type="Label" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 1
@@ -135,7 +201,8 @@ theme_override_constants/outline_size = 1
 theme_override_font_sizes/font_size = 29
 text = "EMF"
 
-[node name="Thermometer" type="Label" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
+[node name="ThermometerTopic" type="Label" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 1
@@ -144,17 +211,8 @@ theme_override_constants/outline_size = 1
 theme_override_font_sizes/font_size = 29
 text = "Thermometer"
 
-[node name="Ghosts" type="Label" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 1
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 1
-theme_override_font_sizes/font_size = 29
-text = "Ghost
-"
-
-[node name="GhostAggro" type="Label" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
+[node name="GhostAggroTopic" type="Label" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 1
@@ -163,7 +221,8 @@ theme_override_constants/outline_size = 1
 theme_override_font_sizes/font_size = 29
 text = "Ghost Aggro"
 
-[node name="Hiding" type="Label" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
+[node name="HidingTopic" type="Label" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 1
@@ -172,7 +231,8 @@ theme_override_constants/outline_size = 1
 theme_override_font_sizes/font_size = 29
 text = "Hiding"
 
-[node name="Exorcism" type="Label" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
+[node name="ExorcismTopic" type="Label" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 1
@@ -194,26 +254,836 @@ theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="Container" type="HBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin"]
-custom_minimum_size = Vector2(0, 350)
+[node name="GoalsContent" type="Control" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin"]
+unique_name_in_owner = true
+visible = false
+clip_contents = true
+layout_mode = 2
+
+[node name="Container" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GoalsContent"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="First" type="HBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GoalsContent/Container"]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_constants/separation = 50
+theme_override_constants/separation = 25
 alignment = 1
 
-[node name="Image" type="TextureRect" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/Container"]
-custom_minimum_size = Vector2(300, 320)
+[node name="Left" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GoalsContent/Container/First"]
+clip_contents = true
 layout_mode = 2
-texture = ExtResource("3_hvtpa")
+size_flags_horizontal = 0
+theme_override_constants/separation = 10
+
+[node name="Evi" type="TextureRect" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GoalsContent/Container/First/Left"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("5_0i70m")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/Container"]
+[node name="Wiki" type="TextureRect" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GoalsContent/Container/First/Left"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("6_h5joi")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Right" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GoalsContent/Container/First"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GoalsContent/Container/First/Right"]
 custom_minimum_size = Vector2(300, 120)
 layout_mode = 2
-text = "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt."
-horizontal_alignment = 3
+text = "Identify the spirit using the evidence collection and GhostWiki to find the correct exorcism item."
 vertical_alignment = 1
 autowrap_mode = 2
-clip_text = true
+
+[node name="Second" type="HBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GoalsContent/Container"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="Left" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GoalsContent/Container/Second"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 10
+
+[node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GoalsContent/Container/Second/Left"]
+custom_minimum_size = Vector2(250, 120)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "First try finding the ghost room using an EMF or a thermometer.
+
+Investigate the ghost room with your items, to collect evidences and determine the type of spirit."
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Right" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GoalsContent/Container/Second"]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 10
+
+[node name="EMF" type="TextureRect" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GoalsContent/Container/Second/Right"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("7_xbiww")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Temp" type="TextureRect" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GoalsContent/Container/Second/Right"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("8_8p8oj")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PhoneContent" type="Control" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin"]
+unique_name_in_owner = true
+visible = false
+clip_contents = true
+layout_mode = 2
+
+[node name="Container" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/PhoneContent"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="First" type="HBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/PhoneContent/Container"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="Right" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/PhoneContent/Container/First"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/PhoneContent/Container/First/Right"]
+custom_minimum_size = Vector2(280, 50)
+layout_mode = 2
+text = "Open your phone to access Apps that will help you with your ghost hunting."
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Left" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/PhoneContent/Container/First"]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Phone" type="TextureRect" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/PhoneContent/Container/First/Left"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("6_b6cus")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Second" type="HBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/PhoneContent/Container"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="Right" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/PhoneContent/Container/Second"]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 10
+
+[node name="EMF" type="TextureRect" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/PhoneContent/Container/Second/Right"]
+custom_minimum_size = Vector2(300, 150)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("7_el7au")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Third" type="HBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/PhoneContent/Container"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="Right" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/PhoneContent/Container/Third"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/PhoneContent/Container/Third/Right"]
+custom_minimum_size = Vector2(450, 120)
+layout_mode = 2
+theme_override_constants/line_spacing = -2
+text = "Use shop app to buy extra items, which will be delivered to your backpack after some time. 
+
+Check the stats app to see your accomplishments. 
+
+Use the Ghost Wiki app to access all the important ghost information. 
+
+The evidence app is a checklist to keep track about the current ghost. "
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="BackpackContent" type="Control" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin"]
+unique_name_in_owner = true
+visible = false
+clip_contents = true
+layout_mode = 2
+
+[node name="Container" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/BackpackContent"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -45.0
+offset_right = 46.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="First" type="HBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/BackpackContent/Container"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="Left" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/BackpackContent/Container/First"]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 10
+
+[node name="BackpackLocation" type="TextureRect" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/BackpackContent/Container/First/Left"]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("11_ovj3f")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Right" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/BackpackContent/Container/First"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/BackpackContent/Container/First/Right"]
+custom_minimum_size = Vector2(250, 60)
+layout_mode = 2
+text = "You'll find your remaining items in your backpack, in the hallway."
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Backpack" type="TextureRect" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/BackpackContent/Container/First/Right"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("12_6evdk")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text2" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/BackpackContent/Container/First/Right"]
+custom_minimum_size = Vector2(25, 50)
+layout_mode = 2
+text = "Sadly, it's too heavy to be moved."
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="EMFContent" type="Control" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin"]
+unique_name_in_owner = true
+visible = false
+clip_contents = true
+layout_mode = 2
+
+[node name="Container" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/EMFContent"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="First" type="HBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/EMFContent/Container"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="Left" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/EMFContent/Container/First"]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="EMF" type="TextureRect" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/EMFContent/Container/First/Left"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("7_xbiww")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Right" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/EMFContent/Container/First"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/EMFContent/Container/First/Right"]
+custom_minimum_size = Vector2(300, 120)
+layout_mode = 2
+text = "When the spirit interacts with its surroundings, it leaves traces that can be detected by the EMF. The closer you are to the signal, the stronger it gets."
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Second" type="HBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/EMFContent/Container"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="Left" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/EMFContent/Container/Second"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 10
+
+[node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/EMFContent/Container/Second/Left"]
+custom_minimum_size = Vector2(250, 80)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "The EMF has a scale from 0 to 5. Some spirits cause spikes up to 5, while others cause less."
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Right" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/EMFContent/Container/Second"]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="Scala" type="TextureRect" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/EMFContent/Container/Second/Right"]
+clip_contents = true
+custom_minimum_size = Vector2(50, 150)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("13_mwho8")
+expand_mode = 1
+stretch_mode = 6
+flip_v = true
+
+[node name="ThemometerContent" type="Control" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin"]
+unique_name_in_owner = true
+visible = false
+clip_contents = true
+layout_mode = 2
+
+[node name="Container" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ThemometerContent"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="First" type="HBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ThemometerContent/Container"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="Left" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ThemometerContent/Container/First"]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Temp" type="TextureRect" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ThemometerContent/Container/First/Left"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("8_8p8oj")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Right" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ThemometerContent/Container/First"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ThemometerContent/Container/First/Right"]
+custom_minimum_size = Vector2(300, 120)
+layout_mode = 2
+text = "When the spirit is in a room, it affects the temperature in that room in different ways depending on the type of spirit."
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Second" type="HBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ThemometerContent/Container"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 25
+
+[node name="Left" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ThemometerContent/Container/Second"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ThemometerContent/Container/Second/Left"]
+custom_minimum_size = Vector2(250, 80)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Measuring the room temperature with the thermometer can provide clues about which spirit is haunting the area."
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Right" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ThemometerContent/Container/Second"]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Scala" type="TextureRect" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ThemometerContent/Container/Second/Right"]
+clip_contents = true
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("14_8ki7c")
+expand_mode = 1
+stretch_mode = 5
+flip_v = true
+
+[node name="GhostContent" type="Control" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin"]
+unique_name_in_owner = true
+visible = false
+clip_contents = true
+layout_mode = 2
+
+[node name="Container" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GhostContent"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="First" type="HBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GhostContent/Container"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="Left" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GhostContent/Container/First"]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GhostContent/Container/First/Left"]
+custom_minimum_size = Vector2(300, 120)
+layout_mode = 2
+text = "At the beginning, the spirit is invisible. It selects a room to haunt and stays there for a while before moving to another."
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Right" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GhostContent/Container/First"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Temp" type="TextureRect" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GhostContent/Container/First/Right"]
+custom_minimum_size = Vector2(150, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("15_4anbh")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Second" type="HBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GhostContent/Container"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 25
+
+[node name="Left" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GhostContent/Container/Second"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GhostContent/Container/Second/Left"]
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Your presence irritates the spirit, with some types getting agitated faster than others. At a certain point, the spirit will start hunting you. "
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Right" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GhostContent/Container/Second"]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 10
+
+[node name="GhostBox" type="Control" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GhostContent/Container/Second/Right"]
+clip_contents = true
+custom_minimum_size = Vector2(100, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="GhostSprite" type="AnimatedSprite2D" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GhostContent/Container/Second/Right/GhostBox"]
+unique_name_in_owner = true
+top_level = true
+light_mask = 0
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_hyboa")
+autoplay = "default"
+frame_progress = 0.389066
+speed_scale = 2.0
+
+[node name="Third" type="HBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GhostContent/Container"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="Left" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GhostContent/Container/Third"]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GhostContent/Container/Third/Left"]
+custom_minimum_size = Vector2(400, 80)
+layout_mode = 2
+text = "During the hunt, the Ghost becomes visible. The hunt ends when either you or the spirit has taken damage."
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="HidingContent" type="Control" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin"]
+unique_name_in_owner = true
+visible = false
+clip_contents = true
+layout_mode = 2
+
+[node name="Container" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/HidingContent"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="First" type="HBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/HidingContent/Container"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="Left" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/HidingContent/Container/First"]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 10
+
+[node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/HidingContent/Container/First/Left"]
+custom_minimum_size = Vector2(350, 80)
+layout_mode = 2
+text = "There are spots on the map where you can hide, marked with a small carpet. However, you can't stay hidden for too long."
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Right" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/HidingContent/Container/First"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Carpet" type="TextureRect" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/HidingContent/Container/First/Right"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("17_k0rbw")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Second" type="HBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/HidingContent/Container"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="Left" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/HidingContent/Container/Second"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 10
+
+[node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/HidingContent/Container/Second/Left"]
+custom_minimum_size = Vector2(350, 120)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "When you are hidden, the carpet slowly fills up. 
+
+If the texture is completely filled, you will be ejected from your hiding spot."
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Right" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/HidingContent/Container/Second"]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 10
+
+[node name="EMF" type="TextureRect" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/HidingContent/Container/Second/Right"]
+custom_minimum_size = Vector2(50, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("18_gsaqt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Third" type="HBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/HidingContent/Container"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="Left" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/HidingContent/Container/Third"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 10
+
+[node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/HidingContent/Container/Third/Left"]
+custom_minimum_size = Vector2(425, 80)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "After some time, the carpet will empty, and you can hide again."
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Right" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/HidingContent/Container/Third"]
+visible = false
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 10
+
+[node name="EMF" type="TextureRect" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/HidingContent/Container/Third/Right"]
+custom_minimum_size = Vector2(50, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("18_gsaqt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ExorcismContent" type="Control" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin"]
+unique_name_in_owner = true
+visible = false
+clip_contents = true
+layout_mode = 2
+
+[node name="Container" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ExorcismContent"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="First" type="HBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ExorcismContent/Container"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="Left" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ExorcismContent/Container/First"]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 10
+
+[node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ExorcismContent/Container/First/Left"]
+custom_minimum_size = Vector2(350, 80)
+layout_mode = 2
+text = "There are several exorcism items, each specific to a type of ghost. Using the wrong item will only anger the ghost. 
+
+Before using an exorcism item, ensure you have correctly identified the ghost."
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Right" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ExorcismContent/Container/First"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ExorcismContent/Container/First/Right"]
+layout_mode = 2
+
+[node name="Exorcism" type="TextureRect" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ExorcismContent/Container/First/Right/HBoxContainer"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("19_7thqe")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Exorcism2" type="TextureRect" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ExorcismContent/Container/First/Right/HBoxContainer"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("20_d7hvs")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ExorcismContent/Container/First/Right"]
+layout_mode = 2
+
+[node name="Exorcism" type="TextureRect" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ExorcismContent/Container/First/Right/HBoxContainer2"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("21_gja8l")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Exorcism2" type="TextureRect" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ExorcismContent/Container/First/Right/HBoxContainer2"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("22_mxdi8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Second" type="HBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ExorcismContent/Container"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="Left" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ExorcismContent/Container/Second"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Exorcism" type="TextureRect" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ExorcismContent/Container/Second/Left"]
+custom_minimum_size = Vector2(220, 170)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("23_yxi83")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Right" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ExorcismContent/Container/Second"]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 10
+
+[node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ExorcismContent/Container/Second/Right"]
+custom_minimum_size = Vector2(250, 120)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Once used, the ghost will start hunting. 
+
+Each item has a 20-second cooldown and needs to be used twice near the ghost to fully exorcise it."
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Cooldown" type="TextureRect" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ExorcismContent/Container/Second/Right"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("24_x58oc")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Third" type="HBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ExorcismContent/Container"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="Left" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ExorcismContent/Container/Third"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 10
+
+[node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ExorcismContent/Container/Third/Left"]
+custom_minimum_size = Vector2(480, 40)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Proper preparation is crucial to successfully exorcise the ghost and win the round."
+vertical_alignment = 1
+autowrap_mode = 2
+
+[connection signal="draw" from="PanelBackground/OuterMargin/Container/Content/InnerMargin/GhostContent/Container/Second/Right/GhostBox" to="." method="_on_ghost_box_draw"]
