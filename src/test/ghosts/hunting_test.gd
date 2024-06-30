@@ -35,3 +35,44 @@ func test_ghost_spawn_in_room_if_player_not_in_room() -> void:
 	scene.check_if_same_room()
 
 	assert_vector(scene.ghost_ai.position).is_equal(room.ghost_spawnpoint)
+
+
+func test_check_ghost_gets_player_position_while_hunting() -> void:
+	var scene: Hunting = auto_free(Hunting.new())
+	scene.ghost_ai = auto_free(GhostMain.new())
+	scene.ghost_ai.pathfinder = auto_free(NavigationAgent2D.new())
+	Global.player = auto_free(PlayerCharacter.new())
+	Global.player.position = Vector2(0, 1)
+	scene.ghost_ai.line_of_sight = false
+	scene.check_line_of_sight(true)
+
+	assert_bool(scene.ghost_ai.line_of_sight).is_true()
+	assert_vector(Global.player.position).is_equal(scene.ghost_ai.pathfinder.target_position)
+
+
+
+
+func test_check_ghost_gets_player_position_if_not_hit() -> void:
+	var scene: Hunting = auto_free(Hunting.new())
+	scene.ghost_ai = auto_free(GhostMain.new())
+	scene.ghost_ai.pathfinder = auto_free(NavigationAgent2D.new())
+	Global.player = auto_free(PlayerCharacter.new())
+	Global.player.position = Vector2(0, 1)
+	Global.is_hiding = false
+	scene.ghost_ai.line_of_sight = true
+	scene.chasing = false
+	scene.check_line_of_sight(false)
+	assert_bool(scene.ghost_ai.line_of_sight).is_false()
+
+
+func test_check_ghost_cant_chase_player_while_player_hiding() -> void:
+	var scene: Hunting = auto_free(Hunting.new())
+	scene.ghost_ai = auto_free(GhostMain.new())
+	scene.ghost_ai.pathfinder = auto_free(NavigationAgent2D.new())
+	Global.player = auto_free(PlayerCharacter.new())
+	Global.player.position = Vector2(0, 1)
+	Global.is_hiding = true
+	scene.ghost_ai.line_of_sight = true
+	scene.chasing = false
+	scene.check_line_of_sight(true)
+	assert_bool(scene.ghost_ai.line_of_sight).is_false()
