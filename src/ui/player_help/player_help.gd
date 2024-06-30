@@ -3,6 +3,8 @@ extends Control
 signal closed
 
 var current_help_index := 0
+
+var buttons: Array[Button]
 var content: Array[Control]
 
 @onready var close: TextureButton = $PanelBackground/Close
@@ -37,6 +39,17 @@ func _ready() -> void:
 	content.append(ghost_content)
 	content.append(hiding_content)
 	content.append(exorcism_content)
+
+	buttons.append(goals_topic)
+	buttons.append(phone_topic)
+	buttons.append(backpack_topic)
+	buttons.append(emf_topic)
+	buttons.append(thermometer_topic)
+	buttons.append(ghost_aggro_topic)
+	buttons.append(hiding_topic)
+	buttons.append(exorcism_topic)
+
+
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("open_help"):
@@ -91,3 +104,8 @@ func _on_hiding_topic_pressed() -> void:
 
 func _on_exorcism_topic_pressed() -> void:
 	show_content(7)
+
+
+func _on_visibility_changed() -> void:
+	if visible:
+		buttons[current_help_index].grab_focus()
