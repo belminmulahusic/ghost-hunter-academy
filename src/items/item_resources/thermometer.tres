@@ -12,3 +12,5 @@ ui_scene_path = "res://items/thermometer/thermometer.tscn"
 effect_path = ""
 type = 2
 max_cooldown = 0
+is_consumable = false
+description = "Gives out temperature readings"

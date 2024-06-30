@@ -10,7 +10,7 @@ var current_state: int = 0
 
 
 func _init() -> void:
-	self.pressed.connect(_on_pressed)
+	self.pressed.connect(_on_pressed_logic)
 
 
 func _ready() -> void:
@@ -22,7 +22,7 @@ func _ready() -> void:
 	current_state = start_state
 
 
-func _on_pressed() -> void:
+func _on_pressed_logic() -> void:
 	current_state = (current_state + 1) % max_state
 	var next_texture: int = (current_state + 1) % max_state
 	self.texture_pressed = state_textures[next_texture]
