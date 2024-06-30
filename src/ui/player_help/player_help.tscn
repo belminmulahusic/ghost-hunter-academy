@@ -84,6 +84,7 @@ animations = [{
 }]
 
 [node name="PlayerHelp" type="Control"]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -100,32 +101,21 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.270588)
+color = Color(0, 0, 0, 0.4)
 
 [node name="PanelBackground" type="PanelContainer" parent="."]
 custom_minimum_size = Vector2(1024, 450)
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
+anchors_preset = 6
+anchor_left = 1.0
 anchor_top = 0.5
-anchor_right = 0.5
+anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -400.0
-offset_top = -160.0
-offset_right = 400.0
-offset_bottom = 160.0
-grow_horizontal = 2
+offset_left = -1024.0
+offset_top = -250.0
+offset_bottom = 250.0
+grow_horizontal = 0
 grow_vertical = 2
-
-[node name="Close" type="TextureButton" parent="PanelBackground"]
-custom_minimum_size = Vector2(75, 75)
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 0
-texture_normal = ExtResource("1_l0mv8")
-texture_pressed = ExtResource("2_5xunp")
-ignore_texture_size = true
-stretch_mode = 0
 
 [node name="OuterMargin" type="MarginContainer" parent="PanelBackground"]
 layout_mode = 2
@@ -161,81 +151,73 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 20
 
-[node name="GoalsTopic" type="Label" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
+[node name="GoalsTopic" type="Button" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 1
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 1
 theme_override_font_sizes/font_size = 29
 text = "Goals"
 
-[node name="PhoneTopic" type="Label" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
+[node name="PhoneTopic" type="Button" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 1
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 1
 theme_override_font_sizes/font_size = 29
 text = "Phone"
 
-[node name="BackpackTopic" type="Label" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
+[node name="BackpackTopic" type="Button" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 1
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 1
 theme_override_font_sizes/font_size = 29
 text = "Backpack"
 
-[node name="EMFTopic" type="Label" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
+[node name="EMFTopic" type="Button" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 1
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 1
 theme_override_font_sizes/font_size = 29
 text = "EMF"
 
-[node name="ThermometerTopic" type="Label" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
+[node name="ThermometerTopic" type="Button" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 1
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 1
 theme_override_font_sizes/font_size = 29
 text = "Thermometer"
 
-[node name="GhostAggroTopic" type="Label" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
+[node name="GhostAggroTopic" type="Button" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 1
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 1
 theme_override_font_sizes/font_size = 29
 text = "Ghost Aggro"
 
-[node name="HidingTopic" type="Label" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
+[node name="HidingTopic" type="Button" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 1
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 1
 theme_override_font_sizes/font_size = 29
 text = "Hiding"
 
-[node name="ExorcismTopic" type="Label" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
+[node name="ExorcismTopic" type="Button" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 1
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 1
 theme_override_font_sizes/font_size = 29
@@ -256,7 +238,6 @@ theme_override_constants/margin_bottom = 20
 
 [node name="GoalsContent" type="Control" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin"]
 unique_name_in_owner = true
-visible = false
 clip_contents = true
 layout_mode = 2
 
@@ -776,6 +757,7 @@ size_flags_horizontal = 0
 theme_override_constants/separation = 10
 
 [node name="GhostBox" type="Control" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GhostContent/Container/Second/Right"]
+unique_name_in_owner = true
 clip_contents = true
 custom_minimum_size = Vector2(100, 80)
 layout_mode = 2
@@ -789,7 +771,7 @@ light_mask = 0
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_hyboa")
 autoplay = "default"
-frame_progress = 0.389066
+frame_progress = 0.895712
 speed_scale = 2.0
 
 [node name="Third" type="HBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GhostContent/Container"]
@@ -1086,4 +1068,23 @@ text = "Proper preparation is crucial to successfully exorcise the ghost and win
 vertical_alignment = 1
 autowrap_mode = 2
 
+[node name="Close" type="TextureButton" parent="PanelBackground"]
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+texture_normal = ExtResource("1_l0mv8")
+texture_pressed = ExtResource("2_5xunp")
+ignore_texture_size = true
+stretch_mode = 0
+
+[connection signal="pressed" from="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics/GoalsTopic" to="." method="_on_goals_topic_pressed"]
+[connection signal="pressed" from="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics/PhoneTopic" to="." method="_on_phone_topic_pressed"]
+[connection signal="pressed" from="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics/BackpackTopic" to="." method="_on_backpack_topic_pressed"]
+[connection signal="pressed" from="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics/EMFTopic" to="." method="_on_emf_topic_pressed"]
+[connection signal="pressed" from="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics/ThermometerTopic" to="." method="_on_thermometer_topic_pressed"]
+[connection signal="pressed" from="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics/GhostAggroTopic" to="." method="_on_ghost_aggro_topic_pressed"]
+[connection signal="pressed" from="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics/HidingTopic" to="." method="_on_hiding_topic_pressed"]
+[connection signal="pressed" from="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics/ExorcismTopic" to="." method="_on_exorcism_topic_pressed"]
 [connection signal="draw" from="PanelBackground/OuterMargin/Container/Content/InnerMargin/GhostContent/Container/Second/Right/GhostBox" to="." method="_on_ghost_box_draw"]
+[connection signal="pressed" from="PanelBackground/Close" to="." method="_on_close_pressed"]

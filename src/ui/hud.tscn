@@ -419,6 +419,9 @@ offset_right = 8.0
 offset_bottom = 1.0
 scale = Vector2(3, 3)
 
+[node name="PlayerHelp" parent="." instance=ExtResource("25_1smkq")]
+visible = false
+
 [node name="InputPanel" parent="." instance=ExtResource("14_c3exe")]
 anchors_preset = 2
 anchor_top = 1.0
@@ -432,8 +435,6 @@ offset_bottom = -40.0
 libraries = {
 "": SubResource("AnimationLibrary_6foul")
 }
-
-[node name="PlayerHelp" parent="." instance=ExtResource("25_1smkq")]
 
 [node name="Control" type="Control" parent="."]
 visible = false
@@ -481,3 +482,4 @@ texture = ExtResource("25_2he3j")
 [connection signal="timeout" from="ButtonContainerRight/HideButton/HidingCooldown" to="." method="_on_hiding_cooldown_timeout"]
 [connection signal="closed" from="BackpackOverlay/Backpack" to="." method="_on_backpack_closed"]
 [connection signal="animation_finished" from="TransitionPlayer" to="." method="_on_transition_player_animation_finished"]
+[connection signal="closed" from="PlayerHelp" to="." method="_on_player_help_closed"]

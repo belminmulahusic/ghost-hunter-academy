@@ -16,12 +16,15 @@ var phone_open := preload("res://ui/assets/phone_button.png")
 var phone_open_toggled := preload("res://ui/assets/phone_button_toggled.png")
 
 var hide_toggled: bool = false
+var is_backpack_open: bool = false
 var last_slot := 0
-var is_backpack_open := false
 var pickup_item: Array[PlaceItem] = []
 var evidence_helper: EvidenceHelper
 var phone_animation_finished: bool = true
 var carpets_loaded := true
+var reopen_phone := false
+var reopen_backpack := false
+var playerhelp_has_opened := false
 
 var active_button_container: ButtonContainer
 var active_virtual_joystick: VirtualJoystick
@@ -50,6 +53,7 @@ var remaining_hiding_time: float
 @onready var effects_player : AnimationPlayer = $EffectPlayer
 @onready var pulse_effect : TextureRect = $pulse_effect
 @onready var proximity_control : Control = $Control
+@onready var player_help: Control = $PlayerHelp
 
 
 func _init() -> void:
@@ -75,7 +79,6 @@ func _ready() -> void:
 
 	Settings.left_oriented_setting_changed.connect(_on_orientation_changed)
 	Settings.player_hint_setting_changed.connect(_on_input_hint_changed)
-	# ItemManager.clear_inventory()
 	Global.player_could_pickup.connect(_on_player_could_pickup)
 	Global.endurance_status = $EnduranceStatus
 	Global.player_hp = $HPBar
@@ -173,6 +176,12 @@ func _input(event: InputEvent) -> void:
 				close_backpack()
 			else:
 				open_backpack()
+
+	if event.is_action_pressed("open_help"):
+		if !Global.is_playerhelp_open:
+			open_playerhelp()
+		else:
+			close_playerhelp()
 
 	if event.is_action_pressed("phone") && phone_animation_finished:
 		if !Global.is_phone_open:
@@ -356,8 +365,61 @@ func _leaving_hiding() -> void:
 	carpets_loaded = false
 	_update_hotbar()
 
+func open_playerhelp() -> void:
+	if is_backpack_open:
+		close_backpack()
+		reopen_backpack = true
+	if Global.is_phone_open:
+		close_phone()
+		reopen_phone = true
+	if Global.is_hiding:
+		return
+
+	hide_common_ui_elements()
+	set_process_input(false)
+	player_help.set_process_input(true)
+
+	if Global.is_joy_connected || !DisplayServer.is_touchscreen_available():
+		input_panel.hide()
+	input_panel.hide_all()
+	phone_button.hide()
+	input_panel.change_action_label("open_help", "Close Help")
+	input_panel.add_input_hint("ui_up", "Item Up")
+	input_panel.add_input_hint("ui_down", "Item Down")
+
+	Global.is_playerhelp_open = true
+	player_help.show()
+	get_tree().paused = true
+
+func close_playerhelp() -> void:
+	show_common_ui_elements()
+	if (
+		Settings.show_keybindings
+		&& (Global.is_joy_connected || !DisplayServer.is_touchscreen_available())
+	):
+		input_panel.show()
+	input_panel.remove_input_hint("open_help")
+	input_panel.remove_input_hint("ui_up")
+	input_panel.remove_input_hint("ui_down")
+	phone_button.show()
+	input_panel.show_all()
+
+	set_process_input(true)
+	player_help.set_process_input(false)
+
+	Global.is_playerhelp_open = false
+	player_help.hide()
+	if reopen_backpack:
+		reopen_backpack = false
+		open_backpack()
+	if reopen_phone:
+		reopen_phone = false
+		open_phone()
+
 
 func open_backpack() -> void:
+	if Global.is_hiding or Global.is_phone_open:
+		return
 	hide_common_ui_elements()
 	if Global.is_joy_connected || !DisplayServer.is_touchscreen_available():
 		input_panel.hide()
@@ -369,10 +431,10 @@ func open_backpack() -> void:
 	input_panel.add_input_hint("ui_right", "Item Right")
 	input_panel.add_input_hint("ui_left", "Item Left")
 	input_panel.add_input_hint("ui_accept", "Select Item")
-	is_backpack_open = true
 	_update_hotbar()
 	backpack.hotbar_active = false
 	Global.player.backpack.active_slot_index = 0
+	is_backpack_open = true
 	backpack.set_process_input(true)
 	backpack_overlay.show()
 	Global.storage_updated.emit()
@@ -424,12 +486,11 @@ func close_backpack() -> void:
 	input_panel.remove_input_hint("ui_accept")
 	phone_button.show()
 	input_panel.show_all()
-	is_backpack_open = false
 	_update_hotbar()
 
 
 func open_phone() -> void:
-	if Global.is_hiding:
+	if Global.is_hiding or is_backpack_open:
 		return
 	phone_button.texture_normal = phone_open_toggled
 	if is_backpack_open:
@@ -597,3 +658,6 @@ func show_proximity_indicator(approching_angle: float) -> void:
 func hide_proximity_indicator() -> void:
 	proximity_control.hide()
 
+
+func _on_player_help_closed() -> void:
+	close_playerhelp()

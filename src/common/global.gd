@@ -37,6 +37,7 @@ var is_hiding_possible : bool
 var is_hiding : bool
 var is_at_backpack: bool
 var is_phone_open: bool = false
+var is_playerhelp_open: bool
 
 var items_enabled : bool
 var player_controls_enabled: bool
