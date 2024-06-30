@@ -35,7 +35,6 @@ func update() -> void:
 
 	check_ghost_distance()
 
-
 	if !line_of_sight and !has_hit and !Global.is_hiding:
 		hunting_speed += hunting_speed_mult
 		ghost_ai.line_of_sight = true
