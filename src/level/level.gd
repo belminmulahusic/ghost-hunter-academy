@@ -28,6 +28,7 @@ func init_global() -> void:
 	Global.player_controls_enabled = true
 	Global.is_hiding = false
 	Global.is_phone_open = false
+	Global.is_playerhelp_open = false
 	Global.items = items
 	Global.shop = $ShopManager
 

@@ -1113,8 +1113,8 @@ script = ExtResource("38_w57ct")
 [node name="ui_sfx" type="HSlider" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider" groups=["UI_buttons"]]
 layout_mode = 2
 focus_neighbor_top = NodePath("../music")
-focus_neighbor_bottom = NodePath("../../../controls/player_help")
-focus_next = NodePath("../../../controls/player_help")
+focus_neighbor_bottom = NodePath("../../../controls/input_hints")
+focus_next = NodePath("../../../controls/input_hints")
 focus_previous = NodePath("../music")
 focus_mode = 0
 max_value = 1.0
@@ -1124,24 +1124,13 @@ script = ExtResource("38_w57ct")
 [node name="controls" type="VBoxContainer" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 
-[node name="player_help" type="CheckButton" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls" groups=["UI_buttons"]]
+[node name="input_hints" type="CheckButton" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls" groups=["UI_buttons"]]
 layout_mode = 2
 focus_neighbor_top = NodePath("../../sounds/setting_slider/ui_sfx")
 focus_neighbor_right = NodePath("../../../../../../../homebutton")
-focus_neighbor_bottom = NodePath("../input_hints")
-focus_next = NodePath("../input_hints")
-focus_previous = NodePath("../../sounds/setting_slider/ui_sfx")
-focus_mode = 0
-text = "show player help"
-script = ExtResource("39_2j3q5")
-
-[node name="input_hints" type="CheckButton" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls" groups=["UI_buttons"]]
-layout_mode = 2
-focus_neighbor_top = NodePath("../player_help")
-focus_neighbor_right = NodePath("../../../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../joystick_left")
 focus_next = NodePath("../joystick_left")
-focus_previous = NodePath("../player_help")
+focus_previous = NodePath("../../sounds/setting_slider/ui_sfx")
 focus_mode = 0
 text = "show input hints"
 script = ExtResource("39_2j3q5")
@@ -1619,10 +1608,6 @@ libraries = {
 [connection signal="focus_entered" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/ui_sfx" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/ui_sfx" method="_on_focus_entered"]
 [connection signal="mouse_entered" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/ui_sfx" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/ui_sfx" method="_on_mouse_entered"]
 [connection signal="value_changed" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/ui_sfx" to="." method="_on_ui_sfx_value_changed"]
-[connection signal="focus_entered" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help" method="_on_focus_entered"]
-[connection signal="mouse_entered" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help" method="_on_mouse_entered"]
-[connection signal="toggled" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help" to="." method="_on_player_help_toggled"]
-[connection signal="toggled" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help" method="_on_toggled"]
 [connection signal="focus_entered" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/input_hints" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/input_hints" method="_on_focus_entered"]
 [connection signal="mouse_entered" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/input_hints" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/input_hints" method="_on_mouse_entered"]
 [connection signal="toggled" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/input_hints" to="." method="_on_input_hints_toggled"]

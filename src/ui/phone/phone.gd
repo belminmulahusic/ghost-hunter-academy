@@ -77,9 +77,7 @@ var joystick_left: CheckButtonPlus = (
 @onready
 var player_hints: CheckButtonPlus = (
 	$settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/input_hints)
-@onready
-var player_help: CheckButtonPlus = (
-	$settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help)
+
 
 
 func _ready() -> void:
@@ -378,10 +376,6 @@ func _on_input_hints_toggled(toggled_on: bool) -> void:
 	Settings.player_hint_setting_changed.emit()
 
 
-func _on_player_help_toggled(toggled_on: bool) -> void:
-	Settings.show_player_help = toggled_on
-	Settings.player_help_setting_changed.emit()
-
 
 func _on_settings_visibility_changed() -> void:
 	master_slider.value = Settings.master_volume
@@ -390,7 +384,6 @@ func _on_settings_visibility_changed() -> void:
 	ambient_slider.value = Settings.ambient_volume
 	ui_sfx_slider.value = Settings.ui_sfx_volume
 	joystick_left.button_pressed = Settings.left_oriented
-	player_help.button_pressed = Settings.show_player_help
 	player_hints.button_pressed = Settings.show_keybindings
 
 
