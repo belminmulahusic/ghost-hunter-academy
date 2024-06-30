@@ -434,6 +434,7 @@ visibility_mode = 1
 visible = false
 
 [node name="InputPanel" parent="." instance=ExtResource("14_c3exe")]
+process_mode = 3
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0

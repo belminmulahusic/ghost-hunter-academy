@@ -209,7 +209,6 @@ func _update_hotbar() -> void:
 			slot.set_active()
 			if item != null:
 				item_name_display.text = item.name
-				item_name_display.show()
 				item.setup()
 				if (
 					item.type == Item.ItemType.USEABLE
@@ -232,7 +231,7 @@ func _update_hotbar() -> void:
 				elif item.type == Item.ItemType.UIONLY:
 					input_panel.remove_input_hint("use_item")
 			else:
-				item_name_display.hide()
+				item_name_display.text = ""
 				if !pickup_item.is_empty() && !Global.is_hiding:
 					input_panel.change_action_label("use_item", "Pick up")
 					active_button_container.use_button.texture_normal = pickup_texture
@@ -382,8 +381,6 @@ func open_playerhelp() -> void:
 	set_process_input(false)
 	player_help.set_process_input(true)
 
-	if Global.is_joy_connected || !DisplayServer.is_touchscreen_available():
-		input_panel.hide()
 	input_panel.hide_all()
 	phone_button.hide()
 	help_button.hide()
@@ -395,11 +392,6 @@ func open_playerhelp() -> void:
 
 func close_playerhelp() -> void:
 	show_common_ui_elements()
-	if (
-		Settings.show_keybindings
-		&& (Global.is_joy_connected || !DisplayServer.is_touchscreen_available())
-	):
-		input_panel.show()
 	phone_button.show()
 	help_button.show()
 	input_panel.show_all()
@@ -421,8 +413,6 @@ func open_backpack() -> void:
 	if Global.is_hiding or Global.is_phone_open:
 		return
 	hide_common_ui_elements()
-	if Global.is_joy_connected || !DisplayServer.is_touchscreen_available():
-		input_panel.hide()
 	input_panel.hide_all()
 	phone_button.hide()
 	input_panel.change_action_label("open_backpack", "Close backpack")
