@@ -122,7 +122,7 @@ func _ready() -> void:
 	hiding_carpets.append($Hidingspots/hiding_carpets/livingroom_carpet)
 	hiding_carpets.append($Hidingspots/hiding_carpets/masterbedroom_carpet)
 	hiding_carpets.append($Hidingspots/hiding_carpets/storage_carpet)
-	hiding_carpets.append($Hidingspots/hiding_carpets/kidsroom_carpt)
+	hiding_carpets.append($Hidingspots/hiding_carpets/kidsroom_carpet)
 	hiding_carpets.append($Hidingspots/hiding_carpets/garage_carpet)
 
 	for carpet:TextureProgressBar in hiding_carpets:

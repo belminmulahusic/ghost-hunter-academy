@@ -114,9 +114,7 @@ func _process(delta: float) -> void:
 			active_button_container.backpack_button.hide()
 
 	if Global.is_hiding:
-		print(remaining_hiding_time)
 		remaining_hiding_time = active_button_container.hiding_timer.time_left
-		print("done", remaining_hiding_time)
 		Global.current_level.set_hiding_carpets(remaining_hiding_time / hiding_time)
 
 	if !Global.is_hiding && !carpets_loaded:
@@ -291,7 +289,7 @@ func fade_to_black() -> void:
 func fade_from_black() -> void:
 	transition_rect.visible = true
 	transition_player.play("fade_from_black")
-
+	
 
 func _on_transition_player_animation_finished(anim_name: String) -> void:
 	transition_rect.visible = false
@@ -305,6 +303,8 @@ func _on_hiding_timer_timeout() -> void:
 
 func _on_hide_button_pressed() -> void:
 	hide_toggled = !hide_toggled
+	if hide_toggled:
+			Global.player_controls_enabled = false
 	fade_to_black()
 	await fading_animation_finished
 
@@ -318,6 +318,7 @@ func _on_hide_button_pressed() -> void:
 
 	else:
 		_leaving_hiding()
+		_update_hotbar()
 		input_panel.remove_input_hint("hide_key")
 		input_panel.show_all()
 		active_button_container.hide_button.texture_normal = load("res://ui/assets/hide_button.png")
@@ -330,7 +331,6 @@ func _on_hide_button_pressed() -> void:
 func _entering_hiding() -> void:
 	Global.is_hiding = true
 	Global.items_enabled = false
-	Global.player_controls_enabled = false
 	active_item_hud.hide()
 	active_virtual_joystick.hide()
 	active_button_container.use_button.hide()
@@ -354,7 +354,6 @@ func _leaving_hiding() -> void:
 	hotbar.show()
 	endurance_status.show()
 	carpets_loaded = false
-	_update_hotbar()
 
 
 func open_backpack() -> void:
