@@ -14,15 +14,10 @@ class EvidenceState:
 
 signal filtered_ghosts_changed(filtered_ghosts: Array[GhostPossibility])
 
-enum Evidence {IS_EMF5, IS_FREEZING, IS_HEATING, IS_WRITING, IS_UV, IS_OUIJA}
+enum Evidence {IS_EMF5, IS_FREEZING, IS_HEATING, IS_WRITING, IS_OUIJA}
 
-var ghost_list: Array[Ghost] = []
 var checked_evidence: Array[EvidenceState] = []
 var filtered_ghosts: Array[GhostPossibility] = []
-
-func _init() -> void:
-	var ghost_creator := GhostCreator.new()
-	ghost_list = ghost_creator.ghosts.duplicate(true)
 
 
 func update_filter() -> void:
@@ -50,7 +45,7 @@ func get_checked_evidence() -> Array[EvidenceState]:
 
 func _get_ghosts_filtered() -> Array[GhostPossibility]:
 	filtered_ghosts.clear()
-	for ghost: Ghost in ghost_list:
+	for ghost: GhostData in Global.ghost.ghosts:
 		var filter_ghost := GhostPossibility.new()
 		filter_ghost.name = ghost.name
 		for evidence: EvidenceState in checked_evidence:
@@ -60,19 +55,15 @@ func _get_ghosts_filtered() -> Array[GhostPossibility]:
 						filter_ghost.is_possible = false
 						break
 				Evidence.IS_FREEZING:
-					if ghost.is_freezing != evidence.is_possible:
+					if ghost.is_freezing() != evidence.is_possible:
 						filter_ghost.is_possible = false
 						break
 				Evidence.IS_HEATING:
-					if ghost.is_heating != evidence.is_possible:
+					if ghost.is_heating() != evidence.is_possible:
 						filter_ghost.is_possible = false
 						break
 				Evidence.IS_WRITING:
 					if ghost.is_writing != evidence.is_possible:
-						filter_ghost.is_possible = false
-						break
-				Evidence.IS_UV:
-					if ghost.is_uv != evidence.is_possible:
 						filter_ghost.is_possible = false
 						break
 				Evidence.IS_OUIJA:

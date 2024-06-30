@@ -11,7 +11,7 @@ const ROOM_CHANGE_TIME_MAX := 480
 
 var walking_speed := 40
 var ghost_ai: GhostMain = null
-var ghost: Ghost
+var ghost: GhostData
 var direction := Vector2.ZERO
 var ghost_current_room: Vector2
 var old_position: Vector2

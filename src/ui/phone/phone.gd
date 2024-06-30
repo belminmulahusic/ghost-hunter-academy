@@ -17,6 +17,7 @@ var mirror := preload("res://items/exorcism_items/assets/mirror_32.png")
 var controller_input : bool = false
 var shop_selected_item_id : int
 var shop_generated : bool = false
+var wiki_generated : bool = false
 
 @onready var homescreen: Control = $homescreen
 @onready var home_button: TextureButtonPlus = $homebutton
@@ -44,6 +45,9 @@ var shop_generated : bool = false
 @onready var shop_overview : Control = $shop/item_overview/details
 @onready var wiki_menu: Control = $wiki/menu
 @onready var wiki_overview: Control = $wiki/overview
+@onready var wiki_ghosts: VBoxContainer = $wiki/menu/ghosts/ScrollContainer/GhostList
+@onready var wiki_ghost_name: Label = $wiki/overview/exorcism/titles/history
+@onready var wiki_ghost_item_name: Label = $wiki/overview/exorcism/titles/item_name
 @onready var ghost_text: RichTextLabel = $wiki/overview/MarginContainer/text
 @onready var item: Sprite2D = $wiki/overview/exorcism/item
 @onready var wiki_menu_scroll_con: RichTextLabel = $wiki/overview/MarginContainer/text
@@ -94,10 +98,7 @@ func _ready() -> void:
 	home_button.focus_previous = $homescreen/shop.get_path()
 	#homescreen.show()
 	current_app = homescreen
-	var file: FileAccess = FileAccess.open(
-		"res://ui/phone/assets/ghost_histories.txt", FileAccess.READ
-	)
-	ghost_descriptions = file.get_as_text().strip_edges().split("\n")
+	ghost_descriptions = [""] # can be removed
 
 	if !DisplayServer.is_touchscreen_available():
 		for button : Control in get_tree().get_nodes_in_group("UI_buttons"):
@@ -257,8 +258,8 @@ func _on_wiki_pressed() -> void:
 	home_button.focus_neighbor_top = NodePath("")
 	home_button.focus_neighbor_bottom = NodePath("")
 	home_button.focus_neighbor_right = NodePath("")
-	home_button.focus_neighbor_left = $wiki/menu/ghosts/ScrollContainer/GhostList/kitsune.get_path()
-	home_button.focus_next = $wiki/menu/ghosts/ScrollContainer/GhostList/kitsune.get_path()
+	home_button.focus_neighbor_left = wiki_ghosts.get_child(0).get_path()
+	home_button.focus_next = wiki_ghosts.get_child(0).get_path()
 	home_button.focus_previous = NodePath("")
 	current_app.show()
 	if home_button.focus_mode:
@@ -270,21 +271,23 @@ func _on_back_pressed() -> void:
 	home_button.focus_neighbor_top = NodePath("")
 	home_button.focus_neighbor_bottom = NodePath("")
 	home_button.focus_neighbor_right = NodePath("")
-	home_button.focus_neighbor_left = $wiki/menu/ghosts/ScrollContainer/GhostList/kitsune.get_path()
-	home_button.focus_next = $wiki/menu/ghosts/ScrollContainer/GhostList/kitsune.get_path()
+	home_button.focus_neighbor_left = wiki_ghosts.get_child(0).get_path()
+	home_button.focus_next = wiki_ghosts.get_child(0).get_path()
 	home_button.focus_previous = NodePath("")
 	if home_button.focus_mode:
 		home_button.grab_focus()
 	wiki_menu.show()
 
 
-func ghost_page(text: String, texture: Resource) -> void:
+func ghost_page(ghost_name: String, text: String, texture: Resource, item_name: String) -> void:
 	wiki_menu_scroll_con.scroll_to_line(0)
 	wiki_menu.hide()
 	wiki_overview.show()
 	ghost_text.clear()
 	ghost_text.add_text(text)
 	item.texture = texture
+	wiki_ghost_item_name.text = item_name
+	wiki_ghost_name.text = ghost_name
 	item.global_scale = Vector2(3, 3)
 
 
@@ -385,42 +388,6 @@ func _on_settings_visibility_changed() -> void:
 	ui_sfx_slider.value = Settings.ui_sfx_volume
 	joystick_left.button_pressed = Settings.left_oriented
 	player_hints.button_pressed = Settings.show_keybindings
-
-
-func _on_demon_pressed() -> void:
-	ghost_page(ghost_descriptions[0], holy_water)
-
-
-func _on_kitsune_pressed() -> void:
-	ghost_page(ghost_descriptions[1], talisman)
-
-
-func _on_poltergeist_pressed() -> void:
-	ghost_page(ghost_descriptions[2], holy_cross)
-
-
-func _on_bloody_mary_pressed() -> void:
-	ghost_page(ghost_descriptions[3], mirror)
-
-
-func _on_banshee_pressed() -> void:
-	ghost_page(ghost_descriptions[4], silver_bullet)
-
-
-func _on_wichtel_pressed() -> void:
-	ghost_page(ghost_descriptions[5], silver_bullet)
-
-
-func _on_hellrider_pressed() -> void:
-	ghost_page(ghost_descriptions[6], holy_water)
-
-
-func _on_gespenst_pressed() -> void:
-	ghost_page(ghost_descriptions[7], talisman)
-
-
-func _on_shadow_pressed() -> void:
-	ghost_page(ghost_descriptions[8], holy_cross)
 
 
 func _on_mainmenu_pressed() -> void:
@@ -526,6 +493,9 @@ func _on_homescreen_visibility_changed() -> void:
 	if !shop_generated:
 		shop_generated = true
 		generate_shop()
+	if !wiki_generated:
+		wiki_generated = true
+		generate_wiki()
 
 
 func _on_stats_visibility_changed() -> void:
@@ -549,3 +519,52 @@ func _on_stats_pressed() -> void:
 	current_app.show()
 	if home_button.focus_mode:
 		home_button.grab_focus()
+
+
+func generate_wiki () -> void:
+	for child in wiki_ghosts.get_children():
+		child.queue_free()
+	var ghost_list := Global.ghost.ghosts
+
+
+	for ghost in ghost_list:
+		var ghost_button : ButtonPlus = ButtonPlus.new()
+		ghost_button.name = ghost.name
+		ghost_button.text = ghost.name
+		ghost_button.flat = true
+		wiki_ghosts.add_child(ghost_button)
+		ghost_button.add_to_group("UI_buttons")
+
+# Needed for fluent controller support on mobile
+		if !DisplayServer.is_touchscreen_available():
+			ghost_button.set_focus_mode(ghost_button.FOCUS_ALL)
+		else:
+			ghost_button.set_focus_mode(ghost_button.FOCUS_NONE)
+
+		ghost_button.connect("pressed", Callable(self, "_on_ghost_pressed").bind(ghost))
+		ghost_button.connect("pressed", Callable(ghost_button, "_on_pressed"))
+		ghost_button.connect("focus_entered", Callable(ghost_button, "_on_focus_entered"))
+		ghost_button.connect("mouse_entered", Callable(ghost_button, "_on_mouse_entered"))
+
+	var count : int = 0
+	var item_count : int = wiki_ghosts.get_child_count()
+	for child : ButtonPlus in wiki_ghosts.get_children():
+		if count == 0:
+			child.focus_neighbor_top = wiki_ghosts.get_child(item_count - 1).get_path()
+		else:
+			child.focus_neighbor_top = wiki_ghosts.get_child(count - 1).get_path()
+
+		if (count == wiki_ghosts.get_child_count() - 1):
+			child.focus_neighbor_bottom = wiki_ghosts.get_child(0).get_path()
+		else:
+			child.focus_neighbor_bottom = wiki_ghosts.get_child(count + 1).get_path()
+		count += 1
+		child.focus_neighbor_right = home_button.get_path()
+		child.focus_neighbor_left = home_button.get_path()
+
+
+func _on_ghost_pressed(ghost: GhostData) -> void:
+	for exorcism_item in Global.items:
+		if exorcism_item.id == ghost.exorcism_item:
+			ghost_page(ghost.name, ghost.description, exorcism_item.texture, exorcism_item.name)
+			break
