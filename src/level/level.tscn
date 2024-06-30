@@ -1,5 +1,4 @@
-
-[gd_scene load_steps=19 format=3 uid="uid://chyyywnjytdm"]
+[gd_scene load_steps=28 format=3 uid="uid://chyyywnjytdm"]
 
 [ext_resource type="Script" path="res://level/level.gd" id="1_gwgvb"]
 [ext_resource type="PackedScene" uid="uid://dulsm6qm72hv2" path="res://ui/hud.tscn" id="2_goqc5"]
@@ -36,8 +35,6 @@ backpack_items = Array[Resource("res://items/item_data.gd")]([ExtResource("2_klu
 items = Array[Resource("res://items/item_data.gd")]([ExtResource("2_kluwj"), ExtResource("3_wapl5"), ExtResource("4_m26ju"), ExtResource("7_xytpb"), ExtResource("8_ly32u"), ExtResource("9_gfn2i"), ExtResource("6_kwnn1"), ExtResource("10_jf2jc"), ExtResource("11_gnsck"), ExtResource("2_gq52j"), ExtResource("12_itxek"), ExtResource("13_y5ej4")])
 
 [node name="GhostInteraction" parent="." instance=ExtResource("2_ifovq")]
-
-
 
 [node name="Ghost" parent="." instance=ExtResource("3_83vxc")]
 position = Vector2(1025, -255)
