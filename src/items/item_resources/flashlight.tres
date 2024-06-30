@@ -15,3 +15,4 @@ type = 0
 max_cooldown = 0
 is_consumable = false
 audio = ExtResource("1_qqhet")
+description = "An item to brighten up the players surroundings"
