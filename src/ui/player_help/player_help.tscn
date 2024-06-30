@@ -26,6 +26,7 @@
 [ext_resource type="Texture2D" uid="uid://br4mt0snxmgph" path="res://ui/player_help/assets/cooldown.png" id="24_x58oc"]
 
 [sub_resource type="Theme" id="Theme_yg8ei"]
+Button/fonts/font = ExtResource("1_yp1ro")
 Label/font_sizes/font_size = 16
 Label/fonts/font = ExtResource("1_yp1ro")
 MarginContainer/constants/margin_bottom = 50
@@ -106,15 +107,16 @@ color = Color(0, 0, 0, 0.4)
 [node name="PanelBackground" type="PanelContainer" parent="."]
 custom_minimum_size = Vector2(1024, 450)
 layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
+anchors_preset = 8
+anchor_left = 0.5
 anchor_top = 0.5
-anchor_right = 1.0
+anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -1024.0
+offset_left = -512.0
 offset_top = -250.0
+offset_right = 512.0
 offset_bottom = 250.0
-grow_horizontal = 0
+grow_horizontal = 2
 grow_vertical = 2
 
 [node name="OuterMargin" type="MarginContainer" parent="PanelBackground"]
@@ -123,7 +125,7 @@ layout_mode = 2
 [node name="Container" type="HBoxContainer" parent="PanelBackground/OuterMargin"]
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_constants/separation = 50
+theme_override_constants/separation = 25
 
 [node name="Menu" type="PanelContainer" parent="PanelBackground/OuterMargin/Container"]
 custom_minimum_size = Vector2(300, 0)
@@ -271,6 +273,7 @@ theme_override_constants/margin_bottom = 20
 
 [node name="GoalsContent" type="Control" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin"]
 unique_name_in_owner = true
+visible = false
 clip_contents = true
 layout_mode = 2
 
@@ -952,7 +955,6 @@ stretch_mode = 5
 
 [node name="ExorcismContent" type="Control" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin"]
 unique_name_in_owner = true
-visible = false
 clip_contents = true
 layout_mode = 2
 
@@ -978,9 +980,10 @@ clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_constants/separation = 10
+alignment = 1
 
 [node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ExorcismContent/Container/First/Left"]
-custom_minimum_size = Vector2(350, 80)
+custom_minimum_size = Vector2(370, 120)
 layout_mode = 2
 text = "There are several exorcism items, each specific to a type of ghost. Using the wrong item will only anger the ghost. 
 
@@ -1048,7 +1051,7 @@ theme_override_constants/separation = 10
 alignment = 1
 
 [node name="Exorcism" type="TextureRect" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ExorcismContent/Container/Second/Left"]
-custom_minimum_size = Vector2(220, 170)
+custom_minimum_size = Vector2(200, 130)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -1073,6 +1076,7 @@ vertical_alignment = 1
 autowrap_mode = 2
 
 [node name="Cooldown" type="TextureRect" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ExorcismContent/Container/Second/Right"]
+visible = false
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 size_flags_horizontal = 0

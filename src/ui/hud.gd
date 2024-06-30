@@ -387,9 +387,7 @@ func open_playerhelp() -> void:
 	input_panel.hide_all()
 	phone_button.hide()
 	help_button.hide()
-	input_panel.change_action_label("open_help", "Close Help")
-	input_panel.add_input_hint("ui_up", "Item Up")
-	input_panel.add_input_hint("ui_down", "Item Down")
+	input_panel.remove_input_hint("open_help")
 
 	Global.is_playerhelp_open = true
 	player_help.show()
@@ -402,9 +400,6 @@ func close_playerhelp() -> void:
 		&& (Global.is_joy_connected || !DisplayServer.is_touchscreen_available())
 	):
 		input_panel.show()
-	input_panel.remove_input_hint("open_help")
-	input_panel.remove_input_hint("ui_up")
-	input_panel.remove_input_hint("ui_down")
 	phone_button.show()
 	help_button.show()
 	input_panel.show_all()

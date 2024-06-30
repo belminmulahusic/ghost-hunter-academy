@@ -107,5 +107,5 @@ func _on_exorcism_topic_pressed() -> void:
 
 
 func _on_visibility_changed() -> void:
-	if visible:
+	if visible and buttons.size() > 0:
 		buttons[current_help_index].grab_focus()
