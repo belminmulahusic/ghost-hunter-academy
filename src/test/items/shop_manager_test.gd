@@ -110,7 +110,6 @@ func test_buy_does_not_error_with_invalid_id() -> void:
 		auto_free(ShopItemData.new(ItemData.new(1), 20)),
 		auto_free(ShopItemData.new(ItemData.new(2), 30))
 	]
-	print(man.shop_items.size())
 	Global.player = auto_free(PlayerCharacter.new())
 	Global.player.academy_points = auto_free(AcademyPoints.new())
 	Global.player.academy_points.value = 15
