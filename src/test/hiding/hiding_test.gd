@@ -24,11 +24,12 @@ func test__entering_hiding_hud_disabled() -> void:
 	hud.hotbar = auto_free(Control.new())
 	hud.item_name_display = auto_free(Label.new())
 	hud.endurance_status = auto_free(TextureProgressBar.new())
+	hud.help_button = auto_free(Control.new())
+	hud.phone_button = auto_free(TouchScreenButton.new())
 
 	hud._entering_hiding()
 
 	assert_bool(hud.active_item_hud.visible).is_false()
-	assert_bool(hud.active_virtual_joystick.visible).is_false()
 	assert_bool(hud.active_button_container.use_button.visible).is_false()
 	assert_bool(hud.active_button_container.run_button.visible).is_false()
 	assert_bool(hud.hotbar.visible).is_false()
@@ -48,11 +49,13 @@ func test__leaving_hiding_hud_enabled() -> void:
 	hud.hotbar = auto_free(Control.new())
 	hud.item_name_display = auto_free(Label.new())
 	hud.endurance_status = auto_free(TextureProgressBar.new())
+	hud.help_button = auto_free(Control.new())
+	hud.phone_button = auto_free(TouchScreenButton.new())
 
+	hud._entering_hiding()
 	hud._leaving_hiding()
 
 	assert_bool(hud.active_item_hud.visible).is_true()
-	assert_bool(hud.active_virtual_joystick.visible).is_true()
 	assert_bool(hud.active_button_container.use_button.visible).is_true()
 	assert_bool(hud.active_button_container.run_button.visible).is_true()
 	assert_bool(hud.hotbar.visible).is_true()

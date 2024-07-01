@@ -366,9 +366,9 @@ func _leaving_hiding() -> void:
 	phone_button.show()
 	help_button.show()
 	endurance_status.show()
+	item_name_display.show()
 	carpets_loaded = false
 	Global.is_hiding = false
-	_update_hotbar()
 
 func open_playerhelp() -> void:
 	if is_backpack_open:
