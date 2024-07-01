@@ -6,17 +6,7 @@ var is_player_in_range := false  # is player inside area2d
 
 @onready var sprite: Sprite2D = $Sprite2D
 
-
-func _process(_delta: float) -> void:
-	if (
-		is_player_in_range
-		and Global.player.inventory.is_slot_free()
-		and Input.is_action_just_pressed("add_item")
-	):
-		pickup()
-
-
-# add item to hotbar and remove it from the map
+## Adds item to hotbar and removes it from the map
 func pickup() -> bool:
 	if is_player_in_range and Global.player.inventory.is_slot_free():
 		if item:
@@ -26,7 +16,7 @@ func pickup() -> bool:
 		return true
 	return false
 
-
+## Adds the item instance that is placing this place_item
 func set_item(original: Item) -> void:
 	item = original
 	if item.place_item_texture:
