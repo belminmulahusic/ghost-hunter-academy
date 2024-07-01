@@ -13,6 +13,8 @@ extends Resource
 @export var audio: AudioStream
 @export var description: String
 
+func _init(_id: int = 0) -> void:
+	self.id = _id
 
 func data_to_item() -> Item:
 	var ui_scene: Control = null

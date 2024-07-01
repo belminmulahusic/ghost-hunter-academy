@@ -12,19 +12,28 @@ func _ready() -> void:
 	Global.item_bought.connect(buy)
 	delivery_timer.wait_time = delivery_time
 
-
+## Checks if the player has enough ap to buy item with specified id
 func can_buy(id: int) -> bool:
-	var shop_item: ShopItemData = (
-		shop_items.filter(func(item: ShopItemData) -> bool: return item.item.id == id).front()
-		as ShopItemData
+	var filtered_shop_items: Array[ShopItemData] = (
+		shop_items.filter(func(item: ShopItemData) -> bool: return item.item.id == id)
 	)
+
+	if filtered_shop_items.size() < 1:
+		return false
+
+	var shop_item := filtered_shop_items.front() as ShopItemData
 	return Global.player.academy_points.value >= shop_item.price
 
+## Removes ap from player and adds the item to the delivery queue
 func buy(id: int) -> void:
-	var shop_item: ShopItemData = (
-		shop_items.filter(func(item: ShopItemData) -> bool: return item.item.id == id).front()
-		as ShopItemData
+	var filtered_shop_items: Array[ShopItemData] = (
+		shop_items.filter(func(item: ShopItemData) -> bool: return item.item.id == id)
 	)
+
+	if filtered_shop_items.size() < 1:
+		return
+
+	var shop_item := filtered_shop_items.front() as ShopItemData
 
 	if Global.player.academy_points.sub(shop_item.price):
 		delivery_queue.append(shop_item.item.data_to_item())
