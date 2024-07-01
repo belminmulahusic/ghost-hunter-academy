@@ -11,4 +11,4 @@ exorcism_item = 106
 description = "This spectral wraith brings a chilling cold that freezes the very air. Ancient lore tells of only one weapon against it: a holy cross, capable of dispelling the darkness and banishing the Shade back to the abyss."
 is_emf5 = false
 is_writing = true
-is_ouija = false
+is_ouija = true
