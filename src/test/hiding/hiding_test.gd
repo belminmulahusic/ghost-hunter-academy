@@ -3,8 +3,9 @@ class_name GameHudTest
 extends GdUnitTestSuite
 @warning_ignore('unused_parameter')
 @warning_ignore('return_value_discarded')
-# gdlint: disable = constant-names
-# gdlint: diable = private-method-call
+# gdlint: disable = constant-name
+# gdlint: disable = function-name
+# gdlint: disable = private-method-call
 
 # TestSuite generated from
 const __source = 'res://ui/hud.gd'
