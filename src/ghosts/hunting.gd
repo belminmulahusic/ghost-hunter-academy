@@ -73,7 +73,7 @@ func exit() -> void:
 	Global.current_level.ghost_barriers.set_collision_mask_value(2, true)
 	ghost_ai.line_of_sight = false
 	if is_ghost_close:
-		check_ghost_distance()
+		stop_proximity_indicator()
 
 func on_hit_timer_timeout() -> void:
 	ghost_ai.hit_timer.stop()
@@ -93,10 +93,12 @@ func check_ghost_distance() -> void:
 	if distance_to_ghost <= 175 && distance_to_ghost >= 75:
 		var direction : Vector2 = (ghost_ai.global_position - Global.player.global_position)
 		Global.hud.show_proximity_indicator(direction.angle())
+		is_ghost_close = true
 	else:
 		Global.hud.hide_proximity_indicator()
 
 	if distance_to_ghost <= 150:
+		is_ghost_close = true
 		Global.hud.play_pulse_anim()
 		if !Global.sound.heartbeat_player.playing:
 			Global.sound.heartbeat_player.play()
@@ -104,6 +106,13 @@ func check_ghost_distance() -> void:
 	else:
 		Global.hud.stop_pulse_anim()
 		Global.sound.heartbeat_player.stop()
+		is_ghost_close = false
+
+
+func stop_proximity_indicator() -> void:
+	Global.hud.stop_pulse_anim()
+	Global.sound.heartbeat_player.stop()
+	Global.hud.hide_proximity_indicator()
 
 
 func check_line_of_sight(line_of_sight: bool) -> void:
