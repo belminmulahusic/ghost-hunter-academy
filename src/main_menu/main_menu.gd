@@ -20,8 +20,6 @@ var controller_input : bool = false
 	$options/con/settings/con/container/controls/VBoxContainer/joystick_left)
 @onready var player_hints : CheckButtonPlus = (
 	$options/con/settings/con/container/controls/VBoxContainer/player_hints)
-@onready var player_help : CheckButtonPlus = (
-	$options/con/settings/con/container/controls/VBoxContainer/player_help)
 @onready var ui_sfx_slider : HSliderPlus = (
 	$options/con/settings/con/container/sounds/slider/ui_sfx)
 
@@ -74,7 +72,6 @@ func _on_options_visibility_changed() -> void:
 	ambient_slider.value = Settings.ambient_volume
 	ui_sfx_slider.value = Settings.ambient_volume
 	joystick_left.button_pressed = Settings.left_oriented
-	player_help.button_pressed = Settings.show_player_help
 	player_hints.button_pressed = Settings.show_keybindings
 
 
@@ -105,11 +102,6 @@ func _on_music_value_changed(value: float) -> void:
 func _on_player_hints_toggled(toggled_on: bool) -> void:
 	Settings.show_keybindings = toggled_on
 	Settings.player_hint_setting_changed.emit()
-
-
-func _on_player_help_toggled(toggled_on: bool) -> void:
-	Settings.show_player_help = toggled_on
-	Settings.player_help_setting_changed.emit()
 
 
 func _on_joystick_left_toggled(toggled_on: bool) -> void:

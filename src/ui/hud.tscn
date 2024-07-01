@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=3 uid="uid://dulsm6qm72hv2"]
+[gd_scene load_steps=36 format=3 uid="uid://dulsm6qm72hv2"]
 
 [ext_resource type="Script" path="res://ui/hud.gd" id="1_8b1dv"]
 [ext_resource type="PackedScene" uid="uid://cqt1i4en1ib6h" path="res://ui/joystick/virtual_joystick.tscn" id="1_edw65"]
@@ -8,7 +8,9 @@
 [ext_resource type="Texture2D" uid="uid://cjkn6wr2ku3wq" path="res://ui/backpack/assets/backpack_button.png" id="4_8qse1"]
 [ext_resource type="Texture2D" uid="uid://nldgut6q1k8y" path="res://ui/backpack/assets/backpack_button_pressed.png" id="5_ji1bt"]
 [ext_resource type="Script" path="res://ui/better_button.gd" id="5_ocm5j"]
+[ext_resource type="Texture2D" uid="uid://wghdrxylm1rs" path="res://ui/assets/help_button.png" id="5_xhyho"]
 [ext_resource type="Texture2D" uid="uid://dqthtbbmygyf8" path="res://ui/assets/hide_button.png" id="6_5cow2"]
+[ext_resource type="Texture2D" uid="uid://coef4lbhnmm2j" path="res://ui/assets/help_button_pressed.png" id="6_s3qls"]
 [ext_resource type="Texture2D" uid="uid://dj21kvs1sukfn" path="res://ui/assets/leave_button.png" id="7_u6mpx"]
 [ext_resource type="PackedScene" uid="uid://0mu65sjcls7h" path="res://ui/backpack/Backpack.tscn" id="8_dug7s"]
 [ext_resource type="PackedScene" uid="uid://b4kbv4omsdhyo" path="res://ui/phone/phone.tscn" id="14_0c38d"]
@@ -24,6 +26,7 @@
 [ext_resource type="PackedScene" uid="uid://b2hwg8ehjqglu" path="res://ui/text_overlay/text_overlay.tscn" id="16_les41"]
 [ext_resource type="FontFile" uid="uid://cb8lj0f2kjjm3" path="res://items/thermometer/assets/superstar_memesbruh03.ttf" id="17_lycsw"]
 [ext_resource type="Texture2D" uid="uid://7oxadtinbg7h" path="res://ui/assets/pulse.png" id="20_dlqd0"]
+[ext_resource type="PackedScene" uid="uid://buxk65mgilb8j" path="res://ui/player_help/player_help.tscn" id="25_1smkq"]
 [ext_resource type="Texture2D" uid="uid://d2q3pg417rxia" path="res://ui/assets/proximity_indicator_cut.png" id="25_2he3j"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1v8ck"]
@@ -110,8 +113,6 @@ _data = {
 
 [node name="Hud" type="CanvasLayer"]
 script = ExtResource("1_8b1dv")
-hiding_time = 20.0
-hiding_recharge_speed = 2.0
 metadata/_edit_vertical_guides_ = [1231.0, 1122.0, 1116.0]
 metadata/_edit_horizontal_guides_ = [809.0, 18.0]
 
@@ -413,7 +414,27 @@ offset_right = 8.0
 offset_bottom = 1.0
 scale = Vector2(3, 3)
 
+[node name="help_menu" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="open_help" type="TouchScreenButton" parent="help_menu"]
+position = Vector2(-196, 18)
+scale = Vector2(1.44615, 1.35938)
+texture_normal = ExtResource("5_xhyho")
+texture_pressed = ExtResource("6_s3qls")
+visibility_mode = 1
+
+[node name="PlayerHelp" parent="." instance=ExtResource("25_1smkq")]
+visible = false
+
 [node name="InputPanel" parent="." instance=ExtResource("14_c3exe")]
+process_mode = 3
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -472,3 +493,5 @@ texture = ExtResource("25_2he3j")
 [connection signal="timeout" from="ButtonContainerRight/HideButton/HidingTimer" to="." method="_on_hiding_timer_timeout"]
 [connection signal="closed" from="BackpackOverlay/Backpack" to="." method="_on_backpack_closed"]
 [connection signal="animation_finished" from="TransitionPlayer" to="." method="_on_transition_player_animation_finished"]
+[connection signal="released" from="help_menu/open_help" to="." method="_on_open_help_released"]
+[connection signal="closed" from="PlayerHelp" to="." method="_on_player_help_closed"]

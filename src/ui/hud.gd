@@ -3,8 +3,8 @@ extends CanvasLayer
 
 signal fading_animation_finished
 
-@export var hiding_time: float
-@export var hiding_recharge_speed: float
+@export var hiding_time: float = 20
+@export var hiding_recharge_speed: float = 0.5
 
 var use_texture := preload("res://ui/hotbar/assets/buttons/use_button.png")
 var use_texture_pressed := preload("res://ui/hotbar/assets/buttons/use_button_pressed.png")
@@ -16,12 +16,15 @@ var phone_open := preload("res://ui/assets/phone_button.png")
 var phone_open_toggled := preload("res://ui/assets/phone_button_toggled.png")
 
 var hide_toggled: bool = false
+var is_backpack_open: bool = false
 var last_slot := 0
-var is_backpack_open := false
 var pickup_item: Array[PlaceItem] = []
 var evidence_helper: EvidenceHelper
 var phone_animation_finished: bool = true
 var carpets_loaded := true
+var reopen_phone := false
+var reopen_backpack := false
+var playerhelp_has_opened := false
 
 var active_button_container: ButtonContainer
 var active_virtual_joystick: VirtualJoystick
@@ -50,6 +53,8 @@ var remaining_hiding_time: float
 @onready var effects_player : AnimationPlayer = $EffectPlayer
 @onready var pulse_effect : TextureRect = $pulse_effect
 @onready var proximity_control : Control = $Control
+@onready var player_help: Control = $PlayerHelp
+@onready var help_button: Control = $help_menu
 
 
 func _init() -> void:
@@ -75,7 +80,6 @@ func _ready() -> void:
 
 	Settings.left_oriented_setting_changed.connect(_on_orientation_changed)
 	Settings.player_hint_setting_changed.connect(_on_input_hint_changed)
-	# ItemManager.clear_inventory()
 	Global.player_could_pickup.connect(_on_player_could_pickup)
 	Global.endurance_status = $EnduranceStatus
 	Global.player_hp = $HPBar
@@ -116,6 +120,7 @@ func _process(delta: float) -> void:
 	if Global.is_hiding:
 		remaining_hiding_time = active_button_container.hiding_timer.time_left
 		Global.current_level.set_hiding_carpets(100 * (remaining_hiding_time / hiding_time))
+
 
 	if !Global.is_hiding && !carpets_loaded:
 		if remaining_hiding_time != hiding_time:
@@ -172,6 +177,12 @@ func _input(event: InputEvent) -> void:
 			else:
 				open_backpack()
 
+	if event.is_action_pressed("open_help"):
+		if !Global.is_playerhelp_open:
+			open_playerhelp()
+		else:
+			close_playerhelp()
+
 	if event.is_action_pressed("phone") && phone_animation_finished:
 		if !Global.is_phone_open:
 			open_phone()
@@ -199,7 +210,6 @@ func _update_hotbar() -> void:
 			slot.set_active()
 			if item != null:
 				item_name_display.text = item.name
-				item_name_display.show()
 				item.setup()
 				if (
 					item.type == Item.ItemType.USEABLE
@@ -222,7 +232,7 @@ func _update_hotbar() -> void:
 				elif item.type == Item.ItemType.UIONLY:
 					input_panel.remove_input_hint("use_item")
 			else:
-				item_name_display.hide()
+				item_name_display.text = ""
 				if !pickup_item.is_empty() && !Global.is_hiding:
 					input_panel.change_action_label("use_item", "Pick up")
 					active_button_container.use_button.texture_normal = pickup_texture
@@ -336,7 +346,9 @@ func _entering_hiding() -> void:
 	active_button_container.use_button.hide()
 	active_button_container.run_button.hide()
 	hotbar.hide()
+	help_button.hide()
 	item_name_display.hide()
+	phone_button.hide()
 	endurance_status.hide()
 	active_button_container.hiding_timer.start(remaining_hiding_time)
 
@@ -351,14 +363,59 @@ func _leaving_hiding() -> void:
 	active_button_container.use_button.show()
 	active_button_container.run_button.show()
 	hotbar.show()
+	phone_button.show()
+	help_button.show()
 	endurance_status.show()
 	carpets_loaded = false
 	Global.is_hiding = false
+	_update_hotbar()
+
+func open_playerhelp() -> void:
+	if is_backpack_open:
+		close_backpack()
+		reopen_backpack = true
+	if Global.is_phone_open:
+		close_phone()
+		reopen_phone = true
+	if Global.is_hiding:
+		return
+
+	hide_common_ui_elements()
+	set_process_input(false)
+	player_help.set_process_input(true)
+
+	input_panel.hide_all()
+	phone_button.hide()
+	help_button.hide()
+	input_panel.remove_input_hint("open_help")
+
+	Global.is_playerhelp_open = true
+	player_help.show()
+	get_tree().paused = true
+
+func close_playerhelp() -> void:
+	show_common_ui_elements()
+	phone_button.show()
+	help_button.show()
+	input_panel.show_all()
+
+	set_process_input(true)
+	player_help.set_process_input(false)
+
+	Global.is_playerhelp_open = false
+	player_help.hide()
+	if reopen_backpack:
+		reopen_backpack = false
+		open_backpack()
+	if reopen_phone:
+		reopen_phone = false
+		open_phone()
+
 
 func open_backpack() -> void:
+	if Global.is_hiding or Global.is_phone_open:
+		return
 	hide_common_ui_elements()
-	if Global.is_joy_connected || !DisplayServer.is_touchscreen_available():
-		input_panel.hide()
 	input_panel.hide_all()
 	phone_button.hide()
 	input_panel.change_action_label("open_backpack", "Close backpack")
@@ -367,10 +424,10 @@ func open_backpack() -> void:
 	input_panel.add_input_hint("ui_right", "Item Right")
 	input_panel.add_input_hint("ui_left", "Item Left")
 	input_panel.add_input_hint("ui_accept", "Select Item")
-	is_backpack_open = true
 	_update_hotbar()
 	backpack.hotbar_active = false
 	Global.player.backpack.active_slot_index = 0
+	is_backpack_open = true
 	backpack.set_process_input(true)
 	backpack_overlay.show()
 	Global.storage_updated.emit()
@@ -422,12 +479,11 @@ func close_backpack() -> void:
 	input_panel.remove_input_hint("ui_accept")
 	phone_button.show()
 	input_panel.show_all()
-	is_backpack_open = false
 	_update_hotbar()
 
 
 func open_phone() -> void:
-	if Global.is_hiding:
+	if Global.is_hiding or is_backpack_open:
 		return
 	phone_button.texture_normal = phone_open_toggled
 	if is_backpack_open:
@@ -595,3 +651,10 @@ func show_proximity_indicator(approching_angle: float) -> void:
 func hide_proximity_indicator() -> void:
 	proximity_control.hide()
 
+
+func _on_player_help_closed() -> void:
+	close_playerhelp()
+
+
+func _on_open_help_released() -> void:
+	open_playerhelp()

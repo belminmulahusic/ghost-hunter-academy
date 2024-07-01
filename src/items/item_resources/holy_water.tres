@@ -1,5 +1,6 @@
-[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://cnfo14uhnaw51"]
+[gd_resource type="Resource" script_class="ItemData" load_steps=4 format=3 uid="uid://cnfo14uhnaw51"]
 
+[ext_resource type="AudioStream" uid="uid://tbj7b7cnqmjk" path="res://items/exorcism_items/assets/holy_water_sound.mp3" id="1_e51s1"]
 [ext_resource type="Script" path="res://items/item_data.gd" id="1_lbxw4"]
 [ext_resource type="Texture2D" uid="uid://s0n0widaoe5q" path="res://items/exorcism_items/assets/holy_water_32.png" id="2_lx3tt"]
 
@@ -11,5 +12,7 @@ texture = ExtResource("2_lx3tt")
 ui_scene_path = ""
 effect_path = "res://items/exorcism_items/exorcism_effect.gd"
 type = 0
-max_cooldown = 10
+max_cooldown = 20
 is_consumable = false
+audio = ExtResource("1_e51s1")
+description = "Can be used to exorcise certain ghosts"

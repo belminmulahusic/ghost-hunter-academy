@@ -15,6 +15,7 @@ func _ready() -> void:
 	add_input_hint("move_down", "Down")
 	add_input_hint("move_left", "Left")
 	add_input_hint("move_right", "Right")
+	add_input_hint("open_help", "Open Help")
 	move_blendout.start(10)
 
 

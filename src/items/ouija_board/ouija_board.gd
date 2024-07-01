@@ -39,7 +39,7 @@ func execute() -> bool:
 		&& Global.ghost.interaction() \
 		&& !has_interacted \
 		&& Global.ghost.ghost_object.is_ouija:
-			Global.ghost_interaction.new_emf_event(ouija_position, 15)
+			Global.ghost_interaction.new_emf_event(ouija_position, 25)
 			if answer_scene.is_placed:
 				has_interacted = true
 				var ouija_used: Item = Item.new(
@@ -51,10 +51,7 @@ func execute() -> bool:
 						item.place_item_texture
 						)
 				ouija_used.placeable_place(self.placed_item.position, false)
-				if Global.ghost.ghost_aggro + ask_scene.questions[ask_scene.active].increas_aggro < 100:
-					Global.ghost.ghost_aggro += ask_scene.questions[ask_scene.active].increas_aggro
-				else:
-					Global.ghost.ghost_aggro = 100
+				Global.ghost.change_aggro(ask_scene.questions[ask_scene.active].increas_aggro)
 			answer_scene.make_visible()
 			return true
 	return false

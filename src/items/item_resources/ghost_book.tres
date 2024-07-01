@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="ItemData" load_steps=4 format=3 uid="uid://dhnxs3meeoijh"]
+[gd_resource type="Resource" script_class="ItemData" load_steps=5 format=3 uid="uid://dhnxs3meeoijh"]
 
 [ext_resource type="Texture2D" uid="uid://dvyvop1x3s16o" path="res://items/book/assets/place_book.tres" id="1_01yc1"]
+[ext_resource type="AudioStream" uid="uid://ceak5fccvqxp4" path="res://items/book/assets/writing_sound.mp3" id="1_3nlvo"]
 [ext_resource type="Script" path="res://items/item_data.gd" id="2_vbg4l"]
 [ext_resource type="Texture2D" uid="uid://dbh1fl5524pto" path="res://items/book/assets/icon_book.tres" id="3_1nt8v"]
 
@@ -14,3 +15,6 @@ effect_path = "res://items/book/book_effect.gd"
 type = 1
 place_item_texture = ExtResource("1_01yc1")
 max_cooldown = 0
+is_consumable = false
+audio = ExtResource("1_3nlvo")
+description = "Some ghosts may leave you a note"
