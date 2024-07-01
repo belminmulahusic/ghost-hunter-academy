@@ -162,7 +162,6 @@ func test_buy_does_add_item_to_item_queue_on_success() -> void:
 	Global.player = auto_free(PlayerCharacter.new())
 	Global.player.academy_points = auto_free(AcademyPoints.new())
 	Global.player.academy_points.value = 31
-	man.delivery_timer = auto_free(Timer.new())
 
 	man.buy(2)
 
@@ -180,7 +179,6 @@ func test_buy_removes_ap_from_player_on_success() -> void:
 	Global.player = auto_free(PlayerCharacter.new())
 	Global.player.academy_points = auto_free(AcademyPoints.new())
 	Global.player.academy_points.value = 31
-	man.delivery_timer = auto_free(Timer.new())
 
 	man.buy(2)
 

@@ -37,7 +37,7 @@ func buy(id: int) -> void:
 
 	if Global.player.academy_points.sub(shop_item.price):
 		delivery_queue.append(shop_item.item.data_to_item())
-		if delivery_timer.is_stopped():
+		if delivery_timer and delivery_timer.is_stopped():
 			delivery_timer.start()
 
 
