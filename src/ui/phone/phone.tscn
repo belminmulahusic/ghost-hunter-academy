@@ -749,8 +749,8 @@ scale = Vector2(0.255, 0.255)
 texture = ExtResource("27_5x8al")
 
 [node name="gravestone" type="Sprite2D" parent="wiki/menu/background"]
-position = Vector2(513.725, 231.373)
-scale = Vector2(1.13781, 1.02188)
+position = Vector2(517.647, 235.294)
+scale = Vector2(1.19636, 1.02188)
 texture = ExtResource("28_te7bw")
 
 [node name="ghosts" type="MarginContainer" parent="wiki/menu"]
@@ -758,10 +758,13 @@ clip_contents = true
 layout_mode = 0
 offset_left = 92.0
 offset_top = 26.0
-offset_right = 198.0
+offset_right = 208.0
 offset_bottom = 135.0
 scale = Vector2(0.817738, 0.817738)
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
 theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
 
 [node name="ScrollContainer" type="ScrollContainer" parent="wiki/menu/ghosts"]
 clip_contents = false
@@ -770,123 +773,7 @@ follow_focus = true
 
 [node name="GhostList" type="VBoxContainer" parent="wiki/menu/ghosts/ScrollContainer"]
 layout_mode = 2
-
-[node name="kitsune" type="Button" parent="wiki/menu/ghosts/ScrollContainer/GhostList" groups=["UI_buttons"]]
-layout_mode = 2
-focus_neighbor_left = NodePath("../../../../../../homebutton")
-focus_neighbor_top = NodePath("../shadow")
-focus_neighbor_right = NodePath("../../../../../../homebutton")
-focus_neighbor_bottom = NodePath("../demon")
-focus_next = NodePath("../demon")
-focus_previous = NodePath("../shadow")
-focus_mode = 0
-text = "Kitsune"
-flat = true
-script = ExtResource("30_n6dyo")
-
-[node name="demon" type="Button" parent="wiki/menu/ghosts/ScrollContainer/GhostList" groups=["UI_buttons"]]
-layout_mode = 2
-focus_neighbor_left = NodePath("../../../../../../homebutton")
-focus_neighbor_top = NodePath("../kitsune")
-focus_neighbor_right = NodePath("../../../../../../homebutton")
-focus_neighbor_bottom = NodePath("../poltergeist")
-focus_next = NodePath("../poltergeist")
-focus_previous = NodePath("../kitsune")
-focus_mode = 0
-text = "Demon"
-flat = true
-script = ExtResource("30_n6dyo")
-
-[node name="poltergeist" type="Button" parent="wiki/menu/ghosts/ScrollContainer/GhostList" groups=["UI_buttons"]]
-layout_mode = 2
-focus_neighbor_left = NodePath("../../../../../../homebutton")
-focus_neighbor_top = NodePath("../demon")
-focus_neighbor_right = NodePath("../../../../../../homebutton")
-focus_neighbor_bottom = NodePath("../bloody_mary")
-focus_next = NodePath("../bloody_mary")
-focus_previous = NodePath("../demon")
-focus_mode = 0
-text = "Poltergeist"
-flat = true
-script = ExtResource("30_n6dyo")
-
-[node name="bloody_mary" type="Button" parent="wiki/menu/ghosts/ScrollContainer/GhostList" groups=["UI_buttons"]]
-layout_mode = 2
-focus_neighbor_left = NodePath("../../../../../../homebutton")
-focus_neighbor_top = NodePath("../poltergeist")
-focus_neighbor_right = NodePath("../../../../../../homebutton")
-focus_neighbor_bottom = NodePath("../banshee")
-focus_next = NodePath("../banshee")
-focus_previous = NodePath("../poltergeist")
-focus_mode = 0
-text = "Bloody Mary"
-flat = true
-script = ExtResource("30_n6dyo")
-
-[node name="banshee" type="Button" parent="wiki/menu/ghosts/ScrollContainer/GhostList" groups=["UI_buttons"]]
-layout_mode = 2
-focus_neighbor_left = NodePath("../../../../../../homebutton")
-focus_neighbor_top = NodePath("../bloody_mary")
-focus_neighbor_right = NodePath("../../../../../../homebutton")
-focus_neighbor_bottom = NodePath("../wichtel")
-focus_next = NodePath("../wichtel")
-focus_previous = NodePath("../bloody_mary")
-focus_mode = 0
-text = "Banshee"
-flat = true
-script = ExtResource("30_n6dyo")
-
-[node name="wichtel" type="Button" parent="wiki/menu/ghosts/ScrollContainer/GhostList" groups=["UI_buttons"]]
-layout_mode = 2
-focus_neighbor_left = NodePath("../../../../../../homebutton")
-focus_neighbor_top = NodePath("../banshee")
-focus_neighbor_right = NodePath("../../../../../../homebutton")
-focus_neighbor_bottom = NodePath("../hellrider")
-focus_next = NodePath("../hellrider")
-focus_previous = NodePath("../banshee")
-focus_mode = 0
-text = "Wichtel"
-flat = true
-script = ExtResource("30_n6dyo")
-
-[node name="hellrider" type="Button" parent="wiki/menu/ghosts/ScrollContainer/GhostList" groups=["UI_buttons"]]
-layout_mode = 2
-focus_neighbor_left = NodePath("../../../../../../homebutton")
-focus_neighbor_top = NodePath("../wichtel")
-focus_neighbor_right = NodePath("../../../../../../homebutton")
-focus_neighbor_bottom = NodePath("../gespenst")
-focus_next = NodePath("../gespenst")
-focus_previous = NodePath("../wichtel")
-focus_mode = 0
-text = "Hell Rider"
-flat = true
-script = ExtResource("30_n6dyo")
-
-[node name="gespenst" type="Button" parent="wiki/menu/ghosts/ScrollContainer/GhostList" groups=["UI_buttons"]]
-layout_mode = 2
-focus_neighbor_left = NodePath("../../../../../../homebutton")
-focus_neighbor_top = NodePath("../hellrider")
-focus_neighbor_right = NodePath("../../../../../../homebutton")
-focus_neighbor_bottom = NodePath("../shadow")
-focus_next = NodePath("../shadow")
-focus_previous = NodePath("../hellrider")
-focus_mode = 0
-text = "Gespenst"
-flat = true
-script = ExtResource("30_n6dyo")
-
-[node name="shadow" type="Button" parent="wiki/menu/ghosts/ScrollContainer/GhostList" groups=["UI_buttons"]]
-layout_mode = 2
-focus_neighbor_left = NodePath("../../../../../../homebutton")
-focus_neighbor_top = NodePath("../gespenst")
-focus_neighbor_right = NodePath("../../../../../../homebutton")
-focus_neighbor_bottom = NodePath("../kitsune")
-focus_next = NodePath("../kitsune")
-focus_previous = NodePath("../gespenst")
-focus_mode = 0
-text = "Shadow"
-flat = true
-script = ExtResource("30_n6dyo")
+theme_override_constants/separation = 1
 
 [node name="overview" type="Control" parent="wiki"]
 visible = false
@@ -935,6 +822,18 @@ offset_bottom = 50.0
 theme_override_colors/font_color = Color(0.87451, 0, 0, 1)
 theme_override_colors/font_shadow_color = Color(0.172549, 0.172549, 0.172549, 1)
 text = "Exorcism"
+
+[node name="item_name" type="Label" parent="wiki/overview/exorcism/titles"]
+layout_mode = 0
+offset_left = 181.0
+offset_top = 104.0
+offset_right = 338.0
+offset_bottom = 120.0
+scale = Vector2(0.47371, 0.47371)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.172549, 0.172549, 0.172549, 1)
+text = "ITEM NAME"
+horizontal_alignment = 1
 
 [node name="back" type="TextureButton" parent="wiki/overview" groups=["UI_buttons"]]
 layout_mode = 0
@@ -1113,8 +1012,8 @@ script = ExtResource("38_w57ct")
 [node name="ui_sfx" type="HSlider" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider" groups=["UI_buttons"]]
 layout_mode = 2
 focus_neighbor_top = NodePath("../music")
-focus_neighbor_bottom = NodePath("../../../controls/player_help")
-focus_next = NodePath("../../../controls/player_help")
+focus_neighbor_bottom = NodePath("../../../controls/input_hints")
+focus_next = NodePath("../../../controls/input_hints")
 focus_previous = NodePath("../music")
 focus_mode = 0
 max_value = 1.0
@@ -1124,24 +1023,13 @@ script = ExtResource("38_w57ct")
 [node name="controls" type="VBoxContainer" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 
-[node name="player_help" type="CheckButton" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls" groups=["UI_buttons"]]
+[node name="input_hints" type="CheckButton" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls" groups=["UI_buttons"]]
 layout_mode = 2
 focus_neighbor_top = NodePath("../../sounds/setting_slider/ui_sfx")
 focus_neighbor_right = NodePath("../../../../../../../homebutton")
-focus_neighbor_bottom = NodePath("../input_hints")
-focus_next = NodePath("../input_hints")
-focus_previous = NodePath("../../sounds/setting_slider/ui_sfx")
-focus_mode = 0
-text = "show player help"
-script = ExtResource("39_2j3q5")
-
-[node name="input_hints" type="CheckButton" parent="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls" groups=["UI_buttons"]]
-layout_mode = 2
-focus_neighbor_top = NodePath("../player_help")
-focus_neighbor_right = NodePath("../../../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../joystick_left")
 focus_next = NodePath("../joystick_left")
-focus_previous = NodePath("../player_help")
+focus_previous = NodePath("../../sounds/setting_slider/ui_sfx")
 focus_mode = 0
 text = "show input hints"
 script = ExtResource("39_2j3q5")
@@ -1545,54 +1433,22 @@ libraries = {
 [connection signal="focus_entered" from="notes/evidenceContainer/evidences/EvidenceChecker/IsEMF5" to="notes/evidenceContainer/evidences/EvidenceChecker/IsEMF5" method="_on_focus_entered"]
 [connection signal="mouse_entered" from="notes/evidenceContainer/evidences/EvidenceChecker/IsEMF5" to="notes/evidenceContainer/evidences/EvidenceChecker/IsEMF5" method="_on_mouse_entered"]
 [connection signal="pressed" from="notes/evidenceContainer/evidences/EvidenceChecker/IsEMF5" to="." method="_on_is_emf_5_pressed"]
+[connection signal="pressed" from="notes/evidenceContainer/evidences/EvidenceChecker/IsEMF5" to="notes/evidenceContainer/evidences/EvidenceChecker/IsEMF5" method="_on_pressed"]
 [connection signal="focus_entered" from="notes/evidenceContainer/evidences/EvidenceChecker/IsFreezing" to="notes/evidenceContainer/evidences/EvidenceChecker/IsFreezing" method="_on_focus_entered"]
 [connection signal="mouse_entered" from="notes/evidenceContainer/evidences/EvidenceChecker/IsFreezing" to="notes/evidenceContainer/evidences/EvidenceChecker/IsFreezing" method="_on_mouse_entered"]
 [connection signal="pressed" from="notes/evidenceContainer/evidences/EvidenceChecker/IsFreezing" to="." method="_on_is_freezing_pressed"]
+[connection signal="pressed" from="notes/evidenceContainer/evidences/EvidenceChecker/IsFreezing" to="notes/evidenceContainer/evidences/EvidenceChecker/IsFreezing" method="_on_pressed"]
 [connection signal="focus_entered" from="notes/evidenceContainer/evidences/EvidenceChecker/IsHeating" to="notes/evidenceContainer/evidences/EvidenceChecker/IsHeating" method="_on_focus_entered"]
 [connection signal="mouse_entered" from="notes/evidenceContainer/evidences/EvidenceChecker/IsHeating" to="notes/evidenceContainer/evidences/EvidenceChecker/IsHeating" method="_on_mouse_entered"]
 [connection signal="pressed" from="notes/evidenceContainer/evidences/EvidenceChecker/IsHeating" to="." method="_on_is_heating_pressed"]
+[connection signal="pressed" from="notes/evidenceContainer/evidences/EvidenceChecker/IsHeating" to="notes/evidenceContainer/evidences/EvidenceChecker/IsHeating" method="_on_pressed"]
 [connection signal="focus_entered" from="notes/evidenceContainer/evidences/EvidenceChecker/IsWriting" to="notes/evidenceContainer/evidences/EvidenceChecker/IsWriting" method="_on_focus_entered"]
 [connection signal="mouse_entered" from="notes/evidenceContainer/evidences/EvidenceChecker/IsWriting" to="notes/evidenceContainer/evidences/EvidenceChecker/IsWriting" method="_on_mouse_entered"]
 [connection signal="pressed" from="notes/evidenceContainer/evidences/EvidenceChecker/IsWriting" to="." method="_on_is_writing_pressed"]
+[connection signal="pressed" from="notes/evidenceContainer/evidences/EvidenceChecker/IsWriting" to="notes/evidenceContainer/evidences/EvidenceChecker/IsWriting" method="_on_pressed"]
 [connection signal="focus_entered" from="notes/evidenceContainer/evidences/EvidenceChecker/IsQuija" to="notes/evidenceContainer/evidences/EvidenceChecker/IsQuija" method="_on_focus_entered"]
 [connection signal="mouse_entered" from="notes/evidenceContainer/evidences/EvidenceChecker/IsQuija" to="notes/evidenceContainer/evidences/EvidenceChecker/IsQuija" method="_on_mouse_entered"]
 [connection signal="pressed" from="notes/evidenceContainer/evidences/EvidenceChecker/IsQuija" to="." method="_on_is_quija_pressed"]
-[connection signal="focus_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/kitsune" to="wiki/menu/ghosts/ScrollContainer/GhostList/kitsune" method="_on_focus_entered"]
-[connection signal="mouse_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/kitsune" to="wiki/menu/ghosts/ScrollContainer/GhostList/kitsune" method="_on_mouse_entered"]
-[connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/kitsune" to="." method="_on_kitsune_pressed"]
-[connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/kitsune" to="wiki/menu/ghosts/ScrollContainer/GhostList/kitsune" method="_on_pressed"]
-[connection signal="focus_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/demon" to="wiki/menu/ghosts/ScrollContainer/GhostList/demon" method="_on_focus_entered"]
-[connection signal="mouse_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/demon" to="wiki/menu/ghosts/ScrollContainer/GhostList/demon" method="_on_mouse_entered"]
-[connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/demon" to="." method="_on_demon_pressed"]
-[connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/demon" to="wiki/menu/ghosts/ScrollContainer/GhostList/demon" method="_on_pressed"]
-[connection signal="focus_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/poltergeist" to="wiki/menu/ghosts/ScrollContainer/GhostList/poltergeist" method="_on_focus_entered"]
-[connection signal="mouse_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/poltergeist" to="wiki/menu/ghosts/ScrollContainer/GhostList/poltergeist" method="_on_mouse_entered"]
-[connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/poltergeist" to="." method="_on_poltergeist_pressed"]
-[connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/poltergeist" to="wiki/menu/ghosts/ScrollContainer/GhostList/poltergeist" method="_on_pressed"]
-[connection signal="focus_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/bloody_mary" to="wiki/menu/ghosts/ScrollContainer/GhostList/bloody_mary" method="_on_focus_entered"]
-[connection signal="mouse_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/bloody_mary" to="wiki/menu/ghosts/ScrollContainer/GhostList/bloody_mary" method="_on_mouse_entered"]
-[connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/bloody_mary" to="." method="_on_bloody_mary_pressed"]
-[connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/bloody_mary" to="wiki/menu/ghosts/ScrollContainer/GhostList/bloody_mary" method="_on_pressed"]
-[connection signal="focus_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/banshee" to="wiki/menu/ghosts/ScrollContainer/GhostList/banshee" method="_on_focus_entered"]
-[connection signal="mouse_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/banshee" to="wiki/menu/ghosts/ScrollContainer/GhostList/banshee" method="_on_mouse_entered"]
-[connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/banshee" to="." method="_on_banshee_pressed"]
-[connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/banshee" to="wiki/menu/ghosts/ScrollContainer/GhostList/banshee" method="_on_pressed"]
-[connection signal="focus_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/wichtel" to="wiki/menu/ghosts/ScrollContainer/GhostList/wichtel" method="_on_focus_entered"]
-[connection signal="mouse_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/wichtel" to="wiki/menu/ghosts/ScrollContainer/GhostList/wichtel" method="_on_mouse_entered"]
-[connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/wichtel" to="." method="_on_wichtel_pressed"]
-[connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/wichtel" to="wiki/menu/ghosts/ScrollContainer/GhostList/wichtel" method="_on_pressed"]
-[connection signal="focus_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/hellrider" to="wiki/menu/ghosts/ScrollContainer/GhostList/hellrider" method="_on_focus_entered"]
-[connection signal="mouse_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/hellrider" to="wiki/menu/ghosts/ScrollContainer/GhostList/hellrider" method="_on_mouse_entered"]
-[connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/hellrider" to="." method="_on_hellrider_pressed"]
-[connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/hellrider" to="wiki/menu/ghosts/ScrollContainer/GhostList/hellrider" method="_on_pressed"]
-[connection signal="focus_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/gespenst" to="wiki/menu/ghosts/ScrollContainer/GhostList/gespenst" method="_on_focus_entered"]
-[connection signal="mouse_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/gespenst" to="wiki/menu/ghosts/ScrollContainer/GhostList/gespenst" method="_on_mouse_entered"]
-[connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/gespenst" to="." method="_on_gespenst_pressed"]
-[connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/gespenst" to="wiki/menu/ghosts/ScrollContainer/GhostList/gespenst" method="_on_pressed"]
-[connection signal="focus_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/shadow" to="wiki/menu/ghosts/ScrollContainer/GhostList/shadow" method="_on_focus_entered"]
-[connection signal="mouse_entered" from="wiki/menu/ghosts/ScrollContainer/GhostList/shadow" to="wiki/menu/ghosts/ScrollContainer/GhostList/shadow" method="_on_mouse_entered"]
-[connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/shadow" to="." method="_on_shadow_pressed"]
-[connection signal="pressed" from="wiki/menu/ghosts/ScrollContainer/GhostList/shadow" to="wiki/menu/ghosts/ScrollContainer/GhostList/shadow" method="_on_pressed"]
 [connection signal="visibility_changed" from="wiki/overview" to="." method="_on_overview_visibility_changed"]
 [connection signal="focus_entered" from="wiki/overview/back" to="wiki/overview/back" method="_on_focus_entered"]
 [connection signal="mouse_entered" from="wiki/overview/back" to="wiki/overview/back" method="_on_mouse_entered"]
@@ -1614,10 +1470,6 @@ libraries = {
 [connection signal="focus_entered" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/ui_sfx" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/ui_sfx" method="_on_focus_entered"]
 [connection signal="mouse_entered" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/ui_sfx" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/ui_sfx" method="_on_mouse_entered"]
 [connection signal="value_changed" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/sounds/setting_slider/ui_sfx" to="." method="_on_ui_sfx_value_changed"]
-[connection signal="focus_entered" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help" method="_on_focus_entered"]
-[connection signal="mouse_entered" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help" method="_on_mouse_entered"]
-[connection signal="toggled" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help" to="." method="_on_player_help_toggled"]
-[connection signal="toggled" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/player_help" method="_on_toggled"]
 [connection signal="focus_entered" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/input_hints" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/input_hints" method="_on_focus_entered"]
 [connection signal="mouse_entered" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/input_hints" to="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/input_hints" method="_on_mouse_entered"]
 [connection signal="toggled" from="settings/global/ScrollContainer/MarginContainer/VBoxContainer/controls/input_hints" to="." method="_on_input_hints_toggled"]

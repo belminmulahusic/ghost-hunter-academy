@@ -14,4 +14,4 @@ type = 0
 place_item_texture = ExtResource("1_mtvsp")
 max_cooldown = 0
 is_consumable = false
-description = ""
+description = "Maybe the ghost answers your questions"

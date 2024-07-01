@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GhostData" load_steps=2 format=3 uid="uid://guoijahprb2q"]
+
+[ext_resource type="Script" path="res://ghosts/ghost_data.gd" id="1_omf0u"]
+
+[resource]
+script = ExtResource("1_omf0u")
+name = "Bloody Mary"
+aggro_multiplier = 2.0
+temperature = Vector2(-7, -2)
+exorcism_item = 109
+description = "Once a vengeful spirit bound by a tragic past, Bloody Mary now roams the cold shadows, her icy presence a testament to her sorrow and rage. Emerging from the darkness, Bloody Mary’s visage is a haunting reminder of the tormented soul seeking retribution for her tragic end."
+is_emf5 = true
+is_writing = false
+is_ouija = false

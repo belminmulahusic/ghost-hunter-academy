@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GhostData" load_steps=2 format=3 uid="uid://dhcmv2wsnnqm8"]
+
+[ext_resource type="Script" path="res://ghosts/ghost_data.gd" id="1_iyu6c"]
+
+[resource]
+script = ExtResource("1_iyu6c")
+name = "Kitsune"
+aggro_multiplier = 1.2
+temperature = Vector2(38, 46)
+exorcism_item = 108
+description = "Legends whisper of a playful spirit that traverses realms with mischievous intent, casting a vibrant aura wherever she roams. Her mystical presence brings an otherworldly warmth that envelops the air, a testament to her supernatural abilities."
+is_emf5 = true
+is_writing = false
+is_ouija = false

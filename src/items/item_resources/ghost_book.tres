@@ -17,3 +17,4 @@ place_item_texture = ExtResource("1_01yc1")
 max_cooldown = 0
 is_consumable = false
 audio = ExtResource("1_3nlvo")
+description = "Some ghosts may leave you a note"

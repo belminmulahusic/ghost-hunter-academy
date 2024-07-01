@@ -14,5 +14,5 @@ effect_path = "res://items/exorcism_items/exorcism_effect.gd"
 type = 0
 max_cooldown = 20
 is_consumable = false
-description = ""
 audio = ExtResource("1_ia434")
+description = "Can be used to exorcise certain ghosts"

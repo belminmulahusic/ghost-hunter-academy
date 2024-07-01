@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GhostData" load_steps=2 format=3 uid="uid://bbu16dc7e6ma4"]
+
+[ext_resource type="Script" path="res://ghosts/ghost_data.gd" id="1_1s048"]
+
+[resource]
+script = ExtResource("1_1s048")
+name = "Hell Rider"
+aggro_multiplier = 1.7
+temperature = Vector2(41, 48)
+exorcism_item = 105
+description = "This fiery specter roams the night, his presence marked by an intense, sweltering heat that saps the strength of those nearby. Legends say he once rode the flames of the underworld and now seeks vengeance in the mortal realm."
+is_emf5 = true
+is_writing = false
+is_ouija = true
