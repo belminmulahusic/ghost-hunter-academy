@@ -350,7 +350,7 @@ func _on_hallway_light_area_body_entered(body: Node2D) -> void:
 
 func set_hiding_carpets(loading_percentage: float) -> void:
 	for carpet: TextureProgressBar in hiding_carpets:
-		carpet.value = 100 * loading_percentage
+		carpet.value = loading_percentage
 
 func _on_closing_timer_timeout() -> void:
 	piano.play("closing")

@@ -115,14 +115,14 @@ func _process(delta: float) -> void:
 
 	if Global.is_hiding:
 		remaining_hiding_time = active_button_container.hiding_timer.time_left
-		Global.current_level.set_hiding_carpets(remaining_hiding_time / hiding_time)
+		Global.current_level.set_hiding_carpets(100 * (remaining_hiding_time / hiding_time))
 
 	if !Global.is_hiding && !carpets_loaded:
 		if remaining_hiding_time != hiding_time:
 			remaining_hiding_time += delta * hiding_recharge_speed
 			if remaining_hiding_time > hiding_time:
 				remaining_hiding_time = hiding_time
-		Global.current_level.set_hiding_carpets(remaining_hiding_time / hiding_time)
+		Global.current_level.set_hiding_carpets(100 * (remaining_hiding_time / hiding_time))
 
 func _input(event: InputEvent) -> void:
 	if Global.disable_ui:
@@ -289,7 +289,7 @@ func fade_to_black() -> void:
 func fade_from_black() -> void:
 	transition_rect.visible = true
 	transition_player.play("fade_from_black")
-	
+
 
 func _on_transition_player_animation_finished(anim_name: String) -> void:
 	transition_rect.visible = false
@@ -343,7 +343,6 @@ func _entering_hiding() -> void:
 
 func _leaving_hiding() -> void:
 	active_button_container.hiding_timer.stop()
-	Global.is_hiding = false
 	Global.items_enabled = true
 	Global.player_controls_enabled = true
 	active_item_hud.show()
@@ -354,7 +353,7 @@ func _leaving_hiding() -> void:
 	hotbar.show()
 	endurance_status.show()
 	carpets_loaded = false
-
+	Global.is_hiding = false
 
 func open_backpack() -> void:
 	hide_common_ui_elements()
