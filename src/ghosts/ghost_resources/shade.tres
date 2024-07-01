@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GhostData" load_steps=2 format=3 uid="uid://dsqvs7h0oeorm"]
+
+[ext_resource type="Script" path="res://ghosts/ghost_data.gd" id="1_cfthq"]
+
+[resource]
+script = ExtResource("1_cfthq")
+name = "Shade"
+aggro_multiplier = 1.3
+temperature = Vector2(-5, -1)
+exorcism_item = 106
+description = "This spectral wraith brings a chilling cold that freezes the very air. Ancient lore tells of only one weapon against it: a holy cross, capable of dispelling the darkness and banishing the Shade back to the abyss."
+is_emf5 = false
+is_writing = true
+is_ouija = false

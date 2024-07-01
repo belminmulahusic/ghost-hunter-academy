@@ -6,7 +6,7 @@ signal academy_points_updated
 signal academy_points_added(value: int)
 signal level_ended(is_win: bool)
 signal player_could_pickup(can_pickup: bool, placed_item: PlaceItem)
-signal show_help_text(message: HelpMessage)
+signal show_help_text(message: OverlayMessage)
 signal pause_help_pipeline(paused: bool)
 signal hide_ui(hide: bool)
 signal item_bought(id: int)
@@ -37,6 +37,7 @@ var is_hiding_possible : bool
 var is_hiding : bool
 var is_at_backpack: bool
 var is_phone_open: bool = false
+var is_playerhelp_open: bool
 
 var items_enabled : bool
 var player_controls_enabled: bool

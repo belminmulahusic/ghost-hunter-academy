@@ -13,8 +13,8 @@ var item_room: Room
 var max_cooldown: int
 var place_item_scene := preload("res://items/place_item.tscn")
 var is_consumable: bool
+var audio: AudioStream
 var description: String
-
 
 func _init(
 	_id: int,
@@ -37,8 +37,8 @@ func _init(
 	self.max_cooldown = _max_cooldown
 	self.ui_scene = _ui_scene
 	self.is_consumable = _is_consumable
+	self.audio = null
 	self.description = _description
-
 	if ui_scene and is_instance_valid(Global.item_hud):
 		Global.item_hud.add_child(ui_scene)
 	if effect:
@@ -74,8 +74,8 @@ func activate() -> void:
 	if type == ItemType.PLACEABLE:
 		Global.player.inventory.remove_item()
 		placeable_place(Global.player.global_position)
-	if Global.ghost.ghost_aggro < 25:
-		Global.ghost.change_aggro(0.1)
+	if Global.ghost.ghost_aggro < Global.ghost.aggro_item_threshold:
+		Global.ghost.change_aggro(Global.ghost.aggro_item_mult)
 
 
 func placeable_place(position: Vector2, adjust := true) -> void:

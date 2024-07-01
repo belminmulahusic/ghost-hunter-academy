@@ -16,7 +16,7 @@ func test_execute_does_not_hit_when_wrong_item() -> void:
 	Global.player_room = room
 	Global.ghost_room = room
 	Global.ghost = auto_free(GhostMain.new())
-	var ghost: Ghost = auto_free(Ghost.new("TestGeist", 2, 1.3, Vector2(-8, -1)))
+	var ghost: GhostData = auto_free(GhostData.new("TestGeist", 1.3, Vector2(-8, -1)))
 	ghost.exorcism_item = 0
 	Global.ghost.ghost_object = ghost
 	var item: Item = auto_free(
@@ -40,7 +40,7 @@ func test_execute_does_not_hit_when_wrong_room() -> void:
 	Global.player_room = auto_free(Room.new(0, Vector2.ZERO, null, []))
 	Global.ghost_room = auto_free(Room.new(0, Vector2.ZERO, null, []))
 	Global.ghost = auto_free(GhostMain.new())
-	var ghost: Ghost = auto_free(Ghost.new("TestGeist", 2, 1.3, Vector2(-8, -1)))
+	var ghost: GhostData = auto_free(GhostData.new("TestGeist", 1.3, Vector2(-8, -1)))
 	ghost.exorcism_item = 0
 	Global.ghost.ghost_object = ghost
 	var item: Item = auto_free(
@@ -65,7 +65,7 @@ func test_execute_does_not_hit_when_out_of_range() -> void:
 	Global.player_room = room
 	Global.ghost_room = room
 	Global.ghost = auto_free(GhostMain.new())
-	var ghost: Ghost = auto_free(Ghost.new("TestGeist", 2, 1.3, Vector2(-8, -1)))
+	var ghost: GhostData = auto_free(GhostData.new("TestGeist", 1.3, Vector2(-8, -1)))
 	ghost.exorcism_item = 0
 	Global.ghost.ghost_object = ghost
 	var item: Item = auto_free(
@@ -90,7 +90,7 @@ func test_execute_does_hit_when_conditions_met() -> void:
 	Global.player_room = room
 	Global.ghost_room = room
 	Global.ghost = auto_free(GhostMain.new())
-	var ghost: Ghost = auto_free(Ghost.new("TestGeist", 2, 1.3, Vector2(-8, -1)))
+	var ghost: GhostData = auto_free(GhostData.new("TestGeist", 1.3, Vector2(-8, -1)))
 	ghost.exorcism_item = 0
 	Global.ghost.ghost_object = ghost
 	var item: Item = auto_free(

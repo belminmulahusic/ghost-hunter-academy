@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GhostData" load_steps=2 format=3 uid="uid://bliqb7fnivdx6"]
+
+[ext_resource type="Script" path="res://ghosts/ghost_data.gd" id="1_likje"]
+
+[resource]
+script = ExtResource("1_likje")
+name = "Demon"
+aggro_multiplier = 1.3
+temperature = Vector2(-8, -1)
+exorcism_item = 105
+description = "The Demon lowers the room's temperature, enveloping the air with an unsettling chill. With a spectral hand, the Demon inscribes ominous messages in the ghost book, revealing his malevolent intentions."
+is_emf5 = true
+is_writing = true
+is_ouija = false

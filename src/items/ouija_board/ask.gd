@@ -16,20 +16,20 @@ static var possible_questions : Array[Question]
 static func set_questions() -> void:
 	possible_questions = []
 	var question_age := Question.new("How old are you?",
-		13,
+		3.33,
 		["... " + str(randi() % (150 - 90 + 1) + 90) + " Years"
 		])
-	var question_death_cause := Question.new("How did you die?",24,
+	var question_death_cause := Question.new("How did you die?",5,
 		["A stab ... in the neck ...",
 		"There were many shots ... and there I lay."])
-	var question_grudge := Question.new("Do you harbor resentment?", 10,
+	var question_grudge := Question.new("Do you harbor resentment?", 1.4,
 		["Anyone who enters my house will feel it.",
 		"You... you will come to know my suffering."])
-	var question_desire := Question.new("What do you want?", 17,
+	var question_desire := Question.new("What do you want?", 1,
 		["I... want... to find peace.",
 		"My suffering should stop.",
 		"I will make you suffer."])
-	var question_moved_on := Question.new("Why don't you move on?", 13,
+	var question_moved_on := Question.new("Why don't you move on?", 3,
 		["This curse... it keeps me trapped here.",
 		"I will avenge my family.",
 		"The place... it keeps me trapped here."])

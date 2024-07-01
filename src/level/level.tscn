@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://chyyywnjytdm"]
+[gd_scene load_steps=28 format=3 uid="uid://chyyywnjytdm"]
 
 [ext_resource type="Script" path="res://level/level.gd" id="1_gwgvb"]
 [ext_resource type="PackedScene" uid="uid://dulsm6qm72hv2" path="res://ui/hud.tscn" id="2_goqc5"]
@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://i0kbcow1b68a" path="res://ghosts/ghost_interaction/ghost_interaction.tscn" id="2_ifovq"]
 [ext_resource type="Resource" uid="uid://d26iw7fswj5fj" path="res://items/item_resources/emf.tres" id="2_kluwj"]
 [ext_resource type="PackedScene" uid="uid://bkoie10trcogq" path="res://ghosts/ghost_ai.tscn" id="3_83vxc"]
-[ext_resource type="Script" path="res://level/help_manager.gd" id="3_ec8he"]
 [ext_resource type="Resource" uid="uid://7e0sqjsowb78" path="res://items/item_resources/flashlight.tres" id="3_wapl5"]
 [ext_resource type="PackedScene" uid="uid://bt3lxsk7o7jsm" path="res://player/player.tscn" id="4_44gr1"]
 [ext_resource type="Resource" uid="uid://dhnxs3meeoijh" path="res://items/item_resources/ghost_book.tres" id="4_m26ju"]
@@ -18,32 +17,33 @@
 [ext_resource type="Resource" uid="uid://bdtiokcojgvrq" path="res://items/item_resources/talisman.tres" id="11_gnsck"]
 [ext_resource type="Resource" uid="uid://cijoxk2335eao" path="res://items/item_resources/medi_kit.tres" id="12_itxek"]
 [ext_resource type="Resource" uid="uid://dkcixn1peqqtb" path="res://items/item_resources/healing_salve.tres" id="13_y5ej4"]
+[ext_resource type="Resource" uid="uid://dmt5tmbumcyo1" path="res://ghosts/ghost_resources/banshee.tres" id="17_eklpb"]
+[ext_resource type="Resource" uid="uid://guoijahprb2q" path="res://ghosts/ghost_resources/bloody_mary.tres" id="18_4cfsl"]
 [ext_resource type="PackedScene" uid="uid://doxjcatck6msp" path="res://items/shop_manager.tscn" id="19_4sxks"]
+[ext_resource type="Resource" uid="uid://bliqb7fnivdx6" path="res://ghosts/ghost_resources/demon.tres" id="19_vavds"]
+[ext_resource type="Resource" uid="uid://ds51na3e5v216" path="res://ghosts/ghost_resources/gespenst.tres" id="20_63f7g"]
+[ext_resource type="Resource" uid="uid://bbu16dc7e6ma4" path="res://ghosts/ghost_resources/hell_rider.tres" id="21_6y8ep"]
+[ext_resource type="Resource" uid="uid://ccknfwyferc0q" path="res://ghosts/ghost_resources/imp.tres" id="22_kqiub"]
+[ext_resource type="Resource" uid="uid://dhcmv2wsnnqm8" path="res://ghosts/ghost_resources/kitsune.tres" id="23_bsssu"]
+[ext_resource type="Resource" uid="uid://baapjydhvstsd" path="res://ghosts/ghost_resources/poltergeist.tres" id="24_qivyp"]
+[ext_resource type="Resource" uid="uid://dsqvs7h0oeorm" path="res://ghosts/ghost_resources/shade.tres" id="25_we7w4"]
 
 [node name="Level" type="Node2D"]
 script = ExtResource("1_gwgvb")
 hotbar_items = Array[Resource("res://items/item_data.gd")]([ExtResource("2_gq52j"), ExtResource("3_wapl5")])
 backpack_items = Array[Resource("res://items/item_data.gd")]([ExtResource("2_kluwj"), ExtResource("4_m26ju"), ExtResource("6_kwnn1"), ExtResource("7_xytpb"), ExtResource("8_ly32u"), ExtResource("9_gfn2i"), ExtResource("10_jf2jc"), ExtResource("11_gnsck")])
 items = Array[Resource("res://items/item_data.gd")]([ExtResource("2_kluwj"), ExtResource("3_wapl5"), ExtResource("4_m26ju"), ExtResource("7_xytpb"), ExtResource("8_ly32u"), ExtResource("9_gfn2i"), ExtResource("6_kwnn1"), ExtResource("10_jf2jc"), ExtResource("11_gnsck"), ExtResource("2_gq52j"), ExtResource("12_itxek"), ExtResource("13_y5ej4")])
-ap_base_reward = 100.0
 
 [node name="GhostInteraction" parent="." instance=ExtResource("2_ifovq")]
-
-[node name="HelpManager" type="Node" parent="."]
-script = ExtResource("3_ec8he")
-
-[node name="NextHelp" type="Timer" parent="HelpManager"]
-wait_time = 10.0
-one_shot = true
-autostart = true
-
-[node name="Hud" parent="." instance=ExtResource("2_goqc5")]
-
-[node name="Map" type="Node2D" parent="."]
 
 [node name="Ghost" parent="." instance=ExtResource("3_83vxc")]
 position = Vector2(1025, -255)
 scale = Vector2(0.66, 0.66)
+ghosts = Array[Resource("res://ghosts/ghost_data.gd")]([ExtResource("17_eklpb"), ExtResource("18_4cfsl"), ExtResource("19_vavds"), ExtResource("20_63f7g"), ExtResource("21_6y8ep"), ExtResource("22_kqiub"), ExtResource("23_bsssu"), ExtResource("24_qivyp"), ExtResource("25_we7w4")])
+
+[node name="Hud" parent="." instance=ExtResource("2_goqc5")]
+
+[node name="Map" type="Node2D" parent="."]
 
 [node name="Player" parent="." instance=ExtResource("4_44gr1")]
 position = Vector2(84, 23)
@@ -54,5 +54,4 @@ scale = Vector2(1.3, 1.3)
 [node name="ShopManager" parent="." instance=ExtResource("19_4sxks")]
 delivery_time = 30.0
 
-[connection signal="timeout" from="HelpManager/NextHelp" to="HelpManager" method="_on_next_help_timeout"]
 [connection signal="running_ended" from="Player" to="Hud" method="_on_player_running_ended"]
