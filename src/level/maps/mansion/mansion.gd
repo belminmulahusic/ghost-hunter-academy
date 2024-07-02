@@ -136,7 +136,7 @@ func _ready() -> void:
 	hiding_carpets.append($Hidingspots/hiding_carpets/livingroom_carpet)
 	hiding_carpets.append($Hidingspots/hiding_carpets/masterbedroom_carpet)
 	hiding_carpets.append($Hidingspots/hiding_carpets/storage_carpet)
-	hiding_carpets.append($Hidingspots/hiding_carpets/kidsroom_carpt)
+	hiding_carpets.append($Hidingspots/hiding_carpets/kidsroom_carpet)
 	hiding_carpets.append($Hidingspots/hiding_carpets/garage_carpet)
 
 	for carpet:TextureProgressBar in hiding_carpets:
@@ -373,7 +373,7 @@ func _on_hallway_light_area_body_entered(body: Node2D) -> void:
 
 func set_hiding_carpets(loading_percentage: float) -> void:
 	for carpet: TextureProgressBar in hiding_carpets:
-		carpet.value = 100 * loading_percentage
+		carpet.value = loading_percentage
 
 func _on_closing_timer_timeout() -> void:
 	piano.play("closing")

@@ -16,7 +16,6 @@ const ENDURANCE_REFILL_COOLDOWN: float = 2.0
 var current_speed: float = SPEED
 var direction: Vector2 = Vector2.ZERO
 var is_moving: bool = false
-
 var current_hp: int = HP_MAX
 
 var ghost_is_in_range := false

@@ -4,7 +4,7 @@ extends CanvasLayer
 signal fading_animation_finished
 
 @export var hiding_time: float = 20
-@export var hiding_recharge_speed: float = 0.5
+@export var hiding_recharge_speed: float = 1.5
 
 var use_texture := preload("res://ui/hotbar/assets/buttons/use_button.png")
 var use_texture_pressed := preload("res://ui/hotbar/assets/buttons/use_button_pressed.png")
@@ -119,14 +119,15 @@ func _process(delta: float) -> void:
 
 	if Global.is_hiding:
 		remaining_hiding_time = active_button_container.hiding_timer.time_left
-		Global.current_level.set_hiding_carpets(remaining_hiding_time / hiding_time)
+		Global.current_level.set_hiding_carpets(100 * (remaining_hiding_time / hiding_time))
+
 
 	if !Global.is_hiding && !carpets_loaded:
 		if remaining_hiding_time != hiding_time:
 			remaining_hiding_time += delta * hiding_recharge_speed
 			if remaining_hiding_time > hiding_time:
 				remaining_hiding_time = hiding_time
-		Global.current_level.set_hiding_carpets(remaining_hiding_time / hiding_time)
+		Global.current_level.set_hiding_carpets(100 * (remaining_hiding_time / hiding_time))
 
 func _input(event: InputEvent) -> void:
 	if Global.disable_ui:
@@ -160,9 +161,10 @@ func _input(event: InputEvent) -> void:
 				if (pickup_item.front() as PlaceItem).pickup():
 					pickup_item.pop_front()
 	if (
-		event.is_action_pressed("hide_key")
+		(event.is_action_pressed("hide_key")
 		&& Global.is_hiding_possible
-		&& (Global.in_hiding_area && !Global.ghost.line_of_sight)
+		&& (Global.in_hiding_area && !Global.ghost.line_of_sight)) ||
+		(event.is_action_pressed("hide_key")) && Global.is_hiding
 	):
 		_on_hide_button_pressed()
 
@@ -312,6 +314,8 @@ func _on_hiding_timer_timeout() -> void:
 
 func _on_hide_button_pressed() -> void:
 	hide_toggled = !hide_toggled
+	if hide_toggled:
+			Global.player_controls_enabled = false
 	fade_to_black()
 	await fading_animation_finished
 
@@ -325,6 +329,7 @@ func _on_hide_button_pressed() -> void:
 
 	else:
 		_leaving_hiding()
+		_update_hotbar()
 		input_panel.remove_input_hint("hide_key")
 		input_panel.show_all()
 		active_button_container.hide_button.texture_normal = load("res://ui/assets/hide_button.png")
@@ -337,7 +342,6 @@ func _on_hide_button_pressed() -> void:
 func _entering_hiding() -> void:
 	Global.is_hiding = true
 	Global.items_enabled = false
-	Global.player_controls_enabled = false
 	active_item_hud.hide()
 	active_virtual_joystick.hide()
 	active_button_container.use_button.hide()
@@ -352,7 +356,6 @@ func _entering_hiding() -> void:
 
 func _leaving_hiding() -> void:
 	active_button_container.hiding_timer.stop()
-	Global.is_hiding = false
 	Global.items_enabled = true
 	Global.player_controls_enabled = true
 	active_item_hud.show()
@@ -364,8 +367,9 @@ func _leaving_hiding() -> void:
 	phone_button.show()
 	help_button.show()
 	endurance_status.show()
+	item_name_display.show()
 	carpets_loaded = false
-	_update_hotbar()
+	Global.is_hiding = false
 
 func open_playerhelp() -> void:
 	if is_backpack_open:
