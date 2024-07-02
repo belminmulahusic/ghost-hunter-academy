@@ -12,6 +12,7 @@ var previous_room: Vector2
 var chasing: bool
 var has_hit: bool
 var velocity: Vector2
+var is_ghost_close: bool = false
 
 
 func set_ghost(ghost_instance: CharacterBody2D) -> void:
@@ -32,33 +33,9 @@ func update() -> void:
 	var physicsray_query := PhysicsRayQueryParameters2D.create(
 		ghost_ai.position, Global.player.position, ghost_ai.collision_mask, [ghost_ai])
 	var line_of_sight := space_state.intersect_ray(physicsray_query)
-	var distance_to_ghost := Global.player.global_position.distance_to(ghost_ai.global_position)
+	check_ghost_distance()
 
-	if distance_to_ghost <= 175 && distance_to_ghost >= 75:
-		var direction : Vector2 = (ghost_ai.global_position - Global.player.global_position)
-		Global.hud.show_proximity_indicator(direction.angle())
-	else:
-		Global.hud.hide_proximity_indicator()
-
-	if distance_to_ghost <= 150:
-		Global.hud.play_pulse_anim()
-		if !Global.sound.heartbeat_player.playing:
-			Global.sound.heartbeat_player.play()
-
-	else:
-		Global.hud.stop_pulse_anim()
-		Global.sound.heartbeat_player.stop()
-
-	if !line_of_sight and !has_hit and !Global.is_hiding:
-		hunting_speed += hunting_speed_mult
-		ghost_ai.line_of_sight = true
-		chasing = true
-		ghost_ai.pathfinder.target_position = Global.player.position
-	else:
-		ghost_ai.line_of_sight = false
-		if chasing and not has_hit:
-			chasing = false
-			ghost_ai.last_position_timer.start(0.5)
+	check_line_of_sight(line_of_sight.is_empty())
 
 	var next_point: Vector2 = ghost_ai.pathfinder.get_next_path_position()
 	velocity = (next_point - ghost_ai.position).normalized() * hunting_speed
@@ -95,9 +72,8 @@ func exit() -> void:
 	Global.current_level.ghost_barriers.set_collision_layer_value(2, true)
 	Global.current_level.ghost_barriers.set_collision_mask_value(2, true)
 	ghost_ai.line_of_sight = false
-	Global.hud.stop_pulse_anim()
-	Global.sound.heartbeat_player.stop()
-	Global.hud.hide_proximity_indicator()
+	if is_ghost_close:
+		stop_proximity_indicator()
 
 func on_hit_timer_timeout() -> void:
 	ghost_ai.hit_timer.stop()
@@ -111,3 +87,42 @@ func on_last_position_timer_timeout() -> void:
 func let_off_player() -> void:
 	has_hit = true
 	ghost_ai.hit_timer.start(hit_cooldown)
+
+func check_ghost_distance() -> void:
+	var distance_to_ghost := Global.player.global_position.distance_to(ghost_ai.global_position)
+	if distance_to_ghost <= 175 && distance_to_ghost >= 75:
+		var direction : Vector2 = (ghost_ai.global_position - Global.player.global_position)
+		Global.hud.show_proximity_indicator(direction.angle())
+		is_ghost_close = true
+	else:
+		Global.hud.hide_proximity_indicator()
+
+	if distance_to_ghost <= 150:
+		is_ghost_close = true
+		Global.hud.play_pulse_anim()
+		if !Global.sound.heartbeat_player.playing:
+			Global.sound.heartbeat_player.play()
+
+	else:
+		Global.hud.stop_pulse_anim()
+		Global.sound.heartbeat_player.stop()
+		is_ghost_close = false
+
+
+func stop_proximity_indicator() -> void:
+	Global.hud.stop_pulse_anim()
+	Global.sound.heartbeat_player.stop()
+	Global.hud.hide_proximity_indicator()
+
+
+func check_line_of_sight(line_of_sight: bool) -> void:
+	if line_of_sight and !has_hit and !Global.is_hiding:
+		hunting_speed += hunting_speed_mult
+		ghost_ai.line_of_sight = true
+		chasing = true
+		ghost_ai.pathfinder.target_position = Global.player.position
+	else:
+		ghost_ai.line_of_sight = false
+		if chasing and not has_hit:
+			chasing = false
+			ghost_ai.last_position_timer.start(0.5)
