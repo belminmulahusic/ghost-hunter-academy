@@ -4,7 +4,7 @@ extends CanvasLayer
 signal fading_animation_finished
 
 @export var hiding_time: float = 20
-@export var hiding_recharge_speed: float = 0.5
+@export var hiding_recharge_speed: float = 1.5
 
 var use_texture := preload("res://ui/hotbar/assets/buttons/use_button.png")
 var use_texture_pressed := preload("res://ui/hotbar/assets/buttons/use_button_pressed.png")
@@ -161,9 +161,10 @@ func _input(event: InputEvent) -> void:
 				if (pickup_item.front() as PlaceItem).pickup():
 					pickup_item.pop_front()
 	if (
-		event.is_action_pressed("hide_key")
+		(event.is_action_pressed("hide_key")
 		&& Global.is_hiding_possible
-		&& (Global.in_hiding_area && !Global.ghost.line_of_sight)
+		&& (Global.in_hiding_area && !Global.ghost.line_of_sight)) || 
+		(event.is_action_pressed("hide_key")) && Global.is_hiding
 	):
 		_on_hide_button_pressed()
 
