@@ -163,7 +163,7 @@ func _input(event: InputEvent) -> void:
 	if (
 		(event.is_action_pressed("hide_key")
 		&& Global.is_hiding_possible
-		&& (Global.in_hiding_area && !Global.ghost.line_of_sight)) || 
+		&& (Global.in_hiding_area && !Global.ghost.line_of_sight)) ||
 		(event.is_action_pressed("hide_key")) && Global.is_hiding
 	):
 		_on_hide_button_pressed()
