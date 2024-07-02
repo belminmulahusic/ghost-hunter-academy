@@ -370,8 +370,9 @@ func _on_ui_sfx_value_changed(value: float) -> void:
 
 
 func _on_joystick_left_toggled(toggled_on: bool) -> void:
-	Settings.left_oriented = toggled_on
-	Settings.left_oriented_setting_changed.emit()
+	if Settings.left_oriented != toggled_on:
+		Settings.left_oriented = toggled_on
+		Settings.left_oriented_setting_changed.emit()
 
 
 func _on_input_hints_toggled(toggled_on: bool) -> void:
