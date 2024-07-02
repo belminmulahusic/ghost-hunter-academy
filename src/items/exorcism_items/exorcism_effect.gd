@@ -4,8 +4,7 @@ extends ItemEffect
 func execute() -> bool:
 	Global.sound.play_fx(item.audio, Global.sound.talisman_volume)
 	play_execute_animation()
-	if (Global.ghost.state == Global.ghost.State.ROAMING
-	&& item.id != Global.ghost.ghost_object.exorcism_item):
+	if Global.ghost.state == Global.ghost.State.ROAMING:
 		Global.ghost.start_hunt()
 
 	if can_ghost_be_damaged():
