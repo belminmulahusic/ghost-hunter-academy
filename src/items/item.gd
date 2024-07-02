@@ -1,5 +1,9 @@
 class_name Item
 
+## The type of item decides how the item can be used. USEABLES have an active effect,
+## that can be executed. PLACEABLES can be placed inside the world. UIONLY items
+## don't have an effect, instead they have some sort of ui element, that gets displayed,
+## when the item is selected.
 enum ItemType { USEABLE, PLACEABLE, UIONLY }
 
 var id: int
@@ -44,20 +48,21 @@ func _init(
 	if effect:
 		effect.item = self
 
-
+## Changes the texture of the place_item component
 func change_place_texture(t: Texture) -> void:
 	place_item_texture = t
 
+## Calls the item effects onPickup function
 func on_pickup() -> void:
 	if effect:
 		effect.on_pickup()
 
-# called when the item is selected in hotbar
+## Called when the item is selected in the hotbar
 func setup() -> void:
 	if ui_scene:
 		ui_scene.show()
 
-# called when the item button is clicked
+## Called when the item button is clicked or use_item key is pressed
 @warning_ignore("redundant_await")
 func activate() -> void:
 	if (
@@ -77,7 +82,7 @@ func activate() -> void:
 	if Global.ghost.ghost_aggro < Global.ghost.aggro_item_threshold:
 		Global.ghost.change_aggro(Global.ghost.aggro_item_mult)
 
-
+## Placing the place_item component inside the map
 func placeable_place(position: Vector2, adjust := true) -> void:
 	var place_item: PlaceItem = place_item_scene.instantiate() as PlaceItem
 	place_item.global_position = (
@@ -94,7 +99,7 @@ func placeable_place(position: Vector2, adjust := true) -> void:
 	if effect:
 		effect.placed_item = place_item
 
-
+## Finds the neares free item spot inside the map
 func adjust_position(pos: Vector2, spots: Array[Node], placed_items: Array[Node]) -> Vector2:
 	var closest_spot_distance := INF
 	var closest_spot := Vector2.INF
@@ -114,7 +119,7 @@ func adjust_position(pos: Vector2, spots: Array[Node], placed_items: Array[Node]
 
 
 
-# called when the item is unselected in hotbar
+## Called when the item is unselected in the hotbar
 func teardown() -> void:
 	if ui_scene:
 		ui_scene.hide()
