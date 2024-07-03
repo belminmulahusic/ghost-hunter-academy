@@ -21,7 +21,11 @@ func execute() -> bool:
 func can_ghost_be_damaged() -> bool:
 	return (
 		Global.player.is_ghost_in_range()
-		and Global.ghost_room == Global.player_room
+		and (
+			Global.ghost_room == Global.player_room
+			or Global.ghost_room.is_connecting
+			or Global.player_room.is_connecting
+		)
 		and item.id == Global.ghost.ghost_object.exorcism_item
 	)
 
