@@ -12,6 +12,9 @@ signal hide_ui(hide: bool)
 signal item_bought(id: int)
 signal load_game
 signal save_game
+signal input_device_changed(new_input: InputMode)
+
+enum InputMode {KEYBOARD, CONTROLLER, TOUCH}
 
 var main_scene: MainScene
 var item_slot := preload("res://ui/hotbar/item_slot.tscn")
@@ -38,6 +41,7 @@ var is_hiding : bool
 var is_at_backpack: bool
 var is_phone_open: bool = false
 var is_playerhelp_open: bool
+var active_input: InputMode
 
 var items_enabled : bool
 var player_controls_enabled: bool

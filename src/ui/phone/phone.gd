@@ -85,6 +85,7 @@ var player_hints: CheckButtonPlus = (
 
 
 func _ready() -> void:
+	Global.input_device_changed.connect(_on_input_device_changed)
 	font_style = preload("res://items/thermometer/assets/superstar_memesbruh03.ttf")
 	evidence_helper = EvidenceHelper.new()
 	evidence_helper.filtered_ghosts_changed.connect(_on_filtered_ghosts_changed)
@@ -100,9 +101,7 @@ func _ready() -> void:
 	current_app = homescreen
 	ghost_descriptions = [""] # can be removed
 
-	if !DisplayServer.is_touchscreen_available():
-		for button : Control in get_tree().get_nodes_in_group("UI_buttons"):
-			button.set_focus_mode(button.FOCUS_ALL)
+	_on_input_device_changed(Global.active_input)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -118,20 +117,15 @@ func _unhandled_input(event: InputEvent) -> void:
 			action.pressed = true
 			Input.parse_input_event(action)
 
-func _input(event: InputEvent) -> void:
-	if event is InputEventScreenTouch:
-		controller_input = false
+func _on_input_device_changed(new_input: Global.InputMode) -> void:
+	if new_input == Global.InputMode.TOUCH:
 		for button : Control in get_tree().get_nodes_in_group("UI_buttons"):
 			button.set_focus_mode(button.FOCUS_NONE)
-
-	if !controller_input:
-		if event is InputEventJoypadButton:
-			controller_input = true
-			for button : Control in get_tree().get_nodes_in_group("UI_buttons"):
-				button.set_focus_mode(button.FOCUS_ALL)
+	else:
+		for button : Control in get_tree().get_nodes_in_group("UI_buttons"):
+			button.set_focus_mode(button.FOCUS_ALL)
 			if self.visible:
 				home_button.grab_focus()
-
 
 func _process(delta: float) -> void:
 	if wiki_overview.visible && ghost_text.has_focus():
