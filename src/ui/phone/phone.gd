@@ -146,7 +146,7 @@ func _process(delta: float) -> void:
 
 
 func _on_restart_pressed() -> void:
-	# breaks savegame node path
+	Global.sound.play_background_music()
 	Global.main_scene.load_level()
 
 
