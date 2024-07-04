@@ -355,6 +355,9 @@ libraries = {
 }
 
 [node name="AnimationTree" type="AnimationTree" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_ciddo")
+}
 tree_root = SubResource("AnimationNodeStateMachine_wpvae")
 anim_player = NodePath("../AnimationPlayer")
 parameters/Idle/blend_position = Vector2(-0.00211638, 0.916274)

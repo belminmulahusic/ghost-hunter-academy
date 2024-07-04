@@ -192,7 +192,7 @@ func start_hunt() -> void:
 		hit_timer.start(DAMAGE_COOLDOWN)
 
 func stop_hunt() -> void:
-	Global.sound.fade_out.start()
+	Global.sound.play_background_music()
 	damage_cast.enabled = false
 	aggro_timer.start(10)
 	switch_state(State.ROAMING)

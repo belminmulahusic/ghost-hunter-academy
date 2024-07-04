@@ -2,7 +2,7 @@
 
 importer="mp3"
 type="AudioStreamMP3"
-uid="uid://dj3w0hmvar0mu"
+uid="uid://cq1u7qwui82kb"
 path="res://.godot/imported/hunt_music.mp3-ce18eb3aaed75c54d6f36ea8427145bb.mp3str"
 
 [deps]
@@ -12,8 +12,8 @@ dest_files=["res://.godot/imported/hunt_music.mp3-ce18eb3aaed75c54d6f36ea8427145
 
 [params]
 
-loop=false
-loop_offset=0
-bpm=0
+loop=true
+loop_offset=0.0
+bpm=0.0
 beat_count=0
 bar_beats=4

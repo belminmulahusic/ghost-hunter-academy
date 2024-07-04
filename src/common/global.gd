@@ -36,7 +36,6 @@ var is_joy_connected: bool = false
 var is_walking: bool
 var is_flashlight_on: bool
 var in_hiding_area : bool
-var is_hiding_possible : bool
 var is_hiding : bool
 var is_at_backpack: bool
 var is_phone_open: bool = false

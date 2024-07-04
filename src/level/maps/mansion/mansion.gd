@@ -133,7 +133,6 @@ func _ready() -> void:
 	add_room_ghost_spawns(storage_room)
 
 	Global.ghost.change_room(Global.ghost_spawnpoints)
-	Global.is_hiding_possible = true
 
 	hiding_carpets.append($Hidingspots/hiding_carpets/livingroom_carpet)
 	hiding_carpets.append($Hidingspots/hiding_carpets/masterbedroom_carpet)
