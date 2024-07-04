@@ -78120,7 +78120,7 @@ position = Vector2(-340, 448)
 polygon = PackedVector2Array(0, 0, 328, 0, 328, -112, 340, -112, 340, -192, 0, -192)
 
 [node name="spawnpoint" type="Node2D" parent="Rooms/Livingroom"]
-position = Vector2(-156, 117)
+position = Vector2(-207, 366)
 
 [node name="Kitchen" type="Area2D" parent="Rooms"]
 collision_mask = 11
@@ -78130,7 +78130,7 @@ position = Vector2(-352, 192)
 polygon = PackedVector2Array(12, 0, 224, 0, 224, 55, 288, 55, 288, 0, 352, 0, 352, -128, 12, -128)
 
 [node name="spawnpoint" type="Node2D" parent="Rooms/Kitchen"]
-position = Vector2(-207, 339)
+position = Vector2(-150, 128)
 
 [node name="Hallway" type="Area2D" parent="Rooms"]
 collision_mask = 11
@@ -78140,7 +78140,7 @@ position = Vector2(0, 282)
 polygon = PackedVector2Array(180, 54, 180, -266, 324, -266, 324, -506, 192, -506, 192, -314, 12, -314, 12, 54)
 
 [node name="spawnpoint" type="Node2D" parent="Rooms/Hallway"]
-position = Vector2(258, -148)
+position = Vector2(257, -104)
 
 [node name="Garage" type="Area2D" parent="Rooms"]
 collision_mask = 11
@@ -78150,7 +78150,7 @@ position = Vector2(354, 288)
 shape = SubResource("RectangleShape2D_i8x33")
 
 [node name="spawnpoint" type="Node2D" parent="Rooms/Garage"]
-position = Vector2(355, 287)
+position = Vector2(349, 298)
 
 [node name="Masterbedroom" type="Area2D" parent="Rooms"]
 collision_mask = 11
@@ -78160,7 +78160,7 @@ position = Vector2(336, 64)
 polygon = PackedVector2Array(0, 0, 0, 16, -144, 16, -144, 112, 180, 112, 180, 0)
 
 [node name="spawnpoint" type="Node2D" parent="Rooms/Masterbedroom"]
-position = Vector2(352, 132)
+position = Vector2(298, 134)
 
 [node name="Bathroom" type="Area2D" parent="Rooms"]
 collision_mask = 11
@@ -78170,7 +78170,7 @@ position = Vector2(426, -40)
 shape = SubResource("RectangleShape2D_q051v")
 
 [node name="spawnpoint" type="Node2D" parent="Rooms/Bathroom"]
-position = Vector2(424, -40)
+position = Vector2(401, -42)
 
 [node name="Kids_room" type="Area2D" parent="Rooms"]
 collision_mask = 11
@@ -78180,7 +78180,7 @@ position = Vector2(426, -184)
 shape = SubResource("RectangleShape2D_llvts")
 
 [node name="spawnpoint" type="Node2D" parent="Rooms/Kids_room"]
-position = Vector2(415, -176)
+position = Vector2(408, -179)
 
 [node name="Storage_room" type="Area2D" parent="Rooms"]
 collision_mask = 11
@@ -78190,7 +78190,7 @@ position = Vector2(-52, -96)
 polygon = PackedVector2Array(0, 0, 128, 0, 128, 57, 168, 57, 168, 0, 232, 0, 232, -180, 0, -180)
 
 [node name="spawnpoint" type="Node2D" parent="Rooms/Storage_room"]
-position = Vector2(63, -155)
+position = Vector2(110, -138)
 
 [node name="Ghost_barriers" type="StaticBody2D" parent="Rooms"]
 collision_layer = 2
