@@ -36,9 +36,13 @@ func _on_input_device_changed(new_input: Global.InputMode) -> void:
 		for button : Control in get_tree().get_nodes_in_group("UI_buttons"):
 			button.set_focus_mode(button.FOCUS_ALL)
 			if main_menu.visible:
+			play_button.play_focus_sound = false
 				play_button.grab_focus()
+			play_button.play_focus_sound = true
 			else:
+			master_slider.play_focus_sound = false
 				master_slider.grab_focus()
+			master_slider.play_focus_sound = true
 
 func _on_play_button_pressed() -> void:
 	Global.main_scene.load_level()
