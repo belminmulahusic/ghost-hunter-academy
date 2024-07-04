@@ -67,8 +67,6 @@ func _ready() -> void:
 		virtual_joystick_left if Settings.left_oriented else virtual_joystick_right
 	)
 
-	_on_input_device_changed(Global.active_input)
-
 	Settings.left_oriented_setting_changed.connect(_on_orientation_changed)
 	Settings.player_hint_setting_changed.connect(_on_input_hint_changed)
 	Global.input_device_changed.connect(_on_input_device_changed)
