@@ -1,8 +1,9 @@
-[gd_scene load_steps=39 format=3 uid="uid://bkoie10trcogq"]
+[gd_scene load_steps=40 format=3 uid="uid://bkoie10trcogq"]
 
 [ext_resource type="Script" path="res://ghosts/ghost_ai.gd" id="1_juqc6"]
 [ext_resource type="Texture2D" uid="uid://c0bbrli0wvo7n" path="res://ghosts/Assets/ghost_sprite.png" id="2_ogf3b"]
 [ext_resource type="Shader" path="res://ghosts/ghost_damage.gdshader" id="2_tlgcw"]
+[ext_resource type="AudioStream" uid="uid://dhwifkir504vc" path="res://sounds/assets/fast_heart_beat.mp3" id="4_ytiba"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ax1w3"]
 shader = ExtResource("2_tlgcw")
@@ -402,6 +403,11 @@ autostart = true
 
 [node name="DamagedTimer" type="Timer" parent="."]
 one_shot = true
+
+[node name="HeartbeatPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_ytiba")
+volume_db = -10.0
+bus = &"SFX"
 
 [connection signal="timeout" from="State_Timer" to="." method="_on_state_timer_timeout"]
 [connection signal="timeout" from="Room_change_timer" to="." method="_on_room_change_timer_timeout"]

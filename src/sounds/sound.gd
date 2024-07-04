@@ -18,7 +18,6 @@ enum AudioBusChannels { MASTER, BGM, SFX, AMBIENT, UI_SFX}
 @export var jack_in_the_box_volume: float
 @export var piano_volume: float
 @export var bedside_lamp_volume: float
-@export var heart_beat_volume: float
 @export var ui_sfx_volume : float
 @export var holy_water_volume: float
 @export var holy_cross_volume: float
@@ -30,7 +29,6 @@ var background_music: AudioStream
 var footstep_player: AudioStreamPlayer = AudioStreamPlayer.new()
 var rain_player: AudioStreamPlayer = AudioStreamPlayer.new()
 var emf_player: AudioStreamPlayer = AudioStreamPlayer.new()
-var heartbeat_player: AudioStreamPlayer = AudioStreamPlayer.new()
 var ui_sfx_player : AudioStreamPlayer = AudioStreamPlayer.new()
 
 @onready var ui_cursor_sound : AudioStream = preload("res://sounds/assets/ui_cursor.mp3")
@@ -73,12 +71,6 @@ func _ready() -> void:
 	emf_player.volume_db = emf_volume
 	emf_player.bus = "SFX"
 	add_child(emf_player)
-
-	heartbeat_player.stream = preload("res://sounds/assets/fast_heart_beat.mp3")
-	heartbeat_player.name = "HEARTBEAT_PLAYER"
-	heartbeat_player.volume_db = heart_beat_volume
-	heartbeat_player.bus = "SFX"
-	add_child(heartbeat_player)
 
 	Global.sound = self
 	play_background_music()

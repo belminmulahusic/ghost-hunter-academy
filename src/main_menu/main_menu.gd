@@ -3,7 +3,6 @@ extends CanvasLayer
 
 var slider := preload("res://ui/assets/slider.png")
 var slider_focused := preload("res://ui/assets/slider_highlighted.png")
-var controller_input : bool = false
 
 @onready var play_button : TextureButtonPlus = $main/MenuButtons/PlayButton
 @onready var options_menu : Control = $options
@@ -25,27 +24,21 @@ var controller_input : bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Global.input_device_changed.connect(_on_input_device_changed)
 	main_menu.show()
-	if !DisplayServer.is_touchscreen_available():
-		for button : Control in get_tree().get_nodes_in_group("UI_buttons"):
-			button.set_focus_mode(button.FOCUS_ALL)
+	_on_input_device_changed(Global.active_input)
 
-func _input(event: InputEvent) -> void:
-	if event is InputEventScreenTouch:
-		controller_input = false
+func _on_input_device_changed(new_input: Global.InputMode) -> void:
+	if new_input == Global.InputMode.TOUCH:
 		for button : Control in get_tree().get_nodes_in_group("UI_buttons"):
 			button.set_focus_mode(button.FOCUS_NONE)
-
-	if !controller_input:
-		if event is InputEventJoypadButton:
-			controller_input = true
-			for button : Control in get_tree().get_nodes_in_group("UI_buttons"):
-				button.set_focus_mode(button.FOCUS_ALL)
+	else:
+		for button : Control in get_tree().get_nodes_in_group("UI_buttons"):
+			button.set_focus_mode(button.FOCUS_ALL)
 			if main_menu.visible:
 				play_button.grab_focus()
 			else:
 				master_slider.grab_focus()
-
 
 func _on_play_button_pressed() -> void:
 	Global.main_scene.load_level()

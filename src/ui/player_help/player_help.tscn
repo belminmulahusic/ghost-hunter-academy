@@ -26,8 +26,9 @@
 [ext_resource type="Texture2D" uid="uid://br4mt0snxmgph" path="res://ui/player_help/assets/cooldown.png" id="24_x58oc"]
 
 [sub_resource type="Theme" id="Theme_yg8ei"]
+Button/font_sizes/font_size = 36
 Button/fonts/font = ExtResource("1_yp1ro")
-Label/font_sizes/font_size = 16
+Label/font_sizes/font_size = 30
 Label/fonts/font = ExtResource("1_yp1ro")
 MarginContainer/constants/margin_bottom = 50
 MarginContainer/constants/margin_left = 50
@@ -105,7 +106,7 @@ grow_vertical = 2
 color = Color(0, 0, 0, 0.4)
 
 [node name="PanelBackground" type="PanelContainer" parent="."]
-custom_minimum_size = Vector2(1024, 450)
+custom_minimum_size = Vector2(1248, 500)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -134,7 +135,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 
 [node name="ScrollContainer" type="ScrollContainer" parent="PanelBackground/OuterMargin/Container/Menu"]
-custom_minimum_size = Vector2(0, 400)
+custom_minimum_size = Vector2(0, 550)
 layout_mode = 2
 size_flags_horizontal = 4
 follow_focus = true
@@ -164,7 +165,6 @@ focus_next = NodePath(".")
 focus_previous = NodePath(".")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 1
-theme_override_font_sizes/font_size = 29
 text = "Goals"
 
 [node name="PhoneTopic" type="Button" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
@@ -177,7 +177,6 @@ focus_next = NodePath(".")
 focus_previous = NodePath(".")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 1
-theme_override_font_sizes/font_size = 29
 text = "Phone"
 
 [node name="BackpackTopic" type="Button" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
@@ -190,7 +189,6 @@ focus_next = NodePath(".")
 focus_previous = NodePath(".")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 1
-theme_override_font_sizes/font_size = 29
 text = "Backpack"
 
 [node name="EMFTopic" type="Button" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
@@ -203,7 +201,6 @@ focus_next = NodePath(".")
 focus_previous = NodePath(".")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 1
-theme_override_font_sizes/font_size = 29
 text = "EMF"
 
 [node name="ThermometerTopic" type="Button" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
@@ -216,7 +213,6 @@ focus_next = NodePath(".")
 focus_previous = NodePath(".")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 1
-theme_override_font_sizes/font_size = 29
 text = "Thermometer"
 
 [node name="GhostAggroTopic" type="Button" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
@@ -229,7 +225,6 @@ focus_next = NodePath(".")
 focus_previous = NodePath(".")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 1
-theme_override_font_sizes/font_size = 29
 text = "Ghost Aggro"
 
 [node name="HidingTopic" type="Button" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
@@ -242,7 +237,6 @@ focus_next = NodePath(".")
 focus_previous = NodePath(".")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 1
-theme_override_font_sizes/font_size = 29
 text = "Hiding"
 
 [node name="ExorcismTopic" type="Button" parent="PanelBackground/OuterMargin/Container/Menu/ScrollContainer/InnerMargin/Topics"]
@@ -255,7 +249,6 @@ focus_next = NodePath(".")
 focus_previous = NodePath(".")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 1
-theme_override_font_sizes/font_size = 29
 text = "Exorcism"
 
 [node name="Content" type="PanelContainer" parent="PanelBackground/OuterMargin/Container"]
@@ -322,7 +315,7 @@ layout_mode = 2
 theme_override_constants/separation = 10
 
 [node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GoalsContent/Container/First/Right"]
-custom_minimum_size = Vector2(300, 120)
+custom_minimum_size = Vector2(500, 120)
 layout_mode = 2
 text = "Identify the spirit using the evidence collection and GhostWiki to find the correct exorcism item."
 vertical_alignment = 1
@@ -332,21 +325,19 @@ autowrap_mode = 2
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_constants/separation = 25
 alignment = 1
 
 [node name="Left" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GoalsContent/Container/Second"]
 layout_mode = 2
 size_flags_horizontal = 8
 theme_override_constants/separation = 10
+alignment = 1
 
 [node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GoalsContent/Container/Second/Left"]
-custom_minimum_size = Vector2(250, 120)
+custom_minimum_size = Vector2(525, 120)
 layout_mode = 2
-size_flags_horizontal = 8
-text = "First try finding the ghost room using an EMF or a thermometer.
-
-Investigate the ghost room with your items, to collect evidences and determine the type of spirit."
+size_flags_horizontal = 0
+text = "First try finding the ghost room using an EMF or a thermometer."
 vertical_alignment = 1
 autowrap_mode = 2
 
@@ -355,9 +346,10 @@ clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_constants/separation = 10
+alignment = 1
 
 [node name="EMF" type="TextureRect" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GoalsContent/Container/Second/Right"]
-custom_minimum_size = Vector2(100, 50)
+custom_minimum_size = Vector2(75, 75)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -366,13 +358,33 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Temp" type="TextureRect" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GoalsContent/Container/Second/Right"]
-custom_minimum_size = Vector2(100, 50)
+custom_minimum_size = Vector2(75, 75)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 texture = ExtResource("8_8p8oj")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="Second2" type="HBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GoalsContent/Container"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="Left" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GoalsContent/Container/Second2"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 10
+
+[node name="Text2" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GoalsContent/Container/Second2/Left"]
+custom_minimum_size = Vector2(600, 120)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Investigate the ghost room with your items, to collect evidences and determine the type of spirit."
+vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="PhoneContent" type="Control" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin"]
 unique_name_in_owner = true
@@ -402,7 +414,7 @@ layout_mode = 2
 theme_override_constants/separation = 10
 
 [node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/PhoneContent/Container/First/Right"]
-custom_minimum_size = Vector2(280, 50)
+custom_minimum_size = Vector2(500, 50)
 layout_mode = 2
 text = "Open your phone to access Apps that will help you with your ghost hunting."
 vertical_alignment = 1
@@ -458,9 +470,10 @@ layout_mode = 2
 theme_override_constants/separation = 10
 
 [node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/PhoneContent/Container/Third/Right"]
-custom_minimum_size = Vector2(450, 120)
+custom_minimum_size = Vector2(700, 120)
 layout_mode = 2
 theme_override_constants/line_spacing = -2
+theme_override_font_sizes/font_size = 24
 text = "Use shop app to buy extra items, which will be delivered to your backpack after some time. 
 
 Check the stats app to see your accomplishments. 
@@ -503,7 +516,7 @@ size_flags_horizontal = 0
 theme_override_constants/separation = 10
 
 [node name="BackpackLocation" type="TextureRect" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/BackpackContent/Container/First/Left"]
-custom_minimum_size = Vector2(200, 300)
+custom_minimum_size = Vector2(300, 300)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -513,18 +526,18 @@ stretch_mode = 5
 
 [node name="Right" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/BackpackContent/Container/First"]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 25
 alignment = 1
 
 [node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/BackpackContent/Container/First/Right"]
-custom_minimum_size = Vector2(250, 60)
+custom_minimum_size = Vector2(400, 60)
 layout_mode = 2
 text = "You'll find your remaining items in your backpack, in the hallway."
 vertical_alignment = 1
 autowrap_mode = 2
 
 [node name="Backpack" type="TextureRect" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/BackpackContent/Container/First/Right"]
-custom_minimum_size = Vector2(100, 50)
+custom_minimum_size = Vector2(200, 100)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
@@ -533,7 +546,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Text2" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/BackpackContent/Container/First/Right"]
-custom_minimum_size = Vector2(25, 50)
+custom_minimum_size = Vector2(400, 50)
 layout_mode = 2
 text = "Sadly, it's too heavy to be moved."
 vertical_alignment = 1
@@ -553,7 +566,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 25
-alignment = 1
+alignment = 2
 
 [node name="First" type="HBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/EMFContent/Container"]
 layout_mode = 2
@@ -570,7 +583,7 @@ theme_override_constants/separation = 10
 alignment = 1
 
 [node name="EMF" type="TextureRect" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/EMFContent/Container/First/Left"]
-custom_minimum_size = Vector2(100, 50)
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -583,7 +596,7 @@ layout_mode = 2
 theme_override_constants/separation = 10
 
 [node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/EMFContent/Container/First/Right"]
-custom_minimum_size = Vector2(300, 120)
+custom_minimum_size = Vector2(500, 120)
 layout_mode = 2
 text = "When the spirit interacts with its surroundings, it leaves traces that can be detected by the EMF. The closer you are to the signal, the stronger it gets."
 vertical_alignment = 1
@@ -600,9 +613,10 @@ alignment = 1
 layout_mode = 2
 size_flags_horizontal = 8
 theme_override_constants/separation = 10
+alignment = 1
 
 [node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/EMFContent/Container/Second/Left"]
-custom_minimum_size = Vector2(250, 80)
+custom_minimum_size = Vector2(500, 80)
 layout_mode = 2
 size_flags_horizontal = 8
 text = "The EMF has a scale from 0 to 5. Some spirits cause spikes up to 5, while others cause less."
@@ -618,7 +632,7 @@ alignment = 2
 
 [node name="Scala" type="TextureRect" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/EMFContent/Container/Second/Right"]
 clip_contents = true
-custom_minimum_size = Vector2(50, 150)
+custom_minimum_size = Vector2(100, 300)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -640,7 +654,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 25
+theme_override_constants/separation = 100
 alignment = 1
 
 [node name="First" type="HBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ThemometerContent/Container"]
@@ -658,7 +672,7 @@ theme_override_constants/separation = 10
 alignment = 1
 
 [node name="Temp" type="TextureRect" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ThemometerContent/Container/First/Left"]
-custom_minimum_size = Vector2(100, 50)
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -671,7 +685,7 @@ layout_mode = 2
 theme_override_constants/separation = 10
 
 [node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ThemometerContent/Container/First/Right"]
-custom_minimum_size = Vector2(300, 120)
+custom_minimum_size = Vector2(600, 120)
 layout_mode = 2
 text = "When the spirit is in a room, it affects the temperature in that room in different ways depending on the type of spirit."
 vertical_alignment = 1
@@ -690,7 +704,7 @@ theme_override_constants/separation = 10
 alignment = 1
 
 [node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ThemometerContent/Container/Second/Left"]
-custom_minimum_size = Vector2(250, 80)
+custom_minimum_size = Vector2(500, 80)
 layout_mode = 2
 size_flags_horizontal = 8
 text = "Measuring the room temperature with the thermometer can provide clues about which spirit is haunting the area."
@@ -728,7 +742,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 25
+theme_override_constants/separation = 50
 alignment = 1
 
 [node name="First" type="HBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GhostContent/Container"]
@@ -746,7 +760,7 @@ theme_override_constants/separation = 10
 alignment = 1
 
 [node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GhostContent/Container/First/Left"]
-custom_minimum_size = Vector2(300, 120)
+custom_minimum_size = Vector2(500, 120)
 layout_mode = 2
 text = "At the beginning, the spirit is invisible. It selects a room to haunt and stays there for a while before moving to another."
 vertical_alignment = 1
@@ -770,17 +784,18 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_constants/separation = 25
+alignment = 1
 
 [node name="Left" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GhostContent/Container/Second"]
 layout_mode = 2
-size_flags_horizontal = 8
+size_flags_horizontal = 4
 theme_override_constants/separation = 10
 alignment = 1
 
 [node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GhostContent/Container/Second/Left"]
-custom_minimum_size = Vector2(300, 80)
+custom_minimum_size = Vector2(575, 80)
 layout_mode = 2
-size_flags_horizontal = 8
+size_flags_horizontal = 4
 text = "Your presence irritates the spirit, with some types getting agitated faster than others. At a certain point, the spirit will start hunting you. "
 vertical_alignment = 1
 autowrap_mode = 2
@@ -804,6 +819,7 @@ unique_name_in_owner = true
 top_level = true
 light_mask = 0
 texture_filter = 1
+scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_hyboa")
 autoplay = "default"
 frame_progress = 0.771977
@@ -824,7 +840,7 @@ theme_override_constants/separation = 10
 alignment = 1
 
 [node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/GhostContent/Container/Third/Left"]
-custom_minimum_size = Vector2(400, 80)
+custom_minimum_size = Vector2(700, 80)
 layout_mode = 2
 text = "During the hunt, the Ghost becomes visible. The hunt ends when either you or the spirit has taken damage."
 vertical_alignment = 1
@@ -860,7 +876,7 @@ size_flags_horizontal = 0
 theme_override_constants/separation = 10
 
 [node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/HidingContent/Container/First/Left"]
-custom_minimum_size = Vector2(350, 80)
+custom_minimum_size = Vector2(500, 80)
 layout_mode = 2
 text = "There are spots on the map where you can hide, marked with a small carpet. However, you can't stay hidden for too long."
 vertical_alignment = 1
@@ -871,7 +887,7 @@ layout_mode = 2
 theme_override_constants/separation = 10
 
 [node name="Carpet" type="TextureRect" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/HidingContent/Container/First/Right"]
-custom_minimum_size = Vector2(50, 50)
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -892,7 +908,7 @@ size_flags_horizontal = 8
 theme_override_constants/separation = 10
 
 [node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/HidingContent/Container/Second/Left"]
-custom_minimum_size = Vector2(350, 120)
+custom_minimum_size = Vector2(500, 120)
 layout_mode = 2
 size_flags_horizontal = 8
 text = "When you are hidden, the carpet slowly fills up. 
@@ -908,7 +924,7 @@ size_flags_horizontal = 0
 theme_override_constants/separation = 10
 
 [node name="EMF" type="TextureRect" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/HidingContent/Container/Second/Right"]
-custom_minimum_size = Vector2(50, 100)
+custom_minimum_size = Vector2(100, 200)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -929,28 +945,12 @@ size_flags_horizontal = 8
 theme_override_constants/separation = 10
 
 [node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/HidingContent/Container/Third/Left"]
-custom_minimum_size = Vector2(425, 80)
+custom_minimum_size = Vector2(700, 80)
 layout_mode = 2
 size_flags_horizontal = 8
 text = "After some time, the carpet will empty, and you can hide again."
 vertical_alignment = 1
 autowrap_mode = 2
-
-[node name="Right" type="VBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/HidingContent/Container/Third"]
-visible = false
-clip_contents = true
-layout_mode = 2
-size_flags_horizontal = 0
-theme_override_constants/separation = 10
-
-[node name="EMF" type="TextureRect" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/HidingContent/Container/Third/Right"]
-custom_minimum_size = Vector2(50, 100)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-texture = ExtResource("18_gsaqt")
-expand_mode = 1
-stretch_mode = 5
 
 [node name="ExorcismContent" type="Control" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin"]
 unique_name_in_owner = true
@@ -965,7 +965,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 25
 alignment = 1
 
 [node name="First" type="HBoxContainer" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ExorcismContent/Container"]
@@ -983,11 +983,9 @@ theme_override_constants/separation = 10
 alignment = 1
 
 [node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ExorcismContent/Container/First/Left"]
-custom_minimum_size = Vector2(370, 120)
+custom_minimum_size = Vector2(600, 120)
 layout_mode = 2
-text = "There are several exorcism items, each specific to a type of ghost. Using the wrong item will only anger the ghost. 
-
-Before using an exorcism item, ensure you have correctly identified the ghost."
+text = "There are several exorcism items, each specific to a type of ghost. Using the wrong item will only anger the ghost. "
 vertical_alignment = 1
 autowrap_mode = 2
 
@@ -1066,11 +1064,10 @@ size_flags_horizontal = 0
 theme_override_constants/separation = 10
 
 [node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ExorcismContent/Container/Second/Right"]
-custom_minimum_size = Vector2(250, 120)
+custom_minimum_size = Vector2(500, 120)
 layout_mode = 2
 size_flags_horizontal = 8
 text = "Once used, the ghost will start hunting. 
-
 Each item has a 20-second cooldown and needs to be used twice near the ghost to fully exorcise it."
 vertical_alignment = 1
 autowrap_mode = 2
@@ -1098,7 +1095,7 @@ size_flags_horizontal = 8
 theme_override_constants/separation = 10
 
 [node name="Text" type="Label" parent="PanelBackground/OuterMargin/Container/Content/InnerMargin/ExorcismContent/Container/Third/Left"]
-custom_minimum_size = Vector2(480, 40)
+custom_minimum_size = Vector2(700, 40)
 layout_mode = 2
 size_flags_horizontal = 8
 text = "Proper preparation is crucial to successfully exorcise the ghost and win the round."

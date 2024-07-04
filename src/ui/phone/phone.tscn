@@ -1449,6 +1449,7 @@ libraries = {
 [connection signal="focus_entered" from="notes/evidenceContainer/evidences/EvidenceChecker/IsOuija" to="notes/evidenceContainer/evidences/EvidenceChecker/IsOuija" method="_on_focus_entered"]
 [connection signal="mouse_entered" from="notes/evidenceContainer/evidences/EvidenceChecker/IsOuija" to="notes/evidenceContainer/evidences/EvidenceChecker/IsOuija" method="_on_mouse_entered"]
 [connection signal="pressed" from="notes/evidenceContainer/evidences/EvidenceChecker/IsOuija" to="." method="_on_is_ouija_pressed"]
+[connection signal="pressed" from="notes/evidenceContainer/evidences/EvidenceChecker/IsOuija" to="notes/evidenceContainer/evidences/EvidenceChecker/IsOuija" method="_on_pressed"]
 [connection signal="visibility_changed" from="wiki/overview" to="." method="_on_overview_visibility_changed"]
 [connection signal="focus_entered" from="wiki/overview/back" to="wiki/overview/back" method="_on_focus_entered"]
 [connection signal="mouse_entered" from="wiki/overview/back" to="wiki/overview/back" method="_on_mouse_entered"]
