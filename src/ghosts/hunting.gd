@@ -106,7 +106,8 @@ func check_ghost_distance() -> void:
 	else:
 		Global.hud.stop_pulse_anim()
 		Global.sound.heartbeat_player.stop()
-		is_ghost_close = false
+		if distance_to_ghost > 175:
+			is_ghost_close = false
 
 
 func stop_proximity_indicator() -> void:

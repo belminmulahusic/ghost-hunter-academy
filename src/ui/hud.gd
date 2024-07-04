@@ -25,6 +25,7 @@ var carpets_loaded := true
 var reopen_phone := false
 var reopen_backpack := false
 var playerhelp_has_opened := false
+var is_changing_hidingstate := false
 
 var active_button_container: ButtonContainer
 var active_virtual_joystick: VirtualJoystick
@@ -98,7 +99,7 @@ func _ready() -> void:
 	remaining_hiding_time = hiding_time
 
 func _process(delta: float) -> void:
-	if(Global.in_hiding_area && Global.is_hiding_possible):
+	if(Global.in_hiding_area && !is_changing_hidingstate):
 		if !Global.is_hiding:
 			input_panel.change_action_label("hide_key", "Hide")
 		if !Global.is_joy_connected && DisplayServer.is_touchscreen_available():
@@ -162,9 +163,10 @@ func _input(event: InputEvent) -> void:
 					pickup_item.pop_front()
 	if (
 		(event.is_action_pressed("hide_key")
-		&& Global.is_hiding_possible
+		&& !is_changing_hidingstate
 		&& (Global.in_hiding_area && !Global.ghost.line_of_sight)) ||
-		(event.is_action_pressed("hide_key")) && Global.is_hiding
+		(event.is_action_pressed("hide_key")) && Global.is_hiding \
+		&& !is_changing_hidingstate
 	):
 		_on_hide_button_pressed()
 
@@ -313,6 +315,7 @@ func _on_hiding_timer_timeout() -> void:
 
 
 func _on_hide_button_pressed() -> void:
+	is_changing_hidingstate = true
 	hide_toggled = !hide_toggled
 	if hide_toggled:
 			Global.player_controls_enabled = false
@@ -337,6 +340,7 @@ func _on_hide_button_pressed() -> void:
 	Global.player.toggle_hiding(hide_toggled)
 	fade_from_black()
 	await fading_animation_finished
+	is_changing_hidingstate = false
 
 
 func _entering_hiding() -> void:
