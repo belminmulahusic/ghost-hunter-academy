@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cpgutb41fspns"
-path="res://.godot/imported/DpadRight.png-007ecae605b137c3a7acd01ef851ee48.ctex"
+uid="uid://res8rq00552p"
+path="res://.godot/imported/DPadUp.png-4027e75d055efabd2e53ea56a97460d4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://addons/ActionIcon/Joypad/DualSense/DpadRight.png"
-dest_files=["res://.godot/imported/DpadRight.png-007ecae605b137c3a7acd01ef851ee48.ctex"]
+source_file="res://addons/ActionIcon/Joypad/DualSense/DPadUp.png"
+dest_files=["res://.godot/imported/DPadUp.png-4027e75d055efabd2e53ea56a97460d4.ctex"]
 
 [params]
 
