@@ -27,6 +27,16 @@ func _process(_delta: float) -> void:
 		show()
 
 
+func force_controller(force: bool) -> void:
+	for c in hint_container.get_children():
+		if c is ActionIcon:
+			(c as ActionIcon).joypad_mode = (
+				ActionIcon.JoypadMode.FORCE_JOYPAD
+				if force
+				else ActionIcon.JoypadMode.FORCE_KEYBOARD
+			)
+
+
 func add_input_hint(action: StringName, label: String) -> void:
 	if _has_child(action + "[^_]?*") != null:
 		return
