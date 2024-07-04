@@ -27,21 +27,12 @@ func _process(_delta: float) -> void:
 		show()
 
 
-func force_controller(force: bool) -> void:
-	for c in hint_container.get_children():
-		if c is ActionIcon:
-			(c as ActionIcon).joypad_mode = (
-				ActionIcon.JoypadMode.FORCE_JOYPAD
-				if force
-				else ActionIcon.JoypadMode.FORCE_KEYBOARD
-			)
-
-
 func add_input_hint(action: StringName, label: String) -> void:
 	if _has_child(action + "[^_]?*") != null:
 		return
 	var action_icon := ActionIcon.new()
 	action_icon.name = action + "Icon"
+	action_icon.add_to_group(ActionIcon.GROUP_NAME)
 	action_icon.favor_mouse = false
 	action_icon.action_name = action
 	action_icon.custom_minimum_size = Vector2(48.0, 48.0)

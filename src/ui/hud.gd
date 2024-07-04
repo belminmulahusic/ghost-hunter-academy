@@ -539,10 +539,6 @@ func _on_input_device_changed(new_input: Global.InputMode) -> void:
 		active_virtual_joystick.set_process_input(false)
 		if Settings.show_keybindings:
 			input_panel.show()
-			if new_input == Global.InputMode.CONTROLLER:
-				input_panel.force_controller(true)
-			else:
-				input_panel.force_controller(false)
 	elif Global.is_hiding:
 		active_button_container.use_button.hide()
 		active_button_container.run_button.hide()
