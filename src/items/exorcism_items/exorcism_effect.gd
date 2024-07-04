@@ -4,8 +4,6 @@ extends ItemEffect
 func execute() -> bool:
 	Global.sound.play_fx(item.audio, Global.sound.talisman_volume)
 	play_execute_animation()
-	if Global.ghost.state == Global.ghost.State.ROAMING:
-		Global.ghost.start_hunt()
 
 	if can_ghost_be_damaged():
 		Global.ghost.show()
@@ -16,6 +14,10 @@ func execute() -> bool:
 			Global.main_scene.load_end_screen(true)
 		Global.ghost.stop_hunt()
 		return true
+
+	if Global.ghost.state == Global.ghost.State.ROAMING:
+		Global.ghost.start_hunt()
+
 	return false
 
 func can_ghost_be_damaged() -> bool:

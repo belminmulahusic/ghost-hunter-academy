@@ -99,9 +99,6 @@ func _ready() -> void:
 	home_button.focus_previous = $homescreen/shop.get_path()
 	#homescreen.show()
 	current_app = homescreen
-	ghost_descriptions = [""] # can be removed
-
-	_on_input_device_changed(Global.active_input)
 
 
 func _unhandled_input(event: InputEvent) -> void:
