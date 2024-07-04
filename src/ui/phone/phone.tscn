@@ -562,11 +562,11 @@ columns = 2
 [node name="IsEMF5" type="TextureButton" parent="notes/evidenceContainer/evidences/EvidenceChecker" groups=["UI_buttons"]]
 layout_mode = 2
 focus_neighbor_left = NodePath("../../../../../homebutton")
-focus_neighbor_top = NodePath("../IsQuija")
+focus_neighbor_top = NodePath("../IsOuija")
 focus_neighbor_right = NodePath("../../../../../homebutton")
 focus_neighbor_bottom = NodePath("../IsFreezing")
 focus_next = NodePath("../IsFreezing")
-focus_previous = NodePath("../IsQuija")
+focus_previous = NodePath("../IsOuija")
 focus_mode = 0
 texture_normal = ExtResource("26_6kpix")
 texture_pressed = ExtResource("27_6kinf")
@@ -624,8 +624,8 @@ layout_mode = 2
 focus_neighbor_left = NodePath("../../../../../homebutton")
 focus_neighbor_top = NodePath("../IsHeating")
 focus_neighbor_right = NodePath("../../../../../homebutton")
-focus_neighbor_bottom = NodePath("../IsQuija")
-focus_next = NodePath("../IsQuija")
+focus_neighbor_bottom = NodePath("../IsOuija")
+focus_next = NodePath("../IsOuija")
 focus_previous = NodePath("../IsHeating")
 focus_mode = 0
 texture_normal = ExtResource("26_6kpix")
@@ -639,7 +639,7 @@ state_textures = Array[Texture2D]([ExtResource("26_6kpix"), ExtResource("27_6kin
 layout_mode = 2
 text = "Writing"
 
-[node name="IsQuija" type="TextureButton" parent="notes/evidenceContainer/evidences/EvidenceChecker" groups=["UI_buttons"]]
+[node name="IsOuija" type="TextureButton" parent="notes/evidenceContainer/evidences/EvidenceChecker" groups=["UI_buttons"]]
 layout_mode = 2
 focus_neighbor_left = NodePath("../../../../../homebutton")
 focus_neighbor_top = NodePath("../IsWriting")
@@ -655,9 +655,9 @@ texture_focused = ExtResource("29_vpmvn")
 script = ExtResource("29_nn4rw")
 state_textures = Array[Texture2D]([ExtResource("26_6kpix"), ExtResource("27_6kinf"), ExtResource("30_8iwpv")])
 
-[node name="QuijaLabel" type="Label" parent="notes/evidenceContainer/evidences/EvidenceChecker"]
+[node name="OuijaLabel" type="Label" parent="notes/evidenceContainer/evidences/EvidenceChecker"]
 layout_mode = 2
-text = "Quija"
+text = "Ouija"
 
 [node name="Sprite2D" type="Sprite2D" parent="notes"]
 z_index = -1
@@ -1446,10 +1446,10 @@ libraries = {
 [connection signal="mouse_entered" from="notes/evidenceContainer/evidences/EvidenceChecker/IsWriting" to="notes/evidenceContainer/evidences/EvidenceChecker/IsWriting" method="_on_mouse_entered"]
 [connection signal="pressed" from="notes/evidenceContainer/evidences/EvidenceChecker/IsWriting" to="." method="_on_is_writing_pressed"]
 [connection signal="pressed" from="notes/evidenceContainer/evidences/EvidenceChecker/IsWriting" to="notes/evidenceContainer/evidences/EvidenceChecker/IsWriting" method="_on_pressed"]
-[connection signal="focus_entered" from="notes/evidenceContainer/evidences/EvidenceChecker/IsQuija" to="notes/evidenceContainer/evidences/EvidenceChecker/IsQuija" method="_on_focus_entered"]
-[connection signal="mouse_entered" from="notes/evidenceContainer/evidences/EvidenceChecker/IsQuija" to="notes/evidenceContainer/evidences/EvidenceChecker/IsQuija" method="_on_mouse_entered"]
-[connection signal="pressed" from="notes/evidenceContainer/evidences/EvidenceChecker/IsQuija" to="." method="_on_is_quija_pressed"]
-[connection signal="pressed" from="notes/evidenceContainer/evidences/EvidenceChecker/IsQuija" to="notes/evidenceContainer/evidences/EvidenceChecker/IsQuija" method="_on_pressed"]
+[connection signal="focus_entered" from="notes/evidenceContainer/evidences/EvidenceChecker/IsOuija" to="notes/evidenceContainer/evidences/EvidenceChecker/IsOuija" method="_on_focus_entered"]
+[connection signal="mouse_entered" from="notes/evidenceContainer/evidences/EvidenceChecker/IsOuija" to="notes/evidenceContainer/evidences/EvidenceChecker/IsOuija" method="_on_mouse_entered"]
+[connection signal="pressed" from="notes/evidenceContainer/evidences/EvidenceChecker/IsOuija" to="." method="_on_is_ouija_pressed"]
+[connection signal="pressed" from="notes/evidenceContainer/evidences/EvidenceChecker/IsOuija" to="notes/evidenceContainer/evidences/EvidenceChecker/IsOuija" method="_on_pressed"]
 [connection signal="visibility_changed" from="wiki/overview" to="." method="_on_overview_visibility_changed"]
 [connection signal="focus_entered" from="wiki/overview/back" to="wiki/overview/back" method="_on_focus_entered"]
 [connection signal="mouse_entered" from="wiki/overview/back" to="wiki/overview/back" method="_on_mouse_entered"]
