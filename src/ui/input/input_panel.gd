@@ -32,7 +32,6 @@ func add_input_hint(action: StringName, label: String) -> void:
 		return
 	var action_icon := ActionIcon.new()
 	action_icon.name = action + "Icon"
-	action_icon.add_to_group(ActionIcon.GROUP_NAME)
 	action_icon.favor_mouse = false
 	action_icon.action_name = action
 	action_icon.custom_minimum_size = Vector2(48.0, 48.0)
