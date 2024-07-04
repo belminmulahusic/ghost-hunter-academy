@@ -531,9 +531,6 @@ func _on_open_phone_released() -> void:
 
 
 func _on_input_device_changed(new_input: Global.InputMode) -> void:
-	if not Global.player_controls_enabled:
-		return
-
 	if new_input != Global.InputMode.TOUCH:
 		active_button_container.hide()
 		active_virtual_joystick.hide()
@@ -542,13 +539,32 @@ func _on_input_device_changed(new_input: Global.InputMode) -> void:
 		active_virtual_joystick.set_process_input(false)
 		if Settings.show_keybindings:
 			input_panel.show()
+	elif Global.is_hiding:
+		active_button_container.use_button.hide()
+		active_button_container.run_button.hide()
+		active_button_container.show()
+		input_panel.hide()
+		active_virtual_joystick.set_process_input(true)
+	elif Global.is_phone_open:
+		phone_button.show()
+		help_button.show()
+		input_panel.hide()
+		active_virtual_joystick.set_process_input(true)
+	elif is_backpack_open:
+		help_button.show()
+		input_panel.hide()
+		active_virtual_joystick.set_process_input(true)
+	elif Global.is_playerhelp_open:
+		input_panel.hide()
+		active_virtual_joystick.set_process_input(true)
 	else:
+		help_button.show()
 		active_button_container.show()
 		active_virtual_joystick.show()
 		phone_button.show()
-		help_button.show()
 		active_virtual_joystick.set_process_input(true)
 		input_panel.hide()
+
 
 
 func _on_input_hint_changed() -> void:
