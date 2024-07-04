@@ -35,13 +35,13 @@ func _on_input_device_changed(new_input: Global.InputMode) -> void:
 	else:
 		for button : Control in get_tree().get_nodes_in_group("UI_buttons"):
 			button.set_focus_mode(button.FOCUS_ALL)
-			if main_menu.visible:
+		if main_menu.visible:
 			play_button.play_focus_sound = false
-				play_button.grab_focus()
+			play_button.grab_focus()
 			play_button.play_focus_sound = true
-			else:
+		else:
 			master_slider.play_focus_sound = false
-				master_slider.grab_focus()
+			master_slider.grab_focus()
 			master_slider.play_focus_sound = true
 
 func _on_play_button_pressed() -> void:
@@ -73,37 +73,43 @@ func _on_options_visibility_changed() -> void:
 
 
 func _on_master_value_changed(value: float) -> void:
-	Global.sound.play_ui_feedback("Master")
-	Settings.master_volume = value
-	Settings.volume_master_setting_changed.emit()
+	if value != Settings.master_volume:
+		Global.sound.play_ui_feedback("Master")
+		Settings.master_volume = value
+		Settings.volume_master_setting_changed.emit()
 
 
 func _on_sfx_value_changed(value: float) -> void:
-	Global.sound.play_ui_feedback("SFX")
-	Settings.sfx_volume = value
-	Settings.volume_sfx_setting_changed.emit()
+	if value != Settings.sfx_volume:
+		Global.sound.play_ui_feedback("SFX")
+		Settings.sfx_volume = value
+		Settings.volume_sfx_setting_changed.emit()
 
 
 func _on_ambient_value_changed(value: float) -> void:
-	Global.sound.play_ui_feedback("Ambient")
-	Settings.ambient_volume = value
-	Settings.volume_ambient_setting_changed.emit()
+	if value != Settings.ambient_volume:
+		Global.sound.play_ui_feedback("Ambient")
+		Settings.ambient_volume = value
+		Settings.volume_ambient_setting_changed.emit()
 
 
 func _on_music_value_changed(value: float) -> void:
-	Global.sound.play_ui_feedback("BGM")
-	Settings.bgm_volume = value
-	Settings.volume_bgm_setting_changed.emit()
+	if value != Settings.bgm_volume:
+		Global.sound.play_ui_feedback("BGM")
+		Settings.bgm_volume = value
+		Settings.volume_bgm_setting_changed.emit()
 
 
 func _on_player_hints_toggled(toggled_on: bool) -> void:
-	Settings.show_keybindings = toggled_on
-	Settings.player_hint_setting_changed.emit()
+	if toggled_on != Settings.show_keybindings:
+		Settings.show_keybindings = toggled_on
+		Settings.player_hint_setting_changed.emit()
 
 
 func _on_joystick_left_toggled(toggled_on: bool) -> void:
-	Settings.left_oriented = toggled_on
-	Settings.left_oriented_setting_changed.emit()
+	if toggled_on != Settings.left_oriented:
+		Settings.left_oriented = toggled_on
+		Settings.left_oriented_setting_changed.emit()
 
 
 func _on_main_visibility_changed() -> void:
@@ -114,9 +120,10 @@ func _on_main_visibility_changed() -> void:
 
 
 func _on_ui_sfx_value_changed(value: float) -> void:
-	Global.sound.play_ui_feedback("UI_SFX")
-	Settings.ui_sfx_volume = value
-	Settings.volume_ui_sfx_setting_changed.emit()
+	if value != Settings.ui_sfx_volume:
+		Global.sound.play_ui_feedback("UI_SFX")
+		Settings.ui_sfx_volume = value
+		Settings.volume_ui_sfx_setting_changed.emit()
 
 
 func _on_char_creator_button_pressed() -> void:

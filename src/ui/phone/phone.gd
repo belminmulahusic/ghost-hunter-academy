@@ -331,33 +331,38 @@ func _on_overview_visibility_changed() -> void:
 
 
 func _on_master_value_changed(value: float) -> void:
-	Global.sound.play_ui_feedback("Master")
-	Settings.master_volume = value
-	Settings.volume_master_setting_changed.emit()
+	if Settings.master_volume != value:
+		Global.sound.play_ui_feedback("Master")
+		Settings.master_volume = value
+		Settings.volume_master_setting_changed.emit()
 
 
 func _on_sfx_value_changed(value: float) -> void:
-	Global.sound.play_ui_feedback("SFX")
-	Settings.sfx_volume = value
-	Settings.volume_sfx_setting_changed.emit()
+	if Settings.sfx_volume != value:
+		Global.sound.play_ui_feedback("SFX")
+		Settings.sfx_volume = value
+		Settings.volume_sfx_setting_changed.emit()
 
 
 func _on_ambient_value_changed(value: float) -> void:
-	Global.sound.play_ui_feedback("Ambient")
-	Settings.ambient_volume = value
-	Settings.volume_ambient_setting_changed.emit()
+	if Settings.ambient_volume != value:
+		Global.sound.play_ui_feedback("Ambient")
+		Settings.ambient_volume = value
+		Settings.volume_ambient_setting_changed.emit()
 
 
 func _on_music_value_changed(value: float) -> void:
-	Global.sound.play_ui_feedback("BGM")
-	Settings.bgm_volume = value
-	Settings.volume_bgm_setting_changed.emit()
+	if Settings.bgm_volume != value:
+		Global.sound.play_ui_feedback("BGM")
+		Settings.bgm_volume = value
+		Settings.volume_bgm_setting_changed.emit()
 
 
 func _on_ui_sfx_value_changed(value: float) -> void:
-	Global.sound.play_ui_feedback("UI_SFX")
-	Settings.ui_sfx_volume = value
-	Settings.volume_ui_sfx_setting_changed.emit()
+	if Settings.ui_sfx_volume != value:
+		Global.sound.play_ui_feedback("UI_SFX")
+		Settings.ui_sfx_volume = value
+		Settings.volume_ui_sfx_setting_changed.emit()
 
 
 func _on_joystick_left_toggled(toggled_on: bool) -> void:
@@ -367,8 +372,9 @@ func _on_joystick_left_toggled(toggled_on: bool) -> void:
 
 
 func _on_input_hints_toggled(toggled_on: bool) -> void:
-	Settings.show_keybindings = toggled_on
-	Settings.player_hint_setting_changed.emit()
+	if Settings.show_keybindings != toggled_on:
+		Settings.show_keybindings = toggled_on
+		Settings.player_hint_setting_changed.emit()
 
 
 
