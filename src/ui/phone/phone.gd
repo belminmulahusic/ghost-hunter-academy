@@ -419,7 +419,7 @@ func generate_shop() -> void:
 		item_button.add_to_group("UI_buttons")
 
 # Needed for fluent controller support on mobile
-		if !DisplayServer.is_touchscreen_available():
+		if Global.active_input != Global.InputMode.TOUCH:
 			item_button.set_focus_mode(item_button.FOCUS_ALL)
 		else:
 			item_button.set_focus_mode(item_button.FOCUS_NONE)
@@ -528,7 +528,7 @@ func generate_wiki () -> void:
 		ghost_button.add_to_group("UI_buttons")
 
 # Needed for fluent controller support on mobile
-		if !DisplayServer.is_touchscreen_available():
+		if Global.active_input != Global.InputMode.TOUCH:
 			ghost_button.set_focus_mode(ghost_button.FOCUS_ALL)
 		else:
 			ghost_button.set_focus_mode(ghost_button.FOCUS_NONE)
