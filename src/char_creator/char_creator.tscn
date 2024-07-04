@@ -1,4 +1,4 @@
-[gd_scene load_steps=76 format=3 uid="uid://dv62v1xyw831h"]
+[gd_scene load_steps=77 format=3 uid="uid://dv62v1xyw831h"]
 
 [ext_resource type="Script" path="res://char_creator/char_creator.gd" id="1_bqoio"]
 [ext_resource type="Texture2D" uid="uid://ncrfqdsqq2xy" path="res://main_menu/assets/background.png" id="2_sib3w"]
@@ -9,6 +9,12 @@
 [ext_resource type="Texture2D" uid="uid://86fmblu5i7hh" path="res://ui/assets/back_to_main.png" id="12_ghrmv"]
 [ext_resource type="Texture2D" uid="uid://b12by457hvont" path="res://ui/assets/back_to_main_pressed.png" id="13_170a7"]
 [ext_resource type="Texture2D" uid="uid://c3nrln5ai0u7j" path="res://ui/assets/focus.png" id="14_bhoo2"]
+
+[sub_resource type="Theme" id="Theme_f1cea"]
+Button/colors/font_outline_color = Color(0, 0, 0, 1)
+Button/constants/outline_size = 16
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/constants/outline_size = 16
 
 [sub_resource type="Animation" id="Animation_vbkyy"]
 length = 0.001
@@ -4347,6 +4353,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_f1cea")
 theme_override_constants/margin_left = 100
 theme_override_constants/margin_top = 50
 theme_override_constants/margin_right = 100
@@ -4718,6 +4725,7 @@ flat = true
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginCon/HBoxCon/VBoxCon"]
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_constants/separation = 15
 
 [node name="HBoxContainer" type="GridContainer" parent="MarginCon/HBoxCon/VBoxCon/VBoxContainer"]
 layout_mode = 2
