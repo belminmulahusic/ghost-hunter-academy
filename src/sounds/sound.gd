@@ -38,8 +38,6 @@ var ui_sfx_player : AudioStreamPlayer = AudioStreamPlayer.new()
 @onready var toggle_on_sound : AudioStream = preload("res://sounds/assets/toggle_on.mp3")
 @onready var toggle_off_sound : AudioStream = preload("res://sounds/assets/toggle_off.mp3")
 @onready var ui_accept_sound : AudioStream = preload("res://sounds/assets/click_sound.mp3")
-@onready var fade_in: Timer = $FadeIn
-@onready var fade_out: Timer = $FadeOut
 @onready var ui_feedback_player : AudioStreamPlayer = $UIPreview
 
 func _ready() -> void:
@@ -107,9 +105,8 @@ func _on_ui_sfx_volume_changed() -> void:
 
 func _play_music(music: AudioStream) -> void:
 	stream = music
-	volume_db = -60
+	volume_db = -25
 	play()
-	fade_in.start()
 
 
 func play_background_music(audio: AudioStream = background_music_randomizer()) -> void:
@@ -171,22 +168,6 @@ func background_music_randomizer() -> AudioStream:
 		_:
 			return preload("res://sounds/assets/Background_roaming_3.mp3")
 
-
-func _on_fade_in_timeout() -> void:
-	if volume_db > background_music_volume:
-		fade_in.stop()
-
-	volume_db += 1
-
-
-func _on_fade_out_timeout() -> void:
-	if volume_db <= -60:
-		fade_out.stop()
-
-	volume_db -= 1
-
-	if fade_out.is_stopped():
-		play_background_music()
 
 func is_greater_or_less(vector: Vector2, value: float) -> bool:
 	return vector.x > value or vector.x < -value or vector.y > value or vector.y < -value
