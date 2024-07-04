@@ -31,8 +31,8 @@ var wiki_generated : bool = false
 		$notes/evidenceContainer/evidences/EvidenceChecker/IsHeating
 @onready var writing_filter_button: StateTextureButton =\
 		$notes/evidenceContainer/evidences/EvidenceChecker/IsWriting
-@onready var quija_filter_button: StateTextureButton =\
-		$notes/evidenceContainer/evidences/EvidenceChecker/IsQuija
+@onready var ouija_filter_button: StateTextureButton =\
+		$notes/evidenceContainer/evidences/EvidenceChecker/IsOuija
 @onready var wiki_app: Control = $wiki
 @onready var shop_app: Control = $shop
 @onready var stats_app: Control = $stats
@@ -211,8 +211,8 @@ func _on_is_writing_pressed() -> void:
 			evidence_helper.remove_evidence(EvidenceHelper.Evidence.IS_WRITING)
 
 
-func _on_is_quija_pressed() -> void:
-	match quija_filter_button.current_state:
+func _on_is_ouija_pressed() -> void:
+	match ouija_filter_button.current_state:
 		1:
 			evidence_helper.add_evidence(EvidenceHelper.Evidence.IS_OUIJA, true)
 		2:
