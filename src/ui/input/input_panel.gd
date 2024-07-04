@@ -21,8 +21,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if (hint_container.get_children().is_empty() || hide_childs)\
-			|| (DisplayServer.is_touchscreen_available() && !Global.is_joy_connected) \
-			|| !Settings.show_keybindings:
+			|| Global.active_input == Global.InputMode.TOUCH || !Settings.show_keybindings:
 		hide()
 	else:
 		show()
@@ -35,8 +34,6 @@ func add_input_hint(action: StringName, label: String) -> void:
 	action_icon.name = action + "Icon"
 	action_icon.favor_mouse = false
 	action_icon.action_name = action
-	if Global.is_joy_connected && DisplayServer.is_touchscreen_available():
-		action_icon.joypad_mode = ActionIcon.JoypadMode.FORCE_JOYPAD
 	action_icon.custom_minimum_size = Vector2(48.0, 48.0)
 	hint_container.add_child(action_icon)
 	var action_label := Label.new()
@@ -94,7 +91,6 @@ func change_action_label(action: StringName, label: String) -> void:
 		action_icon.show()
 	else:
 		add_input_hint(action, label)
-
 
 func _on_move_blendout_timeout() -> void:
 	if !hide_childs && _has_child("move_upIcon"):

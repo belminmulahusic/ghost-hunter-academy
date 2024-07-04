@@ -63,6 +63,7 @@ var time_with_player_room: float = 0.0
 @onready var ghost_sprite: Sprite2D = $GhostSprite
 @onready var damaged_timer: Timer = $DamagedTimer
 @onready var hunt_music: AudioStream = preload("res://ghosts/Assets/hunt_music.mp3")
+@onready var heartbeat_player: AudioStreamPlayer = $HeartbeatPlayer
 
 
 func _ready() -> void:

@@ -30,15 +30,6 @@ var _touch_index: int = -1
 func _ready() -> void:
 	set_process_input(false)
 
-# joypad detection
-func check_connected_devices() -> bool:
-	for joy in Input.get_connected_joypads():
-		if Input.is_joy_known(joy):
-			Global.is_joy_connected = true
-			return true
-	Global.is_joy_connected = false
-	return false
-
 func _input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
 		var touch_event := event as InputEventScreenTouch

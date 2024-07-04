@@ -70,7 +70,8 @@ func _ready() -> void:
 		20.5,
 		($Rooms/Livingroom/spawnpoint as Node2D).position,
 		$Rooms/Livingroom as Area2D,
-		livingroom_item_spots.get_children()
+		livingroom_item_spots.get_children(),
+		true
 	)
 	add_room_ghost_spawns(living_room)
 
@@ -86,7 +87,8 @@ func _ready() -> void:
 		17.9,
 		($Rooms/Hallway/spawnpoint as Node2D).position,
 		$Rooms/Hallway as Area2D,
-		hallway_item_spots.get_children()
+		hallway_item_spots.get_children(),
+		true
 	)
 	add_room_ghost_spawns(hallway)
 

@@ -15,7 +15,6 @@ hit_volume = -20.0
 heal_volume = -20.0
 water_running_volume = -10.0
 toilet_flush_volume = -10.0
-heart_beat_volume = -10.0
 ui_sfx_volume = -10.0
 holy_water_volume = -20.0
 holy_cross_volume = -20.0

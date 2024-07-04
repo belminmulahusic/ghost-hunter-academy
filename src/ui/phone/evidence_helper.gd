@@ -45,6 +45,9 @@ func get_checked_evidence() -> Array[EvidenceState]:
 
 func _get_ghosts_filtered() -> Array[GhostPossibility]:
 	filtered_ghosts.clear()
+	if not Global.ghost:
+		return filtered_ghosts
+
 	for ghost: GhostData in Global.ghost.ghosts:
 		var filter_ghost := GhostPossibility.new()
 		filter_ghost.name = ghost.name

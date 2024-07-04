@@ -58,10 +58,6 @@ var remaining_hiding_time: float
 @onready var help_button: Control = $help_menu
 
 
-func _init() -> void:
-	Input.connect("joy_connection_changed", _on_joy_connection_changed)
-
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	evidence_helper = EvidenceHelper.new()
@@ -72,15 +68,10 @@ func _ready() -> void:
 		virtual_joystick_left if Settings.left_oriented else virtual_joystick_right
 	)
 
-	if (
-		DisplayServer.is_touchscreen_available()
-		and not active_virtual_joystick.check_connected_devices()
-	):
-		active_virtual_joystick.show()
-		active_virtual_joystick.set_process_input(true)
-
 	Settings.left_oriented_setting_changed.connect(_on_orientation_changed)
 	Settings.player_hint_setting_changed.connect(_on_input_hint_changed)
+	Global.input_device_changed.connect(_on_input_device_changed)
+
 	Global.player_could_pickup.connect(_on_player_could_pickup)
 	Global.endurance_status = $EnduranceStatus
 	Global.player_hp = $HPBar
@@ -94,28 +85,26 @@ func _ready() -> void:
 	phone.hud_node = self
 	show_common_ui_elements()
 	Global.input_panel = input_panel
-# show input hints or buttons when needed
-	_on_joy_connection_changed(0, false)
 	remaining_hiding_time = hiding_time
 
 func _process(delta: float) -> void:
 	if(Global.in_hiding_area && !is_changing_hidingstate):
 		if !Global.is_hiding:
 			input_panel.change_action_label("hide_key", "Hide")
-		if !Global.is_joy_connected && DisplayServer.is_touchscreen_available():
+		if Global.active_input == Global.InputMode.TOUCH:
 			active_button_container.hide_button.show()
 	else:
 		input_panel.remove_input_hint("hide_key")
-		if !Global.is_joy_connected:
+		if Global.active_input == Global.InputMode.TOUCH:
 			active_button_container.hide_button.hide()
 
 	if Global.is_at_backpack:
 		input_panel.change_action_label("open_backpack", "Open backpack")
-		if !Global.is_joy_connected && DisplayServer.is_touchscreen_available():
+		if Global.active_input == Global.InputMode.TOUCH:
 			active_button_container.backpack_button.show()
 	else:
 		input_panel.remove_input_hint("open_backpack")
-		if !Global.is_joy_connected:
+		if Global.active_input == Global.InputMode.TOUCH:
 			active_button_container.backpack_button.hide()
 
 	if Global.is_hiding:
@@ -363,13 +352,14 @@ func _leaving_hiding() -> void:
 	Global.items_enabled = true
 	Global.player_controls_enabled = true
 	active_item_hud.show()
-	if !Global.is_joy_connected && DisplayServer.is_touchscreen_available():
+	if Global.active_input == Global.InputMode.TOUCH:
 		active_virtual_joystick.show()
+		phone_button.show()
+		help_button.show()
 	active_button_container.use_button.show()
 	active_button_container.run_button.show()
 	hotbar.show()
-	phone_button.show()
-	help_button.show()
+
 	endurance_status.show()
 	item_name_display.show()
 	carpets_loaded = false
@@ -395,19 +385,22 @@ func open_playerhelp() -> void:
 	input_panel.remove_input_hint("open_help")
 
 	Global.is_playerhelp_open = true
+
 	player_help.show()
 	get_tree().paused = true
 
 func close_playerhelp() -> void:
 	show_common_ui_elements()
-	phone_button.show()
-	help_button.show()
 	input_panel.show_all()
-
 	set_process_input(true)
 	player_help.set_process_input(false)
 
 	Global.is_playerhelp_open = false
+
+	if Global.active_input == Global.InputMode.TOUCH:
+		phone_button.show()
+		help_button.show()
+
 	player_help.hide()
 	if reopen_backpack:
 		reopen_backpack = false
@@ -422,7 +415,6 @@ func open_backpack() -> void:
 		return
 	hide_common_ui_elements()
 	input_panel.hide_all()
-	phone_button.hide()
 	input_panel.change_action_label("open_backpack", "Close backpack")
 	input_panel.add_input_hint("ui_up", "Item Up")
 	input_panel.add_input_hint("ui_down", "Item Down")
@@ -435,6 +427,7 @@ func open_backpack() -> void:
 	is_backpack_open = true
 	backpack.set_process_input(true)
 	backpack_overlay.show()
+	phone_button.hide()
 	Global.storage_updated.emit()
 
 
@@ -442,9 +435,8 @@ func hide_common_ui_elements() -> void:
 	hp_bar.hide()
 	endurance_status.hide()
 	item_name_display.hide()
-	if !Global.is_joy_connected && DisplayServer.is_touchscreen_available():
-		active_virtual_joystick.hide()
-		active_button_container.hide()
+	active_virtual_joystick.hide()
+	active_button_container.hide()
 	hotbar.hide()
 	text_overlay.pause()
 	active_item_hud.hide()
@@ -461,7 +453,7 @@ func show_common_ui_elements() -> void:
 	active_item_hud.show()
 	Global.items_enabled = true
 	Global.player_controls_enabled = true
-	if !Global.is_joy_connected && DisplayServer.is_touchscreen_available():
+	if Global.active_input == Global.InputMode.TOUCH:
 		active_virtual_joystick.show()
 		active_button_container.show()
 
@@ -473,7 +465,7 @@ func close_backpack() -> void:
 	backpack_overlay.hide()
 	if (
 		Settings.show_keybindings
-		&& (Global.is_joy_connected || !DisplayServer.is_touchscreen_available())
+		&& Global.active_input == Global.InputMode.TOUCH
 	):
 		input_panel.show()
 	input_panel.change_action_label("open_backpack", "Open backpack")
@@ -482,8 +474,9 @@ func close_backpack() -> void:
 	input_panel.remove_input_hint("ui_right")
 	input_panel.remove_input_hint("ui_left")
 	input_panel.remove_input_hint("ui_accept")
-	phone_button.show()
 	input_panel.show_all()
+	if Global.active_input == Global.InputMode.TOUCH:
+		phone_button.show()
 	_update_hotbar()
 
 
@@ -541,18 +534,35 @@ func _on_open_phone_released() -> void:
 			close_phone()
 
 
-func _on_joy_connection_changed(_device: int, _connected: bool) -> void:
-	if (
-		active_virtual_joystick.check_connected_devices()
-		or not DisplayServer.is_touchscreen_available()
-	):
+func _on_input_device_changed(new_input: Global.InputMode) -> void:
+	if new_input != Global.InputMode.TOUCH:
 		active_button_container.hide()
 		active_virtual_joystick.hide()
 		phone_button.hide()
+		help_button.hide()
 		active_virtual_joystick.set_process_input(false)
 		if Settings.show_keybindings:
 			input_panel.show()
+	elif Global.is_hiding:
+		active_button_container.use_button.hide()
+		active_button_container.run_button.hide()
+		active_button_container.show()
+		input_panel.hide()
+		active_virtual_joystick.set_process_input(true)
+	elif Global.is_phone_open:
+		phone_button.show()
+		help_button.show()
+		input_panel.hide()
+		active_virtual_joystick.set_process_input(true)
+	elif is_backpack_open:
+		help_button.show()
+		input_panel.hide()
+		active_virtual_joystick.set_process_input(true)
+	elif Global.is_playerhelp_open:
+		input_panel.hide()
+		active_virtual_joystick.set_process_input(true)
 	else:
+		help_button.show()
 		active_button_container.show()
 		active_virtual_joystick.show()
 		phone_button.show()
@@ -560,10 +570,10 @@ func _on_joy_connection_changed(_device: int, _connected: bool) -> void:
 		input_panel.hide()
 
 
+
 func _on_input_hint_changed() -> void:
 	input_panel.visible = (
-		(!DisplayServer.is_touchscreen_available() || Global.is_joy_connected)
-		&& Settings.show_keybindings
+			not Global.active_input == Global.InputMode.TOUCH and Settings.show_keybindings
 	)
 
 

@@ -15,6 +15,7 @@ func _ready() -> void:
 	Global.load_game.emit()
 	OuijaAsk.set_questions()
 
+	Global.input_device_changed.emit(Global.active_input)
 	Global.inventory_updated.emit()
 	load_level()
 

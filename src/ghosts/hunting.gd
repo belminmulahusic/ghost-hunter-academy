@@ -100,19 +100,19 @@ func check_ghost_distance() -> void:
 	if distance_to_ghost <= 150:
 		is_ghost_close = true
 		Global.hud.play_pulse_anim()
-		if !Global.sound.heartbeat_player.playing:
-			Global.sound.heartbeat_player.play()
+		if !ghost_ai.heartbeat_player.playing:
+			ghost_ai.heartbeat_player.play()
 
 	else:
 		Global.hud.stop_pulse_anim()
-		Global.sound.heartbeat_player.stop()
+		ghost_ai.heartbeat_player.stop()
 		if distance_to_ghost > 175:
 			is_ghost_close = false
 
 
 func stop_proximity_indicator() -> void:
 	Global.hud.stop_pulse_anim()
-	Global.sound.heartbeat_player.stop()
+	ghost_ai.heartbeat_player.stop()
 	Global.hud.hide_proximity_indicator()
 
 

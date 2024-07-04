@@ -215,7 +215,7 @@ action_mode = 1
 toggle_mode = true
 
 [node name="HideButton" type="TouchScreenButton" parent="ButtonContainerLeft"]
-position = Vector2(772.8, -212.8)
+position = Vector2(0.8, -159.2)
 scale = Vector2(1, 1.00625)
 texture_normal = ExtResource("6_5cow2")
 texture_pressed = ExtResource("7_u6mpx")
@@ -264,7 +264,7 @@ action_mode = 1
 toggle_mode = true
 
 [node name="HideButton" type="TouchScreenButton" parent="ButtonContainerRight"]
-position = Vector2(-772.8, -212.8)
+position = Vector2(0.8, -159.2)
 scale = Vector2(1, 1.00625)
 texture_normal = ExtResource("6_5cow2")
 texture_pressed = ExtResource("7_u6mpx")
