@@ -1,0 +1,32 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3 uid="uid://cypyo1rxsodq3"]
+
+[ext_resource type="Texture2D" uid="uid://i12ehtsetwvv" path="res://level/maps/mansion/assets/interactions/kitchen_sink_running.png" id="1_ec6i1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cbjqm"]
+atlas = ExtResource("1_ec6i1")
+region = Rect2(0, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l6e5m"]
+atlas = ExtResource("1_ec6i1")
+region = Rect2(64, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8vbxw"]
+atlas = ExtResource("1_ec6i1")
+region = Rect2(128, 0, 64, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cbjqm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l6e5m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8vbxw")
+}],
+"loop": true,
+"name": &"running",
+"speed": 5.0
+}]
