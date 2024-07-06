@@ -77915,6 +77915,7 @@ position = Vector2(-279, 213)
 polygon = PackedVector2Array(9, 59, 39, 59, 39, 90, 9, 90)
 
 [node name="Masterbedroom_closet_right" type="CollisionPolygon2D" parent="Hidingspots"]
+visible = false
 position = Vector2(256, 41)
 polygon = PackedVector2Array(2, 59, 32, 59, 32, 91, 2, 91)
 
@@ -77964,6 +77965,7 @@ offset_left = 258.0
 offset_top = 100.0
 offset_right = 288.0
 offset_bottom = 132.0
+value = 100.0
 texture_under = ExtResource("2_bw4sc")
 texture_progress = ExtResource("4_ygq0r")
 texture_progress_offset = Vector2(6, 6)
