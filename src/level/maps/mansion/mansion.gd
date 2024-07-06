@@ -308,7 +308,7 @@ func _on_toilet_area_body_entered(body: Node2D) -> void:
 		Global.ghost_interaction.new_emf_event(toilet_collision.position, interaction_timeout)
 
 
-func _on_bathrrom_sink_area_body_entered(body: Node2D) -> void:
+func _on_bathroom_sink_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Ghost") and Global.ghost.interaction() \
 		and not bathroom_sink.is_playing():
 		bathroom_sink.visible = true
@@ -340,11 +340,12 @@ func _on_toy_area_body_entered(body: Node2D) -> void:
 
 func _on_piano_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Ghost") and Global.ghost.interaction() \
-		and not jack_in_the_box.is_playing():
+		and not piano.is_playing():
 		piano.play("opening")
 		Global.sound.play_fx_2d(piano_sound, body.position, Global.sound.piano_volume)
 		piano_closing_timer.start()
 		Global.ghost_interaction.new_emf_event(body.position, interaction_timeout)
+
 func _on_masterbedroom_light_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Ghost") and Global.ghost.interaction():
 		bedside_lamp.visible = !bedside_lamp.visible

@@ -78566,7 +78566,7 @@ shape = SubResource("RectangleShape2D_5o5vs")
 [connection signal="body_exited" from="Backpack" to="." method="_on_backpack_body_exited"]
 [connection signal="body_entered" from="interactions/kitchen_sink/kitchen_sink_area" to="." method="_on_kitchen_sink_area_body_entered"]
 [connection signal="body_entered" from="interactions/toilet/toilet_area" to="." method="_on_toilet_area_body_entered"]
-[connection signal="body_entered" from="interactions/bathroom_sink/bathrrom_sink_area" to="." method="_on_bathrrom_sink_area_body_entered"]
+[connection signal="body_entered" from="interactions/bathroom_sink/bathrrom_sink_area" to="." method="_on_bathroom_sink_area_body_entered"]
 [connection signal="body_entered" from="interactions/storage_bookshelf/storage_bookshelf_area" to="." method="_on_storage_bookshelf_area_body_entered"]
 [connection signal="body_entered" from="interactions/kids_room_toy/kids_room_toy_area" to="." method="_on_toy_area_body_entered"]
 [connection signal="body_entered" from="interactions/garage_piano/piano_area" to="." method="_on_piano_area_body_entered"]
