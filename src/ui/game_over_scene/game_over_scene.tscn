@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://p0dktpyc2iev"]
+[gd_scene load_steps=10 format=3 uid="uid://p0dktpyc2iev"]
 
 [ext_resource type="Script" path="res://ui/game_over_scene/game_over_scene.gd" id="1_fp03s"]
 [ext_resource type="Texture2D" uid="uid://cm8ng0fnivti6" path="res://ui/game_over_scene/assets/you_win.png" id="2_550u7"]
@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://bx6ohg4yniytc" path="res://ui/game_over_scene/assets/play_again_button_pressed.png" id="4_7kx10"]
 [ext_resource type="Texture2D" uid="uid://buw3ii65gpq8v" path="res://ui/game_over_scene/assets/main_menu_button.png" id="5_adt31"]
 [ext_resource type="Texture2D" uid="uid://bdol2bgac5htf" path="res://ui/game_over_scene/assets/main_menu_button_pressed.png" id="6_cqed7"]
+[ext_resource type="Script" path="res://custom_buttons/TextureButtonPlus.gd" id="6_nvrww"]
+[ext_resource type="Texture2D" uid="uid://c3nrln5ai0u7j" path="res://ui/assets/focus.png" id="6_yr1a2"]
 
 [node name="GameOverScreen" type="Control"]
 layout_mode = 3
@@ -62,18 +64,38 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_constants/separation = 14
 
-[node name="PlayAgain" type="TextureButton" parent="MarginContainer/VBoxContainer/VBoxContainer"]
+[node name="PlayAgain" type="TextureButton" parent="MarginContainer/VBoxContainer/VBoxContainer" groups=["UI_buttons"]]
 layout_mode = 2
 size_flags_horizontal = 4
+focus_neighbor_left = NodePath("../MainMenu")
+focus_neighbor_top = NodePath("../MainMenu")
+focus_next = NodePath("../MainMenu")
+focus_previous = NodePath("../MainMenu")
+focus_mode = 0
 texture_normal = ExtResource("3_uqjps")
 texture_pressed = ExtResource("4_7kx10")
+texture_focused = ExtResource("6_yr1a2")
+script = ExtResource("6_nvrww")
 
-[node name="MainMenu" type="TextureButton" parent="MarginContainer/VBoxContainer/VBoxContainer"]
+[node name="MainMenu" type="TextureButton" parent="MarginContainer/VBoxContainer/VBoxContainer" groups=["UI_buttons"]]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+focus_neighbor_top = NodePath("../PlayAgain")
+focus_neighbor_bottom = NodePath("../PlayAgain")
+focus_next = NodePath("../PlayAgain")
+focus_previous = NodePath("../PlayAgain")
+focus_mode = 0
 texture_normal = ExtResource("5_adt31")
 texture_pressed = ExtResource("6_cqed7")
+texture_focused = ExtResource("6_yr1a2")
+script = ExtResource("6_nvrww")
 
+[connection signal="focus_entered" from="MarginContainer/VBoxContainer/VBoxContainer/PlayAgain" to="MarginContainer/VBoxContainer/VBoxContainer/PlayAgain" method="_on_focus_entered"]
+[connection signal="mouse_entered" from="MarginContainer/VBoxContainer/VBoxContainer/PlayAgain" to="MarginContainer/VBoxContainer/VBoxContainer/PlayAgain" method="_on_mouse_entered"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/PlayAgain" to="." method="_on_play_again_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/PlayAgain" to="MarginContainer/VBoxContainer/VBoxContainer/PlayAgain" method="_on_pressed"]
+[connection signal="focus_entered" from="MarginContainer/VBoxContainer/VBoxContainer/MainMenu" to="MarginContainer/VBoxContainer/VBoxContainer/MainMenu" method="_on_focus_entered"]
+[connection signal="mouse_entered" from="MarginContainer/VBoxContainer/VBoxContainer/MainMenu" to="MarginContainer/VBoxContainer/VBoxContainer/MainMenu" method="_on_mouse_entered"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/MainMenu" to="MarginContainer/VBoxContainer/VBoxContainer/MainMenu" method="_on_pressed"]
