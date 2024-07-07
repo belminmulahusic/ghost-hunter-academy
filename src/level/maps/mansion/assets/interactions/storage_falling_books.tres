@@ -1,0 +1,109 @@
+[gd_resource type="SpriteFrames" load_steps=16 format=3 uid="uid://8ldml1ucqv1p"]
+
+[ext_resource type="Texture2D" uid="uid://2abt33jbqbop" path="res://level/maps/mansion/assets/interactions/bookshelf_falling_books.png" id="1_f7f6v"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bk3pq"]
+atlas = ExtResource("1_f7f6v")
+region = Rect2(0, 0, 160, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k81to"]
+atlas = ExtResource("1_f7f6v")
+region = Rect2(160, 0, 160, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e6tof"]
+atlas = ExtResource("1_f7f6v")
+region = Rect2(320, 0, 160, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5hr5l"]
+atlas = ExtResource("1_f7f6v")
+region = Rect2(480, 0, 160, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jbnhs"]
+atlas = ExtResource("1_f7f6v")
+region = Rect2(640, 0, 160, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ia4k8"]
+atlas = ExtResource("1_f7f6v")
+region = Rect2(800, 0, 160, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oqjva"]
+atlas = ExtResource("1_f7f6v")
+region = Rect2(960, 0, 160, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k5nqj"]
+atlas = ExtResource("1_f7f6v")
+region = Rect2(1120, 0, 160, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hkjf"]
+atlas = ExtResource("1_f7f6v")
+region = Rect2(1280, 0, 160, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xrp6e"]
+atlas = ExtResource("1_f7f6v")
+region = Rect2(1440, 0, 160, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pifk3"]
+atlas = ExtResource("1_f7f6v")
+region = Rect2(1600, 0, 160, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ohuiv"]
+atlas = ExtResource("1_f7f6v")
+region = Rect2(1760, 0, 160, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7fsh7"]
+atlas = ExtResource("1_f7f6v")
+region = Rect2(1920, 0, 160, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2dn83"]
+atlas = ExtResource("1_f7f6v")
+region = Rect2(2080, 0, 160, 128)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bk3pq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k81to")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e6tof")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5hr5l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jbnhs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ia4k8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oqjva")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k5nqj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2hkjf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xrp6e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pifk3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ohuiv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7fsh7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2dn83")
+}],
+"loop": false,
+"name": &"books_falling",
+"speed": 10.0
+}]
