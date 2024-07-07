@@ -25,7 +25,6 @@ enum AudioBusChannels { MASTER, BGM, SFX, AMBIENT, UI_SFX}
 @export var talisman_volume: float
 @export var silver_bullet_volume: float
 
-var background_music: AudioStream
 var footstep_player: AudioStreamPlayer = AudioStreamPlayer.new()
 var rain_player: AudioStreamPlayer = AudioStreamPlayer.new()
 var emf_player: AudioStreamPlayer = AudioStreamPlayer.new()

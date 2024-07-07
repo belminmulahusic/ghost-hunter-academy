@@ -1,0 +1,88 @@
+[gd_resource type="SpriteFrames" load_steps=13 format=3 uid="uid://b7tev5qd7ox4b"]
+
+[ext_resource type="Texture2D" uid="uid://brsv65fce8m76" path="res://level/maps/mansion/assets/interactions/dripping_bathroom_sink.png" id="1_krson"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2swnb"]
+atlas = ExtResource("1_krson")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6u1w3"]
+atlas = ExtResource("1_krson")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d6tmt"]
+atlas = ExtResource("1_krson")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0kvua"]
+atlas = ExtResource("1_krson")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1vaqn"]
+atlas = ExtResource("1_krson")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qxb5l"]
+atlas = ExtResource("1_krson")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wj3wl"]
+atlas = ExtResource("1_krson")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1gdca"]
+atlas = ExtResource("1_krson")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l7pmb"]
+atlas = ExtResource("1_krson")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cumc0"]
+atlas = ExtResource("1_krson")
+region = Rect2(640, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t1we8"]
+atlas = ExtResource("1_krson")
+region = Rect2(704, 0, 64, 64)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2swnb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6u1w3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d6tmt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0kvua")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1vaqn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qxb5l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wj3wl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1gdca")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l7pmb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cumc0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t1we8")
+}],
+"loop": true,
+"name": &"dripping",
+"speed": 5.0
+}]
