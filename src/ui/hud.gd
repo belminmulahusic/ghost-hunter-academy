@@ -241,6 +241,8 @@ func _clear_hotbar() -> void:
 		var child := container.get_child(0)
 		container.remove_child(child)
 		child.queue_free()
+	for child: Control in active_item_hud.get_children():
+		child.hide()
 
 func _on_hide_ui(_hide: bool) -> void:
 	Global.disable_ui = _hide
